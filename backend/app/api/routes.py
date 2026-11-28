@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, Query, UploadFile
+from fastapi import APIRouter, Depends, Query, Request, UploadFile
 from sqlalchemy import func, select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
@@ -25,7 +25,18 @@ router = APIRouter()
 
 
 @router.get("/health", response_model=Envelope[HealthData])
-def health(db: Session = Depends(get_db)):
+def health(request: Request, db: Session = Depends(get_db)):
+    if getattr(request.app.state, "db_ready", True) is False:
+        return Envelope(
+            data=HealthData(
+                status="degraded",
+                database=False,
+                drug_count=0,
+                data_version=None,
+                data_source=None,
+                data_updated_at=None,
+            )
+        )
     try:
         db.execute(text("SELECT 1"))
         count = db.scalar(select(func.count()).select_from(Drug)) or 0

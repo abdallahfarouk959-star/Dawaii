@@ -6,10 +6,14 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import sessionmaker
 
+from . import models
 from .api.routes import router
 from .config import Settings, get_settings
-from .database import Base, SessionLocal, engine
+from .database import get_session_factory, make_runtime_engine
 from .engines.matcher import Matcher
 from .errors import error_response, install_error_handlers
 
@@ -18,20 +22,75 @@ log = logging.getLogger("Dawaii")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    settings = get_settings()
-    if not settings.is_production:
-        Base.metadata.create_all(engine)  # production: use migrations (docs/DECISIONS.md)
-    with SessionLocal() as db:
-        app.state.matcher = Matcher.from_session(db)
-    log.info("ready: %d drugs", len(app.state.matcher))
-    yield
+    settings: Settings = getattr(app.state, "settings", None) or get_settings()
+    custom_engine = None
+    if getattr(app.state, "has_custom_settings", False):
+        custom_engine = make_runtime_engine(settings.database_url)
+        factory = sessionmaker(bind=custom_engine, autoflush=False, autocommit=False, expire_on_commit=False)
+    else:
+        factory = get_session_factory()
+
+    expected_schema_version = getattr(models, "SCHEMA_VERSION", None)
+    db_reachable = False
+    schema_version: int | None = None
+    matcher: Matcher | None = None
+
+    try:
+        with factory() as db:
+            db.execute(text("SELECT 1"))
+            db_reachable = True
+            meta = db.get(models.DatasetMeta, 1)
+            if meta is not None:
+                schema_version = getattr(meta, "schema_version", None)
+            if expected_schema_version is None or schema_version == expected_schema_version:
+                matcher = Matcher.from_session(db)
+    except (SQLAlchemyError, OSError):
+        db_reachable = False
+
+    schema_ok = expected_schema_version is None or schema_version == expected_schema_version
+    docs_enabled = bool(app.docs_url or app.redoc_url or app.openapi_url)
+
+    try:
+        settings.validate_for_production(
+            docs_enabled=docs_enabled,
+            db_reachable=db_reachable,
+            schema_version=schema_version,
+            expected_schema_version=expected_schema_version,
+        )
+    except Exception:
+        if custom_engine is not None:
+            custom_engine.dispose()
+        raise
+
+    if not db_reachable or not schema_ok or matcher is None:
+        app.state.db_ready = False
+        app.state.matcher = None
+        if not db_reachable:
+            log.error("Database is missing or unreachable in read-only mode; starting degraded.")
+        else:
+            log.error(
+                "Database schema_version mismatch (found=%s, expected=%s); starting degraded.",
+                schema_version,
+                expected_schema_version,
+            )
+    else:
+        app.state.db_ready = True
+        app.state.matcher = matcher
+        log.info("ready: %d drugs", len(app.state.matcher))
+
+    try:
+        yield
+    finally:
+        if custom_engine is not None:
+            custom_engine.dispose()
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
-    settings = settings or get_settings()
-    docs_url = None if settings.is_production else "/docs"
-    openapi_url = None if settings.is_production else "/openapi.json"
-    settings.validate_for_production(docs_enabled=bool(docs_url or openapi_url))
+    has_custom_settings = settings is not None
+    resolved_settings = settings or get_settings()
+    docs_url = None if resolved_settings.is_production else "/docs"
+    openapi_url = None if resolved_settings.is_production else "/openapi.json"
+    resolved_settings.validate_for_production(docs_enabled=bool(docs_url or openapi_url))
     app = FastAPI(
         title="Dawai API",
         version="0.3.0",
@@ -41,6 +100,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         openapi_url=openapi_url,
         debug=False,
     )
+    app.state.settings = resolved_settings
+    app.state.has_custom_settings = has_custom_settings
+    settings = resolved_settings
     install_error_handlers(app)
     app.add_middleware(
         CORSMiddleware, allow_origins=settings.cors_list, allow_methods=["GET", "POST"],

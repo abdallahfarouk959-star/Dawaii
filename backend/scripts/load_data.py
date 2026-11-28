@@ -15,8 +15,10 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 from sqlalchemy import delete, insert
+from sqlalchemy.orm import sessionmaker
 
-from app.database import Base, SessionLocal, engine
+from app.config import get_settings
+from app.database import Base, make_write_engine
 from app.engines.text_norm import normalize
 from app.models import DatasetMeta, Drug, SafetyFlag
 
@@ -149,6 +151,8 @@ def main() -> None:
     ap.add_argument("--data-updated-at", default=None)
     args = ap.parse_args()
 
+    engine = make_write_engine(get_settings().database_url)
+    session_factory = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
     Base.metadata.create_all(engine)
     rows = read_rows(args.core, True)
     if args.excluded and args.excluded.exists():
@@ -163,7 +167,7 @@ def main() -> None:
         seen[r["id"]] = r["product_id"]
         unique.append(r)
 
-    with SessionLocal() as db:
+    with session_factory() as db:
         for model in (Drug, SafetyFlag, DatasetMeta):
             db.execute(delete(model))
         for i in range(0, len(unique), 2000):
@@ -175,6 +179,7 @@ def main() -> None:
             row_count=len(unique), version=args.version,
         ))
         db.commit()
+    engine.dispose()
 
     print(f"loaded {len(unique)} drugs ({sum(r['in_core'] for r in unique)} core), {flags} safety flags")
     print(f"  missing price: {sum(r['price_missing'] for r in unique)}")

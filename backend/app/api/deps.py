@@ -1,7 +1,10 @@
 from fastapi import Request
 
+from ..database import get_db
 from ..engines.matcher import Matcher
 from ..errors import AppError
+
+__all__ = ["get_db", "get_matcher"]
 
 
 def get_matcher(request: Request) -> Matcher:
