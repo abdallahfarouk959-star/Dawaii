@@ -1,0 +1,7 @@
+# Emergency / referral questions, asked first. "yes" -> emergency message; "unknown" -> hand-off.
+# red_flags:
+#   - id: <flag_id>
+#     text_ar: "..."
+#     symptom_ids: ["<symptom_id>"]     # or ["*"] for all symptoms
+#     review: {reviewed_by: "<name>", reviewed_at: "YYYY-MM-DD"}
+red_flags: []

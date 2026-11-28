@@ -1,0 +1,18 @@
+# symptoms -> candidate ingredients, and per-ingredient exclusion rules.
+# A candidate must (1) be in data/safety/otc_ingredients.csv and (2) have a reviewed rule here.
+# Every fact in `requires` must exist in question_bank.yaml; exclude_if facts must be in `requires`.
+#
+# rules:
+#   - ingredient: <active_ingredient_key>
+#     requires: [<fact_id>, ...]
+#     exclude_if: [{fact: <fact_id>, value: "yes"}]
+#     reason_ar: "..."
+#     review: {reviewed_by: "<name>", reviewed_at: "YYYY-MM-DD"}
+# symptoms:
+#   - id: <symptom_id>
+#     name_ar: "..."
+#     synonyms_ar: ["..."]
+#     candidates: [<active_ingredient_key>, ...]
+#     review: {reviewed_by: "<name>", reviewed_at: "YYYY-MM-DD"}
+rules: []
+symptoms: []

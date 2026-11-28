@@ -1,0 +1,27 @@
+rules:
+  - ingredient: ingredient_x
+    requires: [fact_a]
+    exclude_if: [{fact: fact_a, value: "yes"}]
+    reason_ar: "سبب تجريبي"
+    review: {reviewed_by: "test", reviewed_at: "2026-01-01"}
+  - ingredient: ingredient_y
+    requires: []
+    exclude_if: []
+    reason_ar: ""
+    review: {reviewed_by: "test", reviewed_at: "2026-01-01"}
+  - ingredient: ingredient_z      # not in OTC whitelist -> dropped
+    requires: []
+    review: {reviewed_by: "test", reviewed_at: "2026-01-01"}
+  - ingredient: ingredient_w      # requires unknown question -> dropped
+    requires: [fact_missing]
+    review: {reviewed_by: "test", reviewed_at: "2026-01-01"}
+symptoms:
+  - id: test_symptom
+    name_ar: "عرض تجريبي"
+    synonyms_ar: ["عرض تجريبي"]
+    candidates: [ingredient_x, ingredient_y, ingredient_z]
+    review: {reviewed_by: "test", reviewed_at: "2026-01-01"}
+  - id: unreviewed_symptom
+    name_ar: "بدون مراجعة"
+    synonyms_ar: ["بدون مراجعة"]
+    candidates: [ingredient_y]

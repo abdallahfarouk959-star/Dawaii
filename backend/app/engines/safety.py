@@ -1,33 +1,34 @@
-"""
-Layer & Owner
-    Layer: Evidence-backed medication safety policy.
-    Owner: Clinical Safety; Backend/API supports repository integration.
+"""Safety flags. Text is copied from patient_safety_flags; never generated or rewritten."""
 
-Responsibility
-    Specify scoped NTI and do-not-crush assessment with explicit unknown states,
-    conservative conflict handling, actionable review wording, and provenance.
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
-Inputs / Outputs & Contract Reference
-    Inputs: C02 product/composition/presentation records, applicable reviewed
-    rules, coverage definitions, evidence validity, and snapshot metadata.
-    Outputs: C03 safety assessment, stable warnings, review requirements, and
-    supporting evidence used consistently by detail, candidates, scan, and chat.
-    References: ARCHITECTURE.md C02, C03, C05 and clinical safety invariants.
+from ..models import Drug, SafetyFlag
+from ..schemas import SafetyFlagOut
 
-Architectural & Layering Rules
-    MUST evaluate all ingredients and product/form/route/release applicability.
-    MUST require explicit negative evidence or approved scoped coverage for no.
-    MUST make missing, stale, conflicting, or inapplicable evidence unknown,
-    retaining positive restrictions and an explicit review warning in conflicts.
-    MUST preserve evidence references and never imply permission to crush,
-    split, dissolve, change dose, or switch a patient's medicine.
-    MUST NOT infer safety from an absent row, use an LLM, rank alternatives,
-    modify catalog facts, or depend on HTTP or frontend presentation code.
 
-TODO Checklist
-    1. Approve rule scope, coverage, validity, and conflict precedence policy.
-    2. Define stable warning codes and clinician-reviewed review wording.
-    3. Specify ingredient-to-product aggregation for combination medicines.
-    4. Produce auditable tri-state results with complete evidence references.
-    5. Review positive, negative, missing, expired, partial, and conflict cases.
-"""
+def get_flags(db: Session, drug: Drug) -> list[SafetyFlagOut]:
+    keys = {k for k in (drug.active_ingredients or []) if k}
+    if drug.active_ingredient_key:
+        keys.add(drug.active_ingredient_key)
+    if not keys:
+        return []
+    rows = db.scalars(select(SafetyFlag).where(SafetyFlag.match_ingredient_key.in_(keys))).all()
+    out: list[SafetyFlagOut] = []
+    for row in rows:
+        if row.flag_type == "DO_NOT_CRUSH":
+            if row.match_release_type and row.match_release_type != drug.release_type:
+                continue
+            if row.match_dosage_form and row.match_dosage_form != drug.dosage_form:
+                continue
+        out.append(
+            SafetyFlagOut(
+                type=row.flag_type,
+                severity=row.severity,
+                message_ar=row.message_ar,
+                message_en=row.message_en,
+                source=row.source,
+                verification_status=row.verification_status,
+            )
+        )
+    return out

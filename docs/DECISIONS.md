@@ -1,0 +1,55 @@
+# Decisions (ADRs)
+
+## ADR-1: The LLM never decides anything medical
+Prices, equivalence, grades, safety flags, red-flag handling and exclusion rules come from code and
+reviewed data. Chat pipeline: gate -> router -> engines -> composer -> verifier -> fixed disclaimer.
+The composer is extractive by default; an LLM composer is optional and is verified sentence by
+sentence (numbers and Latin names must appear in the cited facts), with fallback to the extractive text.
+
+## ADR-2: The LLM never receives the health profile
+Only facts about drugs and fixed texts go to a composer. Triage decisions are made by
+`chat/triage/fsm.py`, a pure function.
+
+## ADR-3: Profile is local-first, the server is stateless
+The client keeps `state` (symptom + yes/no/unknown answers) and sends it with each chat request. The
+server stores and logs nothing. Sending it per request is still processing under Egypt's Law 151/2020
+(health data is sensitive; cross-border transfer needs a license). Options: (a) lawyer-confirmed
+stateless processing in Egypt, (b) port `fsm.py` + reviewed rules to the client so the profile never
+leaves the device. Decide before public launch. Profile rules: structured facts only, explicit
+confirmation of anything parsed from free text, re-confirm critical facts every session.
+
+## ADR-4: Reviewed content only
+Triage questions, red flags, rules and symptoms load only with `review.reviewed_by` and
+`review.reviewed_at`. Candidates must be in the EDA OTC list. The app refuses to start in production
+with unreviewed content.
+
+## ADR-5: Fail closed
+`unknown` never makes anything safer: unknown red flag -> hand-off; unknown required fact -> the
+candidate is excluded. Insufficient data is a result (`INSUFFICIENT_DATA`), never an empty list.
+
+## ADR-6: Prices
+Comparison is per unit (`compare_price_egp`), only when both prices are fresh, present and share the
+same basis. Otherwise the API returns `price_note` and no saving. (In the November 2026 data about
+73% of medicine prices are stale.) A missing price is `null`, never 0.
+
+## ADR-7: Ids
+Source `product_id` is a hex hash. Public `id` = first 13 hex digits as an integer (52 bits, safe in
+JavaScript). The loader fails loudly on collisions. `product_id` is kept for traceability.
+
+## ADR-8: Excluded rows
+`dawai_excluded.csv` rows load with `in_core=false`: searchable and viewable, never graded or
+suggested (PRD SYS-03).
+
+## Contract changes vs PRD v0.2 (merge into v0.3)
+- `DrugSummary`: + `price_updated_at`, `price_stale`, `in_core`; `manufacturer` nullable.
+- `AlternativeItem`: + `compare_basis`, `compare_price_egp`, `price_note`; `is_cheaper` nullable;
+  differences are per unit.
+- `AlternativesResponse`: + `insufficient_reason`.
+- `POST /chat`: stateless. `conversation_id` removed; request `state`, response `state`,
+  `next_question`, `refused`, `refusal_reason`, `drug_ids`.
+- `GET /drugs/{id}` added. `POST /rx/extract` reserved (501).
+
+## Production to-do (not done yet)
+Alembic migrations (the app only auto-creates tables outside production), Redis or gateway rate
+limiting, secrets manager, structured logs without message content, backups, TLS and CORS review,
+a real vision/LLM provider decision after legal review, embeddings + pgvector for knowledge cards.

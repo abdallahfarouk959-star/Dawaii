@@ -1,0 +1,15 @@
+# TEST FIXTURE ONLY: fake content, not medical information.
+questions:
+  - id: gate_other
+    text_ar: "سؤال تجريبي: هل الدوا لشخص تاني؟"
+    gate: true
+    handoff_if: ["yes"]
+    review: {reviewed_by: "test", reviewed_at: "2026-01-01"}
+  - id: fact_a
+    text_ar: "سؤال تجريبي أ؟"
+    review: {reviewed_by: "test", reviewed_at: "2026-01-01"}
+  - id: fact_b
+    text_ar: "سؤال تجريبي ب؟"
+    review: {reviewed_by: "test", reviewed_at: "2026-01-01"}
+  - id: unreviewed_q
+    text_ar: "سؤال بدون مراجعة"

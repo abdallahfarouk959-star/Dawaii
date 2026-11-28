@@ -1,0 +1,10 @@
+# Screening questions. Answers are always yes / no / unknown (unknown is treated as unsafe).
+# An entry is loaded ONLY if review.reviewed_by and review.reviewed_at are set.
+#
+# questions:
+#   - id: <fact_id>            # becomes a key in the client-held profile
+#     text_ar: "..."           # fixed wording, written + reviewed by the team
+#     gate: false              # true = asked before any candidate-specific question
+#     handoff_if: []           # answers that force "ask the pharmacist" (e.g. ["yes"])
+#     review: {reviewed_by: "<name>", reviewed_at: "YYYY-MM-DD"}
+questions: []

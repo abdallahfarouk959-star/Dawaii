@@ -30,3 +30,6 @@ frontend/.vite/
 Thumbs.db
 .vscode/
 .idea/
+
+*.db
+data/raw/*.csv
