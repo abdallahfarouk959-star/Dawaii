@@ -1,4 +1,9 @@
+"""ORM-to-schema field serializers with strict image URL gating."""
+
+from collections.abc import Iterable
+
 from ..models import Drug
+from ..schemas import sanitize_image_url
 
 
 def summary_fields(d: Drug) -> dict:
@@ -18,6 +23,20 @@ def summary_fields(d: Drug) -> dict:
     }
 
 
-def detail_fields(d: Drug) -> dict:
-    return {**summary_fields(d), "category": d.category, "usage_ar": d.usage_ar,
-            "unavailable": bool(d.unavailable)}
+def detail_fields(
+    d: Drug,
+    *,
+    expose_image_urls: bool = False,
+    allowed_image_hosts: Iterable[str] = (),
+) -> dict:
+    return {
+        **summary_fields(d),
+        "category": d.category,
+        "usage_ar": d.usage_ar,
+        "unavailable": bool(d.unavailable),
+        "image_url": sanitize_image_url(
+            d.image_url,
+            expose=expose_image_urls,
+            allowed_hosts=allowed_image_hosts,
+        ),
+    }
