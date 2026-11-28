@@ -20,7 +20,7 @@ from sqlalchemy.orm import sessionmaker
 from app.config import get_settings
 from app.database import Base, make_write_engine
 from app.engines.text_norm import normalize
-from app.models import DatasetMeta, Drug, SafetyFlag
+from app.models import SCHEMA_VERSION, DatasetMeta, Drug, SafetyFlag
 
 
 def _s(v: str | None) -> str | None:
@@ -173,10 +173,18 @@ def main() -> None:
         for i in range(0, len(unique), 2000):
             db.execute(insert(Drug), unique[i : i + 2000])
         flags = load_safety(db, args.safety_dir)
+        core_count = sum(1 for r in unique if r["in_core"])
+        excluded_count = len(unique) - core_count
+        source_names = [args.core.name]
+        if args.excluded and args.excluded.exists():
+            source_names.append(args.excluded.name)
         db.add(DatasetMeta(
-            id=1, data_source=args.source, license_note="UNRESOLVED - see docs/SAFETY.md",
+            id=1, schema_version=SCHEMA_VERSION, data_source=args.source,
+            license_note="UNRESOLVED - see docs/SAFETY.md",
             data_updated_at=_d(args.data_updated_at), loaded_at=datetime.now(timezone.utc),
-            row_count=len(unique), version=args.version,
+            row_count=len(unique), core_count=core_count, excluded_count=excluded_count,
+            flags_count=flags, source_sha256="", source_files=",".join(sorted(source_names)),
+            version=args.version,
         ))
         db.commit()
     engine.dispose()

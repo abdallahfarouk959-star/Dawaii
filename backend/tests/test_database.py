@@ -19,11 +19,11 @@ from app.database import (
     to_readonly_sqlite_url,
 )
 from app.main import create_app
-from app.models import Drug
+from app.models import SCHEMA_VERSION, DatasetMeta, Drug
 from tests.conftest import make_drug, seed
 
 
-def _build_temp_db(db_path: Path) -> str:
+def _build_temp_db(db_path: Path, *, schema_version: int = SCHEMA_VERSION) -> str:
     url = f"sqlite:///{db_path.resolve().as_posix()}"
     engine = make_write_engine(url)
     try:
@@ -31,6 +31,10 @@ def _build_temp_db(db_path: Path) -> str:
         session = sessionmaker(bind=engine, expire_on_commit=False)()
         try:
             seed(session)
+            if schema_version != SCHEMA_VERSION:
+                meta = session.get(DatasetMeta, 1)
+                meta.schema_version = schema_version
+                session.commit()
         finally:
             session.close()
     finally:
@@ -225,6 +229,53 @@ def test_startup_valid_db_reports_ok_and_serves_search(tmp_path, monkeypatch):
             search = client.get("/api/v1/drugs/search", params={"q": "branda"})
             assert search.status_code == 200
             assert search.json()["data"]["items"][0]["id"] == 1
+    finally:
+        reset_db_caches()
+        get_settings.cache_clear()
+
+
+def test_startup_schema_version_mismatch_degrades_in_dev(tmp_path, monkeypatch, caplog):
+    db_file = tmp_path / "wrong_schema.db"
+    url = _build_temp_db(db_file, schema_version=SCHEMA_VERSION + 1)
+    monkeypatch.setenv("DAWAI_ENV", "development")
+    monkeypatch.setenv("DAWAI_DATABASE_URL", url)
+    get_settings.cache_clear()
+    reset_db_caches()
+
+    try:
+        app = create_app()
+        with caplog.at_level(logging.ERROR, logger="Dawaii"):
+            with TestClient(app) as client:
+                assert app.state.db_ready is False
+                assert app.state.matcher is None
+                assert any("schema_version" in rec.message for rec in caplog.records)
+
+                health = client.get("/api/v1/health").json()
+                assert health["data"]["status"] == "degraded"
+                assert health["data"]["database"] is False
+
+                search = client.get("/api/v1/drugs/search", params={"q": "branda"})
+                assert search.status_code == 503
+                assert search.json()["error"]["code"] == "SERVICE_UNAVAILABLE"
+    finally:
+        reset_db_caches()
+        get_settings.cache_clear()
+
+
+def test_startup_schema_version_mismatch_refuses_in_production(tmp_path, monkeypatch):
+    db_file = tmp_path / "wrong_schema_prod.db"
+    url = _build_temp_db(db_file, schema_version=SCHEMA_VERSION + 1)
+    monkeypatch.setenv("DAWAI_ENV", "production")
+    monkeypatch.setenv("DAWAI_CORS_ORIGINS", "https://dawai.example.com")
+    monkeypatch.setenv("DAWAI_DATABASE_URL", url)
+    get_settings.cache_clear()
+    reset_db_caches()
+
+    try:
+        app = create_app()
+        with pytest.raises(RuntimeError, match="schema_version"):
+            with TestClient(app):
+                pass
     finally:
         reset_db_caches()
         get_settings.cache_clear()
