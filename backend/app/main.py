@@ -8,7 +8,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from .api.routes import router
-from .config import get_settings
+from .config import Settings, get_settings
 from .database import Base, SessionLocal, engine
 from .engines.matcher import Matcher
 from .errors import error_response, install_error_handlers
@@ -27,12 +27,19 @@ async def lifespan(app: FastAPI):
     yield
 
 
-def create_app() -> FastAPI:
-    settings = get_settings()
+def create_app(settings: Settings | None = None) -> FastAPI:
+    settings = settings or get_settings()
+    docs_url = None if settings.is_production else "/docs"
+    openapi_url = None if settings.is_production else "/openapi.json"
+    settings.validate_for_production(docs_enabled=bool(docs_url or openapi_url))
     app = FastAPI(
-        title="Dawai API", version="0.3.0", lifespan=lifespan,
-        docs_url=None if settings.is_production else "/docs",
+        title="Dawai API",
+        version="0.3.0",
+        lifespan=lifespan,
+        docs_url=docs_url,
         redoc_url=None,
+        openapi_url=openapi_url,
+        debug=False,
     )
     install_error_handlers(app)
     app.add_middleware(
