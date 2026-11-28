@@ -285,3 +285,109 @@ def test_health_contains_no_paths_urls_sha_or_exceptions(db):
     }
     for forbidden in ("sqlite", "dawai.db", "http://", "https://", "Traceback", "0" * 64):
         assert forbidden not in r.text
+
+
+def test_search_sql_and_fts_payloads_never_500_and_db_unchanged(db):
+    from sqlalchemy import func, select
+
+    from app.models import Drug
+
+    client = _make_test_client(db)
+    before = db.scalar(select(func.count()).select_from(Drug))
+    payloads = [
+        "' OR 1=1 --",
+        '"; DROP TABLE drugs_normalized; --',
+        "%%",
+        "__",
+        "**",
+        "NEAR(",
+        '""',
+        "paracetamol' UNION SELECT 1--",
+    ]
+    for payload in payloads:
+        r = client.get("/api/v1/drugs/search", params={"q": payload})
+        assert r.status_code in (200, 422), f"unexpected status for {payload!r}: {r.status_code}"
+        body = r.json()
+        assert "success" in body
+        _assert_security_headers(r)
+    after = db.scalar(select(func.count()).select_from(Drug))
+    assert after == before
+
+
+def test_search_q_length_and_unicode_sanitization_via_http(db):
+    client = _make_test_client(db)
+
+    r_long = client.get("/api/v1/drugs/search", params={"q": "a" * 101})
+    assert r_long.status_code == 422
+    assert r_long.json()["error"]["code"] == "VALIDATION_ERROR"
+    assert r_long.json()["error"]["details"][0]["field"] == "q"
+
+    for empty_like in ("   ", "\u200b\u200c\u200d", "\u202e\u2066\ufeff"):
+        r_short = client.get("/api/v1/drugs/search", params={"q": empty_like})
+        assert r_short.status_code == 422
+        assert r_short.json()["error"]["code"] == "QUERY_TOO_SHORT"
+
+
+def test_search_limit_validation_via_http(db):
+    client = _make_test_client(db)
+    for bad_limit in ("0", "26", "-1", "abc"):
+        r = client.get("/api/v1/drugs/search", params={"q": "branda", "limit": bad_limit})
+        assert r.status_code == 422
+        body = r.json()
+        assert body["success"] is False
+        assert body["error"]["code"] == "VALIDATION_ERROR"
+
+
+def test_drug_id_invalid_and_out_of_bounds_never_500(db):
+    client = _make_test_client(db)
+    for bad_num in ("0", "-1", "9007199254740993", "99999999999999999999999999"):
+        for path in (f"/api/v1/drugs/{bad_num}", f"/api/v1/drugs/{bad_num}/alternatives"):
+            r = client.get(path)
+            assert r.status_code == 404
+            assert r.json()["error"]["code"] == "DRUG_NOT_FOUND"
+    for non_int in ("abc", "1;DROP"):
+        for path in (f"/api/v1/drugs/{non_int}", f"/api/v1/drugs/{non_int}/alternatives"):
+            r = client.get(path)
+            assert r.status_code == 422
+            assert r.json()["error"]["code"] == "VALIDATION_ERROR"
+
+
+def test_rx_extract_takes_no_body_and_returns_501(db):
+    client = _make_test_client(db)
+    # No body at all -> still 501 (proves UploadFile parsing was removed per H3)
+    r = client.post("/api/v1/rx/extract")
+    assert r.status_code == 501
+    assert r.json()["error"]["code"] == "NOT_IMPLEMENTED"
+
+
+def test_image_url_gating_on_drug_detail_endpoint(db):
+    from app.config import DEFAULT_ALLOWED_IMAGE_HOST
+    from app.models import Drug
+
+    r2_url = f"https://{DEFAULT_ALLOWED_IMAGE_HOST}/drugs/branda.webp"
+    drug = db.get(Drug, 1)
+    drug.image_url = r2_url
+    db.commit()
+
+    # Default DAWAI_EXPOSE_IMAGE_URLS=false -> null
+    hidden_client = _make_test_client(db, expose_image_urls=False)
+    assert hidden_client.get("/api/v1/drugs/1").json()["data"]["image_url"] is None
+
+    # Enabled + matching R2 host -> returned
+    shown_client = _make_test_client(
+        db, expose_image_urls=True, allowed_image_hosts=DEFAULT_ALLOWED_IMAGE_HOST
+    )
+    assert shown_client.get("/api/v1/drugs/1").json()["data"]["image_url"] == r2_url
+
+    # Enabled + non-HTTPS or disallowed host -> null
+    drug.image_url = "http://evil.example.com/x.webp"
+    db.commit()
+    assert shown_client.get("/api/v1/drugs/1").json()["data"]["image_url"] is None
+
+
+def test_search_returns_503_when_db_not_ready(db):
+    client = _make_test_client(db)
+    client.app.state.db_ready = False
+    r = client.get("/api/v1/drugs/search", params={"q": "branda"})
+    assert r.status_code == 503
+    assert r.json()["error"]["code"] == "SERVICE_UNAVAILABLE"
