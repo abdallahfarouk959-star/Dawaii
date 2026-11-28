@@ -1,0 +1,47 @@
+# Local secrets and machine settings
+.env
+.env.*
+!.env.example
+
+# Python environments, caches, and reports
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Frontend dependencies and build artifacts
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.vite/
+
+# Generated catalog snapshots and audit artifacts
+data/*.sqlite3
+data/*.sqlite3-*
+data/*.db
+data/*.db-*
+data/audit*.json
+data/audit*.md
+data/*.tmp
+data/*.staging
+
+# Transient patient material and runtime output
+uploads/
+tmp/
+temp/
+*.log
+
+# Local editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
