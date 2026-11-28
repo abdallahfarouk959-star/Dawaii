@@ -9,8 +9,9 @@ This repository is an architecture scaffold. Every Python, TypeScript, and TSX f
 1. Read [ARCHITECTURE.md](ARCHITECTURE.md) for boundaries, decisions, data semantics, and the shared contract registry.
 2. Read [TEAM_OWNERSHIP.md](TEAM_OWNERSHIP.md) for file ownership, review responsibilities, and implementation order.
 3. Read [data/raw/README.md](data/raw/README.md) before supplying licensed and attributable datasets.
-4. Read the blueprint in each assigned source file before implementing it.
-5. Agree on the contract and clinical review questions below before replacing blueprints with implementation.
+4. **للفريق العامل على الداتا / الموديل / الـ RAG:** اقرأ الدليل العربي الكامل في [scripts/dwaprices/README.md](scripts/dwaprices/README.md) وشغّل `python scripts/dwaprices/unpack_data.py` لفك ضغط قاعدة البيانات (`dwaprices.db`) وملف الـ RAG (`rag_documents.jsonl`) فورًا.
+5. Read the blueprint in each assigned source file before implementing it.
+6. Agree on the contract and clinical review questions below before replacing blueprints with implementation.
 
 ## Directory map
 
