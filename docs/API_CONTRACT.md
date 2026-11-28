@@ -1,0 +1,690 @@
+# Dawai Backend API Contract (v0.3 / PRD v0.2 + DECISIONS v0.3)
+
+**Audience:** Frontend integration (`frontend/src/types/api.ts` and `frontend/src/services/dawaiApi.ts`, owned by Abdallah) and QA.
+**Base URL:** `/api/v1`
+**Content-Type:** `application/json`
+**Authentication:** None (stateless, anonymous public API).
+
+All JSON examples below were captured verbatim from FastAPI `TestClient` against the backend fixture database (`backend/tests/conftest.py`).
+
+---
+
+## 1. Envelopes and Transport Rules
+
+- **Success envelope:** `{"success": true, "data": ...}` — never contains a `meta` property.
+- **Error envelope:** `{"success": false, "error": {"code": "...", "message": "...", "details": [...]}}` — applies to **every** error, including validation errors (`422`), unknown routes (`404`), wrong HTTP methods (`405`), oversized bodies (`413`), rate limits (`429`), reserved endpoints (`501`), degraded catalog (`503`), and unexpected errors (`500`).
+- **Missing vs zero:** missing prices are always `null`, never `0`. Unknown fields are `null`, never `""` or `false`.
+- **Request ID:** send optional `X-Request-ID` matching `^[A-Za-z0-9_-]{8,64}$`; invalid or omitted values are replaced with a generated hex ID. Always returned in the `X-Request-ID` response header (exposed via CORS `Access-Control-Expose-Headers`).
+- **CORS:** explicit origin allowlist (`DAWAI_CORS_ORIGINS`), `allow_credentials=false`, methods `GET, POST`, headers `Content-Type, X-Request-ID`, exposed `X-Request-ID`. Even `413`, `429`, and `500` responses include `Access-Control-Allow-Origin` for allowed origins.
+- **Body size limits:** `16 KiB` for all routes; `8 MiB` exclusively for `POST /api/v1/rx/extract`.
+- **Rate limits (sliding 60 s window, per client IP):**
+  - Default endpoints: `120/min` (`DAWAI_RATE_LIMIT_PER_MINUTE`)
+  - `GET /api/v1/health`: `60/min`
+  - `POST /api/v1/rx/extract` and `POST /api/v1/chat`: `10/min` (`DAWAI_RATE_LIMIT_EXPENSIVE_PER_MINUTE`)
+  - Exceeded → `429 RATE_LIMITED` with `Retry-After` header (seconds).
+- **Drug image URLs:** `DrugDetail.image_url` defaults to `null` when `DAWAI_EXPOSE_IMAGE_URLS=false`. When `DAWAI_EXPOSE_IMAGE_URLS=true`, only HTTPS URLs (no credentials, length ≤ 500) matching an exact hostname in `DAWAI_ALLOWED_IMAGE_HOSTS` (default: `pub-843223ddc562452ba36cfb7886363622.r2.dev`, our Cloudflare R2 bucket) are returned; all others return `null`.
+
+### Frontend Alignment Notes (vs `landing` mock client)
+
+| Item | Old `landing` client assumption | Authoritative Backend Contract |
+| --- | --- | --- |
+| Success envelope | `{request_id, api_version, snapshot_id, data, evidence[]}` | `{success: true, data}` |
+| Error envelope | `{request_id, api_version, errors[]}` | `{success: false, error: {code, message, details[]}}` |
+| Search path | `GET /api/v1/search` | `GET /api/v1/drugs/search?q=&limit=` |
+| Search payload | `{hits[{product, score 0-1, match_method}], total, limit, offset, has_more}` | `{query, normalized_query, did_you_mean, total, items[DrugSummary + match_score 0-100 + matched_on]}` |
+| Drug ID | `product_id: string` | `id: int` (JS-safe 52-bit integer, `1 <= id < 2**53`) |
+| Safety flags | `nti_status / do_not_crush_status` | `safety_flags: SafetyFlagOut[]` (verbatim DB texts) |
+| Alternatives | `{assessment, reason_codes, candidates[]}` | `{drug, safety_flags, equivalents, related_options, therapeutic_alternatives, equivalents_note, insufficient_reason, disclaimer}` |
+| Rx upload | `POST /api/v1/scan-rx` | `POST /api/v1/rx/extract` (currently `501 NOT_IMPLEMENTED`) |
+| Enum casing | lower-case (`tablet`, `immediate`) | UPPER-CASE (`TABLET`, `IMMEDIATE`, `EXTENDED`, `UNSPECIFIED`) |
+
+---
+
+## 2. Enums and Stable Error Codes
+
+### Enums (`Literal` types in `backend/app/schemas.py`)
+
+| Field | Allowed Values |
+| --- | --- |
+| `HealthData.status` | `"ok"` \| `"degraded"` |
+| `DrugSummary.release_type` | `"IMMEDIATE"` \| `"EXTENDED"` \| `"UNSPECIFIED"` |
+| `SearchItem.matched_on` | `"name_en"` \| `"name_ar"` \| `"active_ingredient"` |
+| `AlternativeItem.match_grade` | `"A"` \| `"B"` \| `"C"` \| `"D"` |
+| `AlternativeItem.compare_basis` | `"PER_UNIT"` \| `"PER_ML"` \| `"PER_G"` \| `null` |
+| `AlternativeItem.price_note` | `"STALE_PRICE"` \| `"PRICE_MISSING"` \| `"BASIS_MISMATCH"` \| `null` |
+| `AlternativesResponse.equivalents_note` | `"INSUFFICIENT_DATA"` \| `"NONE_FOUND"` \| `null` |
+| `SafetyFlagOut.type` | `"NTI"` \| `"DO_NOT_CRUSH"` |
+| `SafetyFlagOut.severity` | `"INFO"` \| `"CAUTION"` |
+| `SafetyFlagOut.verification_status` / `Evidence.verification_status` | `"PRELIMINARY"` \| `"PHARMACIST_REVIEWED"` |
+
+### Stable Error Codes
+
+| HTTP Status | Error Code | When Returned |
+| --- | --- | --- |
+| `400` | `BAD_REQUEST` | Malformed request or invalid `Content-Length` header |
+| `404` | `DRUG_NOT_FOUND` | Unknown `drug_id` or integer outside `1 <= id < 2**53` |
+| `404` | `NOT_FOUND` | Unknown route |
+| `405` | `METHOD_NOT_ALLOWED` | Disallowed HTTP method on a valid route |
+| `413` | `FILE_TOO_LARGE` | Request body exceeds `16 KiB` (or `8 MiB` on `/rx/extract`) |
+| `415` | `UNSUPPORTED_MEDIA_TYPE` | Reserved for future `/rx/extract` media validation |
+| `422` | `QUERY_TOO_SHORT` | Search `q` has fewer than 2 characters after NFKC + unsafe-char stripping |
+| `422` | `VALIDATION_ERROR` | Missing/invalid params, `q` > 100 chars, `limit` outside `1..25`, non-int `drug_id` |
+| `429` | `RATE_LIMITED` | Sliding-window rate limit exceeded (`Retry-After` header included) |
+| `500` | `INTERNAL_ERROR` | Unexpected server error (generic message, never leaks internals) |
+| `501` | `NOT_IMPLEMENTED` | Reserved endpoints (`POST /rx/extract`, `POST /chat`) |
+| `503` | `SERVICE_UNAVAILABLE` | Database unavailable or schema mismatch in development degraded mode |
+
+---
+
+## 3. Endpoints (Verbatim `TestClient` Examples)
+
+### 3.1 `GET /api/v1/health`
+
+Liveness and dataset metadata. Never exposes file paths, connection URLs, SHA hashes, or exception text.
+
+**Request:** `GET /api/v1/health`
+
+**Response (`200 OK`):**
+```json
+{
+  "success": true,
+  "data": {
+    "status": "ok",
+    "database": true,
+    "drug_count": 12,
+    "data_version": "test",
+    "data_source": "test-data",
+    "data_updated_at": "2026-06-01"
+  }
+}
+```
+
+When degraded (development with missing DB or `schema_version` mismatch), returns `200 OK` with `status: "degraded"`, `database: false`, `drug_count: 0`, and `null` metadata fields.
+
+---
+
+### 3.2 `GET /api/v1/drugs/search`
+
+Arabic/English normalized and typo-tolerant search.
+
+- Query params:
+  - `q` (required string): NFKC-normalized; control (`\x00-\x1f`, `\x7f`), zero-width, and bidi characters stripped; trimmed; must have `2 <= length <= 100`.
+  - `limit` (optional int, default `10`, range `1..25`).
+
+**Request:** `GET /api/v1/drugs/search?q=BrandA&limit=10`
+
+**Response (`200 OK`):**
+```json
+{
+  "success": true,
+  "data": {
+    "query": "BrandA",
+    "normalized_query": "branda",
+    "did_you_mean": null,
+    "total": 7,
+    "items": [
+      {
+        "id": 1,
+        "name_en": "BrandA 500",
+        "name_ar": null,
+        "active_ingredients": ["paracetamol"],
+        "strength_display": "500 mg",
+        "dosage_form": "TABLET",
+        "release_type": "IMMEDIATE",
+        "price_egp": 32.0,
+        "price_updated_at": "2026-11-01",
+        "price_stale": false,
+        "manufacturer": "Example Pharma",
+        "in_core": true,
+        "match_score": 100.0,
+        "matched_on": "name_en"
+      },
+      {
+        "id": 2,
+        "name_en": "BrandB 500",
+        "name_ar": null,
+        "active_ingredients": ["paracetamol"],
+        "strength_display": "500 mg",
+        "dosage_form": "TABLET",
+        "release_type": "IMMEDIATE",
+        "price_egp": 24.5,
+        "price_updated_at": "2026-11-01",
+        "price_stale": false,
+        "manufacturer": "Example Pharma",
+        "in_core": true,
+        "match_score": 83.3,
+        "matched_on": "name_en"
+      },
+      {
+        "id": 3,
+        "name_en": "BrandC 500",
+        "name_ar": null,
+        "active_ingredients": ["paracetamol"],
+        "strength_display": "500 mg",
+        "dosage_form": "TABLET",
+        "release_type": "IMMEDIATE",
+        "price_egp": null,
+        "price_updated_at": "2026-11-01",
+        "price_stale": false,
+        "manufacturer": "Example Pharma",
+        "in_core": true,
+        "match_score": 83.3,
+        "matched_on": "name_en"
+      }
+    ]
+  }
+}
+```
+*(In the fixture DB, `total` is `7` with items `1, 2, 3, 4, 5, 7, 6`; truncated above after item `3` for brevity.)*
+
+**Query too short (`GET /api/v1/drugs/search?q=a` → `422 Unprocessable Entity`):**
+```json
+{
+  "success": false,
+  "error": {
+    "code": "QUERY_TOO_SHORT",
+    "message": "Query must be at least 2 characters.",
+    "details": [
+      {
+        "field": "q",
+        "message": "Minimum length is 2."
+      }
+    ]
+  }
+}
+```
+
+**Query too long (`GET /api/v1/drugs/search?q=<101 chars>` → `422 Unprocessable Entity`):**
+```json
+{
+  "success": false,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "The request contains invalid fields.",
+    "details": [
+      {
+        "field": "q",
+        "message": "Maximum length is 100 characters."
+      }
+    ]
+  }
+}
+```
+
+---
+
+### 3.3 `GET /api/v1/drugs/{drug_id}`
+
+Fetch single drug details. Path parameter `drug_id` must satisfy `1 <= drug_id < 2**53`.
+
+**Request:** `GET /api/v1/drugs/1`
+
+**Response (`200 OK`, with default `DAWAI_EXPOSE_IMAGE_URLS=false`):**
+```json
+{
+  "success": true,
+  "data": {
+    "id": 1,
+    "name_en": "BrandA 500",
+    "name_ar": null,
+    "active_ingredients": ["paracetamol"],
+    "strength_display": "500 mg",
+    "dosage_form": "TABLET",
+    "release_type": "IMMEDIATE",
+    "price_egp": 32.0,
+    "price_updated_at": "2026-11-01",
+    "price_stale": false,
+    "manufacturer": "Example Pharma",
+    "in_core": true,
+    "category": "analgesic",
+    "usage_ar": null,
+    "unavailable": false,
+    "image_url": null
+  }
+}
+```
+
+**Unknown or out-of-range ID (`GET /api/v1/drugs/9999` → `404 Not Found`):**
+```json
+{
+  "success": false,
+  "error": {
+    "code": "DRUG_NOT_FOUND",
+    "message": "Drug not found.",
+    "details": []
+  }
+}
+```
+
+---
+
+### 3.4 `GET /api/v1/drugs/{drug_id}/alternatives`
+
+Returns drug details, safety flags, Grade A equivalents (`equivalents`, cap 30), Grade B/C options (`related_options`, caps 10/10), Grade D therapeutic alternatives (`therapeutic_alternatives`, cap 20), `equivalents_note` (`INSUFFICIENT_DATA` vs `NONE_FOUND` vs `null`), `insufficient_reason`, and the fixed `disclaimer`. Savings (`price_difference_egp`, `price_difference_pct`, `is_cheaper`) are computed per `compare_basis` **only** when both prices are present, fresh (`price_stale=false`), `savings_allowed=true`, and share the same `compare_basis`.
+
+**Request:** `GET /api/v1/drugs/1/alternatives`
+
+**Response (`200 OK`):**
+```json
+{
+  "success": true,
+  "data": {
+    "drug": {
+      "id": 1,
+      "name_en": "BrandA 500",
+      "name_ar": null,
+      "active_ingredients": ["paracetamol"],
+      "strength_display": "500 mg",
+      "dosage_form": "TABLET",
+      "release_type": "IMMEDIATE",
+      "price_egp": 32.0,
+      "price_updated_at": "2026-11-01",
+      "price_stale": false,
+      "manufacturer": "Example Pharma",
+      "in_core": true,
+      "category": "analgesic",
+      "usage_ar": null,
+      "unavailable": false,
+      "image_url": null
+    },
+    "safety_flags": [],
+    "equivalents": [
+      {
+        "id": 7,
+        "name_en": "BrandG stale",
+        "name_ar": null,
+        "active_ingredients": ["paracetamol"],
+        "strength_display": "500 mg",
+        "dosage_form": "TABLET",
+        "release_type": "IMMEDIATE",
+        "price_egp": 10.0,
+        "price_updated_at": "2026-11-01",
+        "price_stale": true,
+        "manufacturer": "Example Pharma",
+        "in_core": true,
+        "match_grade": "A",
+        "compare_basis": "PER_UNIT",
+        "compare_price_egp": 1.0,
+        "price_difference_egp": null,
+        "price_difference_pct": null,
+        "is_cheaper": null,
+        "price_note": "STALE_PRICE",
+        "safety_flags": [],
+        "evidence": {
+          "data_source": "test-data",
+          "data_updated_at": "2026-11-01",
+          "verification_status": "PRELIMINARY",
+          "bioequivalence": "NOT_VERIFIED",
+          "matched_fields": {
+            "active_ingredient": true,
+            "strength": true,
+            "dosage_form": true,
+            "release_type": true,
+            "route": true
+          }
+        }
+      },
+      {
+        "id": 2,
+        "name_en": "BrandB 500",
+        "name_ar": null,
+        "active_ingredients": ["paracetamol"],
+        "strength_display": "500 mg",
+        "dosage_form": "TABLET",
+        "release_type": "IMMEDIATE",
+        "price_egp": 24.5,
+        "price_updated_at": "2026-11-01",
+        "price_stale": false,
+        "manufacturer": "Example Pharma",
+        "in_core": true,
+        "match_grade": "A",
+        "compare_basis": "PER_UNIT",
+        "compare_price_egp": 2.45,
+        "price_difference_egp": -0.75,
+        "price_difference_pct": -23.4,
+        "is_cheaper": true,
+        "price_note": null,
+        "safety_flags": [],
+        "evidence": {
+          "data_source": "test-data",
+          "data_updated_at": "2026-11-01",
+          "verification_status": "PRELIMINARY",
+          "bioequivalence": "NOT_VERIFIED",
+          "matched_fields": {
+            "active_ingredient": true,
+            "strength": true,
+            "dosage_form": true,
+            "release_type": true,
+            "route": true
+          }
+        }
+      },
+      {
+        "id": 3,
+        "name_en": "BrandC 500",
+        "name_ar": null,
+        "active_ingredients": ["paracetamol"],
+        "strength_display": "500 mg",
+        "dosage_form": "TABLET",
+        "release_type": "IMMEDIATE",
+        "price_egp": null,
+        "price_updated_at": "2026-11-01",
+        "price_stale": false,
+        "manufacturer": "Example Pharma",
+        "in_core": true,
+        "match_grade": "A",
+        "compare_basis": "PER_UNIT",
+        "compare_price_egp": null,
+        "price_difference_egp": null,
+        "price_difference_pct": null,
+        "is_cheaper": null,
+        "price_note": "PRICE_MISSING",
+        "safety_flags": [],
+        "evidence": {
+          "data_source": "test-data",
+          "data_updated_at": "2026-11-01",
+          "verification_status": "PRELIMINARY",
+          "bioequivalence": "NOT_VERIFIED",
+          "matched_fields": {
+            "active_ingredient": true,
+            "strength": true,
+            "dosage_form": true,
+            "release_type": true,
+            "route": true
+          }
+        }
+      }
+    ],
+    "related_options": [
+      {
+        "id": 4,
+        "name_en": "BrandD 1000",
+        "name_ar": null,
+        "active_ingredients": ["paracetamol"],
+        "strength_display": "1000 mg",
+        "dosage_form": "TABLET",
+        "release_type": "IMMEDIATE",
+        "price_egp": 32.0,
+        "price_updated_at": "2026-11-01",
+        "price_stale": false,
+        "manufacturer": "Example Pharma",
+        "in_core": true,
+        "match_grade": "B",
+        "compare_basis": "PER_UNIT",
+        "compare_price_egp": 3.2,
+        "price_difference_egp": 0.0,
+        "price_difference_pct": 0.0,
+        "is_cheaper": false,
+        "price_note": null,
+        "safety_flags": [],
+        "evidence": {
+          "data_source": "test-data",
+          "data_updated_at": "2026-11-01",
+          "verification_status": "PRELIMINARY",
+          "bioequivalence": "NOT_VERIFIED",
+          "matched_fields": {
+            "active_ingredient": true,
+            "strength": false,
+            "dosage_form": true,
+            "release_type": true,
+            "route": true
+          }
+        }
+      },
+      {
+        "id": 5,
+        "name_en": "BrandE 500 XR",
+        "name_ar": null,
+        "active_ingredients": ["paracetamol"],
+        "strength_display": "500 mg",
+        "dosage_form": "TABLET",
+        "release_type": "EXTENDED",
+        "price_egp": 32.0,
+        "price_updated_at": "2026-11-01",
+        "price_stale": false,
+        "manufacturer": "Example Pharma",
+        "in_core": true,
+        "match_grade": "C",
+        "compare_basis": "PER_UNIT",
+        "compare_price_egp": 3.2,
+        "price_difference_egp": 0.0,
+        "price_difference_pct": 0.0,
+        "is_cheaper": false,
+        "price_note": null,
+        "safety_flags": [
+          {
+            "type": "DO_NOT_CRUSH",
+            "severity": "CAUTION",
+            "message_ar": "لا تسحق",
+            "message_en": "Do not crush",
+            "source": "test",
+            "verification_status": "PRELIMINARY"
+          }
+        ],
+        "evidence": {
+          "data_source": "test-data",
+          "data_updated_at": "2026-11-01",
+          "verification_status": "PRELIMINARY",
+          "bioequivalence": "NOT_VERIFIED",
+          "matched_fields": {
+            "active_ingredient": true,
+            "strength": true,
+            "dosage_form": true,
+            "release_type": false,
+            "route": true
+          }
+        }
+      }
+    ],
+    "therapeutic_alternatives": [
+      {
+        "id": 8,
+        "name_en": "Ibuprofen 400",
+        "name_ar": null,
+        "active_ingredients": ["ibuprofen"],
+        "strength_display": "500 mg",
+        "dosage_form": "TABLET",
+        "release_type": "IMMEDIATE",
+        "price_egp": 32.0,
+        "price_updated_at": "2026-11-01",
+        "price_stale": false,
+        "manufacturer": "Example Pharma",
+        "in_core": true,
+        "match_grade": "D",
+        "compare_basis": "PER_UNIT",
+        "compare_price_egp": 3.2,
+        "price_difference_egp": 0.0,
+        "price_difference_pct": 0.0,
+        "is_cheaper": false,
+        "price_note": null,
+        "safety_flags": [],
+        "evidence": {
+          "data_source": "test-data",
+          "data_updated_at": "2026-11-01",
+          "verification_status": "PRELIMINARY",
+          "bioequivalence": "NOT_VERIFIED",
+          "matched_fields": {
+            "active_ingredient": false,
+            "strength": false,
+            "dosage_form": true,
+            "release_type": true,
+            "route": true
+          }
+        }
+      }
+    ],
+    "equivalents_note": null,
+    "insufficient_reason": null,
+    "disclaimer": {
+      "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+      "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+    }
+  }
+}
+```
+
+**Insufficient data (`GET /api/v1/drugs/9/alternatives` → `200 OK`):**
+```json
+{
+  "success": true,
+  "data": {
+    "drug": {
+      "id": 9,
+      "name_en": "Unparsed Strength",
+      "name_ar": null,
+      "active_ingredients": ["paracetamol"],
+      "strength_display": null,
+      "dosage_form": "TABLET",
+      "release_type": "IMMEDIATE",
+      "price_egp": 32.0,
+      "price_updated_at": "2026-11-01",
+      "price_stale": false,
+      "manufacturer": "Example Pharma",
+      "in_core": true,
+      "category": "analgesic",
+      "usage_ar": null,
+      "unavailable": false,
+      "image_url": null
+    },
+    "safety_flags": [],
+    "equivalents": [],
+    "related_options": [],
+    "therapeutic_alternatives": [],
+    "equivalents_note": "INSUFFICIENT_DATA",
+    "insufficient_reason": "STRENGTH_UNPARSED",
+    "disclaimer": {
+      "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+      "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+    }
+  }
+}
+```
+
+**None found (`GET /api/v1/drugs/10/alternatives` → `200 OK`):**
+```json
+{
+  "success": true,
+  "data": {
+    "drug": {
+      "id": 10,
+      "name_en": "Lonely 250",
+      "name_ar": null,
+      "active_ingredients": ["lonelydrug"],
+      "strength_display": "500 mg",
+      "dosage_form": "TABLET",
+      "release_type": "IMMEDIATE",
+      "price_egp": 32.0,
+      "price_updated_at": "2026-11-01",
+      "price_stale": false,
+      "manufacturer": "Example Pharma",
+      "in_core": true,
+      "category": "other",
+      "usage_ar": null,
+      "unavailable": false,
+      "image_url": null
+    },
+    "safety_flags": [],
+    "equivalents": [],
+    "related_options": [],
+    "therapeutic_alternatives": [],
+    "equivalents_note": "NONE_FOUND",
+    "insufficient_reason": null,
+    "disclaimer": {
+      "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+      "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+    }
+  }
+}
+```
+
+---
+
+### 3.5 `POST /api/v1/rx/extract` (Reserved)
+
+Returns `501 NOT_IMPLEMENTED` immediately without parsing any body. Requests larger than `8 MiB` are rejected first by ASGI body-size middleware with `413 FILE_TOO_LARGE`.
+
+**Request:** `POST /api/v1/rx/extract`
+
+**Response (`501 Not Implemented`):**
+```json
+{
+  "success": false,
+  "error": {
+    "code": "NOT_IMPLEMENTED",
+    "message": "Prescription reading is not available yet.",
+    "details": []
+  }
+}
+```
+
+---
+
+### 3.6 `POST /api/v1/chat` (Reserved — Phase 2)
+
+Returns `501 NOT_IMPLEMENTED` immediately without parsing any body until Layer 5 merges.
+
+**Request:** `POST /api/v1/chat`
+
+**Response (`501 Not Implemented`):**
+```json
+{
+  "success": false,
+  "error": {
+    "code": "NOT_IMPLEMENTED",
+    "message": "The chat assistant is not available yet.",
+    "details": []
+  }
+}
+```
+
+---
+
+### 3.7 Common Gateway Error Envelopes
+
+**Unknown route (`GET /api/v1/unknown` → `404 Not Found`):**
+```json
+{
+  "success": false,
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "The requested resource was not found.",
+    "details": []
+  }
+}
+```
+
+**Wrong HTTP method (`DELETE /api/v1/health` → `405 Method Not Allowed`):**
+```json
+{
+  "success": false,
+  "error": {
+    "code": "METHOD_NOT_ALLOWED",
+    "message": "This HTTP method is not allowed.",
+    "details": []
+  }
+}
+```
+
+**Body over limit (`413 Payload Too Large`):**
+```json
+{
+  "success": false,
+  "error": {
+    "code": "FILE_TOO_LARGE",
+    "message": "Request body is too large.",
+    "details": []
+  }
+}
+```
+
+**Rate limit exceeded (`429 Too Many Requests`, includes `Retry-After` header):**
+```json
+{
+  "success": false,
+  "error": {
+    "code": "RATE_LIMITED",
+    "message": "Too many requests. Please slow down.",
+    "details": []
+  }
+}
+```

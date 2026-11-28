@@ -30,6 +30,7 @@ Optional columns:
 Allowed enum values:
 - `severity`: `INFO`, `CAUTION`
 - `verification_status`: `PRELIMINARY`, `PHARMACIST_REVIEWED`
+- `match_release_type` *(optional)*: `IMMEDIATE`, `EXTENDED`, `UNSPECIFIED`
 
 ## Rebuild Command
 
