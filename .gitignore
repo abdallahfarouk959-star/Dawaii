@@ -10,7 +10,6 @@ env/
 # Environment & secrets
 .env
 .env.local
-
 # Unpacked large derived dataset artifacts (committed as compressed .gz files instead)
 data/processed/*.db
 data/processed/*.db-wal
@@ -19,14 +18,44 @@ data/processed/*.jsonl
 data/processed/dwaprices.csv
 data/processed/dwaprices_enriched.csv
 data/processed/dwaprices_similars.csv
-
 # Frontend / Node
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
-
 # OS & Editors
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+# Local secrets and machine settings
+.env.*
+!.env.example
+# Python environments, caches, and reports
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+# Frontend dependencies and build artifacts
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.vite/
+# Generated catalog snapshots and audit artifacts
+data/*.sqlite3
+data/*.sqlite3-*
+data/*.db
+data/*.db-*
+data/audit*.json
+data/audit*.md
+data/*.tmp
+data/*.staging
+# Transient patient material and runtime output
+uploads/
+tmp/
+temp/
+*.log
+# Local editor and operating system files
+Desktop.ini
