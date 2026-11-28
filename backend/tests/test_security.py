@@ -66,12 +66,40 @@ def test_request_id_validation_and_generation(db):
         assert returned != bad_id
         assert REQUEST_ID_RE.fullmatch(returned)
 
-    # Direct check for CRLF injection attempt (httpx itself also rejects header CRLF)
-    from app.security import validate_or_generate_request_id
+    # Direct ASGI test for CRLF injection attempt in X-Request-ID header
+    import asyncio
 
-    generated = validate_or_generate_request_id("abc12345\r\nX-Evil: 1")
-    assert "\r" not in generated and "\n" not in generated
-    assert REQUEST_ID_RE.fullmatch(generated)
+    from app.security import RequestIdMiddleware
+
+    captured_headers: list[tuple[bytes, bytes]] = []
+
+    async def dummy_app(scope, receive, send):
+        await send({"type": "http.response.start", "status": 200, "headers": []})
+        await send({"type": "http.response.body", "body": b""})
+
+    async def run_asgi():
+        mw = RequestIdMiddleware(dummy_app)
+        scope = {
+            "type": "http",
+            "method": "GET",
+            "path": "/api/v1/health",
+            "headers": [(b"x-request-id", b"abc12345\r\nX-Evil: injected")],
+        }
+
+        async def receive():
+            return {"type": "http.request", "body": b"", "more_body": False}
+
+        async def send(message):
+            if message["type"] == "http.response.start":
+                captured_headers.extend(message["headers"])
+
+        await mw(scope, receive, send)
+
+    asyncio.run(run_asgi())
+    req_id_vals = [v.decode("ascii") for k, v in captured_headers if k.lower() == b"x-request-id"]
+    assert len(req_id_vals) == 1
+    assert "\r" not in req_id_vals[0] and "\n" not in req_id_vals[0]
+    assert REQUEST_ID_RE.fullmatch(req_id_vals[0])
 
 
 def test_unknown_route_404_and_wrong_method_405_use_envelope(db):
@@ -296,12 +324,13 @@ def test_search_sql_and_fts_payloads_never_500_and_db_unchanged(db):
     before = db.scalar(select(func.count()).select_from(Drug))
     payloads = [
         "' OR 1=1 --",
-        '"; DROP TABLE drugs_normalized; --',
-        "%%",
-        "__",
-        "**",
+        '"; DROP TABLE x; --',
+        "%",
+        "_",
+        "*",
         "NEAR(",
-        '""',
+        '"',
+        "%%",
         "paracetamol' UNION SELECT 1--",
     ]
     for payload in payloads:
@@ -369,20 +398,29 @@ def test_image_url_gating_on_drug_detail_endpoint(db):
     drug.image_url = r2_url
     db.commit()
 
-    # Default DAWAI_EXPOSE_IMAGE_URLS=false -> null
+    # Default DAWAI_EXPOSE_IMAGE_URLS=false -> null on both detail and alternatives
     hidden_client = _make_test_client(db, expose_image_urls=False)
     assert hidden_client.get("/api/v1/drugs/1").json()["data"]["image_url"] is None
+    assert hidden_client.get("/api/v1/drugs/1/alternatives").json()["data"]["drug"]["image_url"] is None
 
-    # Enabled + matching R2 host -> returned
+    # Enabled + matching HTTPS R2 host -> returned
     shown_client = _make_test_client(
         db, expose_image_urls=True, allowed_image_hosts=DEFAULT_ALLOWED_IMAGE_HOST
     )
     assert shown_client.get("/api/v1/drugs/1").json()["data"]["image_url"] == r2_url
+    assert shown_client.get("/api/v1/drugs/1/alternatives").json()["data"]["drug"]["image_url"] == r2_url
 
-    # Enabled + non-HTTPS or disallowed host -> null
-    drug.image_url = "http://evil.example.com/x.webp"
-    db.commit()
-    assert shown_client.get("/api/v1/drugs/1").json()["data"]["image_url"] is None
+    # Enabled + non-HTTPS, credentials, >500 chars, or unlisted host -> null
+    bad_urls = [
+        f"http://{DEFAULT_ALLOWED_IMAGE_HOST}/drugs/branda.webp",
+        f"https://user:cred@{DEFAULT_ALLOWED_IMAGE_HOST}/drugs/branda.webp",
+        f"https://{DEFAULT_ALLOWED_IMAGE_HOST}/" + "a" * 500,
+        "https://unlisted.example.com/drugs/branda.webp",
+    ]
+    for bad_url in bad_urls:
+        drug.image_url = bad_url
+        db.commit()
+        assert shown_client.get("/api/v1/drugs/1").json()["data"]["image_url"] is None
 
 
 def test_search_returns_503_when_db_not_ready(db):
@@ -391,3 +429,60 @@ def test_search_returns_503_when_db_not_ready(db):
     r = client.get("/api/v1/drugs/search", params={"q": "branda"})
     assert r.status_code == 503
     assert r.json()["error"]["code"] == "SERVICE_UNAVAILABLE"
+
+
+def test_production_cors_star_or_http_startup_raises():
+    import pytest
+    from pydantic import ValidationError
+
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None, env="production", cors_origins="*")
+
+    s_http = Settings(_env_file=None, env="production", cors_origins="http://dawai.example.com")
+    with pytest.raises(RuntimeError, match="https://"):
+        create_app(s_http)
+
+
+def test_runtime_db_session_blocks_insert_and_update(tmp_path):
+    import pytest
+    from sqlalchemy import text
+    from sqlalchemy.exc import OperationalError
+    from sqlalchemy.orm import sessionmaker
+
+    from app.database import Base, make_runtime_engine, make_write_engine
+    from tests.conftest import make_drug, seed
+
+    db_file = tmp_path / "sec_ro.db"
+    url = f"sqlite:///{db_file.as_posix()}"
+    w_eng = make_write_engine(url)
+    try:
+        Base.metadata.create_all(w_eng)
+        with sessionmaker(bind=w_eng)() as w_sess:
+            seed(w_sess)
+    finally:
+        w_eng.dispose()
+
+    ro_eng = make_runtime_engine(url)
+    try:
+        with sessionmaker(bind=ro_eng, autoflush=False, autocommit=False)() as sess:
+            with pytest.raises(OperationalError):
+                sess.add(make_drug(9001, "Blocked Insert"))
+                sess.commit()
+            sess.rollback()
+
+            with pytest.raises(OperationalError):
+                sess.execute(text("UPDATE drugs_normalized SET price_egp = 1.0 WHERE id = 1"))
+                sess.commit()
+            sess.rollback()
+    finally:
+        ro_eng.dispose()
+
+
+def test_health_endpoint_is_rate_limited(db):
+    client = _make_test_client(db)
+    for _ in range(60):
+        assert client.get("/api/v1/health").status_code == 200
+    r61 = client.get("/api/v1/health")
+    assert r61.status_code == 429
+    assert r61.json()["error"]["code"] == "RATE_LIMITED"
+    assert int(r61.headers["retry-after"]) >= 1
