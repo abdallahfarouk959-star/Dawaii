@@ -1,0 +1,51 @@
+.dot-grid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dot-grid__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dot-grid__canvas[data-renderer="fallback"] {
+  background-image: radial-gradient(circle, #3A506B 1.5px, rgba(58, 80, 107, 0) 2px);
+  background-position: center;
+  background-size: 30px 30px;
+  opacity: 0.45;
+}
+
+.hero-ambient-field {
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.hero-ambient-field > .dot-grid,
+.hero-ambient-field__molecules,
+.hero-ambient-field__vignette {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-ambient-field > .dot-grid {
+  z-index: 0;
+}
+
+.hero-ambient-field__molecules {
+  z-index: 1;
+  display: block;
+}
+
+.hero-ambient-field__vignette {
+  z-index: 2;
+  background: radial-gradient(circle at 50% 48%, rgba(11, 19, 43, 0.72) 0%, rgba(11, 19, 43, 0.25) 55%, transparent 100%);
+}

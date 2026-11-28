@@ -193,9 +193,9 @@ export function LandingPage() {
     <div className="min-h-screen bg-base text-teal" dir="rtl">
       <Navbar pharmacistMode={pharmacistMode} onPharmacistModeChange={updatePharmacistMode} />
       <main>
-        <section id="home" className="relative flex min-h-[calc(100vh-4rem)] items-center justify-center overflow-hidden bg-base py-16">
+        <section id="home" className="relative isolate flex min-h-[calc(100vh-4rem)] items-center justify-center overflow-hidden bg-base py-16">
           <HeroAmbientField />
-          <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center px-6 text-center">
+          <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center px-6 text-center">
               <h1 className="text-3xl font-bold leading-[1.35] text-teal sm:text-5xl">
                 <ArabicWordReveal text="اعرف السعر الرسمي لدوائك واكتشف المثيل المطابق الأرخص." />
               </h1>
