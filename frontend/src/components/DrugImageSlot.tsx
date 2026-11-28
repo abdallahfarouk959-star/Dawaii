@@ -30,7 +30,7 @@ export function DrugImageSlot({
 
   return (
     <div
-      className={`flex items-center justify-center overflow-hidden border border-slate/60 bg-base/70 ${sizeClasses} ${className}`}
+      className={`flex items-center justify-center overflow-hidden border border-sage/50 bg-base/70 ${sizeClasses} ${className}`}
     >
       {showImage ? (
         <img
@@ -41,7 +41,7 @@ export function DrugImageSlot({
           className="h-full w-full object-contain p-1.5"
         />
       ) : (
-        <div className="flex flex-col items-center justify-center gap-1.5 px-2 text-center text-teal/45">
+        <div className="flex flex-col items-center justify-center gap-1.5 px-2 text-center text-forest/70">
           <Pill
             className={size === "showcase" ? "h-8 w-8" : "h-5 w-5"}
             aria-hidden="true"

@@ -41,8 +41,8 @@ export function AlternativesList({
   // ── Loading ────────────────────────────────────────────
   if (loading) {
     return (
-      <div className="rounded-2xl border border-slate/50 bg-card p-6">
-        <div className="flex items-center gap-3 text-teal/60">
+      <div className="rounded-2xl border border-sage/50 bg-card p-6">
+        <div className="flex items-center gap-3 text-forest/80">
           <RefreshCw className="h-4 w-4 animate-spin" aria-hidden="true" />
           <p className="text-sm">جارٍ تحميل البدائل…</p>
         </div>
@@ -53,13 +53,13 @@ export function AlternativesList({
   // ── Error ──────────────────────────────────────────────
   if (error !== null) {
     return (
-      <div className="rounded-2xl border border-slate/50 bg-card p-6">
-        <p className="text-sm text-teal/70">{error}</p>
+      <div className="rounded-2xl border border-sage/50 bg-card p-6">
+        <p className="text-sm text-forest/85">{error}</p>
         {onRetry && (
           <button
             type="button"
             onClick={onRetry}
-            className="mt-3 rounded-lg border border-slate/60 px-4 py-2 text-xs text-teal/80 transition-colors hover:border-teal hover:text-teal"
+            className="mt-3 rounded-lg border border-sage/50 px-4 py-2 text-xs text-forest/90 transition-colors hover:border-forest hover:text-forest"
           >
             إعادة المحاولة
           </button>
@@ -81,18 +81,18 @@ export function AlternativesList({
       transition={{ duration: reducedMotion ? 0 : 0.35 }}
     >
       {/* Assessment header */}
-      <div className="rounded-2xl border border-slate/50 bg-card p-5">
+      <div className="rounded-2xl border border-sage/50 bg-card p-5">
         {/* Assessment badge */}
         <div className="flex flex-wrap items-center gap-3">
           {data.assessment === "candidates_available" && !ntiBlocked && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-teal px-3 py-1 text-xs font-bold text-base">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-forest px-3 py-1 text-xs font-bold text-base">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               بدائل متاحة
             </span>
           )}
           {data.assessment === "review_required" && !ntiBlocked && (
             <span
-              className="inline-flex items-center gap-1.5 rounded-full border border-teal/70 px-3 py-1 text-xs font-bold text-teal"
+              className="inline-flex items-center gap-1.5 rounded-full border border-forest bg-sage/35 px-3 py-1 text-xs font-bold text-pine"
               role="alert"
             >
               <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
@@ -101,7 +101,7 @@ export function AlternativesList({
           )}
           {(data.assessment === "no_candidates" || ntiBlocked) && (
             <span
-              className="inline-flex items-center gap-1.5 rounded-full border border-teal/70 px-3 py-1 text-xs font-bold text-teal"
+              className="inline-flex items-center gap-1.5 rounded-full border border-forest bg-sage/35 px-3 py-1 text-xs font-bold text-pine"
               role="alert"
             >
               <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
@@ -116,7 +116,7 @@ export function AlternativesList({
             {data.reason_codes.map((code) => (
               <span
                 key={code}
-                className="rounded-full border border-slate/60 px-2.5 py-1 text-[0.65rem] text-teal/70"
+                className="rounded-full border border-sage/50 px-2.5 py-1 text-[0.65rem] text-forest/85"
               >
                 {REASON_AR[code] ?? code}
               </span>
@@ -127,7 +127,7 @@ export function AlternativesList({
         {/* NTI warning */}
         {ntiBlocked && (
           <div
-            className="mt-4 rounded-xl border border-teal/70 bg-base p-4 text-teal"
+            className="mt-4 rounded-xl border border-forest bg-card p-4 text-pine"
             role="alert"
           >
             <div className="flex items-start gap-3">
@@ -162,7 +162,7 @@ export function AlternativesList({
 
       {/* Empty candidates (non-NTI) */}
       {!ntiBlocked && data.candidates.length === 0 && data.assessment !== "no_candidates" && (
-        <p className="mt-4 text-sm text-teal/60">لم يتم العثور على بدائل مطابقة.</p>
+        <p className="mt-4 text-sm text-forest/80">لم يتم العثور على بدائل مطابقة.</p>
       )}
     </motion.div>
   );

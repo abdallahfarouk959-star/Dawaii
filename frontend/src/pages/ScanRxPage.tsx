@@ -81,7 +81,7 @@ export default function ScanRxPage({
   };
 
   return (
-    <div className="min-h-screen bg-base text-teal" dir="rtl">
+    <div className="min-h-screen bg-base text-pine" dir="rtl">
       <Navbar
         pharmacistMode={pharmacistMode}
         onPharmacistModeChange={onPharmacistModeChange}
@@ -89,19 +89,19 @@ export default function ScanRxPage({
 
       <main className="mx-auto max-w-4xl px-6 py-8 sm:py-12">
         {/* Section header */}
-        <p className="font-english text-xs tracking-[0.16em] text-teal/60" dir="ltr">
+        <p className="font-english text-xs tracking-[0.16em] text-forest/80" dir="ltr">
           PRESCRIPTION SCAN
         </p>
-        <h1 className="mt-3 text-2xl font-bold text-teal sm:text-3xl">
+        <h1 className="mt-3 text-2xl font-bold text-pine sm:text-3xl">
           اقرأ روشتتك
         </h1>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm leading-7 text-teal/75">
+          <p className="text-sm leading-7 text-forest/85">
             صوّر الروشتة وسنستخرج أسماء الأدوية تلقائيًا لمقارنتها وإيجاد البدائل.
           </p>
           <Link
             to="/search"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate/60 px-3 py-1.5 text-xs text-teal/80 transition-colors hover:border-teal hover:text-teal"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-sage/50 px-3 py-1.5 text-xs text-forest/90 transition-colors hover:border-forest hover:text-forest"
           >
             <Search className="h-3.5 w-3.5" aria-hidden="true" />
             أو ابحث باسم الدواء
@@ -110,7 +110,7 @@ export default function ScanRxPage({
 
         {/* Demo indicator */}
         {demoMode && (
-          <div className="mt-4 flex items-center gap-2 rounded-lg border border-slate/50 bg-base px-3 py-2 text-xs text-teal/60">
+          <div className="mt-4 flex items-center gap-2 rounded-lg border border-sage/50 bg-base px-3 py-2 text-xs text-forest/80">
             <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
             <span>وضع تجريبي – البيانات من الكتالوج المحلي</span>
           </div>
@@ -129,12 +129,12 @@ export default function ScanRxPage({
 
         {/* Loading state */}
         {loading && (
-          <div className="mt-6 rounded-2xl border border-slate/50 bg-card p-6">
-            <div className="flex items-center gap-3 text-teal/60">
+          <div className="mt-6 rounded-2xl border border-sage/50 bg-card p-6">
+            <div className="flex items-center gap-3 text-forest/80">
               <motion.div
                 animate={reducedMotion ? {} : { rotate: 360 }}
                 transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                className="h-5 w-5 rounded-full border-2 border-teal/30 border-t-teal"
+                className="h-5 w-5 rounded-full border-2 border-sage/50 border-t-forest"
               />
               <p className="text-sm">جارٍ تحليل الروشتة…</p>
             </div>
@@ -143,13 +143,13 @@ export default function ScanRxPage({
 
         {/* Error */}
         {error !== null && (
-          <div className="mt-6 rounded-2xl border border-slate/50 bg-card p-6">
-            <p className="text-sm text-teal/70">{error}</p>
+          <div className="mt-6 rounded-2xl border border-sage/50 bg-card p-6">
+            <p className="text-sm text-forest/85">{error}</p>
             {pendingFile && (
               <button
                 type="button"
                 onClick={() => doUpload(pendingFile)}
-                className="mt-3 rounded-lg border border-slate/60 px-4 py-2 text-xs text-teal/80 transition-colors hover:border-teal hover:text-teal"
+                className="mt-3 rounded-lg border border-sage/50 px-4 py-2 text-xs text-forest/90 transition-colors hover:border-forest hover:text-forest"
               >
                 إعادة المحاولة
               </button>
@@ -165,23 +165,23 @@ export default function ScanRxPage({
             transition={{ duration: reducedMotion ? 0 : 0.35 }}
             className="mt-8 space-y-6"
           >
-            <h2 className="text-lg font-bold text-teal">الأدوية المستخرجة</h2>
+            <h2 className="text-lg font-bold text-pine">الأدوية المستخرجة</h2>
 
             {lines.map((line, idx) => (
               <div
                 key={`${line.raw_text}-${idx}`}
-                className="rounded-2xl border border-slate/50 bg-card p-5"
+                className="rounded-2xl border border-sage/50 bg-card p-5"
               >
                 {/* Extracted text */}
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs text-teal/50">النص المستخرج</p>
-                    <p className="mt-1 font-english text-sm text-teal" dir="ltr">
+                    <p className="text-xs text-forest/75">النص المستخرج</p>
+                    <p className="mt-1 font-english text-sm text-pine" dir="ltr">
                       {line.raw_text}
                     </p>
                   </div>
                   <span
-                    className="shrink-0 rounded-full border border-slate/60 px-2.5 py-1 font-english text-[0.65rem] text-teal/70"
+                    className="shrink-0 rounded-full border border-sage/50 px-2.5 py-1 font-english text-[0.65rem] text-forest/85"
                     dir="ltr"
                   >
                     {(line.confidence * 100).toFixed(0)}%
@@ -191,11 +191,11 @@ export default function ScanRxPage({
                 {/* Ambiguity warning */}
                 {line.ambiguous && (
                   <div
-                    className="mt-3 flex items-start gap-2 rounded-xl border border-teal/50 bg-base p-3"
+                    className="mt-3 flex items-start gap-2 rounded-xl border border-sage/50 bg-base p-3"
                     role="alert"
                   >
-                    <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-teal/80" aria-hidden="true" />
-                    <p className="text-xs text-teal/75">
+                    <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-forest/90" aria-hidden="true" />
+                    <p className="text-xs text-forest/85">
                       النص غير واضح – تأكد من صحة الاسم قبل المتابعة.
                     </p>
                   </div>
@@ -204,11 +204,11 @@ export default function ScanRxPage({
                 {/* Low confidence warning */}
                 {line.confidence < 0.7 && !line.ambiguous && (
                   <div
-                    className="mt-3 flex items-start gap-2 rounded-xl border border-slate/50 bg-base p-3"
+                    className="mt-3 flex items-start gap-2 rounded-xl border border-sage/50 bg-base p-3"
                     role="alert"
                   >
-                    <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-teal/60" aria-hidden="true" />
-                    <p className="text-xs text-teal/60">
+                    <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-forest/80" aria-hidden="true" />
+                    <p className="text-xs text-forest/80">
                       مستوى الثقة منخفض – يُنصح بالتحقق يدويًا.
                     </p>
                   </div>
@@ -217,7 +217,7 @@ export default function ScanRxPage({
                 {/* Matched product + candidates */}
                 {line.candidates.length > 0 && (
                   <div className="mt-4 space-y-3">
-                    <p className="text-xs text-teal/50">الأدوية المقترحة</p>
+                    <p className="text-xs text-forest/75">الأدوية المقترحة</p>
                     {line.candidates.slice(0, 5).map((hit) => (
                       <DrugCard
                         key={hit.product.product_id}
@@ -233,7 +233,7 @@ export default function ScanRxPage({
                       <button
                         type="button"
                         onClick={() => handleNavigate(line.matched_product_id!)}
-                        className="flex items-center gap-2 rounded-lg bg-teal px-4 py-2.5 text-sm font-bold text-base transition-opacity hover:opacity-90"
+                        className="flex items-center gap-2 rounded-lg bg-pine px-4 py-2.5 text-sm font-bold text-base transition-opacity hover:opacity-90"
                       >
                         <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                         تأكيد وعرض التفاصيل
@@ -248,7 +248,7 @@ export default function ScanRxPage({
                 )}
 
                 {line.candidates.length === 0 && (
-                  <p className="mt-3 text-xs text-teal/50">
+                  <p className="mt-3 text-xs text-forest/75">
                     لم يتم العثور على تطابق لهذا السطر.
                   </p>
                 )}
@@ -260,7 +260,7 @@ export default function ScanRxPage({
         {/* Evidence */}
         {evidence.length > 0 && lines.length > 0 && (
           <div className="mt-8">
-            <h2 className="mb-3 text-sm font-bold text-teal">مصادر البيانات</h2>
+            <h2 className="mb-3 text-sm font-bold text-pine">مصادر البيانات</h2>
             <div className="space-y-3">
               {evidence.map((ev) => (
                 <EvidenceCard

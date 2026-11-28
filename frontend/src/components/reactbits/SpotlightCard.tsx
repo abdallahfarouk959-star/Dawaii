@@ -18,7 +18,7 @@ export function SpotlightCard({ children, className = "" }: { children: ReactNod
       initial={reducedMotion ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reducedMotion ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className={`spotlight-card relative overflow-hidden rounded-2xl border border-slate/60 ${className}`}
+      className={`spotlight-card relative overflow-hidden rounded-2xl border border-sage/50 ${className}`}
     >
       {children}
     </motion.section>

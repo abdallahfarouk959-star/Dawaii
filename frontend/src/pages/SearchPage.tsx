@@ -120,7 +120,7 @@ export default function SearchPage({
   };
 
   return (
-    <div className="min-h-screen bg-base text-teal" dir="rtl">
+    <div className="min-h-screen bg-base text-pine" dir="rtl">
       <Navbar
         pharmacistMode={pharmacistMode}
         onPharmacistModeChange={onPharmacistModeChange}
@@ -129,21 +129,21 @@ export default function SearchPage({
       <main className="mx-auto max-w-4xl px-6 py-8 sm:py-12">
         {/* Section header */}
         <p
-          className="font-english text-xs tracking-[0.16em] text-teal/60"
+          className="font-english text-xs tracking-[0.16em] text-forest/80"
           dir="ltr"
         >
           DRUG SEARCH
         </p>
-        <h1 className="mt-3 text-2xl font-bold text-teal sm:text-3xl">
+        <h1 className="mt-3 text-2xl font-bold text-pine sm:text-3xl">
           ابحث عن دواء
         </h1>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm leading-7 text-teal/75">
+          <p className="text-sm leading-7 text-forest/85">
             ابحث بالاسم العربي أو الإنجليزي أو المادة الفعالة.
           </p>
           <Link
             to="/scan-rx"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate/60 px-3 py-1.5 text-xs text-teal/80 transition-colors hover:border-teal hover:text-teal"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-sage/50 px-3 py-1.5 text-xs text-forest/90 transition-colors hover:border-forest hover:text-forest"
           >
             <Camera className="h-3.5 w-3.5" aria-hidden="true" />
             أو امسح الروشتة
@@ -155,7 +155,7 @@ export default function SearchPage({
           <motion.div
             initial={reducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="mt-4 flex items-center gap-2 rounded-lg border border-slate/50 bg-base px-3 py-2 text-xs text-teal/60"
+            className="mt-4 flex items-center gap-2 rounded-lg border border-sage/50 bg-base px-3 py-2 text-xs text-forest/80"
           >
             <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
             <span>وضع تجريبي – البيانات من الكتالوج المحلي</span>
@@ -175,12 +175,12 @@ export default function SearchPage({
 
         {/* Error state */}
         {error !== null && (
-          <div className="mt-6 rounded-2xl border border-slate/50 bg-card p-6">
-            <p className="text-sm text-teal/70">{error}</p>
+          <div className="mt-6 rounded-2xl border border-sage/50 bg-card p-6">
+            <p className="text-sm text-forest/85">{error}</p>
             <button
               type="button"
               onClick={() => doSearch(queryFromUrl, offset)}
-              className="mt-3 rounded-lg border border-slate/60 px-4 py-2 text-xs text-teal/80 transition-colors hover:border-teal hover:text-teal"
+              className="mt-3 rounded-lg border border-sage/50 px-4 py-2 text-xs text-forest/90 transition-colors hover:border-forest hover:text-forest"
             >
               إعادة المحاولة
             </button>
@@ -210,19 +210,19 @@ export default function SearchPage({
               type="button"
               disabled={offset === 0 || loading}
               onClick={() => handlePage("prev")}
-              className="flex items-center gap-1.5 rounded-lg border border-slate/60 px-4 py-2 text-xs text-teal/80 transition-colors hover:border-teal hover:text-teal disabled:opacity-40"
+              className="flex items-center gap-1.5 rounded-lg border border-sage/50 px-4 py-2 text-xs text-forest/90 transition-colors hover:border-forest hover:text-forest disabled:opacity-40"
             >
               <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
               السابق
             </button>
-            <span className="font-english text-xs text-teal/60" dir="ltr">
+            <span className="font-english text-xs text-forest/80" dir="ltr">
               {offset + 1}–{Math.min(offset + PAGE_SIZE, total)} / {total}
             </span>
             <button
               type="button"
               disabled={!hasMore || loading}
               onClick={() => handlePage("next")}
-              className="flex items-center gap-1.5 rounded-lg border border-slate/60 px-4 py-2 text-xs text-teal/80 transition-colors hover:border-teal hover:text-teal disabled:opacity-40"
+              className="flex items-center gap-1.5 rounded-lg border border-sage/50 px-4 py-2 text-xs text-forest/90 transition-colors hover:border-forest hover:text-forest disabled:opacity-40"
             >
               التالي
               <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -233,7 +233,7 @@ export default function SearchPage({
         {/* Evidence cards */}
         {evidence.length > 0 && hits.length > 0 && (
           <div className="mt-8">
-            <h2 className="mb-3 text-sm font-bold text-teal">مصادر البيانات</h2>
+            <h2 className="mb-3 text-sm font-bold text-pine">مصادر البيانات</h2>
             <div className="space-y-3">
               {evidence.map((ev) => (
                 <EvidenceCard
@@ -248,7 +248,7 @@ export default function SearchPage({
 
         {/* Online indicator (non-demo) */}
         {!demoMode && hits.length > 0 && (
-          <div className="mt-4 flex items-center gap-2 text-xs text-teal/40">
+          <div className="mt-4 flex items-center gap-2 text-xs text-forest/70">
             <Wifi className="h-3 w-3" aria-hidden="true" />
             <span>متصل بالخادم</span>
           </div>

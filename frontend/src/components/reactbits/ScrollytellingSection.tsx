@@ -16,12 +16,12 @@ function ChapterVisual({ index }: { index: number }) {
   if (index === 0) {
     return (
       <div className="space-y-5">
-        <div className="rounded-xl border border-slate/60 bg-card p-4">
-          <p className="text-xs text-teal/60">بحث وارد</p>
+        <div className="rounded-xl border border-sage/50 bg-card p-4">
+          <p className="text-xs text-forest/80">بحث وارد</p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-base px-3 py-1.5 text-sm text-teal">باراسيتامول 500</span>
-            <span className="text-xs text-teal/60">←</span>
-            <span className="rounded-full border border-teal/40 px-3 py-1.5 font-english text-xs text-teal/80" dir="ltr">نص من الروشتة</span>
+            <span className="rounded-full bg-base px-3 py-1.5 text-sm text-pine">باراسيتامول 500</span>
+            <span className="text-xs text-forest/80">←</span>
+            <span className="rounded-full border border-sage/50 px-3 py-1.5 font-english text-xs text-forest/90" dir="ltr">نص من الروشتة</span>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -31,9 +31,9 @@ function ChapterVisual({ index }: { index: number }) {
             ["form", "Tablet"],
             ["release_type", "IMMEDIATE"],
           ].map(([label, value]) => (
-            <div key={label} className="rounded-xl border border-slate/50 bg-card p-3">
-              <span className="block font-english text-[0.62rem] text-teal/60" dir="ltr">{label}</span>
-              <span className="mt-2 block font-english text-xs font-bold text-teal" dir="ltr">{value}</span>
+            <div key={label} className="rounded-xl border border-sage/50 bg-card p-3">
+              <span className="block font-english text-[0.62rem] text-forest/80" dir="ltr">{label}</span>
+              <span className="mt-2 block font-english text-xs font-bold text-pine" dir="ltr">{value}</span>
             </div>
           ))}
         </div>
@@ -44,14 +44,14 @@ function ChapterVisual({ index }: { index: number }) {
   if (index === 1) {
     return (
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-teal/60 bg-card p-4">
-          <span className="font-english text-sm font-bold text-teal" dir="ltr">XR ↔ IR</span>
-          <span className="rounded-full bg-teal px-3 py-1 font-english text-xs font-bold text-base" dir="ltr">LOCKED</span>
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-sage/60 bg-card p-4">
+          <span className="font-english text-sm font-bold text-pine" dir="ltr">XR ↔ IR</span>
+          <span className="rounded-full bg-pine px-3 py-1 font-english text-xs font-bold text-base" dir="ltr">LOCKED</span>
         </div>
-        <p className="text-sm leading-7 text-teal/80">نوع الإطلاق جزء من التطابق؛ اختلافه يمنع دمج المنتجين في مثيل واحد.</p>
+        <p className="text-sm leading-7 text-forest/90">نوع الإطلاق جزء من التطابق؛ اختلافه يمنع دمج المنتجين في مثيل واحد.</p>
         <div className="flex flex-wrap gap-2">
-          <span className="rounded-full border border-slate/60 bg-card px-3 py-1.5 font-english text-xs text-teal" dir="ltr">DO_NOT_CRUSH</span>
-          <span className="rounded-full border border-slate/60 bg-card px-3 py-1.5 font-english text-xs text-teal" dir="ltr">NTI · REVIEW REQUIRED</span>
+          <span className="rounded-full border border-forest bg-sage/35 px-3 py-1.5 font-english text-xs font-bold text-pine" dir="ltr">DO_NOT_CRUSH</span>
+          <span className="rounded-full border border-forest bg-sage/35 px-3 py-1.5 font-english text-xs font-bold text-pine" dir="ltr">NTI · REVIEW REQUIRED</span>
         </div>
       </div>
     );
@@ -67,25 +67,25 @@ function ChapterVisual({ index }: { index: number }) {
         ].map((row, rowIndex) => (
           <div key={row.name}>
             <div className="mb-2 flex items-center justify-between gap-3 text-sm">
-              <span className="font-english text-teal" dir="ltr">{row.name}</span>
-              <span className="font-english text-teal/75" dir="ltr">{row.price}</span>
+              <span className="font-english text-pine" dir="ltr">{row.name}</span>
+              <span className="font-english text-forest/85" dir="ltr">{row.price}</span>
             </div>
             <div className="h-3 overflow-hidden rounded-full bg-card">
-              <motion.div initial={{ width: 0 }} animate={{ width: row.width }} transition={{ delay: rowIndex * 0.1, duration: 0.7 }} className="h-full rounded-full bg-teal" />
+              <motion.div initial={{ width: 0 }} animate={{ width: row.width }} transition={{ delay: rowIndex * 0.1, duration: 0.7 }} className="h-full rounded-full bg-forest" />
             </div>
           </div>
         ))}
-        <div className="inline-flex rounded-full bg-teal px-3 py-1.5 text-sm font-bold text-base">وفر 7.50 ج.م · 23%</div>
+        <div className="inline-flex rounded-full bg-pine px-3 py-1.5 text-sm font-bold text-base">وفر 7.50 ج.م · 23%</div>
       </div>
     );
   }
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-teal/60 bg-card p-5">
+      <div className="rounded-xl border border-sage/60 bg-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="text-sm font-bold text-teal">تم التحقق من الدليل</span>
-          <span className="rounded-full bg-teal px-3 py-1 font-english text-xs font-bold text-base" dir="ltr">VERIFIED</span>
+          <span className="text-sm font-bold text-pine">تم التحقق من الدليل</span>
+          <span className="rounded-full bg-pine px-3 py-1 font-english text-xs font-bold text-base" dir="ltr">VERIFIED</span>
         </div>
         <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {[
@@ -93,15 +93,15 @@ function ChapterVisual({ index }: { index: number }) {
             ["Updated Date", "2026-06-01"],
             ["Matched Fields", "4 / 4"],
           ].map(([label, value]) => (
-            <div key={label} className="rounded-xl border border-slate/50 bg-base p-3">
-              <span className="block font-english text-[0.62rem] text-teal/60" dir="ltr">{label}</span>
-              <span className="mt-2 block font-english text-xs font-bold text-teal" dir="ltr">{value}</span>
+            <div key={label} className="rounded-xl border border-sage/50 bg-base p-3">
+              <span className="block font-english text-[0.62rem] text-forest/80" dir="ltr">{label}</span>
+              <span className="mt-2 block font-english text-xs font-bold text-pine" dir="ltr">{value}</span>
             </div>
           ))}
         </div>
       </div>
-      <div className="rounded-xl border border-slate/50 bg-card p-4">
-        <p className="text-sm leading-7 text-teal/80">هذه المعلومات استرشادية فقط. راجع الصيدلي أو الطبيب قبل تغيير أي دواء.</p>
+      <div className="rounded-xl border border-sage/50 bg-card p-4">
+        <p className="text-sm leading-7 text-forest/90">هذه المعلومات استرشادية فقط. راجع الصيدلي أو الطبيب قبل تغيير أي دواء.</p>
       </div>
     </div>
   );
@@ -161,40 +161,40 @@ export function ScrollytellingSection() {
   }, [prefersReducedMotion]);
 
   return (
-    <section ref={sectionRef} id="how-it-works" aria-labelledby="story-heading" className="border-y border-slate/50 bg-card lg:min-h-[calc(100vh-4rem)]">
+    <section ref={sectionRef} id="how-it-works" aria-labelledby="story-heading" className="border-y border-sage/50 bg-card lg:min-h-[calc(100vh-4rem)]">
       <div ref={wrapperRef} className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-6 py-14 lg:min-h-[calc(100vh-4rem)] lg:grid-cols-2 lg:gap-14 lg:py-12">
         <div className="text-start">
-          <p className="font-english text-xs tracking-[0.16em] text-teal/60" dir="ltr">THE DAWAI METHOD</p>
-          <h2 id="story-heading" className="mt-3 text-2xl font-bold leading-relaxed text-teal sm:text-3xl">من البحث إلى دليل واضح</h2>
+          <p className="font-english text-xs tracking-[0.16em] text-forest/80" dir="ltr">THE DAWAI METHOD</p>
+          <h2 id="story-heading" className="mt-3 text-2xl font-bold leading-relaxed text-pine sm:text-3xl">من البحث إلى دليل واضح</h2>
 
           <div className="mt-8 flex flex-wrap gap-2" aria-label="مراحل المقارنة">
             {chapters.map((chapter, index) => (
-              <button key={chapter.id} type="button" onClick={() => setActiveStep(index)} aria-current={activeStep === index ? "step" : undefined} className={"rounded-full border px-3 py-2 font-english text-xs transition-colors " + (activeStep === index ? "border-teal bg-base text-teal" : "border-slate/60 text-teal/60 hover:border-teal/60 hover:text-teal")}>
+              <button key={chapter.id} type="button" onClick={() => setActiveStep(index)} aria-current={activeStep === index ? "step" : undefined} className={"rounded-full border px-3 py-2 font-english text-xs transition-colors " + (activeStep === index ? "border-forest bg-forest text-base" : "border-sage/50 text-forest/80 hover:border-forest hover:text-forest")}>
                 {chapter.id}
               </button>
             ))}
           </div>
 
           <div className="mt-4 h-1 overflow-hidden rounded-full bg-base" role="progressbar" aria-valuemin={1} aria-valuemax={chapters.length} aria-valuenow={activeStep + 1}>
-            <motion.div className="h-full rounded-full bg-teal" animate={{ width: `${((activeStep + 1) / chapters.length) * 100}%` }} transition={{ duration: prefersReducedMotion ? 0 : 0.35 }} />
+            <motion.div className="h-full rounded-full bg-forest" animate={{ width: `${((activeStep + 1) / chapters.length) * 100}%` }} transition={{ duration: prefersReducedMotion ? 0 : 0.35 }} />
           </div>
 
           <div className="mt-8 min-h-48">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={activeStep} initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={prefersReducedMotion ? undefined : { opacity: 0, y: -10 }} transition={{ duration: prefersReducedMotion ? 0 : 0.24 }}>
-                <span className="inline-flex rounded-full bg-base px-3 py-1 font-english text-xs font-bold text-teal/80" dir="ltr">{chapters[activeStep].id}</span>
-                <h3 className="mt-4 text-2xl font-bold leading-relaxed text-teal sm:text-3xl">{chapters[activeStep].title}</h3>
-                <p className="mt-4 max-w-lg text-sm leading-8 text-teal/75">{chapters[activeStep].description}</p>
+                <span className="inline-flex rounded-full bg-base px-3 py-1 font-english text-xs font-bold text-forest/90" dir="ltr">{chapters[activeStep].id}</span>
+                <h3 className="mt-4 text-2xl font-bold leading-relaxed text-pine sm:text-3xl">{chapters[activeStep].title}</h3>
+                <p className="mt-4 max-w-lg text-sm leading-8 text-forest/85">{chapters[activeStep].description}</p>
               </motion.div>
             </AnimatePresence>
           </div>
         </div>
 
         <div className="min-w-0">
-          <div className="min-h-[410px] rounded-2xl border border-slate/60 bg-base p-5 sm:min-h-[440px] sm:p-6">
-            <div className="mb-7 flex items-center justify-between gap-4 border-b border-slate/50 pb-4">
-              <span className="font-english text-xs tracking-[0.14em] text-teal/60" dir="ltr">LIVE EXAMPLE</span>
-              <span className="rounded-full bg-card px-3 py-1 font-english text-xs font-bold text-teal" dir="ltr">{chapters[activeStep].id}</span>
+          <div className="min-h-[410px] rounded-2xl border border-sage/60 bg-base p-5 sm:min-h-[440px] sm:p-6">
+            <div className="mb-7 flex items-center justify-between gap-4 border-b border-sage/50 pb-4">
+              <span className="font-english text-xs tracking-[0.14em] text-forest/80" dir="ltr">LIVE EXAMPLE</span>
+              <span className="rounded-full bg-card px-3 py-1 font-english text-xs font-bold text-pine" dir="ltr">{chapters[activeStep].id}</span>
             </div>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={activeStep} initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={prefersReducedMotion ? undefined : { opacity: 0, y: -10 }} transition={{ duration: prefersReducedMotion ? 0 : 0.26 }}>

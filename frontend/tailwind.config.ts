@@ -12,10 +12,11 @@ export default {
   },
   theme: {
     colors: {
-      base: "#0B132B",
-      card: "#1C2541",
-      slate: "#3A506B",
-      teal: "#5BC0BE",
+      base: "#FAFAF5",
+      card: "#EAF1E9",
+      pine: "#344E41",
+      forest: "#58856B",
+      sage: "#A3BFA8",
     },
     extend: {
       fontFamily: {

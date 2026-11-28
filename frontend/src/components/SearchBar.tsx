@@ -80,13 +80,13 @@ export function SearchBar({
 
   return (
     <form onSubmit={handleSubmit} role="search" className="w-full">
-      <div className="flex items-center rounded-xl border border-slate/70 bg-card p-1.5 transition-colors focus-within:border-teal">
-        <Search className="mx-2 h-5 w-5 shrink-0 text-teal/60" aria-hidden="true" />
+      <div className="flex items-center rounded-xl border border-sage/50 bg-card p-1.5 transition-colors focus-within:border-forest">
+        <Search className="mx-2 h-5 w-5 shrink-0 text-forest/80" aria-hidden="true" />
         <input
           value={value}
           onChange={(e) => handleChange(e.target.value)}
           dir={isLtr ? "ltr" : "rtl"}
-          className={`min-w-0 flex-1 px-2 py-2 text-sm text-teal outline-none ${isLtr ? "font-english" : ""}`}
+          className={`min-w-0 flex-1 px-2 py-2 text-sm text-pine outline-none ${isLtr ? "font-english" : ""}`}
           placeholder="اكتب اسم الدواء بالعربي أو الإنجليزي…"
           aria-label="البحث عن دواء"
           maxLength={MAX_LENGTH}
@@ -97,7 +97,7 @@ export function SearchBar({
           <button
             type="button"
             onClick={handleClear}
-            className="mx-1 flex h-7 w-7 items-center justify-center rounded-lg text-teal/60 transition-colors hover:text-teal"
+            className="mx-1 flex h-7 w-7 items-center justify-center rounded-lg text-forest/80 transition-colors hover:text-forest"
             aria-label="مسح البحث"
           >
             <X className="h-4 w-4" />
@@ -106,12 +106,12 @@ export function SearchBar({
         <button
           type="submit"
           disabled={disabled || value.trim().length === 0}
-          className="rounded-lg bg-teal px-5 py-2.5 text-sm font-bold text-base transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="rounded-lg bg-pine px-5 py-2.5 text-sm font-bold text-base transition-opacity hover:opacity-90 disabled:opacity-50"
         >
           ابحث
         </button>
       </div>
-      <p aria-live="polite" className="mt-2 min-h-5 text-xs text-teal/70">
+      <p aria-live="polite" className="mt-2 min-h-5 text-xs text-forest/85">
         {statusMessage ?? ""}
       </p>
     </form>

@@ -79,11 +79,11 @@ export function RxUploader({
   };
 
   return (
-    <div className="rounded-2xl border border-slate/50 bg-card p-5 sm:p-6">
+    <div className="rounded-2xl border border-sage/50 bg-card p-5 sm:p-6">
       {/* Privacy notice */}
-      <div className="mb-5 flex items-start gap-3 rounded-xl border border-slate/50 bg-base p-4">
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-teal/80" aria-hidden="true" />
-        <p className="text-xs leading-5 text-teal/75">
+      <div className="mb-5 flex items-start gap-3 rounded-xl border border-sage/50 bg-base p-4">
+        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-forest/90" aria-hidden="true" />
+        <p className="text-xs leading-5 text-forest/85">
           الصور مؤقتة ولا يتم تخزينها. تُعالج الصورة لاستخراج النص فقط ثم تُحذف فورًا.
         </p>
       </div>
@@ -94,17 +94,17 @@ export function RxUploader({
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={disabled}
-          className="flex w-full flex-col items-center gap-3 rounded-xl border-2 border-dashed border-slate/50 bg-base p-8 text-teal/70 transition-colors hover:border-teal/60 hover:text-teal disabled:opacity-50"
+          className="flex w-full flex-col items-center gap-3 rounded-xl border-2 border-dashed border-sage/50 bg-base p-8 text-forest/85 transition-colors hover:border-forest hover:text-forest disabled:opacity-50"
         >
           <Upload className="h-8 w-8" aria-hidden="true" />
           <span className="text-sm font-bold">اختر صورة الروشتة</span>
-          <span className="text-xs text-teal/50">JPEG أو PNG · حد أقصى ١٠ ميجابايت</span>
+          <span className="text-xs text-forest/75">JPEG أو PNG · حد أقصى ١٠ ميجابايت</span>
         </button>
       ) : (
         <div className="space-y-4">
           {/* Preview */}
           {previewUrl && (
-            <div className="relative overflow-hidden rounded-xl border border-slate/50">
+            <div className="relative overflow-hidden rounded-xl border border-sage/50">
               <img
                 src={previewUrl}
                 alt="معاينة صورة الروشتة"
@@ -114,7 +114,7 @@ export function RxUploader({
           )}
 
           {/* File info */}
-          <div className="flex items-center justify-between gap-3 text-xs text-teal/70">
+          <div className="flex items-center justify-between gap-3 text-xs text-forest/85">
             <span className="truncate font-english" dir="ltr">
               {file.name}
             </span>
@@ -129,7 +129,7 @@ export function RxUploader({
               <button
                 type="button"
                 onClick={onCancel}
-                className="rounded-lg border border-teal/70 px-4 py-2 text-xs text-teal transition-colors hover:bg-base"
+                className="rounded-lg border border-forest/70 px-4 py-2 text-xs text-pine transition-colors hover:bg-base"
               >
                 إلغاء الرفع
               </button>
@@ -139,14 +139,14 @@ export function RxUploader({
                   type="button"
                   onClick={() => inputRef.current?.click()}
                   disabled={disabled}
-                  className="rounded-lg border border-slate/60 px-4 py-2 text-xs text-teal/80 transition-colors hover:border-teal hover:text-teal"
+                  className="rounded-lg border border-sage/50 px-4 py-2 text-xs text-forest/90 transition-colors hover:border-forest hover:text-forest"
                 >
                   اختيار صورة أخرى
                 </button>
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="flex items-center gap-1.5 rounded-lg border border-slate/60 px-4 py-2 text-xs text-teal/70 transition-colors hover:border-teal hover:text-teal"
+                  className="flex items-center gap-1.5 rounded-lg border border-sage/50 px-4 py-2 text-xs text-forest/85 transition-colors hover:border-forest hover:text-forest"
                 >
                   <X className="h-3 w-3" aria-hidden="true" />
                   إزالة
@@ -169,7 +169,7 @@ export function RxUploader({
 
       {/* Validation error */}
       {validationError && (
-        <p className="mt-3 text-xs text-teal/90" role="alert">
+        <p className="mt-3 text-xs text-forest/95" role="alert">
           {validationError}
         </p>
       )}

@@ -163,8 +163,8 @@ export function HeroAmbientField() {
       }
 
       context.globalAlpha = pointer.presence;
-      context.strokeStyle = "rgba(91, 192, 190, 0.55)";
-      context.shadowColor = "rgba(91, 192, 190, 0.55)";
+      context.strokeStyle = "#58856B";
+      context.shadowColor = "rgba(88, 133, 107, 0.5)";
       context.shadowBlur = 7;
       context.lineWidth = 1.4;
       context.beginPath();
@@ -218,7 +218,7 @@ export function HeroAmbientField() {
         const y = ring.y + ring.offsetY;
         const radius = ring.radius;
         context.globalAlpha = 1;
-        context.strokeStyle = "rgba(58, 80, 107, 0.55)";
+        context.strokeStyle = "rgba(163, 191, 168, 0.45)";
         context.lineWidth = 1.5;
         context.beginPath();
         for (let vertex = 0; vertex < 6; vertex += 1) {
@@ -231,7 +231,7 @@ export function HeroAmbientField() {
         context.closePath();
         context.stroke();
         // Alternating inset bonds distinguish benzene from a plain hexagon.
-        context.strokeStyle = "rgba(91, 192, 190, 0.28)";
+        context.strokeStyle = "rgba(88, 133, 107, 0.5)";
         context.lineWidth = 1.25;
         context.beginPath();
         for (let bond = 0; bond < 6; bond += 2) {
@@ -243,8 +243,8 @@ export function HeroAmbientField() {
         context.stroke();
 
         context.globalAlpha = 1;
-        context.fillStyle = "rgba(91, 192, 190, 0.65)";
-        context.shadowColor = "rgba(91, 192, 190, 0.65)";
+        context.fillStyle = "rgba(88, 133, 107, 0.5)";
+        context.shadowColor = "rgba(88, 133, 107, 0.5)";
         context.shadowBlur = 5;
         context.beginPath();
         for (let vertex = 0; vertex < 6; vertex += 1) {
@@ -258,8 +258,8 @@ export function HeroAmbientField() {
         context.shadowBlur = 0;
       }
 
-      context.fillStyle = "#1C2541";
-      context.strokeStyle = "#5BC0BE";
+      context.fillStyle = "#EAF1E9";
+      context.strokeStyle = "#58856B";
       context.lineWidth = 1.1;
       for (const node of ingredients) {
         const x = node.x + node.offsetX;
@@ -416,8 +416,8 @@ export function HeroAmbientField() {
   return (
     <div aria-hidden="true" className="hero-ambient-field pointer-events-none absolute inset-0 z-0 overflow-hidden transform-gpu will-change-transform">
       <DotGrid
-        baseColor="#3A506B"
-        activeColor="#5BC0BE"
+        baseColor="#A3BFA8"
+        activeColor="#58856B"
         dpr={1}
         dotSize={5}
         gap={22}
@@ -436,7 +436,7 @@ export function HeroAmbientField() {
       <canvas ref={canvasRef} className="hero-ambient-field__molecules pointer-events-none" />
       <div
         className="hero-ambient-field__vignette"
-        style={{ backgroundImage: "radial-gradient(circle at 50% 48%, rgba(11, 19, 43, 0.52) 0%, rgba(11, 19, 43, 0.18) 55%, transparent 100%)" }}
+        style={{ backgroundImage: "radial-gradient(circle at 50% 48%, rgba(250, 250, 245, 0.82) 0%, rgba(250, 250, 245, 0.35) 55%, transparent 100%)" }}
       />
     </div>
   );

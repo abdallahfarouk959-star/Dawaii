@@ -131,10 +131,10 @@ interface Shock {
 
 const toRgb = (color: string): [number, number, number] => {
   const match = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(color).trim());
-  if (!match) return [91 / 255, 192 / 255, 190 / 255];
+  if (!match) return [88 / 255, 133 / 255, 107 / 255];
   const hex = match[1].length === 3 ? match[1].replace(/./g, digit => digit + digit) : match[1];
-  if (!['0B132B', '1C2541', '3A506B', '5BC0BE'].includes(hex.toUpperCase())) {
-    return [91 / 255, 192 / 255, 190 / 255];
+  if (!['FAFAF5', 'EAF1E9', '344E41', '58856B', 'A3BFA8'].includes(hex.toUpperCase())) {
+    return [88 / 255, 133 / 255, 107 / 255];
   }
   return [0, 2, 4].map(index => parseInt(hex.slice(index, index + 2), 16) / 255) as [number, number, number];
 };
@@ -165,8 +165,8 @@ const compile = (gl: WebGL2RenderingContext, type: number, source: string) => {
 const DotGrid = ({
   dotSize = 5,
   gap = 18,
-  baseColor = '#3A506B',
-  activeColor = '#5BC0BE',
+  baseColor = '#A3BFA8',
+  activeColor = '#58856B',
   proximity = 140,
   strength = 1,
   bounce = 0.6,

@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { LandingPage } from "./pages/LandingPage.tsx";
+import { CapsuleCursor } from "./components/reactbits/CapsuleCursor";
 
 const SearchPage = lazy(() => import("./pages/SearchPage.tsx"));
 const DrugDetailsPage = lazy(() => import("./pages/DrugDetailsPage.tsx"));
@@ -17,7 +18,7 @@ function readPharmacistPreference(): boolean {
 function PageLoader() {
   return (
     <div className="flex min-h-[60vh] items-center justify-center bg-base" dir="rtl">
-      <p className="text-sm text-teal/70">جارٍ التحميل…</p>
+      <p className="text-sm text-forest/85">جارٍ التحميل…</p>
     </div>
   );
 }
@@ -38,9 +39,18 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      <CapsuleCursor />
       <Suspense fallback={<PageLoader />}>
         <Routes>
-          <Route path="/" element={<LandingPage />} />
+          <Route
+            path="/"
+            element={
+              <LandingPage
+                pharmacistMode={pharmacistMode}
+                onPharmacistModeChange={updatePharmacistMode}
+              />
+            }
+          />
           <Route
             path="/search"
             element={

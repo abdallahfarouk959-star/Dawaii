@@ -8,15 +8,15 @@ interface EvidenceCardProps {
 
 export function EvidenceCard({ evidence, expanded = false }: EvidenceCardProps) {
   return (
-    <div className="rounded-xl border border-slate/50 bg-base p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-teal/75">
-        <span className="font-bold text-teal/90">{evidence.label}</span>
+    <div className="rounded-xl border border-sage/50 bg-base p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-forest/85">
+        <span className="font-bold text-forest/95">{evidence.label}</span>
         <span className="font-english" dir="ltr">
           {evidence.source_id}
         </span>
       </div>
 
-      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-teal/60">
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-forest/80">
         {evidence.source_version !== null && (
           <span className="font-english" dir="ltr">
             Version · {evidence.source_version}
@@ -33,7 +33,7 @@ export function EvidenceCard({ evidence, expanded = false }: EvidenceCardProps) 
       </div>
 
       {expanded && (
-        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-teal/60">
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-forest/80">
           {evidence.source_record_id !== null && (
             <span className="font-english" dir="ltr">
               Record · {evidence.source_record_id}
@@ -52,7 +52,7 @@ export function EvidenceCard({ evidence, expanded = false }: EvidenceCardProps) 
           href={evidence.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 inline-flex items-center gap-1.5 text-xs text-teal/80 transition-colors hover:text-teal"
+          className="mt-3 inline-flex items-center gap-1.5 text-xs text-forest/90 transition-colors hover:text-forest"
           dir="ltr"
         >
           <ExternalLink className="h-3 w-3" aria-hidden="true" />
