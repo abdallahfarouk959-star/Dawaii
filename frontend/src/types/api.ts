@@ -91,6 +91,8 @@ export interface ChatRequest { message: string; state?: ChatState | null }
 export interface QuestionOption { value: string; label_ar: string }
 export interface NextQuestion { id: string; text_ar: string; options: QuestionOption[] }
 
+export interface SourceRef { name: string; reviewed_by: string; reviewed_at: string }
+
 export interface ChatResponse {
   intent: string;
   answer: string | null;
@@ -99,5 +101,6 @@ export interface ChatResponse {
   refusal_reason: string | null;
   next_question: NextQuestion | null;
   state: ChatState | null;
+  sources: SourceRef[];
   disclaimer: Disclaimer;
 }

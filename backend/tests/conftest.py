@@ -15,6 +15,7 @@ from app.main import create_app
 from app.models import DatasetMeta, Drug, SafetyFlag
 
 FIXTURES = Path(__file__).parent / "fixtures" / "triage"
+CARDS = Path(__file__).parent / "fixtures" / "cards"
 
 
 def make_drug(id, name, **kw) -> Drug:
@@ -59,13 +60,16 @@ def seed(db) -> None:
                   equivalence_key="lonelydrug|250mg|TABLET|IMMEDIATE|ORAL"),
         make_drug(11, "Excluded Row", in_core=False, equivalence_key=None,
                   equivalence_status="NO_FORM"),
+        make_drug(12, "TestDrugX 500", active_ingredient_key="ingredient_x",
+                  active_ingredients=["ingredient_x"], category="testcat",
+                  equivalence_key="ingredient_x|500mg|TABLET|IMMEDIATE|ORAL"),
     ])
     db.add(SafetyFlag(flag_type="DO_NOT_CRUSH", match_ingredient_key="paracetamol",
                       match_release_type="EXTENDED", match_dosage_form="TABLET",
                       severity="CAUTION", message_ar="لا تسحق", message_en="Do not crush",
                       source="test", verification_status="PRELIMINARY"))
     db.add(DatasetMeta(id=1, data_source="test-data", data_updated_at=date(2026, 6, 1),
-                       loaded_at=__import__("datetime").datetime(2026, 11, 1), row_count=11,
+                       loaded_at=__import__("datetime").datetime(2026, 11, 1), row_count=12,
                        version="test"))
     db.commit()
 
@@ -87,8 +91,24 @@ def kb():
 
 
 @pytest.fixture()
-def client(db, kb):
+def retriever():
+    from app.rag.cards import load_cards
+    from app.rag.embedder import HashingEmbedder
+    from app.rag.retriever import HybridRetriever
+    from app.rag.store import SqliteStore
+
+    emb = HashingEmbedder()
+    store = SqliteStore(":memory:")
+    store.reset(emb.name, emb.dim)
+    chunks = load_cards(CARDS).chunks
+    store.add(chunks, emb.embed([c.search_text for c in chunks]))
+    return HybridRetriever(store, emb)
+
+
+@pytest.fixture()
+def client(db, kb, retriever):
     app = create_app()
+    app.state.retriever = retriever
     app.dependency_overrides[get_db] = lambda: db
     app.state.matcher = Matcher.from_session(db)
     app.state.triage_kb = kb

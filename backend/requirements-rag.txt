@@ -1,0 +1,3 @@
+# Optional, heavy: real embeddings for production (self-hosted, no data leaves the server).
+-r requirements.txt
+sentence-transformers>=3.0

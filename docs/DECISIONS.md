@@ -40,6 +40,16 @@ JavaScript). The loader fails loudly on collisions. `product_id` is kept for tra
 `dawai_excluded.csv` rows load with `in_core=false`: searchable and viewable, never graded or
 suggested (PRD SYS-03).
 
+## ADR-9: The EDA OTC list is product-level, with age limits
+The official list (June 2026) is a table of trade name, active ingredient(s), dosage form, strength
+and approved indication/age ("adults >= 18", "children >= 12", "as in insert leaflet"...). So "OTC"
+is a property of a product (ingredient + form + strength + minimum age), not of an ingredient. The
+triage whitelist and the minimum-age gate must be built from the parsed list, not from ingredient keys
+alone. Source and plan: docs/DATA_SOURCES.md.
+
+## ADR-10: RAG only over reviewed cards, never over dosing
+See docs/RAG.md. Dose-like text cannot enter the index; unavailable evidence means "ask the pharmacist".
+
 ## Contract changes vs PRD v0.2 (merge into v0.3)
 - `DrugSummary`: + `price_updated_at`, `price_stale`, `in_core`; `manufacturer` nullable.
 - `AlternativeItem`: + `compare_basis`, `compare_price_egp`, `price_note`; `is_cheaper` nullable;
@@ -47,6 +57,7 @@ suggested (PRD SYS-03).
 - `AlternativesResponse`: + `insufficient_reason`.
 - `POST /chat`: stateless. `conversation_id` removed; request `state`, response `state`,
   `next_question`, `refused`, `refusal_reason`, `drug_ids`.
+- `ChatResponse.sources` added (name, reviewed_by, reviewed_at) for RAG answers.
 - `GET /drugs/{id}` added. `POST /rx/extract` reserved (501).
 
 ## Production to-do (not done yet)

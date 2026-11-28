@@ -1,6 +1,6 @@
 def test_health(client):
     j = client.get("/api/v1/health").json()
-    assert j["success"] and j["data"]["drug_count"] == 11 and j["data"]["data_version"] == "test"
+    assert j["success"] and j["data"]["drug_count"] == 12 and j["data"]["data_version"] == "test"
     assert "meta" not in j
 
 
@@ -59,7 +59,7 @@ def chat(client, message, state=None):
 
 
 def test_chat_drug_info_and_alternatives(client):
-    info = chat(client, "BrandA 500 ايه استخدامه")
+    info = chat(client, "BrandA 500")
     assert info["intent"] == "DRUG_INFO" and "السعر 32 جنيه" in info["answer"]
     assert info["drug_ids"] == [1] and info["disclaimer"]["message_en"]
     alts = chat(client, "بديل BrandA 500")

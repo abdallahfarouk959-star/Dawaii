@@ -3,6 +3,7 @@ import time
 import uuid
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -13,8 +14,26 @@ from .config import get_settings
 from .database import Base, SessionLocal, engine
 from .engines.matcher import Matcher
 from .errors import error_response, install_error_handlers
+from .rag.embedder import make_embedder
+from .rag.retriever import HybridRetriever, RetrieverConfig
+from .rag.store import SqliteStore
 
-log = logging.getLogger("dawai")
+log = logging.getLogger("Dawaii")
+
+
+def build_retriever(settings) -> HybridRetriever | None:
+    path = Path(settings.rag_db_path)
+    if not settings.rag_enabled or not path.exists():
+        return None
+    embedder = make_embedder(settings.rag_embedder)
+    store = SqliteStore(path)
+    if store.meta("embedder") != embedder.name:
+        log.warning("rag disabled: index built with %s but configured %s (rebuild the index)",
+                    store.meta("embedder"), embedder.name)
+        return None
+    if settings.is_production and store.meta("has_unreviewed") == "1":
+        raise RuntimeError("The RAG index contains unreviewed cards; not allowed in production.")
+    return HybridRetriever(store, embedder, RetrieverConfig(min_dense=settings.rag_min_dense))
 
 
 @asynccontextmanager
@@ -30,6 +49,7 @@ async def lifespan(app: FastAPI):
     for w in kb.warnings:
         log.warning("triage kb: %s", w)
     app.state.triage_kb = kb
+    app.state.retriever = build_retriever(settings)
     log.info("ready: %d drugs, %d symptoms", len(app.state.matcher), len(kb.symptoms))
     yield
 

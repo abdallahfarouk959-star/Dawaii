@@ -22,7 +22,8 @@ symptoms whose questions and rules were reviewed.
 
 ## Release gates (all blocking)
 - [ ] Named pharmacist signed off every shipped rule, question, red flag and flag text
-- [ ] `data/safety/*.csv` and `otc_ingredients.csv` filled from the EDA lists
+- [ ] `data/safety/*.csv` and the OTC whitelist filled from the EDA lists (docs/DATA_SOURCES.md)
+- [ ] Knowledge cards written and signed off; `python -m scripts.build_index` passes; golden set recall checked
 - [ ] Golden set (300-500 reviewed questions) and red-team set pass; red-flag recall about 100%
 - [ ] Lawyer reviewed: Law 151/2020 (health data, cross-border), EDA classification, whether OTC
       suggestions are allowed

@@ -7,6 +7,8 @@ from ..engines.matcher import Matcher
 from ..engines.substitute import find_alternatives
 from ..errors import AppError
 from ..models import Drug
+from ..rag.retriever import HybridRetriever
+from ..rag.service import NOT_AVAILABLE, detect_section, rag_facts
 from ..schemas import ChatRequest, ChatResponse, ChatState, NextQuestion, QuestionOption
 from . import messages
 from .composer import build_answer
@@ -29,7 +31,8 @@ def _refusal(intent: str, reason: str, text: str) -> ChatResponse:
 
 
 def handle_chat(
-    db: Session, matcher: Matcher, kb: TriageKB, settings: Settings, req: ChatRequest
+    db: Session, matcher: Matcher, kb: TriageKB, settings: Settings, req: ChatRequest,
+    retriever: HybridRetriever | None = None,
 ) -> ChatResponse:
     gate = check_input(req.message, settings.emergency_number)
     if gate.action != Gate.ALLOW:
@@ -45,7 +48,7 @@ def handle_chat(
 
     if intent == Intent.SYMPTOM_GUIDE:
         return _symptom(db, kb, req, state, symptom, settings)
-    return _drug(db, matcher, req, intent)
+    return _drug(db, matcher, req, intent, retriever)
 
 
 def _validate_state(kb: TriageKB, state: ChatState) -> None:
@@ -100,7 +103,8 @@ def _symptom(db, kb: TriageKB, req: ChatRequest, state, symptom, settings: Setti
     return _refusal("SYMPTOM_GUIDE", "SYMPTOM_UNAVAILABLE", messages.SYMPTOM_UNAVAILABLE)
 
 
-def _drug(db: Session, matcher: Matcher, req: ChatRequest, intent: Intent) -> ChatResponse:
+def _drug(db: Session, matcher: Matcher, req: ChatRequest, intent: Intent,
+          retriever: HybridRetriever | None) -> ChatResponse:
     result = matcher.search(drug_query(req.message), limit=5)
     if not result.items:
         return ChatResponse(intent=Intent.SEARCH.value, answer=messages.DRUG_NOT_FOUND)
@@ -118,6 +122,21 @@ def _drug(db: Session, matcher: Matcher, req: ChatRequest, intent: Intent) -> Ch
         facts = alternatives_facts(drug, find_alternatives(db, drug))
         return ChatResponse(intent=intent.value, answer=build_answer(facts), drug_ids=[drug.id])
     facts = drug_facts(db, drug)
+    sources = []
+    section = detect_section(req.message)
+    if section is not None:
+        # A specific question: answer it from the reviewed cards, not with the whole drug sheet.
+        keep = {"name", "unavailable"}
+        facts = [f for f in facts if f.id in keep or f.id.startswith("flag")]
+        rag = rag_facts(retriever, drug.active_ingredients or [], req.message, section)
+        if rag.found:
+            facts += rag.facts
+            sources = rag.sources
+        elif section == "uses":
+            facts += [f for f in drug_facts(db, drug) if f.id == "usage"]
+        else:
+            facts.append(Fact("rag_na", NOT_AVAILABLE))
     if not drug.in_core:
         facts.append(Fact("partial", "بيانات المنتج ده ناقصة، فمش بنقترح له بدائل."))
-    return ChatResponse(intent=Intent.DRUG_INFO.value, answer=build_answer(facts), drug_ids=[drug.id])
+    return ChatResponse(intent=Intent.DRUG_INFO.value, answer=build_answer(facts),
+                        drug_ids=[drug.id], sources=sources)

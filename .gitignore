@@ -33,3 +33,5 @@ Thumbs.db
 
 *.db
 data/raw/*.csv
+
+data/raw/eda/

@@ -23,7 +23,14 @@ class Settings(BaseSettings):
     # Verify the real number with the team before launch.
     emergency_number: str = "123"
 
-    llm_provider: str = "none"  # none | <provider id> (see app/chat/composer.py)
+    llm_provider: str = "none"  # none | <provider id> (see app/rag/llm.py)
+
+    # RAG over reviewed knowledge cards (docs/RAG.md)
+    rag_enabled: bool = True
+    knowledge_cards_dir: str = str(REPO_ROOT / "data" / "knowledge_cards")
+    rag_db_path: str = "./rag.db"
+    rag_embedder: str = "hash"  # "hash" = dev/test only; production: "BAAI/bge-m3"
+    rag_min_dense: float = 0.35
 
     @property
     def cors_list(self) -> list[str]:

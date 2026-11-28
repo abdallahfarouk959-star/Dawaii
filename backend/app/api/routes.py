@@ -12,6 +12,7 @@ from ..engines.serializers import detail_fields, summary_fields
 from ..engines.substitute import find_alternatives
 from ..errors import AppError
 from ..models import DatasetMeta, Drug
+from ..rag.retriever import HybridRetriever
 from ..schemas import (
     AlternativesResponse,
     ChatRequest,
@@ -23,7 +24,7 @@ from ..schemas import (
     SearchItem,
     SearchResponse,
 )
-from .deps import get_kb, get_matcher
+from .deps import get_kb, get_matcher, get_retriever
 
 router = APIRouter()
 
@@ -111,6 +112,7 @@ def chat(
     db: Session = Depends(get_db),
     matcher: Matcher = Depends(get_matcher),
     kb: TriageKB = Depends(get_kb),
+    retriever: HybridRetriever | None = Depends(get_retriever),
 ):
-    return Envelope(data=handle_chat(db, matcher, kb, get_settings(), req))
+    return Envelope(data=handle_chat(db, matcher, kb, get_settings(), req, retriever))
 

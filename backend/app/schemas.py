@@ -148,6 +148,12 @@ class NextQuestion(BaseModel):
     options: list[QuestionOption]
 
 
+class SourceRef(BaseModel):
+    name: str
+    reviewed_by: str
+    reviewed_at: str
+
+
 class ChatResponse(BaseModel):
     intent: str
     answer: str | None
@@ -156,4 +162,5 @@ class ChatResponse(BaseModel):
     refusal_reason: str | None = None
     next_question: NextQuestion | None = None
     state: ChatState | None = None
+    sources: list[SourceRef] = []
     disclaimer: Disclaimer = Disclaimer()
