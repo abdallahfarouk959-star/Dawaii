@@ -1,35 +1,160 @@
+"""Equivalents and alternatives. Grades come from stored fields only (never from AI).
+
+A: same equivalence_key (ingredient set, strength, form group, release type, route)
+B: same ingredients, form and release type, different strength
+C: same ingredients, different form or different release type
+D: different ingredient in the same category (needs a doctor's decision)
+IR and XR are never grade A. A drug that cannot be graded safely returns INSUFFICIENT_DATA.
 """
-Layer & Owner
-    Layer: Constrained catalog alternative candidate selection.
-    Owner: Search and Substitution; Clinical Safety approval is mandatory.
 
-Responsibility
-    Specify exact composition/presentation comparison and safety-gated catalog
-    candidates for an explicitly selected product, with auditable reasons.
+from dataclasses import dataclass, field
 
-Inputs / Outputs & Contract Reference
-    Inputs: A validated source product ID and limit, a pinned C02 repository,
-    and the injected C03 safety evaluator with reviewed comparison mappings.
-    Outputs: C05 domain assessment, source safety, candidates, reason codes,
-    warnings, and evidence references, without a transport envelope.
-    References: ARCHITECTURE.md C02, C03, C05.
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
-Architectural & Layering Rules
-    MUST compare every ingredient and exact dimensional strength/denominator
-    plus form, route, and release; incomplete facts cannot establish equivalence.
-    MUST block source NTI yes/unknown and unknown required safety; assess every
-    candidate individually and preserve known do-not-crush warnings.
-    MUST exclude the source, reject unsupported candidates, explain blocked
-    outcomes, and rank deterministically without relaxing any constraint.
-    MUST NOT use name similarity or same therapeutic class as equivalence,
-    infer salt conversion, prescribe a change, or bypass safety.py evidence.
-    MUST NOT implement HTTP behavior, raw normalization, or provider calls.
+from ..models import DatasetMeta, Drug
+from ..schemas import AlternativeItem, Evidence
+from .safety import get_flags
+from .serializers import summary_fields
 
-TODO Checklist
-    1. Approve exact composition/presentation keys and supported conversions.
-    2. Define source-level review gates and insufficient-identity behavior.
-    3. Retrieve bounded structural peers and evaluate each candidate's safety.
-    4. Preserve evidence, warnings, exclusions, and stable C05 reason codes.
-    5. Verify mixtures, salts, units, forms, routes, releases, and NTI barriers.
-    6. Obtain Clinical Safety review of all returned and blocked-case fixtures.
-"""
+CAPS = {"A": 30, "B": 10, "C": 10, "D": 20}
+
+REASONS = {
+    "NO_STRENGTH": "STRENGTH_UNPARSED",
+    "NO_FORM": "FORM_UNKNOWN",
+    "NO_ROUTE": "ROUTE_UNKNOWN",
+    "NO_INGREDIENT": "INGREDIENT_UNKNOWN",
+    "NO_RELEASE": "RELEASE_UNKNOWN",
+    "RELEASE_RISK": "RELEASE_UNCERTAIN",
+    "COMBO_STRENGTH_UNMAPPED": "COMBINATION_STRENGTH_UNPARSED",
+    "ACTIVE_CONFLICT": "SOURCES_DISAGREE_ON_INGREDIENTS",
+    "STRENGTH_CONFLICT": "SOURCES_DISAGREE_ON_STRENGTH",
+    "POSSIBLE_DUPLICATE": "POSSIBLE_DUPLICATE_ROW",
+    "UNAVAILABLE_MARKER": "PRODUCT_UNAVAILABLE",
+    "NOT_MEDICINE": "NOT_A_MEDICINE",
+}
+
+
+@dataclass
+class AlternativesResult:
+    equivalents: list[AlternativeItem] = field(default_factory=list)
+    related: list[AlternativeItem] = field(default_factory=list)
+    therapeutic: list[AlternativeItem] = field(default_factory=list)
+    note: str | None = None  # INSUFFICIENT_DATA | NONE_FOUND | None
+    reason: str | None = None
+
+
+def _sort_key(d: Drug) -> tuple:
+    cp = d.compare_price_egp
+    return (d.price_missing or d.price_egp is None, cp is None, cp or 0.0, d.price_egp or 0.0)
+
+
+def _price_compare(base: Drug, cand: Drug) -> tuple[float | None, float | None, bool | None, str | None]:
+    """Per-unit comparison, only when both prices are fresh and comparable."""
+    if (
+        base.compare_price_egp is None
+        or cand.compare_price_egp is None
+        or base.price_missing
+        or cand.price_missing
+    ):
+        return None, None, None, "PRICE_MISSING"
+    if base.compare_basis != cand.compare_basis:
+        return None, None, None, "BASIS_MISMATCH"
+    if base.price_stale or cand.price_stale or not (base.savings_allowed and cand.savings_allowed):
+        return None, None, None, "STALE_PRICE"
+    diff = round(cand.compare_price_egp - base.compare_price_egp, 2)
+    pct = round(diff / base.compare_price_egp * 100, 1) if base.compare_price_egp else None
+    return diff, pct, diff < 0, None
+
+
+def _matched_fields(base: Drug, cand: Drug) -> dict[str, bool]:
+    return {
+        "active_ingredient": base.active_ingredient_key == cand.active_ingredient_key,
+        "strength": base.strength_key is not None and base.strength_key == cand.strength_key,
+        "dosage_form": base.dosage_form == cand.dosage_form,
+        "release_type": base.release_type == cand.release_type,
+        "route": base.route == cand.route,
+    }
+
+
+def _item(db: Session, base: Drug, cand: Drug, grade: str, meta: DatasetMeta | None) -> AlternativeItem:
+    diff, pct, cheaper, note = _price_compare(base, cand)
+    return AlternativeItem(
+        **summary_fields(cand),
+        match_grade=grade,
+        compare_basis=cand.compare_basis,
+        compare_price_egp=cand.compare_price_egp,
+        price_difference_egp=diff,
+        price_difference_pct=pct,
+        is_cheaper=cheaper,
+        price_note=note,
+        safety_flags=get_flags(db, cand),
+        evidence=Evidence(
+            data_source=meta.data_source if meta else "unknown",
+            data_updated_at=(
+                cand.price_updated_at.isoformat() if cand.price_updated_at else None
+            ),
+            verification_status="PRELIMINARY",
+            bioequivalence="NOT_VERIFIED",
+            matched_fields=_matched_fields(base, cand),
+        ),
+    )
+
+
+def find_alternatives(db: Session, drug: Drug) -> AlternativesResult:
+    res = AlternativesResult()
+    if not drug.equivalence_key:
+        res.note = "INSUFFICIENT_DATA"
+        res.reason = REASONS.get(drug.equivalence_status or "", "NOT_GRADEABLE")
+        return res
+
+    meta = db.get(DatasetMeta, 1)
+    base_filter = (Drug.id != drug.id, Drug.in_core.is_(True), Drug.unavailable.is_(False))
+
+    a_rows = sorted(
+        db.scalars(select(Drug).where(Drug.equivalence_key == drug.equivalence_key, *base_filter)),
+        key=_sort_key,
+    )[: CAPS["A"]]
+    a_ids = {r.id for r in a_rows}
+    res.equivalents = [_item(db, drug, r, "A", meta) for r in a_rows]
+
+    if drug.active_ingredient_key:
+        same_ing = db.scalars(
+            select(Drug).where(
+                Drug.active_ingredient_key == drug.active_ingredient_key,
+                Drug.product_type == "MEDICINE",
+                *base_filter,
+            )
+        ).all()
+        b_rows, c_rows = [], []
+        for r in same_ing:
+            if r.id in a_ids:
+                continue
+            same_form = r.dosage_form == drug.dosage_form
+            same_release = r.release_type == drug.release_type
+            if same_form and same_release:
+                if r.strength_key and drug.strength_key and r.strength_key != drug.strength_key:
+                    b_rows.append(r)
+            else:
+                c_rows.append(r)
+        res.related = [
+            _item(db, drug, r, "B", meta) for r in sorted(b_rows, key=_sort_key)[: CAPS["B"]]
+        ] + [_item(db, drug, r, "C", meta) for r in sorted(c_rows, key=_sort_key)[: CAPS["C"]]]
+
+    if drug.category:
+        d_rows = db.scalars(
+            select(Drug).where(
+                Drug.category == drug.category,
+                Drug.active_ingredient_key.is_not(None),
+                Drug.active_ingredient_key != drug.active_ingredient_key,
+                Drug.product_type == "MEDICINE",
+                *base_filter,
+            )
+        ).all()
+        res.therapeutic = [
+            _item(db, drug, r, "D", meta) for r in sorted(d_rows, key=_sort_key)[: CAPS["D"]]
+        ]
+
+    if not res.equivalents:
+        res.note = "NONE_FOUND"
+    return res

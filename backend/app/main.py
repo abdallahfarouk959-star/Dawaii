@@ -1,34 +1,70 @@
-"""
-Layer & Owner
-    Layer: HTTP boundary and application composition root.
-    Owner: Backend/API.
+import logging
+import time
+import uuid
+from collections import defaultdict, deque
+from contextlib import asynccontextmanager
 
-Responsibility
-    Specify future application assembly, lifecycle management, core catalog
-    transport, upload intake, health/readiness, and chat router integration.
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 
-Inputs / Outputs & Contract Reference
-    Inputs: Deployment settings, validated HTTP requests, a compatible catalog
-    snapshot, injected domain engines, and optional OCR/provider capabilities.
-    Outputs: C08 success/error envelopes and minimal health/readiness responses.
-    References: ARCHITECTURE.md C03 through C08; .env.example.
+from .api.routes import router
+from .config import get_settings
+from .database import Base, SessionLocal, engine
+from .engines.matcher import Matcher
+from .errors import error_response, install_error_handlers
 
-Architectural & Layering Rules
-    MUST own configuration validation, origin policy, resource budgets,
-    dependency wiring, domain-to-HTTP error mapping, and request cleanup.
-    MUST validate readiness and pin one snapshot per catalog-bearing request.
-    MUST define catalog transport here within the fixed tree, delegating every
-    clinical and matching decision to engines and all public shapes to schemas.
-    MUST enforce body limits before full upload buffering and close resources.
-    MUST keep optional OCR/chat failures independent of core catalog readiness.
-    MUST NOT normalize raw data, write catalog records, perform matching,
-    embed provider prompts, or log query, prescription, or conversation bodies.
+log = logging.getLogger("Dawaii")
 
-TODO Checklist
-    1. Agree on settings parsing and injection of repositories and adapters.
-    2. Define startup compatibility checks, readiness, and shutdown cleanup.
-    3. Wire C03, C04, C05, and C06 transport to their existing engine contracts.
-    4. Integrate the C07 chat boundary and C08 response/error translation.
-    5. Enforce request, timeout, origin, and image intake limits consistently.
-    6. Verify health during dependency failure, cancellation, and safe errors.
-"""
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    settings = get_settings()
+    if not settings.is_production:
+        Base.metadata.create_all(engine)  # production: use migrations (docs/DECISIONS.md)
+    with SessionLocal() as db:
+        app.state.matcher = Matcher.from_session(db)
+    log.info("ready: %d drugs", len(app.state.matcher))
+    yield
+
+
+def create_app() -> FastAPI:
+    settings = get_settings()
+    app = FastAPI(
+        title="Dawai API", version="0.3.0", lifespan=lifespan,
+        docs_url=None if settings.is_production else "/docs",
+        redoc_url=None,
+    )
+    install_error_handlers(app)
+    app.add_middleware(
+        CORSMiddleware, allow_origins=settings.cors_list, allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type", "X-Request-ID"],
+    )
+
+    hits: dict[str, deque] = defaultdict(deque)
+
+    @app.middleware("http")
+    async def request_context(request: Request, call_next):
+        request.state.request_id = request.headers.get("X-Request-ID") or uuid.uuid4().hex[:12]
+        path = request.url.path
+        if not path.endswith("/health"):
+            # In-memory limiter: fine for one instance. Use the gateway/Redis in production.
+            ip = request.client.host if request.client else "unknown"
+            window = hits[ip]
+            now = time.monotonic()
+            while window and now - window[0] > 60:
+                window.popleft()
+            if len(window) >= settings.rate_limit_per_minute:
+                return error_response(429, "RATE_LIMITED", "Too many requests. Please slow down.")
+            window.append(now)
+        response = await call_next(request)
+        response.headers["X-Request-ID"] = request.state.request_id
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["Cache-Control"] = "no-store"
+        return response
+
+    app.include_router(router, prefix=settings.api_prefix)
+    return app
+
+
+app = create_app()

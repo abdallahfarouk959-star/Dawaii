@@ -1,17 +1,8 @@
-# Dependency candidates only; no active requirements or version pins.
-# Owner: Backend/API. Approve versions and licensing during implementation.
-# fastapi: future HTTP transport and validation boundary.
-# uvicorn: future ASGI development and deployment server.
-# pydantic: future public DTO validation; never imported by domain engines.
-# pydantic-settings: future deployment settings validation, if selected.
-# sqlalchemy: future catalog mappings and read-only repository access.
-# rapidfuzz: optional deterministic lexical candidate ranking.
-# python-multipart: future bounded multipart image intake.
-# Pillow: future validated image decoding with pixel limits.
-# pytesseract: optional local OCR adapter; requires separately reviewed engine setup.
-# httpx: future bounded text-provider HTTP adapter and API-level verification.
-# pytest: future behavioral test runner.
-# pytest-asyncio: optional async boundary tests, if the chosen implementation needs it.
-# No package is installed by this comment-only file.
-# Prefer Python standard-library CSV, exact numeric, hashing, and SQLite support
-# where sufficient; resolve dependency selection before creating a lock strategy.
+fastapi==0.162.5
+uvicorn[standard]==0.54.0
+sqlalchemy==2.0.58
+pydantic==2.14.4
+pydantic-settings==2.15.0
+rapidfuzz==3.14.5
+python-multipart==0.0.32
+psycopg[binary]==3.3.9
