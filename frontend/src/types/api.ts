@@ -1,30 +1,172 @@
-/**
- * Layer & Owner
- *   Layer: Frontend public API contract representations.
- *   Owner: Frontend; Backend/API co-reviews all wire semantics.
- *
- * Responsibility
- *   Specify the future TypeScript representation of backend requests, products,
- *   safety, evidence, results, envelopes, and errors without runtime behavior.
- *
- * Inputs / Outputs & Contract Reference
- *   Inputs: Approved public schema definitions and shared reviewed fixtures.
- *   Outputs: Planned request/response and component-facing contract definitions
- *   for C03-C09; no actual TypeScript declarations exist in this scaffold.
- *   References: ARCHITECTURE.md C03-C09; backend/app/schemas.py.
- *
- * Architectural & Layering Rules
- *   MUST preserve snake_case fields, exact decimal strings, stable enums,
- *   explicit nulls, evidence references, and snapshot/request identifiers.
- *   MUST distinguish ranking score, OCR confidence, and safety assessment.
- *   MUST reflect review_required and typed errors without optimistic defaults.
- *   MUST NOT fetch data, store state, render UI, expose backend credentials,
- *   recreate ORM details, or add client-inferred clinical facts.
- *
- * TODO Checklist
- *   1. Freeze field/enum/nullability fixtures jointly with Backend/API.
- *   2. Describe product, ingredient, safety, and evidence representations.
- *   3. Describe search, alternatives, scan, chat, and error representations.
- *   4. Define component-facing props from these contracts during implementation.
- *   5. Verify parity and evidence completeness against the backend fixtures.
- */
+// ─────────────────────────────────────────────────────────────
+// C03 – Drug Product (snake_case, explicit nulls, decimal strings)
+// ─────────────────────────────────────────────────────────────
+
+export type NtiStatus = "yes" | "no" | "unknown";
+export type DoNotCrushStatus = "yes" | "no" | "unknown";
+export type DosageForm =
+  | "tablet"
+  | "capsule"
+  | "syrup"
+  | "injection"
+  | "cream"
+  | "drops"
+  | "suppository"
+  | "inhaler"
+  | "patch"
+  | "other";
+export type Route =
+  | "oral"
+  | "iv"
+  | "im"
+  | "sc"
+  | "topical"
+  | "inhalation"
+  | "rectal"
+  | "ophthalmic"
+  | "otic"
+  | "nasal"
+  | "other";
+export type Release = "immediate" | "extended" | "delayed" | "other";
+
+export interface Ingredient {
+  inn: string;
+  strength: string; // decimal string, e.g. "500.00"
+  unit: string;
+}
+
+export interface DrugProduct {
+  product_id: string;
+  name_ar: string;
+  name_en: string | null;
+  manufacturer: string | null;
+  ingredients: Ingredient[];
+  dosage_form: DosageForm | null;
+  route: Route | null;
+  release: Release | null;
+  pack_text: string | null;
+  price_egp: string | null; // decimal string
+  nti_status: NtiStatus;
+  do_not_crush_status: DoNotCrushStatus;
+  review_required: boolean;
+}
+
+// ─────────────────────────────────────────────────────────────
+// C04 – Search results
+// ─────────────────────────────────────────────────────────────
+
+export type MatchMethod =
+  | "exact_ingredient"
+  | "fuzzy_name"
+  | "barcode"
+  | "phonetic"
+  | "partial_ingredient"
+  | "classification";
+
+export interface SearchHit {
+  product: DrugProduct;
+  score: number; // 0–1
+  match_method: MatchMethod;
+}
+
+export interface SearchResultData {
+  query: string;
+  hits: SearchHit[];
+  total: number;
+  limit: number;
+  offset: number;
+  has_more: boolean;
+}
+
+// ─────────────────────────────────────────────────────────────
+// C05 – Alternatives / Substitutions
+// ─────────────────────────────────────────────────────────────
+
+export type Assessment =
+  | "candidates_available"
+  | "review_required"
+  | "no_candidates";
+
+export type ReasonCode =
+  | "nti_block"
+  | "crush_mismatch"
+  | "release_mismatch"
+  | "form_mismatch"
+  | "strength_mismatch"
+  | "no_data"
+  | "single_source";
+
+export interface AlternativeCandidate {
+  product: DrugProduct;
+  score: number;
+  match_method: MatchMethod;
+}
+
+export interface AlternativesData {
+  reference_product_id: string;
+  assessment: Assessment;
+  reason_codes: ReasonCode[];
+  candidates: AlternativeCandidate[];
+}
+
+// ─────────────────────────────────────────────────────────────
+// C06 – Prescription scan
+// ─────────────────────────────────────────────────────────────
+
+export type Action = "navigate" | "search" | "none";
+
+export interface ExtractedLine {
+  raw_text: string;
+  confidence: number; // 0–1
+  ambiguous: boolean;
+  matched_product_id: string | null;
+  matched_name_ar: string | null;
+  matched_name_en: string | null;
+  candidates: SearchHit[];
+  suggested_action: Action;
+}
+
+export interface ScanResultData {
+  lines: ExtractedLine[];
+  image_hash: string;
+}
+
+// ─────────────────────────────────────────────────────────────
+// C07 – Evidence metadata
+// ─────────────────────────────────────────────────────────────
+
+export interface Evidence {
+  label: string;
+  source_id: string;
+  source_record_id: string | null;
+  source_version: string | null;
+  source_updated_at: string | null; // ISO 8601
+  retrieved_at: string; // ISO 8601
+  license: string | null;
+  url: string | null;
+}
+
+// ─────────────────────────────────────────────────────────────
+// C08 – API envelope: success & error
+// ─────────────────────────────────────────────────────────────
+
+export interface ApiSuccess<T> {
+  request_id: string;
+  api_version: string;
+  snapshot_id: string;
+  data: T;
+  evidence: Evidence[];
+}
+
+export interface ApiFieldError {
+  code: string;
+  message: string;
+  field: string | null;
+  retryable: boolean;
+}
+
+export interface ApiError {
+  request_id: string;
+  api_version: string;
+  errors: ApiFieldError[];
+}
