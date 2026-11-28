@@ -30,3 +30,14 @@ frontend/.vite/
 Thumbs.db
 .vscode/
 .idea/
+
+# Backend build, venv, tooling, and incoming drop zone
+data/incoming/*
+!data/incoming/README.md
+data/dawai.db
+data/*.db-wal
+data/*.db-shm
+data/.dawai.db.tmp*
+*.sqlite3
+backend/.venv/
+.ruff_cache/
