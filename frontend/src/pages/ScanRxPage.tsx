@@ -1,35 +1,278 @@
-/**
- * Layer & Owner
- *   Layer: Transient prescription extraction and confirmation orchestration.
- *   Owner: Frontend; Vision and Clinical Safety review the extraction workflow.
- *
- * Responsibility
- *   Specify explicit image upload, uncertain text/candidate presentation,
- *   cancellation, reset, and user-confirmed transition to catalog review.
- *
- * Inputs / Outputs & Contract Reference
- *   Inputs: Transient RxUploader file/actions and C06 extraction or C08 error
- *   responses, with C04 candidate items and C03 evidence references.
- *   Outputs: Upload status, uncertain lines/candidates, warnings, and catalog
- *   detail navigation only after explicit user selection/confirmation.
- *   References: ARCHITECTURE.md C03, C04, C06, C08, C09; RxUploader.tsx,
- *   DrugCard.tsx, EvidenceCard.tsx.
- *
- * Architectural & Layering Rules
- *   MUST upload only after an explicit action, cancel on reset/navigation,
- *   reject stale responses, and clear image/text/candidate state on completion
- *   of the review lifecycle or navigation away from the screen.
- *   MUST present OCR confidence as extraction uncertainty and require review
- *   even for high-scoring candidates; ambiguous lines remain unresolved.
- *   MUST resolve evidence using the returned snapshot and surface unavailable
- *   OCR, invalid/oversized images, timeout, and no-text/no-match states.
- *   MUST NOT auto-retry uploads, persist files/results, send images to an LLM,
- *   infer dosage, automatically choose a drug, or trigger substitution.
- *
- * TODO Checklist
- *   1. Define transient file/result state and explicit upload/reset actions.
- *   2. Integrate cancellable multipart requests with typed error presentation.
- *   3. Show uncertain lines, bounded candidates, evidence, and review warnings.
- *   4. Require explicit candidate confirmation before catalog detail navigation.
- *   5. Verify cleanup, cancellation, ambiguity, unavailable OCR, and accessibility.
- */
+import { useCallback, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
+import { ShieldAlert, WifiOff, CheckCircle2, Search } from "lucide-react";
+import { Navbar } from "../components/Navbar.tsx";
+import { RxUploader } from "../components/RxUploader.tsx";
+import { DrugCard } from "../components/DrugCard.tsx";
+import { EvidenceCard } from "../components/EvidenceCard.tsx";
+import { scanPrescription, isDemoMode, ApiTransportError } from "../services/dawaiApi.ts";
+import type { Evidence, ExtractedLine } from "../types/api.ts";
+
+interface ScanRxPageProps {
+  pharmacistMode: boolean;
+  onPharmacistModeChange: (enabled: boolean) => void;
+}
+
+export default function ScanRxPage({
+  pharmacistMode,
+  onPharmacistModeChange,
+}: ScanRxPageProps) {
+  const navigate = useNavigate();
+  const reducedMotion = useReducedMotion();
+
+  const [lines, setLines] = useState<ExtractedLine[]>([]);
+  const [evidence, setEvidence] = useState<Evidence[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [demoMode, setDemoMode] = useState(false);
+  const [pendingFile, setPendingFile] = useState<File | null>(null);
+
+  const abortRef = useRef<AbortController | null>(null);
+
+  const doUpload = useCallback(async (file: File) => {
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+
+    setLoading(true);
+    setError(null);
+    setLines([]);
+    setEvidence([]);
+
+    try {
+      const res = await scanPrescription(file, controller.signal);
+      setLines(res.data.lines);
+      setEvidence(res.evidence);
+      setDemoMode(isDemoMode());
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
+      setError(
+        err instanceof ApiTransportError
+          ? err.message
+          : "حدث خطأ أثناء تحليل الروشتة.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  const handleFileSelected = (file: File) => {
+    setPendingFile(file);
+    doUpload(file);
+  };
+
+  const handleCancel = () => {
+    abortRef.current?.abort();
+    setLoading(false);
+  };
+
+  const handleReset = () => {
+    abortRef.current?.abort();
+    setLoading(false);
+    setLines([]);
+    setEvidence([]);
+    setError(null);
+    setPendingFile(null);
+  };
+
+  const handleNavigate = (productId: string) => {
+    navigate(`/drugs/${productId}`);
+  };
+
+  return (
+    <div className="min-h-screen bg-base text-teal" dir="rtl">
+      <Navbar
+        pharmacistMode={pharmacistMode}
+        onPharmacistModeChange={onPharmacistModeChange}
+      />
+
+      <main className="mx-auto max-w-4xl px-6 py-8 sm:py-12">
+        {/* Section header */}
+        <p className="font-english text-xs tracking-[0.16em] text-teal/60" dir="ltr">
+          PRESCRIPTION SCAN
+        </p>
+        <h1 className="mt-3 text-2xl font-bold text-teal sm:text-3xl">
+          اقرأ روشتتك
+        </h1>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm leading-7 text-teal/75">
+            صوّر الروشتة وسنستخرج أسماء الأدوية تلقائيًا لمقارنتها وإيجاد البدائل.
+          </p>
+          <Link
+            to="/search"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate/60 px-3 py-1.5 text-xs text-teal/80 transition-colors hover:border-teal hover:text-teal"
+          >
+            <Search className="h-3.5 w-3.5" aria-hidden="true" />
+            أو ابحث باسم الدواء
+          </Link>
+        </div>
+
+        {/* Demo indicator */}
+        {demoMode && (
+          <div className="mt-4 flex items-center gap-2 rounded-lg border border-slate/50 bg-base px-3 py-2 text-xs text-teal/60">
+            <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>وضع تجريبي – البيانات من الكتالوج المحلي</span>
+          </div>
+        )}
+
+        {/* Uploader */}
+        <div className="mt-6">
+          <RxUploader
+            onFileSelected={handleFileSelected}
+            onCancel={handleCancel}
+            onReset={handleReset}
+            uploading={loading}
+            disabled={loading}
+          />
+        </div>
+
+        {/* Loading state */}
+        {loading && (
+          <div className="mt-6 rounded-2xl border border-slate/50 bg-card p-6">
+            <div className="flex items-center gap-3 text-teal/60">
+              <motion.div
+                animate={reducedMotion ? {} : { rotate: 360 }}
+                transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                className="h-5 w-5 rounded-full border-2 border-teal/30 border-t-teal"
+              />
+              <p className="text-sm">جارٍ تحليل الروشتة…</p>
+            </div>
+          </div>
+        )}
+
+        {/* Error */}
+        {error !== null && (
+          <div className="mt-6 rounded-2xl border border-slate/50 bg-card p-6">
+            <p className="text-sm text-teal/70">{error}</p>
+            {pendingFile && (
+              <button
+                type="button"
+                onClick={() => doUpload(pendingFile)}
+                className="mt-3 rounded-lg border border-slate/60 px-4 py-2 text-xs text-teal/80 transition-colors hover:border-teal hover:text-teal"
+              >
+                إعادة المحاولة
+              </button>
+            )}
+          </div>
+        )}
+
+        {/* Extracted lines */}
+        {lines.length > 0 && (
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reducedMotion ? 0 : 0.35 }}
+            className="mt-8 space-y-6"
+          >
+            <h2 className="text-lg font-bold text-teal">الأدوية المستخرجة</h2>
+
+            {lines.map((line, idx) => (
+              <div
+                key={`${line.raw_text}-${idx}`}
+                className="rounded-2xl border border-slate/50 bg-card p-5"
+              >
+                {/* Extracted text */}
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs text-teal/50">النص المستخرج</p>
+                    <p className="mt-1 font-english text-sm text-teal" dir="ltr">
+                      {line.raw_text}
+                    </p>
+                  </div>
+                  <span
+                    className="shrink-0 rounded-full border border-slate/60 px-2.5 py-1 font-english text-[0.65rem] text-teal/70"
+                    dir="ltr"
+                  >
+                    {(line.confidence * 100).toFixed(0)}%
+                  </span>
+                </div>
+
+                {/* Ambiguity warning */}
+                {line.ambiguous && (
+                  <div
+                    className="mt-3 flex items-start gap-2 rounded-xl border border-teal/50 bg-base p-3"
+                    role="alert"
+                  >
+                    <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-teal/80" aria-hidden="true" />
+                    <p className="text-xs text-teal/75">
+                      النص غير واضح – تأكد من صحة الاسم قبل المتابعة.
+                    </p>
+                  </div>
+                )}
+
+                {/* Low confidence warning */}
+                {line.confidence < 0.7 && !line.ambiguous && (
+                  <div
+                    className="mt-3 flex items-start gap-2 rounded-xl border border-slate/50 bg-base p-3"
+                    role="alert"
+                  >
+                    <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-teal/60" aria-hidden="true" />
+                    <p className="text-xs text-teal/60">
+                      مستوى الثقة منخفض – يُنصح بالتحقق يدويًا.
+                    </p>
+                  </div>
+                )}
+
+                {/* Matched product + candidates */}
+                {line.candidates.length > 0 && (
+                  <div className="mt-4 space-y-3">
+                    <p className="text-xs text-teal/50">الأدوية المقترحة</p>
+                    {line.candidates.slice(0, 5).map((hit) => (
+                      <DrugCard
+                        key={hit.product.product_id}
+                        product={hit.product}
+                        score={hit.score}
+                        matchMethod={hit.match_method}
+                        pharmacistMode={pharmacistMode}
+                      />
+                    ))}
+
+                    {/* Explicit confirmation before navigation */}
+                    {line.matched_product_id !== null && (
+                      <button
+                        type="button"
+                        onClick={() => handleNavigate(line.matched_product_id!)}
+                        className="flex items-center gap-2 rounded-lg bg-teal px-4 py-2.5 text-sm font-bold text-base transition-opacity hover:opacity-90"
+                      >
+                        <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                        تأكيد وعرض التفاصيل
+                        {line.matched_name_ar !== null && (
+                          <span className="text-xs font-normal">
+                            – {line.matched_name_ar}
+                          </span>
+                        )}
+                      </button>
+                    )}
+                  </div>
+                )}
+
+                {line.candidates.length === 0 && (
+                  <p className="mt-3 text-xs text-teal/50">
+                    لم يتم العثور على تطابق لهذا السطر.
+                  </p>
+                )}
+              </div>
+            ))}
+          </motion.div>
+        )}
+
+        {/* Evidence */}
+        {evidence.length > 0 && lines.length > 0 && (
+          <div className="mt-8">
+            <h2 className="mb-3 text-sm font-bold text-teal">مصادر البيانات</h2>
+            <div className="space-y-3">
+              {evidence.map((ev) => (
+                <EvidenceCard
+                  key={ev.source_id}
+                  evidence={ev}
+                  expanded={pharmacistMode}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
