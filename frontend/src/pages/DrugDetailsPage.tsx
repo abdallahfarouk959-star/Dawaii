@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ShieldAlert, ShieldCheck, WifiOff, RefreshCw } from "lucide-react";
+import { ArrowRight, ShieldAlert, ShieldCheck, WifiOff, RefreshCw, Search, Camera } from "lucide-react";
 import { Navbar } from "../components/Navbar.tsx";
 import { EvidenceCard } from "../components/EvidenceCard.tsx";
 import { AlternativesList } from "../components/AlternativesList.tsx";
+import { DrugImageSlot } from "../components/DrugImageSlot.tsx";
 import {
   getProduct,
   getAlternatives,
@@ -187,15 +188,33 @@ export default function DrugDetailsPage({
       <Navbar pharmacistMode={pharmacistMode} onPharmacistModeChange={onPharmacistModeChange} />
 
       <main className="mx-auto max-w-4xl px-6 py-8 sm:py-12">
-        {/* Back link */}
-        <button
-          type="button"
-          onClick={() => navigate(-1)}
-          className="mb-6 flex items-center gap-1.5 text-sm text-teal/70 transition-colors hover:text-teal"
-        >
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          رجوع
-        </button>
+        {/* Top navigation bar */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => navigate(-1)}
+            className="flex items-center gap-1.5 text-sm text-teal/70 transition-colors hover:text-teal"
+          >
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            رجوع
+          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              to="/search"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate/60 px-3 py-1.5 text-xs text-teal/80 transition-colors hover:border-teal hover:text-teal"
+            >
+              <Search className="h-3.5 w-3.5" aria-hidden="true" />
+              بحث الأدوية
+            </Link>
+            <Link
+              to="/scan-rx"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate/60 px-3 py-1.5 text-xs text-teal/80 transition-colors hover:border-teal hover:text-teal"
+            >
+              <Camera className="h-3.5 w-3.5" aria-hidden="true" />
+              مسح الروشتة
+            </Link>
+          </div>
+        </div>
 
         {/* Demo indicator */}
         {demoMode && (
@@ -218,17 +237,24 @@ export default function DrugDetailsPage({
           className="mt-4 rounded-2xl border border-slate/50 bg-card"
         >
           {/* Name & price */}
-          <div className="flex items-start justify-between gap-4 p-5 sm:p-6">
-            <div className="min-w-0">
-              <h1 className="text-xl font-bold text-teal sm:text-2xl">{product.name_ar}</h1>
-              {product.name_en !== null && (
-                <p className="mt-1 font-english text-sm text-teal/75" dir="ltr">
-                  {product.name_en}
+          <div className="flex flex-wrap items-start justify-between gap-4 p-5 sm:p-6">
+            <div className="flex min-w-0 flex-1 items-start gap-4 sm:gap-5">
+              <DrugImageSlot
+                imageUrl={product.image_url}
+                alt={product.name_ar}
+                size="showcase"
+              />
+              <div className="min-w-0 flex-1">
+                <h1 className="text-xl font-bold text-teal sm:text-2xl">{product.name_ar}</h1>
+                {product.name_en !== null && (
+                  <p className="mt-1 font-english text-sm text-teal/75" dir="ltr">
+                    {product.name_en}
+                  </p>
+                )}
+                <p className="mt-2 text-xs text-teal/60">
+                  {product.manufacturer ?? "الشركة المصنعة غير محددة"}
                 </p>
-              )}
-              <p className="mt-2 text-xs text-teal/60">
-                {product.manufacturer ?? "الشركة المصنعة غير محددة"}
-              </p>
+              </div>
             </div>
             {product.price_egp !== null && (
               <div className="shrink-0 text-end" dir="ltr">

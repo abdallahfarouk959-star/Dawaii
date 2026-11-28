@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { useNavigate } from "react-router-dom";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { Search, ShieldAlert, ShieldCheck } from "lucide-react";
 import { Navbar } from "../components/Navbar";
@@ -146,6 +147,7 @@ function ComparisonCard({ drug, pharmacistMode, selectedIndex, onSelect }: {
 }
 
 export function LandingPage() {
+  const navigate = useNavigate();
   const [pharmacistMode, setPharmacistMode] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [query, setQuery] = useState("");
@@ -177,14 +179,13 @@ export function LandingPage() {
 
   const submitSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const normalized = query.trim().toLowerCase();
-    if (!normalized) {
+    const trimmed = query.trim();
+    if (!trimmed) {
       setSearchMessage("اكتب اسم دواء أو اختر أحد الأمثلة.");
       return;
     }
-    const index = DRUGS.findIndex((drug) => [drug.query, drug.name, drug.ingredient, ...(drug.aliases ?? [])].some((value) => value.toLowerCase().includes(normalized)));
-    if (index >= 0) selectDrug(index);
-    else setSearchMessage("جرب أحد الأمثلة السريعة لعرض مقارنة توضيحية.");
+    setSuggestionsOpen(false);
+    navigate(`/search?q=${encodeURIComponent(trimmed)}`);
   };
 
   const scrollToComparison = () => document.getElementById("comparison")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -220,8 +221,8 @@ export function LandingPage() {
 
               <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
                 <span className="me-1 text-xs text-teal/70">جرب:</span>
-                {DRUGS.map((item, index) => (
-                  <MagneticPill key={item.query} onClick={() => selectDrug(index)} ariaLabel={item.query} className="rounded-full border border-slate/60 bg-card px-3 py-1 text-xs text-teal/90 transition-colors hover:border-teal">
+                {DRUGS.map((item) => (
+                  <MagneticPill key={item.query} onClick={() => navigate(`/search?q=${encodeURIComponent(item.query)}`)} ariaLabel={item.query} className="rounded-full border border-slate/60 bg-card px-3 py-1 text-xs text-teal/90 transition-colors hover:border-teal">
                     {item.query}
                   </MagneticPill>
                 ))}

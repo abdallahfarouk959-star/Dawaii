@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useSearchParams, useNavigate } from "react-router-dom";
+import { Link, useSearchParams, useNavigate } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { Wifi, WifiOff, ChevronLeft, ChevronRight } from "lucide-react";
+import { Wifi, WifiOff, ChevronLeft, ChevronRight, Camera } from "lucide-react";
 import { Navbar } from "../components/Navbar.tsx";
 import { SearchBar } from "../components/SearchBar.tsx";
 import { DrugCard } from "../components/DrugCard.tsx";
@@ -137,9 +137,18 @@ export default function SearchPage({
         <h1 className="mt-3 text-2xl font-bold text-teal sm:text-3xl">
           ابحث عن دواء
         </h1>
-        <p className="mt-3 text-sm leading-7 text-teal/75">
-          ابحث بالاسم العربي أو الإنجليزي أو المادة الفعالة.
-        </p>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm leading-7 text-teal/75">
+            ابحث بالاسم العربي أو الإنجليزي أو المادة الفعالة.
+          </p>
+          <Link
+            to="/scan-rx"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate/60 px-3 py-1.5 text-xs text-teal/80 transition-colors hover:border-teal hover:text-teal"
+          >
+            <Camera className="h-3.5 w-3.5" aria-hidden="true" />
+            أو امسح الروشتة
+          </Link>
+        </div>
 
         {/* Demo mode indicator */}
         {demoMode && (

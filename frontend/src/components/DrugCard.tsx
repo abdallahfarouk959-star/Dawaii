@@ -1,6 +1,7 @@
 import { ShieldAlert, ShieldCheck, ChevronLeft } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import type { DrugProduct, MatchMethod } from "../types/api.ts";
+import { DrugImageSlot } from "./DrugImageSlot.tsx";
 
 // ─── Arabic display helpers ──────────────────────────────────
 
@@ -75,16 +76,23 @@ export function DrugCard({
     >
       {/* Header */}
       <div className="flex items-start justify-between gap-4 p-5">
-        <div className="min-w-0 flex-1">
-          <h3 className="text-base font-bold text-teal">{product.name_ar}</h3>
-          {product.name_en !== null && (
-            <p className="mt-1 font-english text-sm text-teal/75" dir="ltr">
-              {product.name_en}
+        <div className="flex min-w-0 flex-1 items-start gap-3.5">
+          <DrugImageSlot
+            imageUrl={product.image_url}
+            alt={product.name_ar}
+            size="compact"
+          />
+          <div className="min-w-0 flex-1">
+            <h3 className="text-base font-bold text-teal">{product.name_ar}</h3>
+            {product.name_en !== null && (
+              <p className="mt-1 font-english text-sm text-teal/75" dir="ltr">
+                {product.name_en}
+              </p>
+            )}
+            <p className="mt-2 text-xs text-teal/60">
+              {product.manufacturer !== null ? product.manufacturer : "الشركة المصنعة غير محددة"}
             </p>
-          )}
-          <p className="mt-2 text-xs text-teal/60">
-            {product.manufacturer !== null ? product.manufacturer : "الشركة المصنعة غير محددة"}
-          </p>
+          </div>
         </div>
 
         {product.price_egp !== null && (

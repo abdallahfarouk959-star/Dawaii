@@ -49,6 +49,7 @@ export interface DrugProduct {
   nti_status: NtiStatus;
   do_not_crush_status: DoNotCrushStatus;
   review_required: boolean;
+  image_url?: string | null;
 }
 
 // ─────────────────────────────────────────────────────────────
