@@ -53,6 +53,9 @@ class Matcher:
                 self._ingredients.setdefault(key, []).append(drug_id)
         self._ingredient_keys = list(self._ingredients)
         self._brand_keys = list(self._brands)
+        self._name_len: dict[int, int] = {
+            self._ids[i]: len(self._en[i]) for i in range(len(self._ids))
+        }
 
     @classmethod
     def from_session(cls, db: Session) -> "Matcher":
@@ -107,10 +110,9 @@ class Matcher:
                 for drug_id in self._ingredients[self._ingredient_keys[idx]][: limit * 2]:
                     offer(drug_id, float(score), "active_ingredient")
 
-        name_len = {self._ids[i]: len(self._en[i]) for i in range(len(self._ids))}
         ranked = sorted(
             best.values(),
-            key=lambda m: (-m.score, m.matched_on == "active_ingredient", name_len[m.drug_id]),
+            key=lambda m: (-m.score, m.matched_on == "active_ingredient", self._name_len[m.drug_id]),
         )
         result.items = ranked[:limit]
         if result.items and SUGGEST <= result.items[0].score < CONFIDENT:

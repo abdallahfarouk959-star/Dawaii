@@ -17,12 +17,22 @@ All backend settings use the `DAWAI_` environment prefix and default to safe loc
 - `DAWAI_ALLOWED_IMAGE_HOSTS`: comma-separated exact HTTPS hostname allowlist (default: `pub-843223ddc562452ba36cfb7886363622.r2.dev`; never `*`).
 - `DAWAI_LOG_LEVEL`: default `INFO`.
 
-## Local Setup & Tests (Windows PowerShell)
+## Local Setup, Build & Run (Windows PowerShell)
 
 ```powershell
 cd backend
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
+python -m scripts.normalize_db --input ..\data\processed --out ..\data\dawai.db --version 2026-11-28
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log --no-server-header
+```
+
+> In development, bind strictly to `127.0.0.1` (never `0.0.0.0`) and always disable uvicorn's default access log and server header (`--no-access-log --no-server-header`) so `?q=` search queries are never logged.
+
+## Tests & Checks
+
+```powershell
+cd backend
 pytest
 ruff check .
 bandit -q -r app scripts -ll

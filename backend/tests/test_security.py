@@ -1,0 +1,287 @@
+"""Security tests covering middleware, headers, CORS, limits, logging, and error envelopes."""
+
+import logging
+
+from fastapi.testclient import TestClient
+
+from app.config import Settings
+from app.database import get_db
+from app.engines.matcher import Matcher
+from app.main import create_app
+from app.security import (
+    DEFAULT_MAX_BODY_BYTES,
+    DOCS_CSP,
+    REQUEST_ID_RE,
+    RX_MAX_BODY_BYTES,
+    STRICT_CSP,
+    SlidingWindowRateLimiter,
+    resolve_client_ip,
+)
+
+
+def _make_test_client(db, **settings_kwargs) -> TestClient:
+    defaults = {
+        "env": "development",
+        "cors_origins": "http://localhost:5173",
+        "rate_limit_per_minute": 120,
+        "rate_limit_expensive_per_minute": 10,
+    }
+    defaults.update(settings_kwargs)
+    settings = Settings(_env_file=None, **defaults)
+    app = create_app(settings)
+    app.dependency_overrides[get_db] = lambda: db
+    app.state.matcher = Matcher.from_session(db)
+    app.state.db_ready = True
+    return TestClient(app, raise_server_exceptions=False)
+
+
+def _assert_security_headers(response, *, is_production: bool = False, expect_docs_csp: bool = False):
+    assert response.headers.get("x-content-type-options") == "nosniff"
+    assert response.headers.get("x-frame-options") == "DENY"
+    assert response.headers.get("referrer-policy") == "no-referrer"
+    expected_csp = DOCS_CSP if expect_docs_csp else STRICT_CSP
+    assert response.headers.get("content-security-policy") == expected_csp
+    assert response.headers.get("cross-origin-resource-policy") == "same-site"
+    assert response.headers.get("permissions-policy") == "camera=(), microphone=(), geolocation=()"
+    assert response.headers.get("cache-control") == "no-store"
+    req_id = response.headers.get("x-request-id")
+    assert req_id is not None and REQUEST_ID_RE.fullmatch(req_id)
+    if is_production:
+        assert response.headers.get("strict-transport-security") == "max-age=31536000; includeSubDomains"
+    else:
+        assert "strict-transport-security" not in response.headers
+
+
+def test_request_id_validation_and_generation(db):
+    client = _make_test_client(db)
+
+    valid_id = "req_1234-ABCD5678"
+    r_ok = client.get("/api/v1/health", headers={"X-Request-ID": valid_id})
+    assert r_ok.status_code == 200
+    assert r_ok.headers["x-request-id"] == valid_id
+
+    for bad_id in ("", "short", "a" * 65, "bad_id with space", "bad;header"):
+        r_bad = client.get("/api/v1/health", headers={"X-Request-ID": bad_id})
+        returned = r_bad.headers["x-request-id"]
+        assert returned != bad_id
+        assert REQUEST_ID_RE.fullmatch(returned)
+
+    # Direct check for CRLF injection attempt (httpx itself also rejects header CRLF)
+    from app.security import validate_or_generate_request_id
+
+    generated = validate_or_generate_request_id("abc12345\r\nX-Evil: 1")
+    assert "\r" not in generated and "\n" not in generated
+    assert REQUEST_ID_RE.fullmatch(generated)
+
+
+def test_unknown_route_404_and_wrong_method_405_use_envelope(db):
+    client = _make_test_client(db)
+
+    r404 = client.get("/api/v1/does-not-exist")
+    assert r404.status_code == 404
+    body404 = r404.json()
+    assert body404["success"] is False
+    assert body404["error"]["code"] == "NOT_FOUND"
+    assert "Not Found" not in r404.text
+    _assert_security_headers(r404)
+
+    r405 = client.delete("/api/v1/health")
+    assert r405.status_code == 405
+    body405 = r405.json()
+    assert body405["success"] is False
+    assert body405["error"]["code"] == "METHOD_NOT_ALLOWED"
+    assert "Method Not Allowed" not in r405.text
+    _assert_security_headers(r405)
+
+
+def test_body_size_limits_and_cors_on_413(db):
+    origin = "http://localhost:5173"
+    client = _make_test_client(db, cors_origins=origin)
+
+    # >16 KiB on non-rx route -> 413 with CORS + security headers
+    big_default = b"x" * (DEFAULT_MAX_BODY_BYTES + 1)
+    r_def = client.post(
+        "/api/v1/chat",
+        content=big_default,
+        headers={"Origin": origin, "Content-Type": "application/json"},
+    )
+    assert r_def.status_code == 413
+    assert r_def.json()["success"] is False
+    assert r_def.json()["error"]["code"] == "FILE_TOO_LARGE"
+    assert r_def.headers.get("access-control-allow-origin") == origin
+    _assert_security_headers(r_def)
+
+    # 9 MiB upload to /rx/extract -> 413 with CORS + security headers
+    big_rx = b"0" * (RX_MAX_BODY_BYTES + 1024 * 1024)
+    r_rx_big = client.post(
+        "/api/v1/rx/extract",
+        content=big_rx,
+        headers={"Origin": origin, "Content-Type": "application/octet-stream"},
+    )
+    assert r_rx_big.status_code == 413
+    assert r_rx_big.json()["error"]["code"] == "FILE_TOO_LARGE"
+    assert r_rx_big.headers.get("access-control-allow-origin") == origin
+    _assert_security_headers(r_rx_big)
+
+    # Small upload to /rx/extract -> 501, never 500
+    r_rx_small = client.post(
+        "/api/v1/rx/extract",
+        files={"image": ("rx.png", b"1234", "image/png")},
+    )
+    assert r_rx_small.status_code == 501
+    assert r_rx_small.json()["error"]["code"] == "NOT_IMPLEMENTED"
+
+
+def test_chunked_body_over_limit_rejected_with_413(db):
+    client = _make_test_client(db)
+
+    def gen():
+        for _ in range(20):
+            yield b"a" * 1024
+
+    r = client.post("/api/v1/chat", content=gen())
+    assert r.status_code == 413
+    assert r.json()["error"]["code"] == "FILE_TOO_LARGE"
+
+
+def test_security_headers_on_all_statuses_and_production_docs_disabled(db, monkeypatch):
+    import app.api.routes as routes
+
+    # Dev: 200, /docs relaxed CSP, 404, 413, 429, 500
+    client = _make_test_client(db, rate_limit_per_minute=20)
+    _assert_security_headers(client.get("/api/v1/health"))
+    _assert_security_headers(client.get("/docs"), expect_docs_csp=True)
+    _assert_security_headers(client.get("/unknown-path"))
+    _assert_security_headers(client.post("/api/v1/chat", content=b"x" * (DEFAULT_MAX_BODY_BYTES + 10)))
+
+    monkeypatch.setattr(routes, "find_alternatives", lambda *a, **k: 1 / 0)
+    r500 = client.get("/api/v1/drugs/1/alternatives", headers={"Origin": "http://localhost:5173"})
+    assert r500.status_code == 500
+    assert r500.json()["error"]["code"] == "INTERNAL_ERROR"
+    assert r500.headers.get("access-control-allow-origin") == "http://localhost:5173"
+    _assert_security_headers(r500)
+    for forbidden in ("Traceback", ".py", "sqlalchemy", "SELECT", "D:\\", "/home/", "ZeroDivision"):
+        assert forbidden not in r500.text
+
+    # Production: HSTS present, /docs and /openapi.json -> 404
+    prod_client = _make_test_client(
+        db, env="production", cors_origins="https://dawai.example.com"
+    )
+    r_prod = prod_client.get("/api/v1/health")
+    assert r_prod.status_code == 200
+    _assert_security_headers(r_prod, is_production=True)
+    assert prod_client.get("/docs").status_code == 404
+    assert prod_client.get("/openapi.json").status_code == 404
+
+
+def test_cors_allowlist_and_preflight(db):
+    allowed = "http://localhost:5173"
+    disallowed = "https://evil.example.com"
+    client = _make_test_client(db, cors_origins=allowed)
+
+    r_ok = client.get("/api/v1/health", headers={"Origin": allowed})
+    assert r_ok.headers.get("access-control-allow-origin") == allowed
+    assert "X-Request-ID" in (r_ok.headers.get("access-control-expose-headers") or "")
+    assert r_ok.headers.get("access-control-allow-credentials") != "true"
+
+    r_bad = client.get("/api/v1/health", headers={"Origin": disallowed})
+    assert "access-control-allow-origin" not in r_bad.headers
+    assert r_bad.headers.get("access-control-allow-credentials") != "true"
+
+    r_opt = client.options(
+        "/api/v1/drugs/search",
+        headers={
+            "Origin": allowed,
+            "Access-Control-Request-Method": "GET",
+            "Access-Control-Request-Headers": "Content-Type, X-Request-ID",
+        },
+    )
+    assert r_opt.status_code == 200
+    assert r_opt.headers.get("access-control-allow-origin") == allowed
+    _assert_security_headers(r_opt)
+
+
+def test_rate_limit_429_with_retry_after_and_cors(db):
+    origin = "http://localhost:5173"
+    client = _make_test_client(
+        db,
+        cors_origins=origin,
+        rate_limit_per_minute=2,
+        rate_limit_expensive_per_minute=1,
+    )
+
+    assert client.get("/api/v1/drugs/1", headers={"Origin": origin}).status_code == 200
+    assert client.get("/api/v1/drugs/1", headers={"Origin": origin}).status_code == 200
+    r429 = client.get("/api/v1/drugs/1", headers={"Origin": origin})
+    assert r429.status_code == 429
+    assert r429.json()["success"] is False
+    assert r429.json()["error"]["code"] == "RATE_LIMITED"
+    assert int(r429.headers["retry-after"]) >= 1
+    assert r429.headers.get("access-control-allow-origin") == origin
+    _assert_security_headers(r429)
+
+    # Expensive tier is independent and stricter (1/min)
+    assert client.post("/api/v1/chat", headers={"Origin": origin}).status_code == 501
+    r_exp = client.post("/api/v1/chat", headers={"Origin": origin})
+    assert r_exp.status_code == 429
+    assert r_exp.headers.get("access-control-allow-origin") == origin
+
+
+def test_rate_limiter_lru_memory_cap():
+    limiter = SlidingWindowRateLimiter(max_keys=10_000)
+    for i in range(20_000):
+        allowed, _ = limiter.check(f"default:10.0.{i // 256}.{i % 256}", limit=120, now=100.0)
+        assert allowed is True
+    assert len(limiter) <= 10_000
+
+
+def test_spoofed_xff_ignored_from_untrusted_peer(db):
+    client = _make_test_client(db, rate_limit_per_minute=1, trusted_proxy_ips="")
+    assert client.get("/api/v1/drugs/1", headers={"X-Forwarded-For": "1.1.1.1"}).status_code == 200
+    # Spoofing a different XFF does not change the rate-limit key for an untrusted peer
+    r2 = client.get("/api/v1/drugs/1", headers={"X-Forwarded-For": "2.2.2.2"})
+    assert r2.status_code == 429
+
+    # Trusted proxy peer picks right-most untrusted hop
+    scope_trusted = {
+        "client": ("10.0.0.1", 12345),
+        "headers": [(b"x-forwarded-for", b"198.51.100.9, 203.0.113.5, 10.0.0.2")],
+    }
+    assert resolve_client_ip(scope_trusted, frozenset({"10.0.0.1", "10.0.0.2"})) == "203.0.113.5"
+
+    scope_untrusted = {
+        "client": ("198.51.100.77", 12345),
+        "headers": [(b"x-forwarded-for", b"203.0.113.5")],
+    }
+    assert resolve_client_ip(scope_untrusted, frozenset({"10.0.0.1"})) == "198.51.100.77"
+
+
+def test_access_logs_do_not_contain_search_query(db, caplog):
+    client = _make_test_client(db)
+    with caplog.at_level(logging.INFO):
+        r = client.get("/api/v1/drugs/search", params={"q": "secretquery123"})
+    assert r.status_code == 200
+    # Exclude only the test-client's own httpx logger; every server/app logger must stay query-free.
+    server_messages = [
+        rec.getMessage() for rec in caplog.records if not rec.name.startswith("httpx")
+    ]
+    combined = "\n".join(server_messages)
+    assert "secretquery123" not in combined
+    assert "/drugs/search" in combined
+
+
+def test_health_contains_no_paths_urls_sha_or_exceptions(db):
+    client = _make_test_client(db)
+    r = client.get("/api/v1/health")
+    assert r.status_code == 200
+    data = r.json()["data"]
+    assert set(data.keys()) == {
+        "status",
+        "database",
+        "drug_count",
+        "data_version",
+        "data_source",
+        "data_updated_at",
+    }
+    for forbidden in ("sqlite", "dawai.db", "http://", "https://", "Traceback", "0" * 64):
+        assert forbidden not in r.text

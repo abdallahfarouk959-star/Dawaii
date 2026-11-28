@@ -1,10 +1,9 @@
+"""Dawai FastAPI application factory, lifespan verification, and ASGI middleware stack."""
+
 import logging
-import time
-import uuid
-from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
@@ -15,7 +14,16 @@ from .api.routes import router
 from .config import Settings, get_settings
 from .database import get_session_factory, make_runtime_engine
 from .engines.matcher import Matcher
-from .errors import error_response, install_error_handlers
+from .errors import install_error_handlers
+from .security import (
+    AccessLogMiddleware,
+    BodySizeLimitMiddleware,
+    InternalErrorMiddleware,
+    RateLimitMiddleware,
+    RequestIdMiddleware,
+    SecurityHeadersMiddleware,
+    SlidingWindowRateLimiter,
+)
 
 log = logging.getLogger("Dawaii")
 
@@ -26,7 +34,9 @@ async def lifespan(app: FastAPI):
     custom_engine = None
     if getattr(app.state, "has_custom_settings", False):
         custom_engine = make_runtime_engine(settings.database_url)
-        factory = sessionmaker(bind=custom_engine, autoflush=False, autocommit=False, expire_on_commit=False)
+        factory = sessionmaker(
+            bind=custom_engine, autoflush=False, autocommit=False, expire_on_commit=False
+        )
     else:
         factory = get_session_factory()
 
@@ -85,12 +95,17 @@ async def lifespan(app: FastAPI):
             custom_engine.dispose()
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None,
+    *,
+    rate_limiter: SlidingWindowRateLimiter | None = None,
+) -> FastAPI:
     has_custom_settings = settings is not None
     resolved_settings = settings or get_settings()
     docs_url = None if resolved_settings.is_production else "/docs"
     openapi_url = None if resolved_settings.is_production else "/openapi.json"
     resolved_settings.validate_for_production(docs_enabled=bool(docs_url or openapi_url))
+
     app = FastAPI(
         title="Dawai API",
         version="0.3.0",
@@ -102,37 +117,42 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = resolved_settings
     app.state.has_custom_settings = has_custom_settings
-    settings = resolved_settings
+
     install_error_handlers(app)
+    app.include_router(router, prefix=resolved_settings.api_prefix)
+
+    # Starlette applies add_middleware inside-out (last added is outermost).
+    # Effective outermost-first order:
+    #   SecurityHeaders -> RequestId -> AccessLog -> CORS -> BodySizeLimit -> RateLimit -> InternalError
+    limiter = rate_limiter or SlidingWindowRateLimiter()
+    app.state.rate_limiter = limiter
+
+    app.add_middleware(InternalErrorMiddleware)
     app.add_middleware(
-        CORSMiddleware, allow_origins=settings.cors_list, allow_methods=["GET", "POST"],
-        allow_headers=["Content-Type", "X-Request-ID"],
+        RateLimitMiddleware,
+        api_prefix=resolved_settings.api_prefix,
+        default_limit=resolved_settings.rate_limit_per_minute,
+        expensive_limit=resolved_settings.rate_limit_expensive_per_minute,
+        trusted_proxy_ips=resolved_settings.trusted_proxy_set,
+        limiter=limiter,
     )
+    app.add_middleware(
+        BodySizeLimitMiddleware,
+        api_prefix=resolved_settings.api_prefix,
+    )
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=resolved_settings.cors_list,
+        allow_credentials=False,
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type", "X-Request-ID"],
+        expose_headers=["X-Request-ID"],
+        max_age=600,
+    )
+    app.add_middleware(AccessLogMiddleware)
+    app.add_middleware(RequestIdMiddleware)
+    app.add_middleware(SecurityHeadersMiddleware, is_production=resolved_settings.is_production)
 
-    hits: dict[str, deque] = defaultdict(deque)
-
-    @app.middleware("http")
-    async def request_context(request: Request, call_next):
-        request.state.request_id = request.headers.get("X-Request-ID") or uuid.uuid4().hex[:12]
-        path = request.url.path
-        if not path.endswith("/health"):
-            # In-memory limiter: fine for one instance. Use the gateway/Redis in production.
-            ip = request.client.host if request.client else "unknown"
-            window = hits[ip]
-            now = time.monotonic()
-            while window and now - window[0] > 60:
-                window.popleft()
-            if len(window) >= settings.rate_limit_per_minute:
-                return error_response(429, "RATE_LIMITED", "Too many requests. Please slow down.")
-            window.append(now)
-        response = await call_next(request)
-        response.headers["X-Request-ID"] = request.state.request_id
-        response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["Referrer-Policy"] = "no-referrer"
-        response.headers["Cache-Control"] = "no-store"
-        return response
-
-    app.include_router(router, prefix=settings.api_prefix)
     return app
 
 
