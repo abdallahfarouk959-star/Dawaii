@@ -30,13 +30,11 @@ export function SearchBar({
     }
   }, []);
 
-  // Sync external initialQuery changes
   useEffect(() => {
     setValue(initialQuery);
     lastEmittedRef.current = initialQuery;
   }, [initialQuery]);
 
-  // Cleanup debounce timer
   useEffect(() => clearDebounce, [clearDebounce]);
 
   const emitDebounced = useCallback(
@@ -45,7 +43,7 @@ export function SearchBar({
       debounceRef.current = setTimeout(() => {
         debounceRef.current = null;
         const trimmed = q.trim();
-        if (trimmed === lastEmittedRef.current.trim()) return; // duplicate suppression
+        if (trimmed === lastEmittedRef.current.trim()) return;
         lastEmittedRef.current = trimmed;
         if (trimmed.length >= 2) onSearch(trimmed);
         else if (trimmed.length === 0) onClear?.();
@@ -76,7 +74,6 @@ export function SearchBar({
     onClear?.();
   };
 
-  // Detect if the query looks primarily LTR (Latin / numbers)
   const isLtr = /^[\x20-\x7E]/.test(value);
 
   return (
@@ -87,8 +84,9 @@ export function SearchBar({
           value={value}
           onChange={(e) => handleChange(e.target.value)}
           dir={isLtr ? "ltr" : "rtl"}
+          inputMode="search"
           className={`min-w-0 flex-1 px-2 py-2 text-sm text-pine outline-none ${isLtr ? "font-english" : ""}`}
-          placeholder="اكتب اسم الدواء بالعربي أو الإنجليزي…"
+          placeholder="ابحث بالاسم العربي أو الإنجليزي أو المادة الفعالة أو الباركود"
           aria-label="البحث عن دواء"
           maxLength={MAX_LENGTH}
           autoComplete="off"

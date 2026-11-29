@@ -9,11 +9,24 @@ export type SafetySeverity = "INFO" | "CAUTION";
 export type InteractionSeverity = "CONTRAINDICATED" | "MAJOR";
 export type VerificationStatus = "PRELIMINARY" | "PHARMACIST_REVIEWED";
 export type HealthStatus = "ok" | "degraded";
-export type MatchedOn = "name_en" | "name_ar" | "active_ingredient";
+export type MatchedOn = "name_en" | "name_ar" | "active_ingredient" | "barcode";
 
 export interface SearchQueryParams {
   q: string;
-  limit: number;
+  limit?: number;
+  dosage_form?: string;
+  max_price?: number;
+  exclude_ingredient?: string;
+  in_core_only?: boolean;
+  hide_unavailable?: boolean;
+}
+
+export interface SearchFilters {
+  dosage_form?: string;
+  max_price?: number;
+  exclude_ingredient?: string;
+  in_core_only?: boolean;
+  hide_unavailable?: boolean;
 }
 
 export interface Envelope<T> {
@@ -128,9 +141,39 @@ export interface CategoryDrugPage {
   items: DrugSummary[];
 }
 
+export interface Pharmacy {
+  id: string;
+  name: string;
+  name_en: string | null;
+  lat: number;
+  lon: number;
+  distance_m: number;
+  address: string | null;
+  phone: string | null;
+  opening_hours: string | null;
+  is_24_7: boolean;
+  navigation_url: string;
+}
+
+export interface NearbyPharmaciesResponse {
+  lat: number;
+  lon: number;
+  radius: number;
+  total: number;
+  items: Pharmacy[];
+}
+
+export interface PharmacyArea {
+  id: string;
+  display_name: string;
+  lat: number;
+  lon: number;
+}
+
 export interface SearchItem extends DrugSummary {
   match_score: number;
   matched_on: MatchedOn;
+  barcode?: string | null;
 }
 
 export interface SearchResponse {

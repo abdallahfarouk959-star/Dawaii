@@ -388,7 +388,7 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
         </div>
         <div className="mt-1.5 flex items-center justify-between px-1 text-xs text-pine/80">
           <div className="flex items-center gap-3">
-            <span>اضغط Enter للإرسال</span>
+            <span>اضغط مفتاح الإدخال للإرسال</span>
             {compact && messages.length > 0 && (
               <button
                 type="button"

@@ -57,6 +57,33 @@ class Settings(BaseSettings):
     expose_image_urls: bool = True
     allowed_image_hosts: str = DEFAULT_ALLOWED_IMAGE_HOST
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
+    nominatim_search_url: str = "https://nominatim.openstreetmap.org/search"
+    osm_user_agent: str = "Dawaii/0.3 (nearby-pharmacies)"
+
+    @field_validator("nominatim_search_url")
+    @classmethod
+    def _validate_nominatim_search_url(cls, value: str) -> str:
+        cleaned = value.strip()
+        parsed = urlsplit(cleaned)
+        if (
+            parsed.scheme != "https"
+            or not parsed.hostname
+            or parsed.username
+            or parsed.password
+            or parsed.query
+            or parsed.fragment
+            or any(character.isspace() for character in cleaned)
+        ):
+            raise ValueError("DAWAI_NOMINATIM_SEARCH_URL must be an HTTPS URL without credentials or a query.")
+        return cleaned
+
+    @field_validator("osm_user_agent")
+    @classmethod
+    def _validate_osm_user_agent(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not 8 <= len(cleaned) <= 200 or any(not 32 <= ord(character) <= 126 for character in cleaned):
+            raise ValueError("DAWAI_OSM_USER_AGENT must identify the application without control characters.")
+        return cleaned
 
     @field_validator("database_url")
     @classmethod
