@@ -26,7 +26,7 @@ def write_session(tmp_path):
 
 
 def test_schema_version_constant():
-    assert SCHEMA_VERSION == 1
+    assert SCHEMA_VERSION == 2
 
 
 def test_required_indexes_and_unique_product_id(write_session):
@@ -197,7 +197,7 @@ def test_dataset_meta_fields_and_utc_loaded_at(write_session):
     session.expire_all()
 
     meta = session.get(DatasetMeta, 1)
-    assert meta.schema_version == 1
+    assert meta.schema_version == SCHEMA_VERSION
     assert meta.source_sha256 == "b" * 64
     assert meta.source_files == "dawai_core.csv,dawai_excluded.csv"
     assert meta.core_count == 8
