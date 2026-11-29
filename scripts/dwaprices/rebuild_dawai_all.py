@@ -38,6 +38,7 @@ RAW_DIR = REPO_ROOT / "data" / "raw"
 DEFAULT_OUT_DB = REPO_ROOT / "data" / "dawai.db"
 DEFAULT_COMPINATION_DB = Path(r"D:\scrapling\compination\dawai.db")
 DEFAULT_SCRAPED_DB = Path(r"D:\scrapling\scrape_2026_cache.db")
+DEFAULT_LIVE_PHARM_DB = Path(r"D:\scrapling\live_pharmacies_2026.db")
 BACKEND_DIR = REPO_ROOT / "backend"
 BACKEND_VENV_PY = BACKEND_DIR / ".venv" / "Scripts" / "python.exe"
 
@@ -148,6 +149,7 @@ def regenerate_rag_jsonl(db_path: Path, out_jsonl: Path, write_gz: bool = True) 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Rebuild unified Dawai CSVs, SQLite DB, compination copy, and RAG JSONL.")
     parser.add_argument("--scraped-db", type=Path, default=DEFAULT_SCRAPED_DB)
+    parser.add_argument("--live-pharmacies-db", type=Path, default=DEFAULT_LIVE_PHARM_DB)
     parser.add_argument("--skip-enrich", action="store_true")
     parser.add_argument("--no-sync-compination", action="store_true")
     parser.add_argument("--skip-rag", action="store_true")
@@ -167,6 +169,8 @@ def main() -> int:
         ]
         if args.scraped_db and args.scraped_db.is_file():
             enrich_cmd.extend(["--scraped-db", str(args.scraped_db)])
+        if args.live_pharmacies_db and args.live_pharmacies_db.is_file():
+            enrich_cmd.extend(["--live-pharmacies-db", str(args.live_pharmacies_db)])
         print("[1/5] Running enrich_and_unify_data.py ...", flush=True)
         res = subprocess.run(enrich_cmd, check=False)
         if res.returncode != 0:

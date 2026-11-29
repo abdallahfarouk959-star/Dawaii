@@ -75,3 +75,4 @@ backend/.venv/
 data/processed/missing_data_remaining.csv
 data/processed/price_anomalies_review.csv
 .scrape_2026_cache.db*
+live_pharmacies_2026.db*

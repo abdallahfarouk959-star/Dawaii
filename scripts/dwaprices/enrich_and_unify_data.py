@@ -23,6 +23,7 @@ import hashlib
 import math
 import re
 import sqlite3
+import statistics
 import sys
 from collections import Counter, defaultdict
 from datetime import date, datetime
@@ -505,6 +506,304 @@ def load_scraped_2026_db(scraped_db: Path | None) -> tuple[dict[int, dict[str, A
         conn.close()
 
 
+_LP_BUNDLE_RE = re.compile(
+    r"(?:عرض|هدية|مجانا|قطعتين|قطعتان|عبوتين|بونص|\b(?:offer|bundle|gift|promo|free\s+gift|1\s*\+\s*1|2\s*\+\s*1|pack\s+of\s+[2-9]|set\s+of)\b|\*\s*[2-9]\b)",
+    re.I,
+)
+_LP_CRITICAL_MODIFIERS = frozenset({
+    "plus", "extra", "forte", "advance", "advanced", "cold", "flu", "night", "day", "compound",
+    "kids", "junior", "pediatric", "paediatric", "infant", "baby", "child", "children",
+    "sr", "xr", "cr", "er", "mr", "dr", "retard", "xl", "la", "depot", "od",
+    "hct", "hctz", "co", "comp", "duo", "triple", "max", "ultra", "pro", "rapid", "fast",
+    "power", "super", "trix", "neo", "es", "ds", "n", "c", "d", "b", "s", "m", "f", "h", "k", "v", "z",
+    "zinc", "iron", "vitamin", "vit", "caffeine", "menthol", "mint", "lemon", "orange",
+    "sugar", "free", "sensitive", "whitening", "spf", "joint", "sinus", "allergy",
+})
+_LP_STOPWORDS = frozenset({
+    "mg", "gm", "g", "ml", "mcg", "ug", "iu", "tab", "tabs", "tablet", "tablets", "fct", "fc", "t",
+    "cap", "caps", "capsule", "capsules", "caplet", "caplets", "amp", "amps", "ampoule", "ampoules",
+    "ampule", "ampules", "vial", "vials", "syr", "syrup", "susp", "suspension", "suspention",
+    "cream", "crm", "oint", "ointment", "gel", "emulgel", "lotion", "spray", "drop", "drops", "supp",
+    "suppository", "suppositories", "sachet", "sachets", "sach", "pack", "packs", "box", "strip", "strips",
+    "oral", "topical", "im", "iv", "sc", "eye", "ear", "nasal", "vaginal", "rectal", "coated", "sugar",
+    "film", "eff", "effervescent", "chew", "chewable", "dispersible", "enteric", "sol", "solution",
+    "powder", "pd", "for", "with", "and", "the", "of", "in", "by", "or", "to", "a", "an", "eg", "egypt",
+    "shampoo", "wash", "soap", "cleanser", "serum", "oil", "balm", "mask", "scrub",
+    "قرص", "اقراص", "كبسول", "كبسولة", "كبسولات", "شراب", "معلق", "كريم", "مرهم", "جل", "نقط",
+    "امبول", "امبولات", "فيال", "لبوس", "اقماع", "اكياس", "كيس", "سبراي", "بخاخ", "مل", "مجم", "جم",
+})
+_LP_MFR_WORDS = frozenset({
+    "epico", "eipico", "amoun", "eva", "pharco", "sanofi", "novartis", "gsk", "pfizer", "hikma",
+    "sedico", "october", "adwia", "spimaco", "borg", "global", "napi", "utopia", "marcyrl",
+    "kahira", "cid", "nile", "alex", "memphis", "mepaco",
+})
+_LP_COMBO_DOSE_RE = re.compile(r"(\d+(?:\.\d+)?)\s*/\s*(\d+(?:\.\d+)?)(?:\s*/\s*(\d+(?:\.\d+)?))?\s*(mg|mcg|g|iu|%)\b")
+_LP_VAL_UNIT_RE = re.compile(
+    r"(\d+(?:\.\d+)?)\s*(mg|mcg|g|ml|iu|%|tab(?:s|let|lets)?|t|cap(?:s|sule|sules|let|lets)?|"
+    r"amp(?:oule|ule)?s?|vials?|sachets?|sach|supp(?:ositor(?:y|ies))?|packs?|strips?|pcs?|قرص|اقراص|كبسول|كبسولة|كبسولات|اكياس|كيس|امبول|امبولات|فيال|لبوس|اقماع)?\b"
+)
+
+
+def _lp_norm_text(text: str, strip_mfr_paren: bool = True) -> str:
+    s = (text or "").translate(AR_LETTERS).lower()
+    if strip_mfr_paren:
+        s = re.sub(r"\([^)]{2,25}\)\s*$", " ", s)
+    s = re.sub(r"f\.?\s*c\.?\s*t(?:ab(?:s|let|lets)?)?\b", " tab ", s)
+    s = re.sub(r"s\.?\s*g\.?\s*c(?:ap(?:s|sule|sules)?)?\b", " cap ", s)
+    s = re.sub(r"(\d)([a-z\u0600-\u06ff])", r"\1 \2", s)
+    s = re.sub(r"([a-z\u0600-\u06ff])(\d)", r"\1 \2", s)
+    s = re.sub(r"\bgm\b|\bgram(?:s)?\b|جرام|جم", " g ", s)
+    s = re.sub(r"\bmcg\b|\bug\b|ميكروجرام|مكجم", " mcg ", s)
+    s = re.sub(r"\bmg\b|ملجم|مجم", " mg ", s)
+    s = re.sub(r"\bmls?\b|مللي|مل", " ml ", s)
+    s = re.sub(r"\bi\.?\s*u\.?\b", " iu ", s)
+    s = re.sub(r"[^a-z0-9\u0600-\u06ff.%+/]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _lp_exact_form(text: str, explicit_df: str = "") -> str:
+    df = (explicit_df or "").strip().upper()
+    if df in ("TABLET", "CAPSULE"):
+        return "ORAL_SOLID"
+    if df in ("SYRUP", "SUSPENSION"):
+        return "LIQUID_ORAL"
+    if df in ("INJECTION", "SOLUTION", "CREAM", "OINTMENT", "GEL", "LOTION", "DROPS", "SUPPOSITORY", "SACHET", "SPRAY", "INHALER", "SHAMPOO", "SOAP", "WASH"):
+        return df
+    t = _lp_norm_text(text)
+    if re.search(r"\b(?:amp(?:oule|ule)?s?|vials?|inj(?:ection)?|syringe|penfill|infusion|امبول|فيال|حقن)\b", t):
+        return "INJECTION"
+    if re.search(r"\b(?:supp(?:ositor(?:y|ies))?|لبوس|اقماع)\b", t):
+        return "SUPPOSITORY"
+    if re.search(r"\b(?:sachets?|sach|packets?|اكياس|كيس)\b", t):
+        return "SACHET"
+    if re.search(r"\b(?:inhaler|diskus|turbuhaler|respimat)\b", t):
+        return "INHALER"
+    if re.search(r"\b(?:drops?|نقط|قطرة)\b", t):
+        return "DROPS"
+    if re.search(r"\b(?:spray|سبراي|بخاخ)\b", t):
+        return "SPRAY"
+    if re.search(r"\b(?:syrup|syr|syp|susp(?:ension|ention)?|elixir|شراب|معلق)\b", t):
+        return "LIQUID_ORAL"
+    if re.search(r"\b(?:emulgel|gel|جل)\b", t):
+        return "GEL"
+    if re.search(r"\b(?:oint(?:ment)?|مرهم)\b", t):
+        return "OINTMENT"
+    if re.search(r"\b(?:lotion|لوشن)\b", t):
+        return "LOTION"
+    if re.search(r"\b(?:cream|crm|كريم)\b", t):
+        return "CREAM"
+    if re.search(r"\b(?:shampoo|شامبو)\b", t):
+        return "SHAMPOO"
+    if re.search(r"\b(?:soap|صابون)\b", t):
+        return "SOAP"
+    if re.search(r"\b(?:wash|cleanser|غسول)\b", t):
+        return "WASH"
+    if re.search(r"\b(?:tab(?:s|let|lets)?|cap(?:s|sule|sules|let|lets)?|lozenges?|t|اقراص|قرص|كبسول|كبسولة)\b", t):
+        return "ORAL_SOLID"
+    return ""
+
+
+def _lp_typed_nums(text: str) -> tuple[tuple[str, str], ...]:
+    t = _lp_norm_text(text)
+    pairs: list[tuple[str, str]] = []
+    spans = []
+    for m in _LP_COMBO_DOSE_RE.finditer(t):
+        spans.append(m.span())
+        u = m.group(4)
+        for grp in (m.group(1), m.group(2), m.group(3)):
+            if grp:
+                v = float(grp)
+                pairs.append((f"{v * 1000:g}", "mg") if (u == "g" and v <= 5.0) else (f"{v:g}", u))
+    rem = list(t)
+    for a, b in spans:
+        for i in range(a, b):
+            rem[i] = " "
+    for m in _LP_VAL_UNIT_RE.finditer("".join(rem)):
+        v = float(m.group(1))
+        u_raw = (m.group(2) or "").strip()
+        if u_raw in ("mg", "mcg", "g", "iu", "%"):
+            pairs.append((f"{v * 1000:g}", "mg") if (u_raw == "g" and v <= 5.0) else (f"{v:g}", u_raw))
+        elif u_raw == "ml":
+            pairs.append((f"{v:g}", "ml"))
+        elif u_raw:
+            pairs.append((f"{v:g}", "cnt"))
+        else:
+            pairs.append((f"{v:g}", "num"))
+    return tuple(sorted(pairs))
+
+
+def _lp_brand_en(text: str) -> str:
+    t = _lp_norm_text(text)
+    words = [w for w in re.findall(r"[a-z]{2,}", t) if w not in _LP_STOPWORDS and w not in _LP_MFR_WORDS]
+    if not words:
+        return ""
+    if len(words[0]) <= 2 and len(words) >= 2:
+        return f"{words[0]}_{words[1]}"
+    return words[0]
+
+
+def _lp_brand_ar(text: str) -> str:
+    t = _lp_norm_text(text)
+    words = [w for w in re.findall(r"[\u0600-\u06ff]{3,}", t) if w not in _LP_STOPWORDS]
+    return words[0] if words else ""
+
+
+def _lp_tokens(text: str, keep_mfr: bool = False) -> set[str]:
+    t = _lp_norm_text(text, strip_mfr_paren=not keep_mfr)
+    stop = _LP_STOPWORDS if keep_mfr else (_LP_STOPWORDS | _LP_MFR_WORDS)
+    return {w for w in re.findall(r"[a-z]{2,}|[\u0600-\u06ff]{2,}", t) if w not in stop}
+
+
+def apply_live_pharmacies_2026(
+    rows: list[dict[str, str]],
+    pharm_db: Path | None,
+    counters: Counter,
+    price_anomalies: list[dict[str, Any]],
+) -> None:
+    """Cross-verify & update prices from live 2026 Egyptian pharmacy chains (Abdin, Nour, Bloom, Al-Fouad, El-Shazly)."""
+    if not pharm_db or not pharm_db.is_file():
+        return
+    conn = sqlite3.connect(str(pharm_db))
+    conn.row_factory = sqlite3.Row
+    try:
+        pharm_rows = conn.execute("SELECT * FROM pharmacy_products WHERE price_egp > 0").fetchall()
+    finally:
+        conn.close()
+
+    by_en: dict[tuple[str, tuple[tuple[str, str], ...]], list[dict[str, Any]]] = defaultdict(list)
+    by_ar: dict[tuple[str, tuple[tuple[str, str], ...]], list[dict[str, Any]]] = defaultdict(list)
+    clean_cnt = 0
+    for r in pharm_rows:
+        d = dict(r)
+        title = clean_str(d.get("title"))
+        if not title or _LP_BUNDLE_RE.search(title):
+            continue
+        clean_cnt += 1
+        d["_nt"] = _lp_typed_nums(title)
+        d["_toks"] = _lp_tokens(title, keep_mfr=False)
+        d["_toks_mfr"] = _lp_tokens(title, keep_mfr=True)
+        d["_mods"] = set(re.findall(r"[a-z]+", _lp_norm_text(title))) & _LP_CRITICAL_MODIFIERS
+        d["_ff"] = _lp_exact_form(title)
+        b_en = _lp_brand_en(title)
+        b_ar = _lp_brand_ar(title)
+        if b_en:
+            by_en[(b_en, d["_nt"])].append(d)
+        if b_ar:
+            by_ar[(b_ar, d["_nt"])].append(d)
+    print(f"Loaded {clean_cnt:,} clean live Egyptian pharmacy products from {pharm_db.name}", flush=True)
+
+    for r in rows:
+        name_en = clean_str(r.get("name_en"))
+        name_ar = clean_str(r.get("name_ar"))
+        ak = clean_str(r.get("active_ingredient_key")).lower()
+        ff = _lp_exact_form(name_en, clean_str(r.get("dosage_form")))
+        nt = _lp_typed_nums(name_en)
+        b_en = _lp_brand_en(name_en)
+        b_ar = _lp_brand_ar(name_ar)
+        # For generic INN-named drugs (e.g. "ceftriaxone sodium 1gm (kahira)"), keep manufacturer tokens so brands don't mix!
+        is_generic_inn = bool(b_en and ak and ak.startswith(b_en))
+        en_toks = _lp_tokens(name_en, keep_mfr=is_generic_inn)
+        ar_toks = _lp_tokens(name_ar, keep_mfr=False)
+        mods = set(re.findall(r"[a-z]+", _lp_norm_text(name_en))) & _LP_CRITICAL_MODIFIERS
+
+        cands: list[tuple[float, dict[str, Any]]] = []
+        if b_en and (b_en, nt) in by_en:
+            for p in by_en[(b_en, nt)]:
+                if ff and p["_ff"] and ff != p["_ff"]:
+                    continue
+                if mods != p["_mods"]:
+                    continue
+                ptoks = p["_toks_mfr"] if is_generic_inn else p["_toks"]
+                if not en_toks or not ptoks:
+                    continue
+                ov = len(en_toks & ptoks) / min(len(en_toks), len(ptoks))
+                jacc = len(en_toks & ptoks) / len(en_toks | ptoks)
+                if ov >= 0.75 and jacc >= 0.50:
+                    cands.append((jacc, p))
+        if not cands and b_ar and nt and (b_ar, nt) in by_ar:
+            for p in by_ar[(b_ar, nt)]:
+                if ff and p["_ff"] and ff != p["_ff"]:
+                    continue
+                ptoks = p["_toks"]
+                if not ar_toks or not ptoks:
+                    continue
+                ov = len(ar_toks & ptoks) / min(len(ar_toks), len(ptoks))
+                jacc = len(ar_toks & ptoks) / len(ar_toks | ptoks)
+                if ov >= 0.75 and jacc >= 0.50:
+                    cands.append((jacc, p))
+        if not cands:
+            continue
+
+        best_per_src: dict[str, tuple[float, dict[str, Any]]] = {}
+        for sc, p in cands:
+            src = p["source"]
+            if src not in best_per_src or sc > best_per_src[src][0]:
+                best_per_src[src] = (sc, p)
+
+        prices = [float(p["price_egp"]) for _, p in best_per_src.values()]
+        sources = sorted(best_per_src.keys())
+        src_str = ";".join(sources)
+        v_date = max(
+            date.today().isoformat(),
+            max((sanitize_date(p.get("scraped_at")) for _, p in best_per_src.values()), default=""),
+        )
+        cur_p = parse_float(r.get("price_egp"))
+        cur_d = sanitize_date(r.get("price_updated_at"))
+
+        if cur_p is None:
+            med_p = round(statistics.median(prices), 2)
+            if med_p <= 50000:
+                r["price_egp"] = f"{med_p:g}"
+                r["price_updated_at"] = v_date
+                r["price_verified_at"] = v_date
+                r["price_source"] = src_str
+                counters["live_pharm_filled"] += 1
+        elif any(abs(p - cur_p) <= 0.01 for p in prices):
+            higher = [p for p in prices if p > cur_p + 0.01]
+            if len(higher) >= 2 and max(higher) / cur_p <= 4.0:
+                new_p = round(statistics.median(higher), 2)
+                r["old_price_egp"] = f"{round(cur_p, 2):g}"
+                r["price_egp"] = f"{new_p:g}"
+                r["price_updated_at"] = v_date
+                r["price_verified_at"] = v_date
+                r["price_source"] = src_str
+                counters["live_pharm_upgraded"] += 1
+            else:
+                r["price_verified_at"] = v_date
+                counters["live_pharm_confirmed_exact"] += 1
+        else:
+            med_p = round(statistics.median(prices), 2)
+            ratio = med_p / cur_p
+            if med_p > cur_p:
+                agree_2 = len(prices) >= 2 and (max(prices) / min(prices) <= 1.15)
+                old_22_23 = (not cur_d) or cur_d < "2024-01-01"
+                max_ratio = 8.0 if (old_22_23 and med_p <= 2000) else (6.0 if agree_2 else 3.5)
+                if ratio <= max_ratio:
+                    r["old_price_egp"] = f"{round(cur_p, 2):g}"
+                    r["price_egp"] = f"{med_p:g}"
+                    r["price_updated_at"] = v_date
+                    r["price_verified_at"] = v_date
+                    r["price_source"] = src_str
+                    counters["live_pharm_upgraded"] += 1
+                else:
+                    price_anomalies.append({
+                        "product_id": r.get("product_id", ""), "name_en": name_en, "cur_price": cur_p,
+                        "cur_date": cur_d, "new_price": med_p, "new_date": v_date, "source": src_str,
+                    })
+                    counters["live_pharm_anomaly_blocked"] += 1
+            else:
+                agree_2 = len(prices) >= 2 and (max(prices) / min(prices) <= 1.05)
+                if agree_2 and ratio >= 0.50 and (not cur_d or cur_d < "2025-01-01"):
+                    r["old_price_egp"] = f"{round(cur_p, 2):g}"
+                    r["price_egp"] = f"{med_p:g}"
+                    r["price_updated_at"] = v_date
+                    r["price_verified_at"] = v_date
+                    r["price_source"] = src_str
+                    counters["live_pharm_lowered_consensus"] += 1
+                else:
+                    counters["live_pharm_lower_ignored"] += 1
+
+
 def ensure_manual_overrides_template(path: Path) -> list[dict[str, str]]:
     if not path.is_file():
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -578,7 +877,12 @@ def recompute_pricing_and_stale(row: dict[str, str], stale_before: str) -> None:
     row["price_missing"] = "False"
     pdate = sanitize_date(row.get("price_updated_at"))
     row["price_updated_at"] = pdate
-    row["price_stale"] = "False" if (pdate and pdate >= stale_before) else "True"
+    vdate = sanitize_date(row.get("price_verified_at"))
+    row["price_stale"] = (
+        "False"
+        if ((pdate and pdate >= stale_before) or (vdate and vdate >= "2026-11-30"))
+        else "True"
+    )
 
     # Recompute unit_price_egp and compare_price_egp safely
     pack = parse_float(row.get("pack_size"))
@@ -643,6 +947,7 @@ def compute_stats(rows: list[dict[str, str]], stale_before: str) -> dict[str, di
             "price_egp": (sum(1 for r in subset if parse_float(r.get("price_egp")) is not None), n),
             "price_2026": (sum(1 for r in subset if clean_str(r.get("price_updated_at")).startswith("2026")), n),
             "price_fresh": (sum(1 for r in subset if clean_str(r.get("price_stale")).lower() == "false"), n),
+            "price_live_verified": (sum(1 for r in subset if clean_str(r.get("price_verified_at")) >= "2026-11-30"), n),
             "usage_ar": (sum(1 for r in subset if clean_str(r.get("usage_ar"))), n),
             "pharmacology_en": (sum(1 for r in subset if clean_str(r.get("pharmacology_en"))), n),
             "image_url_r2": (sum(1 for r in subset if ".r2.dev/" in clean_str(r.get("image_url")).lower()), n),
@@ -666,6 +971,7 @@ def main() -> int:
     parser.add_argument("--processed-dir", type=Path, default=DEFAULT_PROCESSED_DIR)
     parser.add_argument("--dwaprices-db", type=Path, default=DEFAULT_DWAPRICES_DB)
     parser.add_argument("--scraped-db", type=Path, default=None)
+    parser.add_argument("--live-pharmacies-db", type=Path, default=None)
     parser.add_argument("--overrides-csv", type=Path, default=DEFAULT_OVERRIDES_CSV)
     parser.add_argument(
         "--baseline-dir",
@@ -1000,6 +1306,9 @@ def main() -> int:
                 if not clean_str(r.get("image_url")) and not clean_str(r.get("scraped_image_url")) and clean_str(ch.get("image_url")):
                     r["scraped_image_url"] = clean_str(ch["image_url"])
                     counters["img_cand_chefaa"] += 1
+
+    # 6.5. Pass C2: Live 2026 Egyptian Pharmacies Cross-Verification & Price Update (Abdin, Nour, Bloom, Al-Fouad, El-Shazly)
+    apply_live_pharmacies_2026(rows, args.live_pharmacies_db, counters, price_anomalies)
 
     # 7. Pass D: Deterministic Clinical Quality, Combo Equivalence, Reclassification & Dispensing Status
     controlled_map = load_controlled_dispensing_map(args.processed_dir.parent / "raw")
