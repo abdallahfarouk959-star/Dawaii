@@ -38,9 +38,10 @@ def test_alternatives_contract(client):
     assert bad["equivalents_note"] == "INSUFFICIENT_DATA" and bad["insufficient_reason"]
 
 
-def test_rx_is_reserved(client):
+def test_rx_rejects_invalid_image_with_envelope(client):
     r = client.post("/api/v1/rx/extract", files={"image": ("x.png", b"123", "image/png")})
-    assert r.status_code == 501 and r.json()["error"]["code"] == "NOT_IMPLEMENTED"
+    assert r.status_code == 415 and r.json()["error"]["code"] == "UNSUPPORTED_MEDIA_TYPE"
+    assert "meta" not in r.json()
 
 
 def test_unexpected_errors_do_not_leak(client, db, monkeypatch):

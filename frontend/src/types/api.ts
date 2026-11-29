@@ -10,6 +10,7 @@ export type InteractionSeverity = "CONTRAINDICATED" | "MAJOR";
 export type VerificationStatus = "PRELIMINARY" | "PHARMACIST_REVIEWED";
 export type HealthStatus = "ok" | "degraded";
 export type MatchedOn = "name_en" | "name_ar" | "active_ingredient";
+export type RxMatchStatus = "MATCHED" | "AMBIGUOUS" | "NOT_FOUND";
 
 export interface SearchQueryParams {
   q: string;
@@ -220,7 +221,28 @@ export interface ChatResponse {
   disclaimer: Disclaimer;
 }
 
-// Local prescription demo shape; the backend reserves /rx/extract for now.
+export interface RxExtractedFields {
+  name: string;
+  strength: string | null;
+  form: string | null;
+  instructions: string | null;
+}
+
+export interface RxExtractItem {
+  raw_text: string;
+  extracted: RxExtractedFields;
+  confidence: number;
+  status: RxMatchStatus;
+  candidates: DrugSummary[];
+}
+
+export interface RxExtractResponse {
+  items: RxExtractItem[];
+  lab_tests: string[];
+  warnings: string[];
+}
+
+// Local prescription demo shape; kept for legacy UI compatibility.
 export interface ExtractedLine {
   raw_text: string;
   confidence: number;
