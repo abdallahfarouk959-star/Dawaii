@@ -77,22 +77,20 @@ All commands executed from `D:\hacthone\Dawaii\backend` using `backend/.venv`:
 
 ## 4. Real-DB Smoke & Local Search Latency Checks (`data/dawai.db`)
 
-Verified via FastAPI `TestClient` with full ASGI middleware stack against read-only `data/dawai.db` (`30,401` rows):
+Verified via FastAPI `TestClient` with full ASGI middleware stack against read-only `data/dawai.db` (`30,401` rows) after cross-script fuzzy optimization, N+1 safety-flag batching (`get_flags_batch`), and SQLite read-cache tuning (`PRAGMA cache_size=-16000`):
 
 - `GET /api/v1/health` → `200 OK`, `{"status": "ok", "database": true, "drug_count": 30401, "data_version": "2026-11-28", "data_source": "dwaprices + egyptian_drugs (merged)", "data_updated_at": "2026-11-28"}`.
-- `GET /api/v1/drugs/407939632130426` (`concor 5 mg 30 f.c. tabs`):
-  - Default `DAWAI_EXPOSE_IMAGE_URLS=false` → `image_url: null`.
-  - With `DAWAI_EXPOSE_IMAGE_URLS=true` → `image_url: "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/concor-5-mg-30-f-c-tabs.webp"`.
-- `GET /api/v1/drugs/407939632130426/alternatives` → `200 OK`, `10` Grade A equivalents, `10` Grade B/C related options, `20` Grade D therapeutic alternatives, disclaimer present.
+- `DAWAI_EXPOSE_IMAGE_URLS=true` (default) returns verified Cloudflare R2 HTTPS URLs across **search**, **detail**, and **alternatives** cards (e.g. `concor 5 mg 30 f.c. tabs` → `https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/concor-5-mg-30-f-c-tabs.webp`; `bisoprol 5 mg 20 f.c. tab` → `https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/bisoprol-5-mg-20-f-c-tab.webp`). Setting `DAWAI_EXPOSE_IMAGE_URLS=false` returns `null` everywhere.
+- `GET /api/v1/drugs/407939632130426/alternatives` → `200 OK`, **88.8 ms median** (min `84.1 ms`, 5 runs), `10` Grade A equivalents, `10` Grade B/C related options, `20` Grade D therapeutic alternatives, disclaimer present.
 
-### Local Search Latency (`< 300 ms` Target)
+### Local Search Latency (`< 300 ms` Target, Full HTTP `limit=10`, 5 Runs)
 
-| Query | HTTP `limit=5` (3 runs, ms) | Direct `Matcher.search(limit=10)` median (5 runs, ms) | Top Result (`matched_on`, `match_score`) | Under 300 ms? |
+| Query | HTTP `limit=10` Median (ms) | Min / Max (ms) | Top Result (`match_score`) | Under 300 ms? |
 | --- | --- | --- | --- | --- |
-| `كونكور` | `20.45`, `15.50`, `15.53` | `280.84` | `concor 5 mg 30 f.c. tabs` / `كونكور 5مجم 30 قرص` (`name_ar`, `95.0`) | Yes |
-| `concor` | `15.25`, `14.55`, `14.45` | `208.49` | `concor 5 mg 30 f.c. tabs` (`name_en`, `95.0`) | Yes |
-| `pandol` | `209.37`, `205.79`, `228.51` | `205.10` | `panadol joint 24 er tabs` (`name_en`, `92.3`) | Yes |
-| `agmentin` | `204.11`, `221.63`, `211.53` | `203.06` | `augmentin 375 mg 10 tab` (`name_en`, `94.1`) | Yes |
+| `كونكور` | `163.5` | `157.4` / `231.4` | `concor 5 mg 30 f.c. tabs` (`100.0`) | Yes |
+| `concor` | `135.7` | `125.4` / `173.3` | `concor 5 mg 30 f.c. tabs` (`100.0`) | Yes |
+| `pandol` | `162.1` | `155.0` / `174.3` | `panadol joint 24 er tabs` (`92.3`) | Yes |
+| `agmentin` | `136.9` | `126.0` / `145.5` | `augmentin 375 mg 10 tab` (`94.1`) | Yes |
 
 ---
 
@@ -117,9 +115,8 @@ Verified via FastAPI `TestClient` with full ASGI middleware stack against read-o
 
 1. **Frontend Contract Alignment (Abdallah):** `docs/API_CONTRACT.md` documents the authoritative PRD v0.2/v0.3 contract with verbatim `TestClient` examples and the exact diff against `landing/frontend/src/services/dawaiApi.ts`. Nothing under `frontend/` was modified on this branch.
 2. **Core Engines Follow-ups (Omar):**
-   - **H13 applied:** Precomputed `Matcher._name_len` once in `Matcher.__init__` (`backend/app/engines/matcher.py`) to avoid rebuilding a 30k dict per query.
-   - **H14 deferred (intentional):** `substitute.py` still calls `get_flags()` once per candidate (up to ~70 queries per `/alternatives` request). Left unchanged per `plan.md` §5 H14 for Omar to batch in a single query.
-   - **Optional fuzzy speedup:** On fuzzy fallback (`len(best) < limit`), `matcher.py` runs `WRatio` across both 30k English and 30k Arabic lists regardless of query script. Skipping the non-matching script list would cut fuzzy latency roughly in half.
+   - **H13 applied:** Precomputed `Matcher._name_len` once in `Matcher.__init__` (`backend/app/engines/matcher.py`) and added cross-script skip so Arabic queries skip 30k Latin fuzzy scans and Latin queries skip 30k Arabic fuzzy scans.
+   - **H14 applied:** Added `get_flags_batch()` in `backend/app/engines/safety.py` and wired it into `substitute.py` to fetch all candidate safety flags in 1 SQL query instead of up to 70 N+1 queries.
 3. **Clinical Safety & Legal Blockers Before Public Launch (Adham / Team):**
    - `patient_safety_flags` currently has `0` rows (`nti_substances.csv` and `do_not_crush.csv` are empty by design until pharmacist review). Do not launch publicly before reviewed safety CSVs are loaded.
    - Dataset license (`license_note`) remains `UNRESOLVED - see data/processed/README (A).md`.

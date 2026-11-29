@@ -22,7 +22,7 @@ All JSON examples below were captured verbatim from FastAPI `TestClient` against
   - `GET /api/v1/health`: `60/min`
   - `POST /api/v1/rx/extract` and `POST /api/v1/chat`: `10/min` (`DAWAI_RATE_LIMIT_EXPENSIVE_PER_MINUTE`)
   - Exceeded → `429 RATE_LIMITED` with `Retry-After` header (seconds).
-- **Drug image URLs:** `DrugDetail.image_url` defaults to `null` when `DAWAI_EXPOSE_IMAGE_URLS=false`. When `DAWAI_EXPOSE_IMAGE_URLS=true`, only HTTPS URLs (no credentials, length ≤ 500) matching an exact hostname in `DAWAI_ALLOWED_IMAGE_HOSTS` (default: `pub-843223ddc562452ba36cfb7886363622.r2.dev`, our Cloudflare R2 bucket) are returned; all others return `null`.
+- **Drug image URLs:** `image_url` is included on `DrugSummary` (so it appears on search cards, drug details, and alternative cards). By default (`DAWAI_EXPOSE_IMAGE_URLS=true`), HTTPS URLs (no credentials, length ≤ 500) matching an exact hostname in `DAWAI_ALLOWED_IMAGE_HOSTS` (default: `pub-843223ddc562452ba36cfb7886363622.r2.dev`, our Cloudflare R2 bucket hosting 23,015 drug images) are returned; all others return `null`. Set `DAWAI_EXPOSE_IMAGE_URLS=false` to hide all `image_url` fields (`null`).
 
 ### Frontend Alignment Notes (vs `landing` mock client)
 
@@ -136,6 +136,7 @@ Arabic/English normalized and typo-tolerant search.
         "price_stale": false,
         "manufacturer": "Example Pharma",
         "in_core": true,
+        "image_url": null,
         "match_score": 100.0,
         "matched_on": "name_en"
       },
@@ -152,6 +153,7 @@ Arabic/English normalized and typo-tolerant search.
         "price_stale": false,
         "manufacturer": "Example Pharma",
         "in_core": true,
+        "image_url": null,
         "match_score": 83.3,
         "matched_on": "name_en"
       },
@@ -168,6 +170,7 @@ Arabic/English normalized and typo-tolerant search.
         "price_stale": false,
         "manufacturer": "Example Pharma",
         "in_core": true,
+        "image_url": null,
         "match_score": 83.3,
         "matched_on": "name_en"
       }
@@ -219,7 +222,7 @@ Fetch single drug details. Path parameter `drug_id` must satisfy `1 <= drug_id <
 
 **Request:** `GET /api/v1/drugs/1`
 
-**Response (`200 OK`, with default `DAWAI_EXPOSE_IMAGE_URLS=false`):**
+**Response (`200 OK`; `image_url` is `null` in the fixture DB, or the verified R2 HTTPS URL on real drugs when `DAWAI_EXPOSE_IMAGE_URLS=true`):**
 ```json
 {
   "success": true,

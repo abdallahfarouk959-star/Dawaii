@@ -1,11 +1,13 @@
-# Dawai Backend (Layer 2 Gateway + Layer 4 Data)
+# دوائي — الباك اند (Layer 2 Gateway + Layer 4 Data)
 
-FastAPI gateway and normalized read-only SQLite / PostgreSQL catalog for **Dawai (دوائي)**.
-Compatible with **Python 3.10+** (verified on Python 3.10.6 locally; CI targets 3.12).
+واجهة برمجة تطبيقات سريعة وآمنة مبنية بـ **FastAPI** و**SQLAlchemy** مع قاعدة بيانات مصرية منظّفة (`SQLite` للقراءة فقط وقت التشغيل / جاهزة للانتقال إلى `PostgreSQL`) لتطبيق **دوائي (Dawai)**.
+
+- متوافق مع **Python 3.10+** (متجرب محليًا على `3.10.6`، وCI على `3.12`).
+- يغطي **30,401 دواء ومنتج** (`25,285` أساسي core + `5,116` مستبعد excluded) مرتبطين بـ **23,015 صورة** على **Cloudflare R2**.
 
 ---
 
-## 1. Prerequisites & Environment Setup (Windows PowerShell)
+## 1. المتطلبات وتجهيز البيئة (Windows PowerShell)
 
 ```powershell
 cd D:\hacthone\Dawaii\backend
@@ -14,54 +16,56 @@ python -m venv .venv
 pip install -r requirements-dev.txt
 ```
 
-All runtime and dev dependencies in `requirements.txt` and `requirements-dev.txt` are pinned with `==`.
+> كل المكتبات في `requirements.txt` و`requirements-dev.txt` مثبّتة بإصدارات محددة (`==`) ومفحوصة بـ `pip-audit`.
 
 ---
 
-## 2. Build the Catalog Database (`data/dawai.db`)
+## 2. بناء قاعدة البيانات (`data/dawai.db`)
 
-The approved Format A dataset (`dawai_core.csv` + `dawai_excluded.csv`, synced from `origin/dev` commit `5b605d6`) lives in `data/processed/`. Build `data/dawai.db` atomically from `backend/`:
+ملفات الداتا النهائية المعتمدة (`dawai_core.csv` و`dawai_excluded.csv` من `origin/dev` كوميت `5b605d6`) موجودة في `data/processed/`. لبناء `data/dawai.db` بشكل آمن وذري (Atomic):
 
 ```powershell
+cd D:\hacthone\Dawaii\backend
+.\.venv\Scripts\Activate.ps1
 python -m scripts.normalize_db --input ..\data\processed --out ..\data\dawai.db --version 2026-11-28 --data-updated-at 2026-11-28
 ```
 
-For future data drops placed in `data/incoming/` (with optional safety CSVs in `data/incoming/safety/`):
+ولأي تحديثات مستقبلية توضع داخل `data/incoming/` (مع ملفات تحذيرات الأمان الاختيارية في `data/incoming/safety/`):
 
 ```powershell
 python -m scripts.normalize_db --input ..\data\incoming --out ..\data\dawai.db --version YYYY-MM-DD --safety-dir ..\data\incoming\safety
 ```
 
-Notes:
-- The builder writes to a temporary file, runs `PRAGMA integrity_check`, sets `PRAGMA journal_mode=DELETE` and `VACUUM`, closes all handles, and publishes atomically via `os.replace`.
-- If the API server holds `data/dawai.db` open on Windows, the builder cleans up the temp file, keeps the existing database untouched, and exits with code `2` (`Stop the API server and re-run.`).
-- Format B (`dwaprices.db`) is detected read-only and intentionally refused until a field mapping is approved.
-- Never commit `data/dawai.db` or anything under `data/incoming/` (except `data/incoming/README.md`).
+**ملاحظات مهمة عن البناء:**
+- السكربت يبني في ملف مؤقت أولًا، يفحص `PRAGMA integrity_check`، يضبط `PRAGMA journal_mode=DELETE` ويشغّل `VACUUM`، ثم ينشر الملف ذريًا بـ `os.replace` (حتى لا تبقى ملفات `-wal`/`-shm` وتعمل القراءة فقط `mode=ro` بدون مشاكل).
+- لو السيرفر شغال وماسك `data/dawai.db` على Windows، السكربت يحذف الملف المؤقت، يحافظ على القاعدة القديمة كما هي، ويخرج بكود `2`.
+- ملفات `dwaprices.db` (Format B) يتم اكتشافها بالقراءة فقط ورفضها عمدًا لحين اعتماد mapping رسمي.
+- **ممنوع** عمل commit لـ `data/dawai.db` أو `backend/.env` أو أي ملفات داخل `data/incoming/`.
 
 ---
 
-## 3. Configuration (`backend/.env`)
+## 3. الإعدادات (`backend/.env`)
 
-Settings use the `DAWAI_` prefix (see root `.env.example` for safe development defaults; never commit `backend/.env` or real credentials):
+كل الإعدادات تبدأ بـ `DAWAI_` (انسخ `.env.example` من روت الريبو إلى `backend/.env` لو احتجت تعدّل أي قيمة محليًا):
 
-| Variable | Default | Notes |
+| المتغير | القيمة الافتراضية | الشرح |
 | --- | --- | --- |
-| `DAWAI_ENV` | `development` | Allowed: `development`, `test`, `production`. |
-| `DAWAI_DATABASE_URL` | `sqlite:///<REPO_ROOT>/data/dawai.db` | Computed absolute path (never CWD-relative). Opened strictly read-only at runtime (`mode=ro` + `PRAGMA query_only=ON` on SQLite; `default_transaction_read_only=on` on PostgreSQL). |
-| `DAWAI_CORS_ORIGINS` | `http://localhost:5173` | Comma-separated explicit origins. Never `*`. In production, at least one `https://` origin is required. |
-| `DAWAI_API_PREFIX` | `/api/v1` | Fixed constant. |
-| `DAWAI_RATE_LIMIT_PER_MINUTE` | `120` | Range `1..1000` (single-instance in-memory LRU limiter; use gateway/Redis in production). |
-| `DAWAI_RATE_LIMIT_EXPENSIVE_PER_MINUTE` | `10` | Range `1..100` (applies to `POST /rx/extract` and `POST /chat`). |
-| `DAWAI_TRUSTED_PROXY_IPS` | *(empty)* | Direct peer IPs trusted to supply `X-Forwarded-For` (right-most untrusted hop). |
-| `DAWAI_EXPOSE_IMAGE_URLS` | `false` | Drug images (hosted on our Cloudflare R2 bucket) are hidden (`null`) unless set to `true`, and `DAWAI_ALLOWED_IMAGE_HOSTS` must then contain the R2 host. |
-| `DAWAI_ALLOWED_IMAGE_HOSTS` | `pub-843223ddc562452ba36cfb7886363622.r2.dev` | Comma-separated exact HTTPS hostname allowlist (case-insensitive, no wildcards, never `*`). |
-| `DAWAI_LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`. |
+| `DAWAI_ENV` | `development` | القيم المسموحة: `development` \| `test` \| `production`. |
+| `DAWAI_DATABASE_URL` | `sqlite:///<REPO_ROOT>/data/dawai.db` | مسار مطلق تلقائيًا. يفتح **للقراءة فقط** وقت التشغيل (`mode=ro` + `PRAGMA query_only=ON` على SQLite، و`default_transaction_read_only=on` على PostgreSQL). |
+| `DAWAI_CORS_ORIGINS` | `http://localhost:5173` | قائمة origins مسموحة مفصولة بفاصلة. ممنوع `*`. في `production` لازم `https://` فقط. |
+| `DAWAI_API_PREFIX` | `/api/v1` | ثابت. |
+| `DAWAI_RATE_LIMIT_PER_MINUTE` | `120` | حد الطلبات لكل IP في الدقيقة (`1..1000`) بـ LRU محدود الذاكرة. |
+| `DAWAI_RATE_LIMIT_EXPENSIVE_PER_MINUTE` | `10` | حد المسارات المكلفة (`POST /rx/extract` و`POST /chat`). |
+| `DAWAI_TRUSTED_PROXY_IPS` | *(فارغ)* | IPs الـ Reverse Proxy الموثوقة فقط لقراءة `X-Forwarded-For`. |
+| `DAWAI_EXPOSE_IMAGE_URLS` | `true` | يرجّع روابط صور الأدوية المرفوعة على Cloudflare R2 في البحث والتفاصيل والبدائل (`DrugSummary.image_url`). غيّره إلى `false` لإخفاء الصور (`null`). |
+| `DAWAI_ALLOWED_IMAGE_HOSTS` | `pub-843223ddc562452ba36cfb7886363622.r2.dev` | قائمة دومينات الصور المسموحة (HTTPS فقط، بدون credentials، بدون `*` أو wildcards، طول ≤ 500 حرف). |
+| `DAWAI_LOG_LEVEL` | `INFO` | `DEBUG` \| `INFO` \| `WARNING` \| `ERROR` \| `CRITICAL`. |
 
 ---
 
-## 4. Run the API Locally
+## 4. تشغيل السيرفر محليًا
 
-Always disable uvicorn's default access log (which prints `?q=` query strings) and server header, and bind strictly to `127.0.0.1` in development:
+شغّل `uvicorn` دايمًا مع `--no-access-log --no-server-header` عشان ما يتسجلش `?q=` في اللوج (خصوصية بيانات المرضى) وما يظهرش هيدر السيرفر:
 
 ```powershell
 cd D:\hacthone\Dawaii\backend
@@ -69,18 +73,46 @@ cd D:\hacthone\Dawaii\backend
 uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log --no-server-header
 ```
 
-- Swagger UI (non-production only): `http://127.0.0.1:8000/docs`
-- Health check: `http://127.0.0.1:8000/api/v1/health`
-- Full API contract: `docs/API_CONTRACT.md`
+- **Swagger UI** (في التطوير فقط، مقفول تلقائيًا في production): `http://127.0.0.1:8000/docs`
+- **فحص الحالة:** `http://127.0.0.1:8000/api/v1/health`
+- **العقد الكامل للـ API (للفرونت):** [`../docs/API_CONTRACT.md`](../docs/API_CONTRACT.md)
+- **تقرير الحالة والأداء:** [`../docs/BACKEND_STATUS.md`](../docs/BACKEND_STATUS.md)
 
 ---
 
-## 5. Tests, Linting, and Security Checks
+## 5. المسارات المتاحة (`/api/v1`)
 
-Run from `backend/` with `.venv` active:
+| المسار | الوظيفة |
+| --- | --- |
+| `GET /api/v1/health` | حالة السيرفر والداتا بيز وعدد الأدوية وإصدار الداتا. |
+| `GET /api/v1/drugs/search?q=&limit=` | بحث فوري بالعربي والإنجليزي (مع تصحيح أخطاء إملائية و`did_you_mean` ورابط الصورة `image_url`). |
+| `GET /api/v1/drugs/{drug_id}` | تفاصيل الدواء كاملة مع السعر والاستخدام ورابط الصورة `image_url`. |
+| `GET /api/v1/drugs/{drug_id}/alternatives` | المثائل (Grade A) والخيارات القريبة (B/C) والبدائل العلاجية (D) مرتبة بالسعر مع بطاقة الدليل (`evidence`) وتحذيرات الأمان والإخلاء الطبي. |
+| `POST /api/v1/rx/extract` | محجوز لقراءة الروشتة — يرجّع `501 NOT_IMPLEMENTED` بدون قراءة الـ body. |
+| `POST /api/v1/chat` | محجوز للشات بوت (Phase 2) — يرجّع `501 NOT_IMPLEMENTED` بدون قراءة الـ body. |
+
+---
+
+## 6. الأداء والأمان (أهم المميزات)
+
+- **سرعة الاستجابة (على الـ 30,401 دواء):**
+  - فهرس البحث محمّل في الذاكرة وقت التشغيل مع تخطي البحث الضبابي عبر اللغات (العربي يبحث في العربي فقط والإنجليزي في الإنجليزي فقط)، بمتوسط زمن استجابة **~135–163 مللي ثانية** حتى في حالات الأخطاء الإملائية (`pandol`, `agmentin`, `كونكور`).
+  - تجميع استعلامات تحذيرات الأمان في استعلام SQL واحد (`get_flags_batch`) بدل استعلام لكل بديل (إلغاء N+1)، بمتوسط **~89 مللي ثانية** لصفحة البدائل الكاملة (40 بديل).
+  - كاش قراءة في الذاكرة لـ SQLite (`PRAGMA cache_size=-16000` + `temp_store=MEMORY`) مع قفل القراءة فقط (`mode=ro` + `PRAGMA query_only=ON`).
+- **الحماية والخصوصية:**
+  - `Pure ASGI Middleware` بالترتيب: `SecurityHeaders → RequestId → AccessLog → CORS → BodySizeLimit → RateLimit → InternalError`.
+  - حجم الـ body محدود بـ `16 KiB` (و`8 MiB` لمسار الروشتة فقط) حتى مع الـ streaming.
+  - عدم تسجيل أي نص بحث (`?q=`) أو body أو أسرار في اللوج، وتوحيد كل الأخطاء في envelope بدون تسريب stack traces.
+  - فحص صارم لروابط الصور (`https` فقط، بدون credentials، مطابقة تامة لدومين Cloudflare R2).
+
+---
+
+## 7. الاختبارات وفحوصات الجودة والأمان
+
+شغّلهم من مجلد `backend/` داخل `.venv`:
 
 ```powershell
-pytest
+pytest -v
 ruff check .
 bandit -q -r app scripts -ll
 pip-audit -r requirements.txt
@@ -88,8 +120,9 @@ pip-audit -r requirements.txt
 
 ---
 
-## 6. Production Requirements
+## 8. متطلبات الإنتاج (Production)
 
-- Set `DAWAI_ENV=production` and configure `DAWAI_CORS_ORIGINS` with explicit `https://` origins only (`/docs` and `/openapi.json` are disabled automatically and HSTS is enabled).
-- Startup fails fast in production if CORS rules are violated, the database is unreachable read-only, or `dataset_meta.schema_version` does not match `app.models.SCHEMA_VERSION`.
-- Use a read-only PostgreSQL role (`SELECT` only) and enforce rate limits at the API gateway or Redis layer for multi-instance deployments.
+- اضبط `DAWAI_ENV=production` و`DAWAI_CORS_ORIGINS` بروابط `https://` صريحة فقط (يقفل `/docs` و`/openapi.json` تلقائيًا ويفعّل `HSTS`).
+- السيرفر يرفض التشغيل (Fail-Fast) في `production` لو CORS غير آمن أو قاعدة البيانات غير قابلة للقراءة أو `schema_version` غير مطابق.
+- في بيئة الإنتاج بأكتر من instance: استخدم PostgreSQL بصلاحية `SELECT` فقط وانقل الـ rate limiting لـ API Gateway أو Redis.
+- **قبل الإطلاق العام:** يجب ملء ملفات `nti_substances.csv` و`do_not_crush.csv` بمراجعة صيدلي وحسم ترخيص البيانات.
