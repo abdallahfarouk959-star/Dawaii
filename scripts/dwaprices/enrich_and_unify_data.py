@@ -804,6 +804,110 @@ def apply_live_pharmacies_2026(
                     counters["live_pharm_lower_ignored"] += 1
 
 
+        # Harvest real missing image URL, vendor (manufacturer), and barcode from live pharmacy chains!
+        if not clean_str(r.get("image_url")) and not clean_str(r.get("scraped_image_url")):
+            for pref_src in ("nourpharmacies.com", "alfouadpharmacies.com", "bloompharmacy.com", "elshazlypharmacy.com"):
+                if pref_src in best_per_src:
+                    cand_img = clean_str(best_per_src[pref_src][1].get("image_url"))
+                    if cand_img and cand_img.startswith("http"):
+                        r["scraped_image_url"] = cand_img
+                        counters["img_cand_live_pharm"] += 1
+                        break
+        if not clean_str(r.get("manufacturer")):
+            for _, p in best_per_src.values():
+                vend = clean_str(p.get("vendor"))
+                if vend and len(vend) >= 2 and vend.lower() not in ("default", "other", "none", "unknown"):
+                    r["manufacturer"] = vend
+                    counters["mfr_from_live_pharm"] += 1
+                    break
+        if not sanitize_barcode(r.get("barcode")):
+            for _, p in best_per_src.values():
+                pbc = sanitize_barcode(p.get("barcode"))
+                if pbc:
+                    r["barcode"] = pbc
+                    counters["barcode_from_live_pharm"] += 1
+                    break
+
+
+_EG_AR_FORM_MAP: dict[str, tuple[str, str]] = {
+    "أقراص": ("TABLET", ""),
+    "أقراص مغلفة": ("TABLET", ""),
+    "فوار": ("TABLET", "ORAL"),
+    "كبسولات": ("CAPSULE", ""),
+    "كريم": ("CREAM", "TOPICAL"),
+    "مرهم": ("OINTMENT", "TOPICAL"),
+    "جل": ("GEL", "TOPICAL"),
+    "لوشن": ("LOTION", "TOPICAL"),
+    "سيروم": ("LOTION", "TOPICAL"),
+    "شراب": ("SYRUP", "ORAL"),
+    "معلق": ("SUSPENSION", "ORAL"),
+    "محلول": ("SOLUTION", ""),
+    "أكياس": ("SACHET", ""),
+    "بودرة": ("POWDER", ""),
+    "لبوس": ("SUPPOSITORY", ""),
+    "بخاخ": ("SPRAY", ""),
+    "شامبو": ("SHAMPOO", "TOPICAL"),
+    "غسول": ("WASH", "TOPICAL"),
+    "غسول مهبلي": ("WASH", "VAGINAL"),
+    "صابون": ("SOAP", "TOPICAL"),
+    "فيال": ("INJECTION", ""),
+    "أمبولات": ("INJECTION", ""),
+    "سرنجة": ("INJECTION", ""),
+    "قلم": ("INJECTION", ""),
+    "قطرة عين": ("DROPS", "EYE"),
+    "نقط بالفم": ("DROPS", "ORAL"),
+    "نقط أنف": ("DROPS", "NASAL"),
+    "نقط أذن": ("DROPS", "EAR"),
+}
+
+_EG_AR_CAT_MAP: dict[str, str] = {
+    "ادوية مضاد حيوي": "Antibiotic",
+    "مضادات حيوية (بنسلين)": "Antibiotic",
+    "ادوية الضغط": "Antihypertensive",
+    "مضادات الالتهاب": "Anti-inflammatory",
+    "ادوية المخ": "Neurology",
+    "ادوية السكر": "Antidiabetic",
+    "ادوية فيتامينات": "Multivitamins",
+    "ادوية الاورام": "Oncology",
+    "ادوية الكوليسترول": "Antihyperlipidemic",
+    "ادوية مضاد فطريات": "Antifungal",
+    "ادوية قرحة المعدة": "Peptic ulcer",
+    "مضادات الحساسية": "Antiallergic",
+    "مسكّنات وخافضات حرارة": "Analgesic & Antipyretic",
+    "مضاد فيروسات": "Antiviral",
+    "امراض نفسية": "Psychiatry",
+    "ادوية البرد": "Cold & Flu",
+    "ادوية مضادات الاكتئاب": "Antidepressant",
+    "مضاد جلطات": "Anticoagulant",
+    "ادوية مرطب الجلد": "Skin moisturizer",
+    "مساج العظام والعضلات": "Muscle relaxant & Joint care",
+    "ادوية الحديد والانيميا": "Iron supplement",
+    "موسع الشعب": "Bronchodilator",
+    "الكالسيوم للعظام": "Calcium supplement",
+    "ادوية حب الشباب": "Anti-acne",
+    "ادوية مقوي للرجال": "Erectile dysfunction",
+    "ادوية الكحة": "Cough",
+    "ادوية القيء والترجيع": "Antiemetic",
+    "المطهرات": "Antiseptic",
+    "ادوية مدر البول": "Diuretic",
+    "الروماتيزم": "Antirheumatic",
+}
+
+
+def _norm_scientific_to_key(sci: str) -> str:
+    s = clean_str(sci)
+    if not s or len(s) < 3:
+        return ""
+    # Require predominantly Latin chemical text (avoid Arabic boilerplate or placeholder)
+    if not re.search(r"[a-zA-Z]{3,}", s) or re.search(r"[\u0600-\u06ff]", s):
+        return ""
+    parts = [re.sub(r"[^a-z0-9]+", "", p.lower()) for p in re.split(r"[+,/&]+", s)]
+    parts = [p for p in parts if len(p) >= 3 and p not in ("none", "other", "unknown", "generic", "formula")]
+    if not parts or len(parts) > 8:
+        return ""
+    return "+".join(sorted(set(parts)))
+
+
 def ensure_manual_overrides_template(path: Path) -> list[dict[str, str]]:
     if not path.is_file():
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -1274,6 +1378,31 @@ def main() -> int:
                 if not clean_str(r.get("manufacturer")) and clean_str(cand.get("manufacturer")):
                     r["manufacturer"] = clean_str(cand["manufacturer"])
                     counters["mfr_from_egyptdwa"] += 1
+                # Fill missing active_ingredient_key from verified Latin scientific_name
+                if not clean_str(r.get("active_ingredient_key")):
+                    sci_raw = clean_str(cand.get("scientific_name"))
+                    sci_key = _norm_scientific_to_key(sci_raw)
+                    if sci_key:
+                        r["active_ingredient_key"] = sci_key
+                        if not clean_str(r.get("active_ingredients_raw")):
+                            r["active_ingredients_raw"] = sci_raw
+                        counters["ing_from_egyptdwa"] += 1
+                # Fill missing/OTHER dosage_form (+ unambiguous route) from egyptdwa Arabic form
+                eg_df_ar = clean_str(cand.get("dosage_form_ar"))
+                if eg_df_ar and eg_df_ar in _EG_AR_FORM_MAP:
+                    mapped_df, mapped_rt = _EG_AR_FORM_MAP[eg_df_ar]
+                    if clean_str(r.get("dosage_form")).upper() in ("", "OTHER"):
+                        r["dosage_form"] = mapped_df
+                        counters["form_from_egyptdwa"] += 1
+                    if mapped_rt and not clean_str(r.get("route")):
+                        r["route"] = mapped_rt
+                        counters["route_from_egyptdwa"] += 1
+                # Fill missing category from egyptdwa Arabic category
+                if not clean_str(r.get("category")):
+                    eg_cat = clean_str(cand.get("category_ar"))
+                    if eg_cat:
+                        r["category"] = _EG_AR_CAT_MAP.get(eg_cat, eg_cat)
+                        counters["cat_from_egyptdwa"] += 1
                 # Record candidate image URL for missing-R2 products ONLY
                 if not clean_str(r.get("image_url")) and clean_str(cand.get("image_url")):
                     r["scraped_image_url"] = clean_str(cand["image_url"])
@@ -1309,6 +1438,24 @@ def main() -> int:
 
     # 6.5. Pass C2: Live 2026 Egyptian Pharmacies Cross-Verification & Price Update (Abdin, Nour, Bloom, Al-Fouad, El-Shazly)
     apply_live_pharmacies_2026(rows, args.live_pharmacies_db, counters, price_anomalies)
+
+    # 6.6. Second-pass inheritance for rows that just gained active_ingredient_key from egyptdwa.com
+    for r in rows:
+        ak = clean_str(r.get("active_ingredient_key"))
+        if not ak:
+            continue
+        if not clean_str(r.get("usage_ar")) and ak in key_usage:
+            r["usage_ar"] = key_usage[ak]
+            r["usage_source"] = "inherited"
+            counters["usage_inherited_post_eg"] += 1
+        if not clean_str(r.get("pharmacology_en")) and ak in key_pharm:
+            r["pharmacology_en"] = key_pharm[ak]
+            r["pharmacology_source"] = "inherited"
+            counters["pharm_inherited_post_eg"] += 1
+        if not clean_str(r.get("therapeutic_uses")) and ak in key_tuses:
+            r["therapeutic_uses"] = key_tuses[ak]
+            r["therapeutic_uses_source"] = "inherited"
+            counters["tuses_inherited_post_eg"] += 1
 
     # 7. Pass D: Deterministic Clinical Quality, Combo Equivalence, Reclassification & Dispensing Status
     controlled_map = load_controlled_dispensing_map(args.processed_dir.parent / "raw")
