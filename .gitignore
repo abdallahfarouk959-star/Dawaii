@@ -69,3 +69,9 @@ data/*.db-shm
 data/.dawai.db.tmp*
 *.sqlite3
 backend/.venv/
+.ruff_cache/
+
+# Derived audit/review sheets and scraper caches (regenerated locally)
+data/processed/missing_data_remaining.csv
+data/processed/price_anomalies_review.csv
+.scrape_2026_cache.db*

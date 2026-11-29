@@ -12,9 +12,10 @@ from sqlalchemy.orm import Session
 from ..config import Settings, get_settings
 from ..database import get_db
 from ..engines.matcher import Matcher
-from ..engines.safety import get_flags
+from ..engines.safety import check_interactions, get_flags
 from ..engines.serializers import detail_fields, summary_fields
 from ..engines.substitute import find_alternatives
+from ..engines.text_norm import normalize
 from ..errors import AppError
 from ..models import DatasetMeta, Drug
 from ..routers.drugs import router as categories_router
@@ -26,12 +27,16 @@ from ..schemas import (
     AlternativesResponse,
     Disclaimer,
     DrugDetail,
+    DrugSummary,
     Envelope,
     HealthData,
+    InteractionCheckResponse,
     SearchItem,
     SearchResponse,
     sanitize_search_query,
+    validate_barcode,
     validate_drug_id,
+    validate_drug_id_list,
 )
 from .deps import get_matcher
 
@@ -101,32 +106,71 @@ def search(
     request: Request,
     q: str = Query(..., description="Drug name in Arabic or English"),
     limit: int = Query(DEFAULT_LIMIT, ge=MIN_LIMIT, le=MAX_LIMIT),
+    dosage_form: str | None = Query(None, max_length=40),
+    max_price: float | None = Query(None, gt=0, le=1000000),
+    exclude_ingredient: str | None = Query(None, min_length=2, max_length=100),
+    in_core_only: bool = Query(False),
+    hide_unavailable: bool = Query(False),
     db: Session = Depends(get_db),
     matcher: Matcher = Depends(get_matcher),
 ):
     _require_db_ready(request)
     cleaned_q = sanitize_search_query(q)
-    result = matcher.search(cleaned_q, limit=limit)
-    ids = [m.drug_id for m in result.items][:limit]
+    form_filter = dosage_form.strip().upper() if dosage_form and dosage_form.strip() else None
+    excl_key = (
+        normalize(exclude_ingredient, strip_definite_article=False).replace(" ", "")
+        if exclude_ingredient and exclude_ingredient.strip()
+        else None
+    )
+    has_filters = any(
+        (form_filter, max_price is not None, excl_key, in_core_only, hide_unavailable)
+    )
+    fetch_limit = min(limit * 8, 200) if has_filters else limit
+
+    result = matcher.search(cleaned_q, limit=fetch_limit)
+    ids = [m.drug_id for m in result.items][:fetch_limit]
     rows = (
-        {d.id: d for d in db.scalars(select(Drug).where(Drug.id.in_(ids)).limit(limit))}
+        {d.id: d for d in db.scalars(select(Drug).where(Drug.id.in_(ids)).limit(fetch_limit))}
         if ids
         else {}
     )
     settings = _request_settings(request)
-    items = [
-        SearchItem(
-            **summary_fields(
-                rows[m.drug_id],
-                expose_image_urls=settings.expose_image_urls,
-                allowed_image_hosts=settings.allowed_image_host_set,
-            ),
-            match_score=round(m.score, 1),
-            matched_on=m.matched_on,
+    items: list[SearchItem] = []
+    for m in result.items:
+        drug = rows.get(m.drug_id)
+        if drug is None:
+            continue
+        if in_core_only and not drug.in_core:
+            continue
+        if hide_unavailable and drug.unavailable:
+            continue
+        if form_filter and (drug.dosage_form or "").upper() != form_filter:
+            continue
+        if max_price is not None and (
+            drug.price_missing or drug.price_egp is None or drug.price_egp > max_price
+        ):
+            continue
+        if excl_key:
+            drug_ings = [
+                normalize(ing, strip_definite_article=False).replace(" ", "")
+                for ing in (drug.active_ingredients or [])
+            ]
+            if any(excl_key in ing for ing in drug_ings):
+                continue
+        items.append(
+            SearchItem(
+                **summary_fields(
+                    drug,
+                    expose_image_urls=settings.expose_image_urls,
+                    allowed_image_hosts=settings.allowed_image_host_set,
+                ),
+                match_score=round(m.score, 1),
+                matched_on=m.matched_on,
+            )
         )
-        for m in result.items
-        if m.drug_id in rows
-    ]
+        if len(items) >= limit:
+            break
+
     dym = None
     if result.did_you_mean_id and result.did_you_mean_id in rows:
         dym = rows[result.did_you_mean_id].name_en
@@ -137,6 +181,30 @@ def search(
             did_you_mean=dym,
             total=len(items),
             items=items,
+        )
+    )
+
+
+@router.get("/drugs/by-barcode/{barcode}", response_model=Envelope[DrugDetail])
+def drug_by_barcode(barcode: str, request: Request, db: Session = Depends(get_db)):
+    _require_db_ready(request)
+    validated = validate_barcode(barcode)
+    drug = db.scalar(
+        select(Drug)
+        .where(Drug.barcode == validated)
+        .order_by(Drug.in_core.desc(), Drug.id.asc())
+        .limit(1)
+    )
+    if drug is None:
+        raise AppError(404, "DRUG_NOT_FOUND", "Drug not found.")
+    settings = _request_settings(request)
+    return Envelope(
+        data=DrugDetail(
+            **detail_fields(
+                drug,
+                expose_image_urls=settings.expose_image_urls,
+                allowed_image_hosts=settings.allowed_image_host_set,
+            )
         )
     )
 
@@ -183,6 +251,42 @@ def alternatives(drug_id: int, request: Request, db: Session = Depends(get_db)):
             therapeutic_alternatives=res.therapeutic,
             equivalents_note=res.note,
             insufficient_reason=res.reason,
+            disclaimer=Disclaimer(),
+        )
+    )
+
+
+@router.get("/interactions/check", response_model=Envelope[InteractionCheckResponse])
+def interactions_check(
+    request: Request,
+    drug_ids: str = Query(..., description="Comma-separated drug IDs (2 to 10)"),
+    db: Session = Depends(get_db),
+):
+    _require_db_ready(request)
+    ids = validate_drug_id_list(drug_ids)
+    rows = {d.id: d for d in db.scalars(select(Drug).where(Drug.id.in_(ids)))}
+    if len(rows) != len(ids):
+        raise AppError(404, "DRUG_NOT_FOUND", "One or more requested drugs were not found.")
+    ordered_drugs = [rows[drug_id] for drug_id in ids]
+    interactions = check_interactions(db, ordered_drugs)
+    settings = _request_settings(request)
+    checked_drugs = [
+        DrugSummary(
+            **summary_fields(
+                d,
+                expose_image_urls=settings.expose_image_urls,
+                allowed_image_hosts=settings.allowed_image_host_set,
+            )
+        )
+        for d in ordered_drugs
+    ]
+    return Envelope(
+        data=InteractionCheckResponse(
+            drug_ids=ids,
+            checked_drugs=checked_drugs,
+            total_interactions=len(interactions),
+            has_contraindicated=any(it.severity == "CONTRAINDICATED" for it in interactions),
+            interactions=interactions,
             disclaimer=Disclaimer(),
         )
     )

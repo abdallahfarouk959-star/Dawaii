@@ -4,8 +4,9 @@ export type MatchGrade = "A" | "B" | "C" | "D";
 export type EquivalentsNote = "INSUFFICIENT_DATA" | "NONE_FOUND";
 export type PriceNote = "STALE_PRICE" | "PRICE_MISSING" | "BASIS_MISMATCH";
 export type CompareBasis = "PER_UNIT" | "PER_ML" | "PER_G";
-export type SafetyFlagType = "NTI" | "DO_NOT_CRUSH";
+export type SafetyFlagType = "NTI" | "DO_NOT_CRUSH" | "CONTROLLED" | "PREGNANCY_RISK";
 export type SafetySeverity = "INFO" | "CAUTION";
+export type InteractionSeverity = "CONTRAINDICATED" | "MAJOR";
 export type VerificationStatus = "PRELIMINARY" | "PHARMACIST_REVIEWED";
 export type HealthStatus = "ok" | "degraded";
 export type MatchedOn = "name_en" | "name_ar" | "active_ingredient";
@@ -72,6 +73,39 @@ export interface DrugDetail extends DrugSummary {
   pharmacology_en: string | null;
   usage_ar: string | null;
   unavailable: boolean;
+  barcode?: string | null;
+  old_price_egp?: number | null;
+  pack_size?: number | null;
+  unit_price_egp?: number | null;
+  volume?: string | null;
+  usage_source?: string | null;
+  pharmacology_source?: string | null;
+  price_source?: string | null;
+  therapeutic_uses?: string[];
+  dispensing_status?: string | null;
+}
+
+export interface InteractionItem {
+  drug_a_id: number;
+  drug_a_name: string;
+  drug_b_id: number;
+  drug_b_name: string;
+  ingredient_a: string;
+  ingredient_b: string;
+  severity: InteractionSeverity;
+  message_ar: string;
+  message_en: string;
+  source: string;
+  verification_status: VerificationStatus;
+}
+
+export interface InteractionCheckResponse {
+  drug_ids: number[];
+  checked_drugs: DrugSummary[];
+  total_interactions: number;
+  has_contraindicated: boolean;
+  interactions: InteractionItem[];
+  disclaimer: Disclaimer;
 }
 
 export interface DrugCategory {

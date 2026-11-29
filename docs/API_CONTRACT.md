@@ -53,8 +53,9 @@ All JSON examples below were captured verbatim from FastAPI `TestClient` against
 | `AlternativeItem.compare_basis` | `"PER_UNIT"` \| `"PER_ML"` \| `"PER_G"` \| `null` |
 | `AlternativeItem.price_note` | `"STALE_PRICE"` \| `"PRICE_MISSING"` \| `"BASIS_MISMATCH"` \| `null` |
 | `AlternativesResponse.equivalents_note` | `"INSUFFICIENT_DATA"` \| `"NONE_FOUND"` \| `null` |
-| `SafetyFlagOut.type` | `"NTI"` \| `"DO_NOT_CRUSH"` |
+| `SafetyFlagOut.type` | `"NTI"` \| `"DO_NOT_CRUSH"` \| `"CONTROLLED"` \| `"PREGNANCY_RISK"` |
 | `SafetyFlagOut.severity` | `"INFO"` \| `"CAUTION"` |
+| `InteractionItem.severity` | `"CONTRAINDICATED"` \| `"MAJOR"` |
 | `SafetyFlagOut.verification_status` / `Evidence.verification_status` | `"PRELIMINARY"` \| `"PHARMACIST_REVIEWED"` |
 
 ### Stable Error Codes
@@ -113,6 +114,11 @@ Arabic/English normalized and typo-tolerant search.
 - Query params:
   - `q` (required string): NFKC-normalized; control (`\x00-\x1f`, `\x7f`), zero-width, and bidi characters stripped; trimmed; must have `2 <= length <= 100`.
   - `limit` (optional int, default `10`, range `1..25`).
+  - `dosage_form` (optional string, e.g. `TABLET`, `SYRUP`, `CAPSULE`).
+  - `max_price` (optional float > 0): filters out items without a price or priced above `max_price`.
+  - `exclude_ingredient` (optional string, `2..100` chars): allergy-safe filter excluding matching active ingredients.
+  - `in_core_only` (optional bool, default `false`): return only core catalog medicines.
+  - `hide_unavailable` (optional bool, default `false`): exclude products flagged as unavailable/discontinued.
 
 **Request:** `GET /api/v1/drugs/search?q=BrandA&limit=10`
 
@@ -817,6 +823,20 @@ shared limiter/cache across workers; independent multi-worker in-memory limiters
 cannot enforce the public service's application-wide quota. For larger traffic,
 switch the provider or self-host Nominatim. Do not send medicine names or patient
 health data to area search.
+
+### 3.4.3 `GET /api/v1/drugs/by-barcode/{barcode}`
+
+Look up a drug directly by its EAN-13 / GTIN-14 barcode or full **GS1 DataMatrix / QR** string printed on Egyptian medicine boxes (automatically extracts the 13-digit GTIN from `(01)` + GTIN-14 payloads). Returns `Envelope[DrugDetail]` (`200 OK`), `404 DRUG_NOT_FOUND` if not indexed, or `422 VALIDATION_ERROR` for malformed inputs.
+
+`DrugDetail` (returned by `/drugs/{id}`, `/drugs/by-barcode/{barcode}`, and `/drugs/{id}/alternatives`) also includes optional Schema v2 metadata fields: `barcode`, `old_price_egp`, `pack_size`, `unit_price_egp`, `volume`, `usage_source`, `pharmacology_source`, `price_source`, `therapeutic_uses`, and `dispensing_status` (`CONTROLLED`, `HOSPITAL_ONLY`, `RX`, `OTC`, or `null`).
+
+### 3.4.4 `GET /api/v1/interactions/check`
+
+Check curated major and contraindicated pairwise drug-drug interactions across **2 to 10** drugs in one call.
+
+- Query params: `drug_ids` (required string) — 2 to 10 unique comma-separated positive integer drug IDs (e.g. `?drug_ids=101,202`).
+- Returns `Envelope[InteractionCheckResponse]` containing `drug_ids`, `checked_drugs: DrugSummary[]`, `total_interactions`, `has_contraindicated`, `interactions: InteractionItem[]` (sorted `CONTRAINDICATED` before `MAJOR`), and `disclaimer`.
+- Returns `422 VALIDATION_ERROR` if fewer than 2 or more than 10 unique valid IDs are provided, and `404 DRUG_NOT_FOUND` if any requested drug ID does not exist.
 
 ### 3.5 `POST /api/v1/rx/extract` (Reserved)
 

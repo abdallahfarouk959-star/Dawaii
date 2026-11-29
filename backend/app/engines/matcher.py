@@ -37,15 +37,21 @@ class SearchResult:
 
 
 class Matcher:
-    def __init__(self, rows: list[tuple[int, str | None, str | None, str | None]]):
-        """rows: (id, name_normalized, name_ar_normalized, active_ingredient_key)."""
+    def __init__(self, rows: list[tuple]):
+        """Initialize from (id, en, ar, ingredient[, in_core, unavailable, duplicate]) tuples."""
         self._ids: list[int] = []
         self._en: list[str] = []
         self._ar: list[str] = []
         self._ingredients: dict[str, list[int]] = {}
         self._en_brands: dict[str, list[int]] = {}  # first token of English name -> drug ids
         self._ar_brands: dict[str, list[int]] = {}  # first token of Arabic name -> drug ids
-        for drug_id, name_en_norm, name_ar_norm, ingredient_key in rows:
+        self._quality_rank: dict[int, tuple[bool, bool, bool]] = {}
+        for row in rows:
+            drug_id, name_en_norm, name_ar_norm, ingredient_key = row[:4]
+            in_core = bool(row[4]) if len(row) > 4 else True
+            unavailable = bool(row[5]) if len(row) > 5 else False
+            possible_dup = bool(row[6]) if len(row) > 6 else False
+            self._quality_rank[drug_id] = (unavailable, possible_dup, not in_core)
             self._ids.append(drug_id)
             en_val = name_en_norm or ""
             ar_val = name_ar_norm or ""
@@ -70,9 +76,15 @@ class Matcher:
     @classmethod
     def from_session(cls, db: Session) -> "Matcher":
         stmt = select(
-            Drug.id, Drug.name_normalized, Drug.name_ar_normalized, Drug.active_ingredient_key
+            Drug.id,
+            Drug.name_normalized,
+            Drug.name_ar_normalized,
+            Drug.active_ingredient_key,
+            Drug.in_core,
+            Drug.unavailable,
+            Drug.possible_duplicate,
         )
-        return cls([(r[0], r[1], r[2], r[3]) for r in db.execute(stmt).all()])
+        return cls([tuple(r) for r in db.execute(stmt).all()])
 
     def __len__(self) -> int:
         return len(self._ids)
@@ -156,7 +168,12 @@ class Matcher:
 
         ranked = sorted(
             best.values(),
-            key=lambda m: (-m.score, m.matched_on == "active_ingredient", self._name_len[m.drug_id]),
+            key=lambda m: (
+                -m.score,
+                m.matched_on == "active_ingredient",
+                self._quality_rank.get(m.drug_id, (False, False, False)),
+                self._name_len[m.drug_id],
+            ),
         )
         result.items = ranked[:limit]
         if result.items and SUGGEST <= result.items[0].score < CONFIDENT:
