@@ -10,6 +10,7 @@ const DrugDetailsPage = lazy(() => import("./pages/DrugDetailsPage.tsx"));
 const CategoriesPage = lazy(() => import("./pages/CategoriesPage.tsx"));
 const ScanRxPage = lazy(() => import("./pages/ScanRxPage.tsx"));
 const ChatPage = lazy(() => import("./pages/ChatPage.tsx"));
+const AboutPage = lazy(() => import("./pages/AboutPage.tsx"));
 
 function PageLoader() {
   return (
@@ -32,6 +33,7 @@ export default function App() {
             <Route path="/drugs/:drug_id" element={<DrugDetailsPage />} />
             <Route path="/scan-rx" element={<ScanRxPage />} />
             <Route path="/chat" element={<ChatPage />} />
+            <Route path="/about" element={<AboutPage />} />
           </Routes>
         </Suspense>
         <ChatWidget />
