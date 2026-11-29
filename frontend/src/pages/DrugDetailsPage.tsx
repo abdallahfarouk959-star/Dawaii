@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
-import { ArrowRight, ShieldAlert, RefreshCw, Search, Camera } from "lucide-react";
+import { ArrowRight, ShieldAlert, RefreshCw, Search, Camera, MapPin } from "lucide-react";
 import { Navbar } from "../components/Navbar.tsx";
 import { AlternativesList } from "../components/AlternativesList.tsx";
 import { DrugImageSlot } from "../components/DrugImageSlot.tsx";
@@ -123,6 +123,12 @@ export default function DrugDetailsPage() {
             <ArrowRight className="h-4 w-4" aria-hidden="true" /> رجوع
           </button>
           <div className="flex flex-wrap gap-2">
+            <Link
+              to={`/pharmacies?drug=${encodeURIComponent(product.name_en)}`}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-pine px-3 py-1.5 text-xs font-bold text-base transition-opacity hover:opacity-90"
+            >
+              <MapPin className="h-3.5 w-3.5" aria-hidden="true" /> ابحث في أقرب صيدلية
+            </Link>
             <Link to="/search" className="inline-flex items-center gap-1.5 rounded-lg border border-sage/50 px-3 py-1.5 text-xs text-forest/90">
               <Search className="h-3.5 w-3.5" aria-hidden="true" /> بحث الأدوية
             </Link>

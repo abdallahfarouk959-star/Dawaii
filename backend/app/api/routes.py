@@ -18,6 +18,7 @@ from ..engines.substitute import find_alternatives
 from ..errors import AppError
 from ..models import DatasetMeta, Drug
 from ..routers.drugs import router as categories_router
+from ..routers.pharmacies import router as pharmacies_router
 from ..schemas import (
     DEFAULT_LIMIT,
     MAX_LIMIT,
@@ -36,6 +37,7 @@ from .deps import get_matcher
 
 router = APIRouter()
 router.include_router(categories_router)
+router.include_router(pharmacies_router)
 
 
 def _request_settings(request: Request) -> Settings:

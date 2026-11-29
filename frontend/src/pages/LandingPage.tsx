@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Camera, Grid2X2, Search, ShieldAlert } from "lucide-react";
+import { Camera, Grid2X2, MapPin, Search, ShieldAlert } from "lucide-react";
 import { Navbar } from "../components/Navbar";
 import { ArabicWordReveal } from "../components/reactbits/ArabicWordReveal";
 import { HeroAmbientField } from "../components/reactbits/HeroAmbientField";
@@ -88,6 +88,13 @@ export function LandingPage() {
                 <Grid2X2 className="h-4 w-4" aria-hidden="true" />
                 تصنيفات الأدوية
               </Link>
+              <Link
+                to="/pharmacies"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-sage/60 bg-card/80 px-6 py-3 text-sm font-bold text-pine transition-colors hover:border-forest"
+              >
+                <MapPin className="h-4 w-4" aria-hidden="true" />
+                أقرب صيدلية
+              </Link>
               <MagneticPill
                 onClick={() => navigate("/scan-rx")}
                 ariaLabel="امسح الروشتة"
@@ -136,6 +143,7 @@ export function LandingPage() {
                 كيف يعمل دوائي
               </Link>
               <Link to="/categories" className="text-sm text-forest/85 transition-colors hover:text-forest">تصنيفات الأدوية</Link>
+              <Link to="/pharmacies" className="text-sm text-forest/85 transition-colors hover:text-forest">أقرب صيدلية</Link>
               <Link to="/about" className="text-sm text-forest/85 transition-colors hover:text-forest">عن دوائي</Link>
             </nav>
           </div>

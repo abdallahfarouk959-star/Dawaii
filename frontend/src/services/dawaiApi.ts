@@ -9,6 +9,8 @@ import type {
   Envelope,
   ErrorDetail,
   ErrorEnvelope,
+  NearbyPharmaciesResponse,
+  PharmacyArea,
   ScanResultData,
   SearchItem,
   SearchResponse,
@@ -48,6 +50,7 @@ async function fetchApi<T>(
   path: string,
   signal?: AbortSignal,
   init?: RequestInit,
+  timeoutMs = 10_000,
 ): Promise<T> {
   const headers = new Headers(init?.headers);
   headers.set("Accept", "application/json");
@@ -58,7 +61,7 @@ async function fetchApi<T>(
       headers,
       signal: AbortSignal.any([
         ...(signal ? [signal] : []),
-        AbortSignal.timeout(10_000),
+        AbortSignal.timeout(timeoutMs),
       ]),
     });
   } catch (error) {
@@ -166,6 +169,30 @@ export function getCategoryDrugs(
     `/categories/${encodeURIComponent(slug)}/drugs?${params}`,
     signal,
   );
+}
+
+export function getNearbyPharmacies(
+  lat: number,
+  lon: number,
+  radius = 3000,
+  limit = 30,
+  signal?: AbortSignal,
+): Promise<NearbyPharmaciesResponse> {
+  const params = new URLSearchParams({
+    lat: String(lat),
+    lon: String(lon),
+    radius: String(radius),
+    limit: String(limit),
+  });
+  return fetchApi<NearbyPharmaciesResponse>(`/pharmacies/nearby?${params}`, signal, undefined, 40_000);
+}
+
+export function searchPharmacyAreas(
+  query: string,
+  signal?: AbortSignal,
+): Promise<PharmacyArea[]> {
+  const params = new URLSearchParams({ q: query });
+  return fetchApi<PharmacyArea[]>(`/pharmacies/areas?${params}`, signal, undefined, 15_000);
 }
 
 // Resolve demo references through the real catalog so their IDs remain navigable.

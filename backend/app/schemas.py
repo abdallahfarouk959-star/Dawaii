@@ -221,6 +221,35 @@ class CategoryDrugPage(BaseModel):
     items: list[DrugSummary]
 
 
+class Pharmacy(BaseModel):
+    id: str
+    name: str
+    name_en: str | None
+    lat: float
+    lon: float
+    distance_m: float
+    address: str | None
+    phone: str | None
+    opening_hours: str | None
+    is_24_7: bool
+    navigation_url: str
+
+
+class NearbyPharmaciesResponse(BaseModel):
+    lat: float
+    lon: float
+    radius: int
+    total: int
+    items: list[Pharmacy]
+
+
+class PharmacyArea(BaseModel):
+    id: str
+    display_name: str
+    lat: float
+    lon: float
+
+
 class SearchItem(DrugSummary):
     match_score: float
     matched_on: MatchedOn

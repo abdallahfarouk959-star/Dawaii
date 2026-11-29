@@ -94,6 +94,35 @@ export interface CategoryDrugPage {
   items: DrugSummary[];
 }
 
+export interface Pharmacy {
+  id: string;
+  name: string;
+  name_en: string | null;
+  lat: number;
+  lon: number;
+  distance_m: number;
+  address: string | null;
+  phone: string | null;
+  opening_hours: string | null;
+  is_24_7: boolean;
+  navigation_url: string;
+}
+
+export interface NearbyPharmaciesResponse {
+  lat: number;
+  lon: number;
+  radius: number;
+  total: number;
+  items: Pharmacy[];
+}
+
+export interface PharmacyArea {
+  id: string;
+  display_name: string;
+  lat: number;
+  lon: number;
+}
+
 export interface SearchItem extends DrugSummary {
   match_score: number;
   matched_on: MatchedOn;
