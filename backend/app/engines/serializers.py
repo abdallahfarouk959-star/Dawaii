@@ -6,7 +6,12 @@ from ..models import Drug
 from ..schemas import sanitize_image_url
 
 
-def summary_fields(d: Drug) -> dict:
+def summary_fields(
+    d: Drug,
+    *,
+    expose_image_urls: bool = False,
+    allowed_image_hosts: Iterable[str] = (),
+) -> dict:
     return {
         "id": d.id,
         "name_en": d.name_en,
@@ -20,6 +25,11 @@ def summary_fields(d: Drug) -> dict:
         "price_stale": bool(d.price_stale),
         "manufacturer": d.manufacturer,
         "in_core": bool(d.in_core),
+        "image_url": sanitize_image_url(
+            d.image_url,
+            expose=expose_image_urls,
+            allowed_hosts=allowed_image_hosts,
+        ),
     }
 
 
@@ -30,13 +40,12 @@ def detail_fields(
     allowed_image_hosts: Iterable[str] = (),
 ) -> dict:
     return {
-        **summary_fields(d),
+        **summary_fields(
+            d,
+            expose_image_urls=expose_image_urls,
+            allowed_image_hosts=allowed_image_hosts,
+        ),
         "category": d.category,
         "usage_ar": d.usage_ar,
         "unavailable": bool(d.unavailable),
-        "image_url": sanitize_image_url(
-            d.image_url,
-            expose=expose_image_urls,
-            allowed_hosts=allowed_image_hosts,
-        ),
     }

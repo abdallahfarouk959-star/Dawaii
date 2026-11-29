@@ -16,7 +16,7 @@ def test_default_settings_safe_and_absolute():
     assert s.env == "development"
     assert s.is_production is False
     assert s.api_prefix == "/api/v1"
-    assert s.expose_image_urls is False
+    assert s.expose_image_urls is True
     assert s.allowed_image_host_set == frozenset({DEFAULT_ALLOWED_IMAGE_HOST})
     assert s.rate_limit_per_minute == 120
     assert s.rate_limit_expensive_per_minute == 10
@@ -29,12 +29,12 @@ def test_default_settings_safe_and_absolute():
 
 def test_env_prefix_overrides(monkeypatch):
     monkeypatch.setenv("DAWAI_ENV", "test")
-    monkeypatch.setenv("DAWAI_EXPOSE_IMAGE_URLS", "true")
+    monkeypatch.setenv("DAWAI_EXPOSE_IMAGE_URLS", "false")
     monkeypatch.setenv("DAWAI_RATE_LIMIT_PER_MINUTE", "60")
     monkeypatch.setenv("DAWAI_LOG_LEVEL", "warning")
     s = _make_settings()
     assert s.env == "test"
-    assert s.expose_image_urls is True
+    assert s.expose_image_urls is False
     assert s.rate_limit_per_minute == 60
     assert s.log_level == "WARNING"
 

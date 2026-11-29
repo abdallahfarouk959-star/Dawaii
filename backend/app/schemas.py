@@ -181,6 +181,7 @@ class DrugSummary(BaseModel):
     price_stale: bool
     manufacturer: str | None
     in_core: bool
+    image_url: str | None = None
 
 
 class SafetyFlagOut(BaseModel):
@@ -196,7 +197,6 @@ class DrugDetail(DrugSummary):
     category: str | None
     usage_ar: str | None
     unavailable: bool
-    image_url: str | None = None
 
 
 class SearchItem(DrugSummary):

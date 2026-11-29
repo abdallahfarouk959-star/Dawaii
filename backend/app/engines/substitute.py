@@ -7,14 +7,15 @@ D: different ingredient in the same category (needs a doctor's decision)
 IR and XR are never grade A. A drug that cannot be graded safely returns INSUFFICIENT_DATA.
 """
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..models import DatasetMeta, Drug
-from ..schemas import AlternativeItem, Evidence
-from .safety import get_flags
+from ..schemas import AlternativeItem, Evidence, SafetyFlagOut
+from .safety import get_flags_batch
 from .serializers import summary_fields
 
 CAPS = {"A": 30, "B": 10, "C": 10, "D": 20}
@@ -77,10 +78,23 @@ def _matched_fields(base: Drug, cand: Drug) -> dict[str, bool]:
     }
 
 
-def _item(db: Session, base: Drug, cand: Drug, grade: str, meta: DatasetMeta | None) -> AlternativeItem:
+def _item(
+    base: Drug,
+    cand: Drug,
+    grade: str,
+    meta: DatasetMeta | None,
+    flags: list[SafetyFlagOut],
+    *,
+    expose_image_urls: bool = False,
+    allowed_image_hosts: Iterable[str] = (),
+) -> AlternativeItem:
     diff, pct, cheaper, note = _price_compare(base, cand)
     return AlternativeItem(
-        **summary_fields(cand),
+        **summary_fields(
+            cand,
+            expose_image_urls=expose_image_urls,
+            allowed_image_hosts=allowed_image_hosts,
+        ),
         match_grade=grade,
         compare_basis=cand.compare_basis,
         compare_price_egp=cand.compare_price_egp,
@@ -88,7 +102,7 @@ def _item(db: Session, base: Drug, cand: Drug, grade: str, meta: DatasetMeta | N
         price_difference_pct=pct,
         is_cheaper=cheaper,
         price_note=note,
-        safety_flags=get_flags(db, cand),
+        safety_flags=flags,
         evidence=Evidence(
             data_source=meta.data_source if meta else "unknown",
             data_updated_at=(
@@ -101,7 +115,13 @@ def _item(db: Session, base: Drug, cand: Drug, grade: str, meta: DatasetMeta | N
     )
 
 
-def find_alternatives(db: Session, drug: Drug) -> AlternativesResult:
+def find_alternatives(
+    db: Session,
+    drug: Drug,
+    *,
+    expose_image_urls: bool = False,
+    allowed_image_hosts: Iterable[str] = (),
+) -> AlternativesResult:
     res = AlternativesResult()
     if not drug.equivalence_key:
         res.note = "INSUFFICIENT_DATA"
@@ -116,8 +136,9 @@ def find_alternatives(db: Session, drug: Drug) -> AlternativesResult:
         key=_sort_key,
     )[: CAPS["A"]]
     a_ids = {r.id for r in a_rows}
-    res.equivalents = [_item(db, drug, r, "A", meta) for r in a_rows]
 
+    b_top: list[Drug] = []
+    c_top: list[Drug] = []
     if drug.active_ingredient_key:
         same_ing = db.scalars(
             select(Drug).where(
@@ -137,10 +158,10 @@ def find_alternatives(db: Session, drug: Drug) -> AlternativesResult:
                     b_rows.append(r)
             else:
                 c_rows.append(r)
-        res.related = [
-            _item(db, drug, r, "B", meta) for r in sorted(b_rows, key=_sort_key)[: CAPS["B"]]
-        ] + [_item(db, drug, r, "C", meta) for r in sorted(c_rows, key=_sort_key)[: CAPS["C"]]]
+        b_top = sorted(b_rows, key=_sort_key)[: CAPS["B"]]
+        c_top = sorted(c_rows, key=_sort_key)[: CAPS["C"]]
 
+    d_top: list[Drug] = []
     if drug.category:
         d_rows = db.scalars(
             select(Drug).where(
@@ -151,9 +172,58 @@ def find_alternatives(db: Session, drug: Drug) -> AlternativesResult:
                 *base_filter,
             )
         ).all()
-        res.therapeutic = [
-            _item(db, drug, r, "D", meta) for r in sorted(d_rows, key=_sort_key)[: CAPS["D"]]
-        ]
+        d_top = sorted(d_rows, key=_sort_key)[: CAPS["D"]]
+
+    all_cands = a_rows + b_top + c_top + d_top
+    flags_by_id = get_flags_batch(db, all_cands)
+
+    res.equivalents = [
+        _item(
+            drug,
+            r,
+            "A",
+            meta,
+            flags_by_id.get(r.id, []),
+            expose_image_urls=expose_image_urls,
+            allowed_image_hosts=allowed_image_hosts,
+        )
+        for r in a_rows
+    ]
+    res.related = [
+        _item(
+            drug,
+            r,
+            "B",
+            meta,
+            flags_by_id.get(r.id, []),
+            expose_image_urls=expose_image_urls,
+            allowed_image_hosts=allowed_image_hosts,
+        )
+        for r in b_top
+    ] + [
+        _item(
+            drug,
+            r,
+            "C",
+            meta,
+            flags_by_id.get(r.id, []),
+            expose_image_urls=expose_image_urls,
+            allowed_image_hosts=allowed_image_hosts,
+        )
+        for r in c_top
+    ]
+    res.therapeutic = [
+        _item(
+            drug,
+            r,
+            "D",
+            meta,
+            flags_by_id.get(r.id, []),
+            expose_image_urls=expose_image_urls,
+            allowed_image_hosts=allowed_image_hosts,
+        )
+        for r in d_top
+    ]
 
     if not res.equivalents:
         res.note = "NONE_FOUND"

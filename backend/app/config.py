@@ -54,7 +54,7 @@ class Settings(BaseSettings):
     rate_limit_per_minute: int = Field(default=120, ge=1, le=1000)
     rate_limit_expensive_per_minute: int = Field(default=10, ge=1, le=100)
     trusted_proxy_ips: str = ""
-    expose_image_urls: bool = False
+    expose_image_urls: bool = True
     allowed_image_hosts: str = DEFAULT_ALLOWED_IMAGE_HOST
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
 

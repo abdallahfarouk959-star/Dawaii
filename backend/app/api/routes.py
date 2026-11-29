@@ -109,9 +109,14 @@ def search(
         if ids
         else {}
     )
+    settings = _request_settings(request)
     items = [
         SearchItem(
-            **summary_fields(rows[m.drug_id]),
+            **summary_fields(
+                rows[m.drug_id],
+                expose_image_urls=settings.expose_image_urls,
+                allowed_image_hosts=settings.allowed_image_host_set,
+            ),
             match_score=round(m.score, 1),
             matched_on=m.matched_on,
         )
@@ -153,7 +158,12 @@ def alternatives(drug_id: int, request: Request, db: Session = Depends(get_db)):
     _require_db_ready(request)
     drug = _get_drug(db, drug_id)
     settings = _request_settings(request)
-    res = find_alternatives(db, drug)
+    res = find_alternatives(
+        db,
+        drug,
+        expose_image_urls=settings.expose_image_urls,
+        allowed_image_hosts=settings.allowed_image_host_set,
+    )
     return Envelope(
         data=AlternativesResponse(
             drug=DrugDetail(

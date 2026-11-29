@@ -394,21 +394,33 @@ def test_image_url_gating_on_drug_detail_endpoint(db):
     from app.models import Drug
 
     r2_url = f"https://{DEFAULT_ALLOWED_IMAGE_HOST}/drugs/branda.webp"
+    r2_alt_url = f"https://{DEFAULT_ALLOWED_IMAGE_HOST}/drugs/brandb.webp"
     drug = db.get(Drug, 1)
     drug.image_url = r2_url
+    alt_drug = db.get(Drug, 2)
+    alt_drug.image_url = r2_alt_url
     db.commit()
 
-    # Default DAWAI_EXPOSE_IMAGE_URLS=false -> null on both detail and alternatives
+    # DAWAI_EXPOSE_IMAGE_URLS=false -> null on search, detail, and alternatives (drug + cards)
     hidden_client = _make_test_client(db, expose_image_urls=False)
+    hidden_search = hidden_client.get("/api/v1/drugs/search", params={"q": "branda"}).json()["data"]
+    assert hidden_search["items"][0]["image_url"] is None
     assert hidden_client.get("/api/v1/drugs/1").json()["data"]["image_url"] is None
-    assert hidden_client.get("/api/v1/drugs/1/alternatives").json()["data"]["drug"]["image_url"] is None
+    hidden_alt = hidden_client.get("/api/v1/drugs/1/alternatives").json()["data"]
+    assert hidden_alt["drug"]["image_url"] is None
+    assert all(item["image_url"] is None for item in hidden_alt["equivalents"])
 
-    # Enabled + matching HTTPS R2 host -> returned
+    # Default (DAWAI_EXPOSE_IMAGE_URLS=true) + matching HTTPS R2 host -> returned on search, detail, and alternatives
     shown_client = _make_test_client(
         db, expose_image_urls=True, allowed_image_hosts=DEFAULT_ALLOWED_IMAGE_HOST
     )
+    shown_search = shown_client.get("/api/v1/drugs/search", params={"q": "branda"}).json()["data"]
+    assert shown_search["items"][0]["image_url"] == r2_url
     assert shown_client.get("/api/v1/drugs/1").json()["data"]["image_url"] == r2_url
-    assert shown_client.get("/api/v1/drugs/1/alternatives").json()["data"]["drug"]["image_url"] == r2_url
+    shown_alt = shown_client.get("/api/v1/drugs/1/alternatives").json()["data"]
+    assert shown_alt["drug"]["image_url"] == r2_url
+    alt_urls = {item["id"]: item["image_url"] for item in shown_alt["equivalents"]}
+    assert alt_urls[2] == r2_alt_url
 
     # Enabled + non-HTTPS, credentials, >500 chars, or unlisted host -> null
     bad_urls = [
@@ -421,6 +433,8 @@ def test_image_url_gating_on_drug_detail_endpoint(db):
         drug.image_url = bad_url
         db.commit()
         assert shown_client.get("/api/v1/drugs/1").json()["data"]["image_url"] is None
+        bad_search = shown_client.get("/api/v1/drugs/search", params={"q": "branda"}).json()["data"]
+        assert bad_search["items"][0]["image_url"] is None
 
 
 def test_search_returns_503_when_db_not_ready(db):
