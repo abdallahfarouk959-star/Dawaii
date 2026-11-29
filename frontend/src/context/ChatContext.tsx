@@ -16,7 +16,7 @@ import {
 import type {
   ChatResponse,
   ChatState,
-  DrugProduct,
+  DrugDetail,
 } from "../types/api.ts";
 
 export interface ChatMessage {
@@ -24,7 +24,7 @@ export interface ChatMessage {
   role: "user" | "assistant";
   text?: string;
   response?: ChatResponse;
-  drugs?: DrugProduct[];
+  drugs?: DrugDetail[];
   answeredQuestionId?: string;
 }
 
@@ -106,18 +106,20 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         const idsToFetch =
           res.intent === "SEARCH" ? res.drug_ids.slice(0, 3) : res.drug_ids;
 
-        let drugs: DrugProduct[] = [];
+        let drugs: DrugDetail[] = [];
         if (idsToFetch.length > 0) {
           const settled = await Promise.allSettled(
-            idsToFetch.map((id) => getProduct(String(id), controller.signal)),
+            idsToFetch.map((id) => getProduct(id, controller.signal)),
           );
           drugs = settled
             .filter(
               (r): r is PromiseFulfilledResult<Awaited<ReturnType<typeof getProduct>>> =>
                 r.status === "fulfilled",
             )
-            .map((r) => r.value.data);
+            .map((r) => r.value);
         }
+
+        if (controller.signal.aborted) return;
 
         const assistantMsg: ChatMessage = {
           id: `a-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
@@ -135,7 +137,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
             : "حصل خطأ. حاول تاني.";
         setError(msg);
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     },
     [loading],
@@ -149,7 +151,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       optionLabel: string,
       msgState: ChatState | null,
     ) => {
-      const baseState = msgState ?? chatState ?? { symptom_id: "", answers: {} };
+      const baseState = msgState ?? chatState ?? { symptom_id: null, answers: {} };
       const updatedState: ChatState = {
         symptom_id: baseState.symptom_id,
         answers: {

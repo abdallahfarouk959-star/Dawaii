@@ -195,8 +195,30 @@ class SafetyFlagOut(BaseModel):
 
 class DrugDetail(DrugSummary):
     category: str | None
+    category_name_ar: str | None
+    pharmacology_en: str | None
     usage_ar: str | None
     unavailable: bool
+
+
+class DrugCategory(BaseModel):
+    slug: str
+    name_ar: str
+    name_en: str
+    description_ar: str
+    icon_key: str
+    core_count: int
+    total_count: int
+
+
+class CategoryDrugPage(BaseModel):
+    slug: str
+    page: int
+    limit: int
+    core_only: bool
+    total: int
+    total_pages: int
+    items: list[DrugSummary]
 
 
 class SearchItem(DrugSummary):

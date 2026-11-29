@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Search, X } from "lucide-react";
 
-const MAX_LENGTH = 120;
+const MAX_LENGTH = 100;
 const DEBOUNCE_MS = 300;
 
 interface SearchBarProps {
@@ -47,10 +47,11 @@ export function SearchBar({
         const trimmed = q.trim();
         if (trimmed === lastEmittedRef.current.trim()) return; // duplicate suppression
         lastEmittedRef.current = trimmed;
-        if (trimmed.length > 0) onSearch(trimmed);
+        if (trimmed.length >= 2) onSearch(trimmed);
+        else if (trimmed.length === 0) onClear?.();
       }, DEBOUNCE_MS);
     },
-    [clearDebounce, onSearch],
+    [clearDebounce, onSearch, onClear],
   );
 
   const handleChange = (text: string) => {
@@ -63,7 +64,7 @@ export function SearchBar({
     e.preventDefault();
     clearDebounce();
     const trimmed = value.trim();
-    if (trimmed.length === 0) return;
+    if (trimmed.length < 2) return;
     lastEmittedRef.current = trimmed;
     onSearch(trimmed);
   };
@@ -105,7 +106,7 @@ export function SearchBar({
         )}
         <button
           type="submit"
-          disabled={disabled || value.trim().length === 0}
+          disabled={disabled || value.trim().length < 2}
           className="rounded-lg bg-pine px-5 py-2.5 text-sm font-bold text-base transition-opacity hover:opacity-90 disabled:opacity-50"
         >
           ابحث

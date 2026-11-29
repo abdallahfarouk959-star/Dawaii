@@ -4,6 +4,7 @@ from collections.abc import Iterable
 
 from ..models import Drug
 from ..schemas import sanitize_image_url
+from ..services.categories import normalize_category
 
 
 def summary_fields(
@@ -46,6 +47,12 @@ def detail_fields(
             allowed_image_hosts=allowed_image_hosts,
         ),
         "category": d.category,
+        "category_name_ar": (
+            normalize_category(d.category).name_ar
+            if d.category and d.category.strip()
+            else None
+        ),
+        "pharmacology_en": d.pharmacology_en,
         "usage_ar": d.usage_ar,
         "unavailable": bool(d.unavailable),
     }

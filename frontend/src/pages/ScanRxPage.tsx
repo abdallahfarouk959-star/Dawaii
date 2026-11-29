@@ -1,26 +1,26 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ShieldAlert, WifiOff, CheckCircle2, Search } from "lucide-react";
 import { Navbar } from "../components/Navbar.tsx";
 import { RxUploader } from "../components/RxUploader.tsx";
 import { DrugCard } from "../components/DrugCard.tsx";
-import { EvidenceCard } from "../components/EvidenceCard.tsx";
 import { scanPrescription, isDemoMode, ApiTransportError } from "../services/dawaiApi.ts";
-import type { Evidence, ExtractedLine } from "../types/api.ts";
+import type { ExtractedLine } from "../types/api.ts";
 
 export default function ScanRxPage() {
   const navigate = useNavigate();
   const reducedMotion = useReducedMotion();
 
   const [lines, setLines] = useState<ExtractedLine[]>([]);
-  const [evidence, setEvidence] = useState<Evidence[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [demoMode, setDemoMode] = useState(false);
   const [pendingFile, setPendingFile] = useState<File | null>(null);
 
   const abortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => () => abortRef.current?.abort(), []);
 
   const doUpload = useCallback(async (file: File) => {
     abortRef.current?.abort();
@@ -30,22 +30,21 @@ export default function ScanRxPage() {
     setLoading(true);
     setError(null);
     setLines([]);
-    setEvidence([]);
 
     try {
       const res = await scanPrescription(file, controller.signal);
-      setLines(res.data.lines);
-      setEvidence(res.evidence);
+      if (controller.signal.aborted) return;
+      setLines(res.lines);
       setDemoMode(isDemoMode());
     } catch (err) {
-      if (err instanceof DOMException && err.name === "AbortError") return;
+      if (controller.signal.aborted) return;
       setError(
         err instanceof ApiTransportError
           ? err.message
           : "حدث خطأ أثناء تحليل الروشتة.",
       );
     } finally {
-      setLoading(false);
+      if (!controller.signal.aborted) setLoading(false);
     }
   }, []);
 
@@ -63,12 +62,11 @@ export default function ScanRxPage() {
     abortRef.current?.abort();
     setLoading(false);
     setLines([]);
-    setEvidence([]);
     setError(null);
     setPendingFile(null);
   };
 
-  const handleNavigate = (productId: string) => {
+  const handleNavigate = (productId: number) => {
     navigate(`/drugs/${productId}`);
   };
 
@@ -101,7 +99,7 @@ export default function ScanRxPage() {
         {demoMode && (
           <div className="mt-4 flex items-center gap-2 rounded-lg border border-sage/50 bg-base px-3 py-2 text-xs text-forest/80">
             <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>وضع تجريبي – البيانات من الكتالوج المحلي</span>
+            <span>وضع تجريبي – أسماء أدوية للعرض فقط، وليست قراءة للصورة المرفوعة.</span>
           </div>
         )}
 
@@ -209,8 +207,8 @@ export default function ScanRxPage() {
                     <p className="text-xs text-forest/75">الأدوية المقترحة</p>
                     {line.candidates.slice(0, 5).map((hit) => (
                       <DrugCard
-                        key={hit.product.product_id}
-                        product={hit.product}
+                        key={hit.id}
+                        product={hit}
                       />
                     ))}
 
@@ -235,7 +233,10 @@ export default function ScanRxPage() {
 
                 {line.candidates.length === 0 && (
                   <p className="mt-3 text-xs text-forest/75">
-                    لم يتم العثور على تطابق لهذا السطر.
+                    لم يتم العثور على تطابق لهذا السطر.{" "}
+                    <Link to={`/search?q=${encodeURIComponent(line.raw_text)}`} className="underline">
+                      البحث باسم الدواء
+                    </Link>
                   </p>
                 )}
               </div>
@@ -243,20 +244,6 @@ export default function ScanRxPage() {
           </motion.div>
         )}
 
-        {/* Evidence */}
-        {evidence.length > 0 && lines.length > 0 && (
-          <div className="mt-8">
-            <h2 className="mb-3 text-sm font-bold text-pine">مصادر البيانات</h2>
-            <div className="space-y-3">
-              {evidence.map((ev) => (
-                <EvidenceCard
-                  key={ev.source_id}
-                  evidence={ev}
-                />
-              ))}
-            </div>
-          </div>
-        )}
       </main>
     </div>
   );

@@ -7,6 +7,7 @@ import { ChatWidget } from "./components/ChatWidget.tsx";
 
 const SearchPage = lazy(() => import("./pages/SearchPage.tsx"));
 const DrugDetailsPage = lazy(() => import("./pages/DrugDetailsPage.tsx"));
+const CategoriesPage = lazy(() => import("./pages/CategoriesPage.tsx"));
 const ScanRxPage = lazy(() => import("./pages/ScanRxPage.tsx"));
 const ChatPage = lazy(() => import("./pages/ChatPage.tsx"));
 
@@ -27,7 +28,8 @@ export default function App() {
           <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route path="/search" element={<SearchPage />} />
-            <Route path="/drugs/:product_id" element={<DrugDetailsPage />} />
+            <Route path="/categories" element={<CategoriesPage />} />
+            <Route path="/drugs/:drug_id" element={<DrugDetailsPage />} />
             <Route path="/scan-rx" element={<ScanRxPage />} />
             <Route path="/chat" element={<ChatPage />} />
           </Routes>

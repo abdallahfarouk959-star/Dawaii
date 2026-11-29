@@ -55,7 +55,7 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
     submitMessage(input, chatState);
   };
 
-  const navigateToDrug = (productId: string) => {
+  const navigateToDrug = (productId: number) => {
     onNavigate?.();
     navigate(`/drugs/${productId}`);
   };
@@ -287,7 +287,7 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
                           <button
                             type="button"
                             onClick={() =>
-                              navigateToDrug(String(res.drug_ids[0]))
+                              navigateToDrug(res.drug_ids[0]!)
                             }
                             className="mt-4 inline-flex items-center gap-2 rounded-lg bg-pine px-4 py-2 text-xs font-bold text-base transition-opacity hover:opacity-90"
                           >
@@ -309,9 +309,9 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
                   )}
                   {msg.drugs.map((drug) => (
                     <DrugCard
-                      key={drug.product_id}
+                      key={drug.id}
                       product={drug}
-                      onClick={() => navigateToDrug(drug.product_id)}
+                      onClick={() => navigateToDrug(drug.id)}
                     />
                   ))}
                 </div>
