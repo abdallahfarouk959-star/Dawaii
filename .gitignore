@@ -1,37 +1,13 @@
-# Python
 __pycache__/
-*.py[cod]
-*$py.class
+*.pyc
 .venv/
-venv/
-env/
-.pytest_cache/
-
-# Environment & secrets
 .env
-.env.local
-
-# Unpacked large derived dataset artifacts (committed as compressed .gz files instead)
-data/processed/*.db
-data/processed/*.db-wal
-data/processed/*.db-shm
-data/processed/*.jsonl
-data/processed/dwaprices.csv
-data/processed/dwaprices_enriched.csv
-data/processed/dwaprices_similars.csv
-
-# Frontend / Node
-frontend/node_modules/
-frontend/dist/
-frontend/.vite/
-
-# OS & Editors
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
-
 *.db
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+.vscode/
+# raw datasets: license unresolved, see data/raw/README.md
 data/raw/*.csv
-
 data/raw/eda/

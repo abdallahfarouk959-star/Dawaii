@@ -50,6 +50,13 @@ alone. Source and plan: docs/DATA_SOURCES.md.
 ## ADR-10: RAG only over reviewed cards, never over dosing
 See docs/RAG.md. Dose-like text cannot enter the index; unavailable evidence means "ask the pharmacist".
 
+## ADR-11: Product-level OTC whitelist and product-level Do Not Crush links
+The OTC list is parsed into product rows (docs/DATA_SOURCES.md) and linked to dataset products by brand +
+ingredient + strength + form. Symptom mode (adults only in v1) may name only linked products whose row
+is adult-approved with min age <= 18, and not sex/weight/duration restricted unless reviewed. Unlinked
+OTC rows are never suggested. Do Not Crush candidates are product links (the dataset has no enteric/delayed
+form value), reviewed per ingredient; the flag text stays fixed and written by the team.
+
 ## Contract changes vs PRD v0.2 (merge into v0.3)
 - `DrugSummary`: + `price_updated_at`, `price_stale`, `in_core`; `manufacturer` nullable.
 - `AlternativeItem`: + `compare_basis`, `compare_price_egp`, `price_note`; `is_cheaper` nullable;
