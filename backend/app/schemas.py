@@ -1,31 +1,297 @@
+"""Pydantic contract and input/URL validation helpers (PRD v0.2 + v0.3).
+
+frontend/src/types/api.ts must mirror these response models field for field.
 """
-Layer & Owner
-    Layer: Public HTTP validation and serialization contracts.
-    Owner: Backend/API; Frontend co-reviews wire compatibility.
 
-Responsibility
-    Specify future request and response DTOs, stable enums, envelopes, and safe
-    validation errors without introducing persistence or clinical logic.
+import re
+import unicodedata
+from collections.abc import Iterable
+from typing import Generic, Literal, TypeVar
+from urllib.parse import urlsplit
 
-Inputs / Outputs & Contract Reference
-    Inputs: Public request fields and results from C02 domain services.
-    Outputs: Validated C03-C08 payloads with explicit unknowns, exact numeric
-    strings, evidence references, bounded collections, and transport errors.
-    References: ARCHITECTURE.md C03 through C09; frontend/src/types/api.ts.
+from pydantic import BaseModel, ConfigDict, Field
 
-Architectural & Layering Rules
-    MUST preserve snake_case fields, enum meanings, nullable values, source
-    freshness, request IDs, snapshot IDs, and resolvable evidence references.
-    MUST reject oversized/invalid fields and client-supplied privileged roles.
-    MUST map domain results explicitly rather than expose ORM records directly.
-    MUST keep wire validation separate from clinical eligibility decisions.
-    MUST NOT query a database, call an engine/provider, infer safety, or hide
-    unknown clinical facts behind permissive defaults or empty strings.
+from .errors import AppError
 
-TODO Checklist
-    1. Freeze C03-C08 fields and example fixtures with Frontend and QA.
-    2. Define bounded requests, stable enums, product/evidence, and result DTOs.
-    3. Define success, validation, dependency, timeout, and internal error shapes.
-    4. Specify domain-to-wire conversion and evidence completeness checks.
-    5. Verify nullability, decimal-string fidelity, and TypeScript parity.
-"""
+T = TypeVar("T")
+
+MIN_QUERY_LENGTH = 2
+MAX_QUERY_LENGTH = 100
+MAX_RAW_QUERY_LENGTH = 1000
+MIN_LIMIT = 1
+MAX_LIMIT = 25
+DEFAULT_LIMIT = 10
+MIN_DRUG_ID = 1
+MAX_DRUG_ID = 2**53 - 1
+MAX_IMAGE_URL_LENGTH = 500
+
+# Precompiled single character class (linear time, zero backtracking).
+_STRIP_UNSAFE_QUERY_CHARS = re.compile(
+    r"[\x00-\x1f\x7f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]+"
+)
+_URL_DISALLOWED_CHARS = re.compile(r"[\x00-\x20\x7f]")
+
+ReleaseType = Literal["IMMEDIATE", "EXTENDED", "UNSPECIFIED"]
+MatchGrade = Literal["A", "B", "C", "D"]
+EquivalentsNote = Literal["INSUFFICIENT_DATA", "NONE_FOUND"]
+PriceNote = Literal["STALE_PRICE", "PRICE_MISSING", "BASIS_MISMATCH"]
+CompareBasis = Literal["PER_UNIT", "PER_ML", "PER_G"]
+SafetyFlagType = Literal["NTI", "DO_NOT_CRUSH"]
+SafetySeverity = Literal["INFO", "CAUTION"]
+VerificationStatus = Literal["PRELIMINARY", "PHARMACIST_REVIEWED"]
+HealthStatus = Literal["ok", "degraded"]
+MatchedOn = Literal["name_en", "name_ar", "active_ingredient"]
+
+DISCLAIMER_AR = (
+    "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، "
+    "وتأكد من السعر في الصيدلية."
+)
+DISCLAIMER_EN = (
+    "This information is for guidance only. Consult your pharmacist or doctor before "
+    "changing any medicine, and confirm the price at the pharmacy."
+)
+
+
+def sanitize_search_query(raw_q: str) -> str:
+    """NFKC-normalize q, strip control/zero-width/bidi chars, and enforce 2 <= len <= 100."""
+    if len(raw_q) > MAX_RAW_QUERY_LENGTH:
+        raise AppError(
+            422,
+            "VALIDATION_ERROR",
+            "The request contains invalid fields.",
+            [{"field": "q", "message": "Maximum length is 100 characters."}],
+        )
+    normalized = unicodedata.normalize("NFKC", raw_q)
+    cleaned = _STRIP_UNSAFE_QUERY_CHARS.sub("", normalized).strip()
+    if len(cleaned) < MIN_QUERY_LENGTH:
+        raise AppError(
+            422,
+            "QUERY_TOO_SHORT",
+            "Query must be at least 2 characters.",
+            [{"field": "q", "message": "Minimum length is 2."}],
+        )
+    if len(cleaned) > MAX_QUERY_LENGTH:
+        raise AppError(
+            422,
+            "VALIDATION_ERROR",
+            "The request contains invalid fields.",
+            [{"field": "q", "message": "Maximum length is 100 characters."}],
+        )
+    return cleaned
+
+
+def validate_drug_id(drug_id: int) -> int:
+    """Enforce JS-safe positive integer bounds (1 <= id < 2**53); else 404 DRUG_NOT_FOUND."""
+    if drug_id < MIN_DRUG_ID or drug_id > MAX_DRUG_ID:
+        raise AppError(404, "DRUG_NOT_FOUND", "Drug not found.")
+    return drug_id
+
+
+def sanitize_image_url(
+    url: str | None,
+    *,
+    expose: bool,
+    allowed_hosts: Iterable[str],
+) -> str | None:
+    """Return url only when exposed, HTTPS, no credentials, len <= 500, and exact allowed host."""
+    if not expose or not url:
+        return None
+    cleaned = url.strip()
+    if not cleaned or len(cleaned) > MAX_IMAGE_URL_LENGTH:
+        return None
+    if _URL_DISALLOWED_CHARS.search(cleaned):
+        return None
+
+    safe_hosts = {
+        h.strip().lower()
+        for h in allowed_hosts
+        if h and h.strip() and "*" not in h
+    }
+    if not safe_hosts:
+        return None
+
+    try:
+        parsed = urlsplit(cleaned)
+    except ValueError:
+        return None
+
+    if parsed.scheme.lower() != "https":
+        return None
+    if not parsed.netloc or "@" in parsed.netloc:
+        return None
+    hostname = parsed.hostname
+    if not hostname:
+        return None
+    try:
+        port = parsed.port
+    except ValueError:
+        return None
+    if port is not None or parsed.netloc.lower() != hostname.lower():
+        return None
+    if hostname.lower() not in safe_hosts:
+        return None
+    return cleaned
+
+
+class SearchQueryParams(BaseModel):
+    """Validated query parameters for GET /api/v1/drugs/search."""
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    q: str
+    limit: int = Field(default=DEFAULT_LIMIT, ge=MIN_LIMIT, le=MAX_LIMIT)
+
+
+class Envelope(BaseModel, Generic[T]):
+    success: bool = True
+    data: T
+
+
+class ErrorDetail(BaseModel):
+    field: str | None = None
+    message: str
+
+
+class ErrorBody(BaseModel):
+    code: str
+    message: str
+    details: list[ErrorDetail] = []
+
+
+class ErrorEnvelope(BaseModel):
+    success: bool = False
+    error: ErrorBody
+
+
+class Disclaimer(BaseModel):
+    message_ar: str = DISCLAIMER_AR
+    message_en: str = DISCLAIMER_EN
+
+
+class DrugSummary(BaseModel):
+    id: int
+    name_en: str
+    name_ar: str | None
+    active_ingredients: list[str]
+    strength_display: str | None
+    dosage_form: str | None
+    release_type: ReleaseType
+    price_egp: float | None  # null = not available, never 0
+    price_updated_at: str | None
+    price_stale: bool
+    manufacturer: str | None
+    in_core: bool
+    image_url: str | None = None
+
+
+class SafetyFlagOut(BaseModel):
+    type: SafetyFlagType
+    severity: SafetySeverity
+    message_ar: str
+    message_en: str
+    source: str
+    verification_status: VerificationStatus
+
+
+class DrugDetail(DrugSummary):
+    category: str | None
+    usage_ar: str | None
+    unavailable: bool
+
+
+class SearchItem(DrugSummary):
+    match_score: float
+    matched_on: MatchedOn
+
+
+class SearchResponse(BaseModel):
+    query: str
+    normalized_query: str
+    did_you_mean: str | None
+    total: int
+    items: list[SearchItem]
+
+
+class Evidence(BaseModel):
+    data_source: str
+    data_updated_at: str | None
+    verification_status: VerificationStatus
+    bioequivalence: str  # NOT_VERIFIED unless the data says otherwise
+    matched_fields: dict[str, bool]
+
+
+class AlternativeItem(DrugSummary):
+    match_grade: MatchGrade
+    compare_basis: CompareBasis | None
+    compare_price_egp: float | None
+    price_difference_egp: float | None  # per compare_basis; negative = cheaper
+    price_difference_pct: float | None
+    is_cheaper: bool | None  # null when the comparison is not reliable
+    price_note: PriceNote | None
+    safety_flags: list[SafetyFlagOut]
+    evidence: Evidence
+
+
+class AlternativesResponse(BaseModel):
+    drug: DrugDetail
+    safety_flags: list[SafetyFlagOut]
+    equivalents: list[AlternativeItem]  # grade A
+    related_options: list[AlternativeItem]  # grades B and C
+    therapeutic_alternatives: list[AlternativeItem]  # grade D
+    equivalents_note: EquivalentsNote | None
+    insufficient_reason: str | None
+    disclaimer: Disclaimer
+
+
+class HealthData(BaseModel):
+    status: HealthStatus
+    database: bool
+    drug_count: int
+    data_version: str | None
+    data_source: str | None
+    data_updated_at: str | None
+
+
+class ChatState(BaseModel):
+    """Held by the client. The server stores nothing (see docs/DECISIONS.md, ADR-3)."""
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    symptom_id: str | None = None
+    answers: dict[str, str] = {}
+
+
+class ChatRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    message: str = Field(min_length=1, max_length=500)
+    state: ChatState | None = None
+
+
+class QuestionOption(BaseModel):
+    value: str
+    label_ar: str
+
+
+class NextQuestion(BaseModel):
+    id: str
+    text_ar: str
+    options: list[QuestionOption]
+
+
+class SourceRef(BaseModel):
+    name: str
+    reviewed_by: str
+    reviewed_at: str
+
+
+class ChatResponse(BaseModel):
+    intent: str
+    answer: str | None
+    drug_ids: list[int] = []
+    refused: bool = False
+    refusal_reason: str | None = None
+    next_question: NextQuestion | None = None
+    state: ChatState | None = None
+    sources: list[SourceRef] = []
+    disclaimer: Disclaimer = Disclaimer()

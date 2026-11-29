@@ -1,32 +1,164 @@
-"""
-Layer & Owner
-    Layer: Deterministic catalog name matching and ranking.
-    Owner: Search and Substitution; Data Engineering reviews alias mappings.
+"""Search: exact -> prefix -> fuzzy (RapidFuzz). All names are held in memory."""
 
-Responsibility
-    Specify Arabic/Latin lookup normalization, bounded candidate retrieval,
-    exact/alias/fuzzy ranking, and visible ambiguity for catalog searches.
+import re
+from dataclasses import dataclass, field
 
-Inputs / Outputs & Contract Reference
-    Inputs: A validated C04 query/window and an injected C02 repository pinned
-    to a snapshot, with approved alias and lookup normalization definitions.
-    Outputs: Ordered domain search items, ranking method/score, and pagination
-    metadata; C08 serialization is performed by the HTTP boundary.
-    References: ARCHITECTURE.md C02, C03, C04, C06, C07.
+from rapidfuzz import fuzz, process
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
-Architectural & Layering Rules
-    MUST preserve original labels, stable product IDs, provenance, and ties
-    ordered by product ID; ranking scores never claim clinical correctness.
-    MUST bound query work, retain ambiguous choices, and use reviewed Arabic
-    normalization with collision cases rather than destructive transliteration.
-    MUST reuse the same behavior for HTTP, scan candidates, and chat tools.
-    MUST NOT determine equivalence, infer doses/diagnoses, pick an uncertain
-    OCR match automatically, call an LLM, or depend on transport schemas.
+from ..models import Drug
+from .text_norm import normalize
 
-TODO Checklist
-    1. Approve normalization rules and Arabic/Latin ambiguity fixtures.
-    2. Define bounded retrieval and deterministic exact/alias/fuzzy precedence.
-    3. Define ranking score semantics, stable ties, and paginated ordering.
-    4. Carry evidence and safety context without changing product identity.
-    5. Verify no matches, collisions, mixed scripts, limits, and repeatability.
-"""
+CONFIDENT = 90.0  # >= : confident match (proposed, tune with fixtures)
+SUGGEST = 70.0  # 70-89: suggestions + did_you_mean; below: not returned
+
+_ARABIC_RE = re.compile(r"[\u0600-\u06ff]")
+_LATIN_RE = re.compile(r"[a-z]")
+
+
+@dataclass
+class MatchItem:
+    drug_id: int
+    score: float
+    matched_on: str  # name_en | name_ar | active_ingredient
+
+
+@dataclass
+class SearchResult:
+    query: str
+    normalized_query: str
+    items: list[MatchItem] = field(default_factory=list)
+    did_you_mean_id: int | None = None
+
+    @property
+    def confident(self) -> bool:
+        return bool(self.items) and self.items[0].score >= CONFIDENT
+
+
+class Matcher:
+    def __init__(self, rows: list[tuple[int, str | None, str | None, str | None]]):
+        """rows: (id, name_normalized, name_ar_normalized, active_ingredient_key)."""
+        self._ids: list[int] = []
+        self._en: list[str] = []
+        self._ar: list[str] = []
+        self._ingredients: dict[str, list[int]] = {}
+        self._en_brands: dict[str, list[int]] = {}  # first token of English name -> drug ids
+        self._ar_brands: dict[str, list[int]] = {}  # first token of Arabic name -> drug ids
+        for drug_id, name_en_norm, name_ar_norm, ingredient_key in rows:
+            self._ids.append(drug_id)
+            en_val = name_en_norm or ""
+            ar_val = name_ar_norm or ""
+            self._en.append(en_val)
+            self._ar.append(ar_val)
+            en_first = en_val.split(" ")[0]
+            if len(en_first) >= 3:
+                self._en_brands.setdefault(en_first, []).append(drug_id)
+            ar_first = ar_val.split(" ")[0]
+            if len(ar_first) >= 3:
+                self._ar_brands.setdefault(ar_first, []).append(drug_id)
+            if ingredient_key:
+                key = normalize(ingredient_key.replace("+", " "), strip_definite_article=False)
+                self._ingredients.setdefault(key, []).append(drug_id)
+        self._ingredient_keys = list(self._ingredients)
+        self._en_brand_keys = list(self._en_brands)
+        self._ar_brand_keys = list(self._ar_brands)
+        self._name_len: dict[int, int] = {
+            self._ids[i]: len(self._en[i]) for i in range(len(self._ids))
+        }
+
+    @classmethod
+    def from_session(cls, db: Session) -> "Matcher":
+        stmt = select(
+            Drug.id, Drug.name_normalized, Drug.name_ar_normalized, Drug.active_ingredient_key
+        )
+        return cls([(r[0], r[1], r[2], r[3]) for r in db.execute(stmt).all()])
+
+    def __len__(self) -> int:
+        return len(self._ids)
+
+    def search(self, query: str, limit: int = 10) -> SearchResult:
+        nq = normalize(query)
+        result = SearchResult(query=query, normalized_query=nq)
+        if len(nq) < 2:
+            return result
+
+        has_ar = bool(_ARABIC_RE.search(nq))
+        has_en = bool(_LATIN_RE.search(nq))
+        search_ar = has_ar or not has_en
+        search_en = has_en or not has_ar
+
+        best: dict[int, MatchItem] = {}
+
+        def offer(drug_id: int, score: float, matched_on: str) -> None:
+            cur = best.get(drug_id)
+            if cur is None or score > cur.score:
+                best[drug_id] = MatchItem(drug_id, score, matched_on)
+
+        if search_en and search_ar:
+            for i, (en, ar) in enumerate(zip(self._en, self._ar, strict=True)):
+                if en == nq:
+                    offer(self._ids[i], 100.0, "name_en")
+                elif ar and ar == nq:
+                    offer(self._ids[i], 100.0, "name_ar")
+                elif en.startswith(nq):
+                    offer(self._ids[i], 95.0, "name_en")
+                elif ar and ar.startswith(nq):
+                    offer(self._ids[i], 95.0, "name_ar")
+        elif search_en:
+            for i, en in enumerate(self._en):
+                if en == nq:
+                    offer(self._ids[i], 100.0, "name_en")
+                elif en.startswith(nq):
+                    offer(self._ids[i], 95.0, "name_en")
+        else:
+            for i, ar in enumerate(self._ar):
+                if ar:
+                    if ar == nq:
+                        offer(self._ids[i], 100.0, "name_ar")
+                    elif ar.startswith(nq):
+                        offer(self._ids[i], 95.0, "name_ar")
+
+        if len(best) < limit:
+            fuzzy_targets: list[tuple[list[str], str]] = []
+            if search_en:
+                fuzzy_targets.append((self._en, "name_en"))
+            if search_ar:
+                fuzzy_targets.append((self._ar, "name_ar"))
+            for choices, label in fuzzy_targets:
+                for _name, score, idx in process.extract(
+                    nq, choices, scorer=fuzz.WRatio, limit=limit * 3, score_cutoff=SUGGEST
+                ):
+                    if choices[idx]:
+                        offer(self._ids[idx], float(score), label)
+
+            first = nq.split(" ")[0]
+            if len(first) >= 3:  # brand-token fuzzy: "pandol" -> "panadol"
+                if search_en:
+                    for _b, score, idx in process.extract(
+                        first, self._en_brand_keys, scorer=fuzz.ratio, limit=5, score_cutoff=SUGGEST
+                    ):
+                        for drug_id in self._en_brands[self._en_brand_keys[idx]][: limit * 2]:
+                            offer(drug_id, float(score), "name_en")
+                if search_ar:
+                    for _b, score, idx in process.extract(
+                        first, self._ar_brand_keys, scorer=fuzz.ratio, limit=5, score_cutoff=SUGGEST
+                    ):
+                        for drug_id in self._ar_brands[self._ar_brand_keys[idx]][: limit * 2]:
+                            offer(drug_id, float(score), "name_ar")
+
+            if search_en:
+                for _key, score, idx in process.extract(
+                    nq, self._ingredient_keys, scorer=fuzz.ratio, limit=5, score_cutoff=SUGGEST
+                ):
+                    for drug_id in self._ingredients[self._ingredient_keys[idx]][: limit * 2]:
+                        offer(drug_id, float(score), "active_ingredient")
+
+        ranked = sorted(
+            best.values(),
+            key=lambda m: (-m.score, m.matched_on == "active_ingredient", self._name_len[m.drug_id]),
+        )
+        result.items = ranked[:limit]
+        if result.items and SUGGEST <= result.items[0].score < CONFIDENT:
+            result.did_you_mean_id = result.items[0].drug_id
+        return result
