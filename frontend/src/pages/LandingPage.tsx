@@ -1,4 +1,5 @@
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Camera, Grid2X2, Search, ShieldAlert } from "lucide-react";
 import { Navbar } from "../components/Navbar";
 import { ArabicWordReveal } from "../components/reactbits/ArabicWordReveal";
@@ -10,11 +11,53 @@ import { ScrollytellingSection } from "../components/reactbits/ScrollytellingSec
 const footerLinks = [
   { href: "#home", label: "الرئيسية" },
   { href: "#safety", label: "قواعد الأمان" },
-  { href: "#how-it-works", label: "كيف يعمل دوائي" },
 ];
+
+function scrollToSection(id: string): boolean {
+  const target = document.getElementById(id);
+  if (!target) return false;
+  const rect = target.getBoundingClientRect();
+  if (rect.height <= 0) return false;
+
+  const navbarOffset = 64;
+  const top = Math.max(0, window.scrollY + rect.top - navbarOffset);
+  window.scrollTo({ top, behavior: "smooth" });
+  return true;
+}
 
 export function LandingPage() {
   const navigate = useNavigate();
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (pathname !== "/" || !hash) return;
+    const id = hash.slice(1);
+    if (!id) return;
+
+    let cancelled = false;
+    let rafId = 0;
+    let timerId: ReturnType<typeof setTimeout> | undefined;
+    const deadline = Date.now() + 1500;
+
+    const tryScroll = () => {
+      if (cancelled) return;
+      if (scrollToSection(id)) return;
+      if (Date.now() >= deadline) return;
+      timerId = setTimeout(() => {
+        rafId = requestAnimationFrame(tryScroll);
+      }, 60);
+    };
+
+    rafId = requestAnimationFrame(() => {
+      rafId = requestAnimationFrame(tryScroll);
+    });
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(rafId);
+      if (timerId !== undefined) clearTimeout(timerId);
+    };
+  }, [pathname, hash]);
 
   return (
     <div className="min-h-screen bg-base text-pine" dir="rtl">
@@ -86,7 +129,15 @@ export function LandingPage() {
             <h2 className="text-sm font-bold text-pine">روابط سريعة</h2>
             <nav aria-label="روابط التذييل" className="mt-3 flex flex-col items-start gap-2">
               {footerLinks.map(({ href, label }) => <a key={href} href={href} className="text-sm text-forest/85 transition-colors hover:text-forest">{label}</a>)}
+              <Link
+                to="/#how-it-works"
+                onClick={() => scrollToSection("how-it-works")}
+                className="text-sm text-forest/85 transition-colors hover:text-forest"
+              >
+                كيف يعمل دوائي
+              </Link>
               <Link to="/categories" className="text-sm text-forest/85 transition-colors hover:text-forest">تصنيفات الأدوية</Link>
+              <Link to="/about" className="text-sm text-forest/85 transition-colors hover:text-forest">عن دوائي</Link>
             </nav>
           </div>
 

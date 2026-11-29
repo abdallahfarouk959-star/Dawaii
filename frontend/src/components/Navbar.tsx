@@ -7,13 +7,21 @@ const links = [
   { to: "/search", label: "بحث الأدوية", isRoute: true },
   { to: "/categories", label: "تصنيفات الأدوية", isRoute: true },
   { to: "/scan-rx", label: "مسح الروشتة", isRoute: true },
-  { to: "#how-it-works", label: "كيف يعمل دوائي", isRoute: false },
+  { to: "/#how-it-works", label: "كيف يعمل دوائي", isRoute: false },
+  { to: "/about", label: "عن دوائي", isRoute: true },
 ];
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
   const isHome = pathname === "/";
+
+  const scrollToHowItWorks = () => {
+    const target = document.getElementById("how-it-works");
+    if (!target) return;
+    const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - 64);
+    window.scrollTo({ top, behavior: "smooth" });
+  };
 
   return (
     <header className="sticky top-0 z-50 h-16 border-b border-sage/40 bg-base/90 backdrop-blur-md" dir="rtl">
@@ -39,13 +47,16 @@ export function Navbar() {
                 {label}
               </Link>
             ) : (
-              <a
+              <Link
                 key={to}
-                href={isHome ? to : `/${to}`}
+                to={to}
+                onClick={() => {
+                  if (isHome) scrollToHowItWorks();
+                }}
                 className="whitespace-nowrap text-sm text-forest/90 transition-colors hover:text-forest"
               >
                 {label}
-              </a>
+              </Link>
             ),
           )}
         </nav>
@@ -76,14 +87,17 @@ export function Navbar() {
                 {label}
               </Link>
             ) : (
-              <a
+              <Link
                 key={to}
-                href={isHome ? to : `/${to}`}
-                onClick={() => setMenuOpen(false)}
+                to={to}
+                onClick={() => {
+                  setMenuOpen(false);
+                  if (isHome) scrollToHowItWorks();
+                }}
                 className="border-b border-sage/50 py-3 text-sm text-forest/90 last:border-b-0"
               >
                 {label}
-              </a>
+              </Link>
             ),
           )}
         </nav>
