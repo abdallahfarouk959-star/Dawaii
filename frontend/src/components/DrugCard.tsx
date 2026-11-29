@@ -1,6 +1,6 @@
-import { ShieldAlert, ShieldCheck, ChevronLeft } from "lucide-react";
+import { ShieldAlert, ChevronLeft } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
-import type { DrugProduct, MatchMethod } from "../types/api.ts";
+import type { DrugProduct } from "../types/api.ts";
 import { DrugImageSlot } from "./DrugImageSlot.tsx";
 
 // ─── Arabic display helpers ──────────────────────────────────
@@ -39,30 +39,15 @@ const RELEASE_AR: Record<string, string> = {
   other: "أخرى",
 };
 
-const METHOD_AR: Record<MatchMethod, string> = {
-  exact_ingredient: "تطابق المادة الفعالة",
-  fuzzy_name: "تطابق اسم قريب",
-  barcode: "باركود",
-  phonetic: "تطابق صوتي",
-  partial_ingredient: "تطابق جزئي",
-  classification: "تصنيف علاجي",
-};
-
 // ─── Component ──────────────────────────────────────────────
 
 interface DrugCardProps {
   product: DrugProduct;
-  score?: number;
-  matchMethod?: MatchMethod;
-  pharmacistMode?: boolean;
   onClick?: () => void;
 }
 
 export function DrugCard({
   product,
-  score,
-  matchMethod,
-  pharmacistMode = false,
   onClick,
 }: DrugCardProps) {
   const reducedMotion = useReducedMotion();
@@ -72,7 +57,22 @@ export function DrugCard({
       initial={reducedMotion ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reducedMotion ? 0 : 0.3 }}
-      className="group rounded-2xl border border-sage/50 bg-card"
+      onClick={onClick}
+      role={onClick ? "button" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={
+        onClick
+          ? (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onClick();
+              }
+            }
+          : undefined
+      }
+      className={`group rounded-2xl border border-sage/50 bg-card ${
+        onClick ? "cursor-pointer transition-colors hover:border-forest/60" : ""
+      }`}
     >
       {/* Header */}
       <div className="flex items-start justify-between gap-4 p-5">
@@ -186,7 +186,6 @@ export function DrugCard({
         {/* Review required */}
         {product.review_required && (
           <span className="inline-flex items-center gap-1.5 rounded-full border border-forest bg-sage/35 px-2.5 py-1 text-[0.65rem] font-bold text-pine">
-            <ShieldCheck className="h-3 w-3" aria-hidden="true" />
             يتطلب مراجعة
           </span>
         )}
@@ -196,33 +195,20 @@ export function DrugCard({
           product.do_not_crush_status === "no" &&
           !product.review_required && (
             <span className="inline-flex items-center gap-1.5 rounded-full border border-sage/60 bg-base px-2.5 py-1 text-[0.65rem] font-bold text-forest">
-              <ShieldCheck className="h-3 w-3" aria-hidden="true" />
               لا توجد تحذيرات
             </span>
           )}
       </div>
 
-      {/* Pharmacist-mode match details */}
-      {pharmacistMode && score !== undefined && matchMethod !== undefined && (
-        <div className="border-t border-sage/50 px-5 py-3">
-          <div className="flex flex-wrap items-center gap-3 text-xs">
-            <span className="text-forest/80">تفاصيل المطابقة:</span>
-            <span className="rounded-full bg-pine px-2.5 py-1 font-english text-[0.65rem] font-bold text-base" dir="ltr">
-              Score {(score * 100).toFixed(0)}%
-            </span>
-            <span className="rounded-full border border-sage/50 px-2.5 py-1 text-[0.65rem] text-forest/90">
-              {METHOD_AR[matchMethod]}
-            </span>
-          </div>
-        </div>
-      )}
-
       {/* Action */}
       {onClick && (
         <button
           type="button"
-          onClick={onClick}
-          className="flex w-full items-center justify-between border-t border-sage/50 px-5 py-3 text-sm text-forest/90 transition-colors hover:bg-base hover:text-forest"
+          onClick={(e) => {
+            e.stopPropagation();
+            onClick();
+          }}
+          className="flex w-full items-center justify-between rounded-b-2xl border-t border-sage/50 px-5 py-3 text-sm text-forest/90 transition-colors hover:bg-base hover:text-forest"
         >
           <span>عرض التفاصيل والبدائل</span>
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />

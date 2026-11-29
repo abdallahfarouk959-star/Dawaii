@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Upload, X, ShieldCheck } from "lucide-react";
+import { Upload, X } from "lucide-react";
 
 const MAX_SIZE = 10 * 1024 * 1024; // 10 MiB
 const ACCEPTED = ["image/jpeg", "image/png"];
@@ -81,8 +81,7 @@ export function RxUploader({
   return (
     <div className="rounded-2xl border border-sage/50 bg-card p-5 sm:p-6">
       {/* Privacy notice */}
-      <div className="mb-5 flex items-start gap-3 rounded-xl border border-sage/50 bg-base p-4">
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-forest/90" aria-hidden="true" />
+      <div className="mb-5 rounded-xl border border-sage/50 bg-base p-4">
         <p className="text-xs leading-5 text-forest/85">
           الصور مؤقتة ولا يتم تخزينها. تُعالج الصورة لاستخراج النص فقط ثم تُحذف فورًا.
         </p>

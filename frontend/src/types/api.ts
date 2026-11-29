@@ -171,3 +171,68 @@ export interface ApiError {
   api_version: string;
   errors: ApiFieldError[];
 }
+
+// ─────────────────────────────────────────────────────────────
+// C09 – Chat (FRONTEND_GUIDE.md Section 6)
+// ─────────────────────────────────────────────────────────────
+
+export type ChatIntent =
+  | "DRUG_INFO"
+  | "ALTERNATIVES"
+  | "SEARCH"
+  | "EMERGENCY"
+  | "CRISIS"
+  | "REFUSE"
+  | "SYMPTOM_GUIDE";
+
+export type ChatRefusalReason =
+  | "EMERGENCY"
+  | "RED_FLAG"
+  | "CRISIS"
+  | "DOSE"
+  | "SPECIAL_POPULATION"
+  | "INTERACTION"
+  | "STOP_OR_CHANGE"
+  | "DIAGNOSIS"
+  | "SYMPTOM_UNAVAILABLE"
+  | "HANDOFF"
+  | "CONDITION"
+  | "CRUSH"
+  | (string & {});
+
+export interface ChatQuestionOption {
+  value: string;
+  label_ar: string;
+}
+
+export interface ChatNextQuestion {
+  id: string;
+  text_ar: string;
+  options: ChatQuestionOption[];
+}
+
+export interface ChatState {
+  symptom_id: string;
+  answers: Record<string, string>;
+}
+
+export interface ChatDisclaimer {
+  message_ar: string;
+  message_en?: string;
+}
+
+export interface ChatRequest {
+  message: string;
+  state: ChatState | null;
+}
+
+export interface ChatResponse {
+  intent: ChatIntent;
+  answer: string | null;
+  drug_ids: Array<string | number>;
+  refused: boolean;
+  refusal_reason: ChatRefusalReason | null;
+  next_question: ChatNextQuestion | null;
+  state: ChatState | null;
+  disclaimer: ChatDisclaimer | null;
+}

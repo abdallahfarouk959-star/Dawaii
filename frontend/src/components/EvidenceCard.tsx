@@ -3,10 +3,9 @@ import type { Evidence } from "../types/api.ts";
 
 interface EvidenceCardProps {
   evidence: Evidence;
-  expanded?: boolean;
 }
 
-export function EvidenceCard({ evidence, expanded = false }: EvidenceCardProps) {
+export function EvidenceCard({ evidence }: EvidenceCardProps) {
   return (
     <div className="rounded-xl border border-sage/50 bg-base p-4">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-forest/85">
@@ -31,21 +30,6 @@ export function EvidenceCard({ evidence, expanded = false }: EvidenceCardProps) 
           Retrieved · {evidence.retrieved_at.slice(0, 10)}
         </span>
       </div>
-
-      {expanded && (
-        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-forest/80">
-          {evidence.source_record_id !== null && (
-            <span className="font-english" dir="ltr">
-              Record · {evidence.source_record_id}
-            </span>
-          )}
-          {evidence.license !== null && (
-            <span className="font-english" dir="ltr">
-              License · {evidence.license}
-            </span>
-          )}
-        </div>
-      )}
 
       {evidence.url !== null && (
         <a

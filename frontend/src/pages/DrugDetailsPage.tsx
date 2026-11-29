@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ShieldAlert, ShieldCheck, WifiOff, RefreshCw, Search, Camera } from "lucide-react";
+import { ArrowRight, ShieldAlert, WifiOff, RefreshCw, Search, Camera } from "lucide-react";
 import { Navbar } from "../components/Navbar.tsx";
 import { EvidenceCard } from "../components/EvidenceCard.tsx";
 import { AlternativesList } from "../components/AlternativesList.tsx";
@@ -37,15 +37,7 @@ const RELEASE_AR: Record<string, string> = {
 
 // ─── Component ──────────────────────────────────────────────
 
-interface DrugDetailsPageProps {
-  pharmacistMode: boolean;
-  onPharmacistModeChange: (enabled: boolean) => void;
-}
-
-export default function DrugDetailsPage({
-  pharmacistMode,
-  onPharmacistModeChange,
-}: DrugDetailsPageProps) {
+export default function DrugDetailsPage() {
   const { product_id } = useParams<{ product_id: string }>();
   const navigate = useNavigate();
   const reducedMotion = useReducedMotion();
@@ -130,7 +122,7 @@ export default function DrugDetailsPage({
   if (notFound) {
     return (
       <div className="min-h-screen bg-base text-pine" dir="rtl">
-        <Navbar pharmacistMode={pharmacistMode} onPharmacistModeChange={onPharmacistModeChange} />
+        <Navbar />
         <main className="mx-auto max-w-4xl px-6 py-16 text-center">
           <h1 className="text-2xl font-bold text-pine">الدواء غير موجود</h1>
           <p className="mt-3 text-sm text-forest/85">
@@ -152,7 +144,7 @@ export default function DrugDetailsPage({
   if (loading) {
     return (
       <div className="min-h-screen bg-base text-pine" dir="rtl">
-        <Navbar pharmacistMode={pharmacistMode} onPharmacistModeChange={onPharmacistModeChange} />
+        <Navbar />
         <main className="mx-auto flex max-w-4xl items-center justify-center px-6 py-24">
           <div className="flex items-center gap-3 text-forest/80">
             <RefreshCw className="h-5 w-5 animate-spin" aria-hidden="true" />
@@ -167,7 +159,7 @@ export default function DrugDetailsPage({
   if (error !== null || product === null) {
     return (
       <div className="min-h-screen bg-base text-pine" dir="rtl">
-        <Navbar pharmacistMode={pharmacistMode} onPharmacistModeChange={onPharmacistModeChange} />
+        <Navbar />
         <main className="mx-auto max-w-4xl px-6 py-16 text-center">
           <p className="text-sm text-forest/85">{error ?? "حدث خطأ غير متوقع."}</p>
           <button
@@ -185,7 +177,7 @@ export default function DrugDetailsPage({
   // ── Main content ───────────────────────────────────────
   return (
     <div className="min-h-screen bg-base text-pine" dir="rtl">
-      <Navbar pharmacistMode={pharmacistMode} onPharmacistModeChange={onPharmacistModeChange} />
+      <Navbar />
 
       <main className="mx-auto max-w-4xl px-6 py-8 sm:py-12">
         {/* Top navigation bar */}
@@ -370,7 +362,7 @@ export default function DrugDetailsPage({
               {product.review_required && (
                 <div className="rounded-xl border border-sage/50 bg-base p-4 text-pine" role="alert">
                   <div className="flex items-start gap-3">
-                    <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+                    <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
                     <p className="text-sm font-bold">يتطلب مراجعة الصيدلي</p>
                   </div>
                 </div>
@@ -382,7 +374,6 @@ export default function DrugDetailsPage({
                 !product.review_required && (
                   <div className="rounded-xl border border-sage/50 bg-base p-4">
                     <div className="flex items-center gap-3 text-forest/85">
-                      <ShieldCheck className="h-5 w-5 shrink-0" aria-hidden="true" />
                       <p className="text-sm">لا توجد تحذيرات أمان خاصة.</p>
                     </div>
                   </div>
@@ -401,7 +392,6 @@ export default function DrugDetailsPage({
           <AlternativesList
             data={alternatives}
             referenceNtiStatus={product.nti_status}
-            pharmacistMode={pharmacistMode}
             loading={altLoading}
             error={altError}
             onRetry={fetchData}
@@ -418,7 +408,6 @@ export default function DrugDetailsPage({
                 <EvidenceCard
                   key={ev.source_id}
                   evidence={ev}
-                  expanded={pharmacistMode}
                 />
               ))}
             </div>

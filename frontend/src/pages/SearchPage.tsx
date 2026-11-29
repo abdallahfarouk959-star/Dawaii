@@ -11,15 +11,7 @@ import type { Evidence, SearchHit } from "../types/api.ts";
 
 const PAGE_SIZE = 10;
 
-interface SearchPageProps {
-  pharmacistMode: boolean;
-  onPharmacistModeChange: (enabled: boolean) => void;
-}
-
-export default function SearchPage({
-  pharmacistMode,
-  onPharmacistModeChange,
-}: SearchPageProps) {
+export default function SearchPage() {
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
   const reducedMotion = useReducedMotion();
@@ -121,10 +113,7 @@ export default function SearchPage({
 
   return (
     <div className="min-h-screen bg-base text-pine" dir="rtl">
-      <Navbar
-        pharmacistMode={pharmacistMode}
-        onPharmacistModeChange={onPharmacistModeChange}
-      />
+      <Navbar />
 
       <main className="mx-auto max-w-4xl px-6 py-8 sm:py-12">
         {/* Section header */}
@@ -194,9 +183,6 @@ export default function SearchPage({
               <DrugCard
                 key={hit.product.product_id}
                 product={hit.product}
-                score={hit.score}
-                matchMethod={hit.match_method}
-                pharmacistMode={pharmacistMode}
                 onClick={() => navigate(`/drugs/${hit.product.product_id}`)}
               />
             ))}
@@ -239,7 +225,6 @@ export default function SearchPage({
                 <EvidenceCard
                   key={ev.source_id}
                   evidence={ev}
-                  expanded={pharmacistMode}
                 />
               ))}
             </div>
