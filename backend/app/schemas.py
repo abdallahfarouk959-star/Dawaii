@@ -43,7 +43,7 @@ SafetySeverity = Literal["INFO", "CAUTION"]
 InteractionSeverity = Literal["CONTRAINDICATED", "MAJOR"]
 VerificationStatus = Literal["PRELIMINARY", "PHARMACIST_REVIEWED"]
 HealthStatus = Literal["ok", "degraded"]
-MatchedOn = Literal["name_en", "name_ar", "active_ingredient"]
+MatchedOn = Literal["name_en", "name_ar", "active_ingredient", "barcode"]
 
 DISCLAIMER_AR = (
     "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، "
@@ -355,6 +355,7 @@ class PharmacyArea(BaseModel):
 class SearchItem(DrugSummary):
     match_score: float
     matched_on: MatchedOn
+    barcode: str | None = None
 
 
 class SearchResponse(BaseModel):

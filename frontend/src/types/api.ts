@@ -9,11 +9,24 @@ export type SafetySeverity = "INFO" | "CAUTION";
 export type InteractionSeverity = "CONTRAINDICATED" | "MAJOR";
 export type VerificationStatus = "PRELIMINARY" | "PHARMACIST_REVIEWED";
 export type HealthStatus = "ok" | "degraded";
-export type MatchedOn = "name_en" | "name_ar" | "active_ingredient";
+export type MatchedOn = "name_en" | "name_ar" | "active_ingredient" | "barcode";
 
 export interface SearchQueryParams {
   q: string;
-  limit: number;
+  limit?: number;
+  dosage_form?: string;
+  max_price?: number;
+  exclude_ingredient?: string;
+  in_core_only?: boolean;
+  hide_unavailable?: boolean;
+}
+
+export interface SearchFilters {
+  dosage_form?: string;
+  max_price?: number;
+  exclude_ingredient?: string;
+  in_core_only?: boolean;
+  hide_unavailable?: boolean;
 }
 
 export interface Envelope<T> {
@@ -160,6 +173,7 @@ export interface PharmacyArea {
 export interface SearchItem extends DrugSummary {
   match_score: number;
   matched_on: MatchedOn;
+  barcode?: string | null;
 }
 
 export interface SearchResponse {

@@ -5,7 +5,7 @@ import { displayForm, displayPrice, RELEASE_AR } from "../utils/drugDisplay.ts";
 import { DrugImageSlot } from "./DrugImageSlot.tsx";
 
 interface DrugCardProps {
-  product: DrugSummary;
+  product: DrugSummary & { barcode?: string | null };
   safetyFlags?: SafetyFlagOut[];
   onClick?: () => void;
 }
@@ -39,6 +39,12 @@ export function DrugCard({ product, safetyFlags = [], onClick }: DrugCardProps) 
             <p className="mt-2 text-xs text-forest/80">
               {product.manufacturer ?? "الشركة المصنعة غير محددة"}
             </p>
+            {product.barcode?.trim() && (
+              <p className="mt-2 inline-flex flex-wrap items-center gap-1.5 rounded-full border border-sage/50 bg-base px-2.5 py-1 text-xs text-forest/90">
+                <span>الباركود</span>
+                <bdi className="font-english" dir="ltr">{product.barcode}</bdi>
+              </p>
+            )}
           </div>
         </div>
         <div className="shrink-0 text-end">

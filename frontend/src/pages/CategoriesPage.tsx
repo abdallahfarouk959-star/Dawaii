@@ -1,33 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import {
-  Activity, Baby, Bone, Brain, ChevronLeft, ChevronRight, Droplets, Eye,
-  Flower2, Heart, Leaf, Pill, RefreshCw, ShieldPlus, Sparkles, Stethoscope,
-  Thermometer, Wind,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, RefreshCw } from "lucide-react";
 import { Navbar } from "../components/Navbar.tsx";
 import { DrugCard } from "../components/DrugCard.tsx";
+import { CategoryIllustration } from "../components/CategoryIllustration.tsx";
 import { ApiTransportError, getCategoryDrugs, getDrugCategories } from "../services/dawaiApi.ts";
 import type { CategoryDrugPage, DrugCategory } from "../types/api.ts";
 
-const ICONS = {
-  pain: Thermometer,
-  respiratory: Wind,
-  infection: ShieldPlus,
-  digestive: Activity,
-  allergy: Flower2,
-  supplements: Leaf,
-  heart: Heart,
-  diabetes: Droplets,
-  bones: Bone,
-  neurology: Brain,
-  skin: Sparkles,
-  hair: Flower2,
-  senses: Eye,
-  children: Baby,
-  "womens-health": Flower2,
-  specialty: Stethoscope,
-};
 const PAGE_SIZE = 20;
 const formatCount = (count: number) => count.toLocaleString("ar-EG");
 
@@ -112,7 +91,6 @@ export default function CategoriesPage() {
 
         <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="تصنيفات الأدوية">
           {categories.map((category) => {
-            const Icon = ICONS[category.icon_key as keyof typeof ICONS] ?? Pill;
             const active = category.slug === slug;
             return (
               <button
@@ -121,11 +99,16 @@ export default function CategoriesPage() {
                 aria-pressed={active}
                 aria-controls="category-medicines"
                 onClick={() => updateSelection(category.slug, 1)}
-                className={`min-w-0 rounded-2xl border p-5 text-start transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3D5A3E] ${active
+                className={`group flex min-w-0 flex-col items-start rounded-2xl border p-5 text-start transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3D5A3E] ${active
                   ? "border-[#3D5A3E] bg-[#3D5A3E] text-[#FAF9F6]"
                   : "border-sage/50 bg-[#FAF9F6] hover:border-[#3D5A3E]"}`}
               >
-                <Icon className="mb-4 h-5 w-5" aria-hidden="true" />
+                <div
+                  className="mb-4 flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-sage/50 bg-gradient-to-br from-sage/30 via-forest/10 to-base shadow-sm transition-all duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none"
+                  style={{ boxShadow: "0 2px 6px rgb(27 67 50 / 0.08)" }}
+                >
+                  <CategoryIllustration slug={category.slug} iconKey={category.icon_key} />
+                </div>
                 <h2 className="text-sm font-bold leading-7">{category.name_ar}</h2>
                 <p className="mt-4 text-xs">
                   {formatCount(coreOnly ? category.core_count : category.total_count)} دواء / منتج

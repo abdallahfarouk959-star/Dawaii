@@ -104,7 +104,7 @@ def health(request: Request, db: Session = Depends(get_db)):
 @router.get("/drugs/search", response_model=Envelope[SearchResponse])
 def search(
     request: Request,
-    q: str = Query(..., description="Drug name in Arabic or English"),
+    q: str = Query(..., description="Drug name, active ingredient, or barcode / GS1 identifier"),
     limit: int = Query(DEFAULT_LIMIT, ge=MIN_LIMIT, le=MAX_LIMIT),
     dosage_form: str | None = Query(None, max_length=40),
     max_price: float | None = Query(None, gt=0, le=1000000),
@@ -128,7 +128,32 @@ def search(
     fetch_limit = min(limit * 8, 200) if has_filters else limit
 
     result = matcher.search(cleaned_q, limit=fetch_limit)
-    ids = [m.drug_id for m in result.items][:fetch_limit]
+    normalized_barcode = None
+    is_numeric_barcode = cleaned_q.isdigit() and 6 <= len(cleaned_q) <= 18
+    is_gs1_barcode = "(01)" in cleaned_q or "\x1d" in cleaned_q or (
+        cleaned_q.startswith("01") and len(cleaned_q) >= 16
+    )
+    if is_numeric_barcode or is_gs1_barcode:
+        try:
+            normalized_barcode = validate_barcode(cleaned_q)
+        except AppError:
+            pass
+    barcode_rows = (
+        list(
+            db.scalars(
+                select(Drug)
+                .where(Drug.barcode.in_((normalized_barcode, f"0{normalized_barcode}")))
+                .order_by(Drug.in_core.desc(), Drug.id.asc())
+                .limit(fetch_limit)
+            )
+        )
+        if normalized_barcode is not None
+        else []
+    )
+    barcode_ids = {drug.id for drug in barcode_rows}
+    ids = [
+        match.drug_id for match in result.items if match.drug_id not in barcode_ids
+    ][:fetch_limit]
     rows = (
         {d.id: d for d in db.scalars(select(Drug).where(Drug.id.in_(ids)).limit(fetch_limit))}
         if ids
@@ -136,10 +161,18 @@ def search(
     )
     settings = _request_settings(request)
     items: list[SearchItem] = []
-    for m in result.items:
-        drug = rows.get(m.drug_id)
-        if drug is None:
+    ranked_rows = [
+        (drug, 100.0, "barcode") for drug in barcode_rows
+    ] + [
+        (rows[match.drug_id], match.score, match.matched_on)
+        for match in result.items
+        if match.drug_id in rows
+    ]
+    seen_ids: set[int] = set()
+    for drug, score, matched_on in ranked_rows:
+        if drug.id in seen_ids:
             continue
+        seen_ids.add(drug.id)
         if in_core_only and not drug.in_core:
             continue
         if hide_unavailable and drug.unavailable:
@@ -164,8 +197,9 @@ def search(
                     expose_image_urls=settings.expose_image_urls,
                     allowed_image_hosts=settings.allowed_image_host_set,
                 ),
-                match_score=round(m.score, 1),
-                matched_on=m.matched_on,
+                match_score=round(score, 1),
+                matched_on=matched_on,
+                barcode=drug.barcode,
             )
         )
         if len(items) >= limit:

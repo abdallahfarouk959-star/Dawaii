@@ -113,6 +113,7 @@ export default function DrugDetailsPage() {
     ["الفئة", product.category_name_ar ?? "غير محددة"],
   ];
   const usage = usageBullets(product.usage_ar);
+  const pharmacology = product.pharmacology_en?.trim();
 
   return (
     <div className="min-h-screen bg-base text-pine" dir="rtl">
@@ -168,6 +169,14 @@ export default function DrugDetailsPage() {
               ))}
               {product.active_ingredients.length === 0 && <p className="text-sm text-forest/80">المادة الفعالة غير محددة</p>}
             </div>
+            {product.barcode?.trim() && (
+              <div className="mt-3">
+                <span className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-sage/50 bg-base px-2.5 py-1 text-xs text-forest/90">
+                  <span>الباركود</span>
+                  <bdi className="font-english" dir="ltr">{product.barcode}</bdi>
+                </span>
+              </div>
+            )}
             <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {facts.map(([label, value]) => (
                 <div key={label} className="rounded-xl bg-base p-3">
@@ -176,47 +185,42 @@ export default function DrugDetailsPage() {
                 </div>
               ))}
             </dl>
+            {product.therapeutic_uses?.length ? (
+              <div className="mt-4">
+                <h3 className="text-xs font-bold text-pine">الاستخدامات العلاجية</h3>
+                <div className="mt-2 flex min-w-0 flex-wrap gap-1.5">
+                  {product.therapeutic_uses.map((use, index) => (
+                    <span key={`${use}-${index}`} className="max-w-full break-words rounded-xl border border-sage/50 bg-base px-2.5 py-1 text-xs leading-snug text-forest/90 [overflow-wrap:anywhere]">
+                      {use}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </div>
 
-          <section aria-labelledby="drug-description" className="min-w-0 border-t border-sage/50 p-5 sm:p-6">
-            <h2 id="drug-description" className="mb-3 text-sm font-bold text-pine">عن الدواء</h2>
-            {usage.length > 0 ? (
-              <ul dir="rtl" className="list-disc space-y-2 ps-5 text-sm leading-7 text-forest/85">
-                {usage.map((text, index) => (
-                  <li key={index} className="break-words [overflow-wrap:anywhere]">{text}</li>
-                ))}
-              </ul>
-            ) : (
-              <div className="min-w-0 rounded-xl border border-sage/50 bg-base p-4">
-                <p className="mb-4 text-sm font-bold text-pine">ملخص المعلومات المتاحة</p>
-                <dl className="grid min-w-0 gap-4 text-sm sm:grid-cols-2">
-                  {facts.filter(([label]) => label !== "نوع الإطلاق").map(([label, value]) => (
-                    <div key={label} className="min-w-0">
-                      <dt className="text-xs text-forest/75">{label}</dt>
-                      <dd className="mt-1 break-words [overflow-wrap:anywhere] text-forest/95">{value}</dd>
-                    </div>
-                  ))}
+          {(usage.length > 0 || pharmacology) && (
+            <section aria-labelledby="drug-description" className="min-w-0 border-t border-sage/50 p-5 sm:p-6">
+              <h2 id="drug-description" className="mb-3 text-sm font-bold text-pine">عن الدواء</h2>
+              <div className="min-w-0 space-y-4">
+                {usage.length > 0 && (
+                  <ul dir="rtl" className="list-disc space-y-2 ps-5 text-sm leading-7 text-forest/85">
+                    {usage.map((text, index) => (
+                      <li key={index} className="break-words [overflow-wrap:anywhere]">{text}</li>
+                    ))}
+                  </ul>
+                )}
+                {pharmacology && (
                   <div className="min-w-0">
-                    <dt className="text-xs text-forest/75">المواد الفعالة</dt>
-                    <dd className="mt-1 break-words [overflow-wrap:anywhere] text-forest/95" dir="auto">
-                      {product.active_ingredients.join(" + ") || "غير محددة"}
-                    </dd>
+                    <p className="text-xs text-forest/75">المعلومات الدوائية المسجلة</p>
+                    <p className="mt-1 whitespace-pre-line break-words [overflow-wrap:anywhere] font-english text-sm text-forest/95" dir="ltr">
+                      {pharmacology}
+                    </p>
                   </div>
-                  {product.pharmacology_en?.trim() && (
-                    <div className="min-w-0 sm:col-span-2">
-                      <dt className="text-xs text-forest/75">المعلومات الدوائية المسجلة</dt>
-                      <dd className="mt-1 whitespace-pre-line break-words [overflow-wrap:anywhere] font-english text-forest/95" dir="ltr">
-                        {product.pharmacology_en}
-                      </dd>
-                    </div>
-                  )}
-                </dl>
-                <p className="mt-4 border-t border-sage/50 pt-3 text-xs leading-6 text-forest/85">
-                  الوصف التفصيلي قيد المراجعة الصيدلانية
-                </p>
+                )}
               </div>
-            )}
-          </section>
+            </section>
+          )}
 
           <div className="border-t border-sage/50 p-5 sm:p-6">
             <h2 className="mb-3 text-sm font-bold text-pine">تحذيرات الأمان</h2>
