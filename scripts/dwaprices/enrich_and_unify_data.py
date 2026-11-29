@@ -667,7 +667,12 @@ def main() -> int:
     parser.add_argument("--dwaprices-db", type=Path, default=DEFAULT_DWAPRICES_DB)
     parser.add_argument("--scraped-db", type=Path, default=None)
     parser.add_argument("--overrides-csv", type=Path, default=DEFAULT_OVERRIDES_CSV)
-    parser.add_argument("--stale-before", type=str, default="2026-01-01")
+    parser.add_argument(
+        "--baseline-dir",
+        type=Path,
+        default=Path(r"D:\scrapling\backups\pre_upgrade_20261129"),
+    )
+    parser.add_argument("--stale-before", type=str, default="2024-06-01")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
@@ -697,6 +702,16 @@ def main() -> int:
             base_cols.append(col)
 
     before_stats = compute_stats(rows, args.stale_before)
+    baseline_label = "قبل التشغيل الحالي"
+    if args.baseline_dir and (args.baseline_dir / "dawai_core.csv").is_file():
+        base_rows: list[dict[str, str]] = []
+        for bp in (args.baseline_dir / "dawai_core.csv", args.baseline_dir / "dawai_excluded.csv"):
+            if bp.is_file():
+                with bp.open("r", encoding="utf-8-sig", newline="") as bfh:
+                    base_rows.extend(csv.DictReader(bfh))
+        if base_rows:
+            before_stats = compute_stats(base_rows, args.stale_before)
+            baseline_label = "الأصل قبل التطوير (2026-11-28)"
     print(f"Loaded {len(rows):,} total rows from {args.processed_dir}", flush=True)
 
     # 2. Load dwaprices.db (read-only)
@@ -893,29 +908,44 @@ def main() -> int:
                         match_kind = "egyptdwa_name_exact"
 
             if cand is not None:
-                # Apply verified price if newer date OR currently missing/stale
+                # Strict price hygiene: egyptdwa.com stamps automated SEO dates on stale 2022-2023 prices.
+                # NEVER downgrade an existing price, NEVER fake price_updated_at on unchanged rows,
+                # and ALWAYS block > 4x / < 0.25x anomalies regardless of date.
                 new_p = parse_float(cand.get("price_egp"))
-                new_d = sanitize_date(cand.get("price_updated_at")) or sanitize_date(cand.get("scraped_at"))
+                scraped_d = sanitize_date(cand.get("scraped_at"))
                 cur_p = parse_float(r.get("price_egp"))
                 cur_d = sanitize_date(r.get("price_updated_at"))
-                if new_p is not None and new_d:
-                    # Anomaly guard: flag > 6x or < 0.15x jumps unless date is strictly newer 2026
-                    if cur_p is not None and (new_p / cur_p > 6.0 or new_p / cur_p < 0.15) and new_d <= cur_d:
-                        price_anomalies.append({
-                            "product_id": pid, "name_en": r.get("name_en"), "cur_price": cur_p,
-                            "cur_date": cur_d, "new_price": new_p, "new_date": new_d, "source": match_kind,
-                        })
-                    elif cur_p is None or not cur_d or new_d >= cur_d:
-                        if cur_p is not None and abs(cur_p - new_p) > 0.01:
+                if new_p is not None:
+                    if cur_p is None:
+                        if new_p <= 50000:
+                            r["price_egp"] = f"{round(new_p, 2):g}"
+                            r["price_updated_at"] = scraped_d or cur_d
+                            r["price_source"] = "egyptdwa.com"
+                            r["price_verified_at"] = scraped_d
+                            counters["price_filled_egyptdwa"] += 1
+                    elif abs(new_p - cur_p) <= 0.01:
+                        # Price confirmed identical; record verification date without faking price_updated_at
+                        if scraped_d:
+                            r["price_verified_at"] = scraped_d
+                        counters["price_confirmed_same_egyptdwa"] += 1
+                    elif new_p > cur_p:
+                        ratio = new_p / cur_p
+                        if ratio > 4.0:
+                            price_anomalies.append({
+                                "product_id": pid, "name_en": r.get("name_en"), "cur_price": cur_p,
+                                "cur_date": cur_d, "new_price": new_p, "new_date": scraped_d, "source": match_kind,
+                            })
+                        elif not cur_d or cur_d < args.stale_before:
+                            # Genuine upward update on an old pre-repricing (2022-2023 / empty) row
                             r["old_price_egp"] = f"{round(cur_p, 2):g}"
-                            counters["price_changed_2026"] += 1
-                        elif parse_float(cand.get("old_price_egp")) and not clean_str(r.get("old_price_egp")):
-                            r["old_price_egp"] = f"{round(parse_float(cand['old_price_egp']), 2):g}"
-                        r["price_egp"] = f"{round(new_p, 2):g}"
-                        r["price_updated_at"] = new_d
-                        r["price_source"] = "egyptdwa.com"
-                        r["price_verified_at"] = sanitize_date(cand.get("scraped_at")) or new_d
-                        counters["price_verified_egyptdwa"] += 1
+                            r["price_egp"] = f"{round(new_p, 2):g}"
+                            r["price_updated_at"] = scraped_d or cur_d
+                            r["price_source"] = "egyptdwa.com"
+                            r["price_verified_at"] = scraped_d
+                            counters["price_upgraded_old_egyptdwa"] += 1
+                    else:
+                        # new_p < cur_p: ignore stale lower egyptdwa.com price!
+                        counters["price_rejected_lower_egyptdwa"] += 1
 
                 # Fill missing barcode
                 if not clean_str(r.get("barcode")):
@@ -943,23 +973,30 @@ def main() -> int:
                     r["scraped_image_url"] = clean_str(cand["image_url"])
                     counters["img_cand_egyptdwa"] += 1
 
-            # Fallback to Chefaa match if still pre-2026 price or still missing image!
+            # Fallback to Chefaa live pharmacy price (strictly upward or missing, <= 3x to prevent strip/box mismatch)
             ch = chefaa_by_pid.get(pid)
             if ch:
                 cur_d = sanitize_date(r.get("price_updated_at"))
                 new_p = parse_float(ch.get("price_egp"))
                 new_d = sanitize_date(ch.get("price_updated_at")) or sanitize_date(ch.get("scraped_at"))
                 cur_p = parse_float(r.get("price_egp"))
-                if new_p is not None and new_d and (not cur_d or cur_d < args.stale_before):
-                    # Extra guard on Chefaa: avoid strip-vs-box confusion (>4x or <0.25x)
-                    if cur_p is None or (0.25 <= new_p / cur_p <= 4.0):
-                        if cur_p is not None and abs(cur_p - new_p) > 0.01:
-                            r["old_price_egp"] = f"{round(cur_p, 2):g}"
+                if new_p is not None and new_d:
+                    if cur_p is None and new_p <= 50000:
                         r["price_egp"] = f"{round(new_p, 2):g}"
                         r["price_updated_at"] = new_d
                         r["price_source"] = "chefaa.com"
                         r["price_verified_at"] = sanitize_date(ch.get("scraped_at")) or new_d
                         counters["price_verified_chefaa"] += 1
+                    elif cur_p is not None and abs(new_p - cur_p) <= 0.01:
+                        r["price_verified_at"] = sanitize_date(ch.get("scraped_at")) or new_d
+                        counters["price_confirmed_same_chefaa"] += 1
+                    elif cur_p is not None and cur_p < new_p <= cur_p * 3.0:
+                        r["old_price_egp"] = f"{round(cur_p, 2):g}"
+                        r["price_egp"] = f"{round(new_p, 2):g}"
+                        r["price_updated_at"] = new_d
+                        r["price_source"] = "chefaa.com"
+                        r["price_verified_at"] = sanitize_date(ch.get("scraped_at")) or new_d
+                        counters["price_upgraded_chefaa"] += 1
                 if not clean_str(r.get("image_url")) and not clean_str(r.get("scraped_image_url")) and clean_str(ch.get("image_url")):
                     r["scraped_image_url"] = clean_str(ch["image_url"])
                     counters["img_cand_chefaa"] += 1
@@ -1325,13 +1362,13 @@ def main() -> int:
         f"- **ملف التعديلات اليدوية (إضافة/تعديل/حذف):** `data/processed/manual_overrides.csv`",
         f"- **شيت النواقص المتبقية (Excel):** `data/processed/missing_data_remaining.csv` (`{len(missing_rows):,}` صف به عنصر ناقص واحد على الأقل)",
         "",
-        "## نسب الامتلاء (قبل ← بعد)",
+        f"## نسب الامتلاء ({baseline_label} ← بعد التوحيد)",
         "",
     ]
     for scope_title, scope in (("كل المنتجات (ALL)", "ALL"), ("الأدوية فقط (MEDICINE)", "MEDICINE")):
         lines.append(f"### {scope_title}")
         lines.append("")
-        lines.append("| الحقل | قبل | بعد | الزيادة |")
+        lines.append(f"| الحقل | {baseline_label} | بعد التوحيد | الزيادة |")
         lines.append("| :--- | :---: | :---: | :---: |")
         for k in before_stats[scope]:
             b_ok, b_n = before_stats[scope][k]

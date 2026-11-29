@@ -152,7 +152,7 @@ def main() -> int:
     parser.add_argument("--no-sync-compination", action="store_true")
     parser.add_argument("--skip-rag", action="store_true")
     parser.add_argument("--version", default=date.today().isoformat())
-    parser.add_argument("--stale-before", default="2026-01-01")
+    parser.add_argument("--stale-before", default="2024-06-01")
     args = parser.parse_args()
 
     # 1. Enrich & unify CSVs + apply manual_overrides.csv
