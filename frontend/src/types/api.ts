@@ -1,224 +1,189 @@
-// ─────────────────────────────────────────────────────────────
-// C03 – Drug Product (snake_case, explicit nulls, decimal strings)
-// ─────────────────────────────────────────────────────────────
+// Mirrors backend/app/schemas.py. Services return the unwrapped payloads below.
+export type ReleaseType = "IMMEDIATE" | "EXTENDED" | "UNSPECIFIED";
+export type MatchGrade = "A" | "B" | "C" | "D";
+export type EquivalentsNote = "INSUFFICIENT_DATA" | "NONE_FOUND";
+export type PriceNote = "STALE_PRICE" | "PRICE_MISSING" | "BASIS_MISMATCH";
+export type CompareBasis = "PER_UNIT" | "PER_ML" | "PER_G";
+export type SafetyFlagType = "NTI" | "DO_NOT_CRUSH" | "CONTROLLED" | "PREGNANCY_RISK";
+export type SafetySeverity = "INFO" | "CAUTION";
+export type InteractionSeverity = "CONTRAINDICATED" | "MAJOR";
+export type VerificationStatus = "PRELIMINARY" | "PHARMACIST_REVIEWED";
+export type HealthStatus = "ok" | "degraded";
+export type MatchedOn = "name_en" | "name_ar" | "active_ingredient";
 
-export type NtiStatus = "yes" | "no" | "unknown";
-export type DoNotCrushStatus = "yes" | "no" | "unknown";
-export type DosageForm =
-  | "tablet"
-  | "capsule"
-  | "syrup"
-  | "injection"
-  | "cream"
-  | "drops"
-  | "suppository"
-  | "inhaler"
-  | "patch"
-  | "other";
-export type Route =
-  | "oral"
-  | "iv"
-  | "im"
-  | "sc"
-  | "topical"
-  | "inhalation"
-  | "rectal"
-  | "ophthalmic"
-  | "otic"
-  | "nasal"
-  | "other";
-export type Release = "immediate" | "extended" | "delayed" | "other";
-
-export interface Ingredient {
-  inn: string;
-  strength: string; // decimal string, e.g. "500.00"
-  unit: string;
-}
-
-export interface DrugProduct {
-  product_id: string;
-  name_ar: string;
-  name_en: string | null;
-  manufacturer: string | null;
-  ingredients: Ingredient[];
-  dosage_form: DosageForm | null;
-  route: Route | null;
-  release: Release | null;
-  pack_text: string | null;
-  price_egp: string | null; // decimal string
-  nti_status: NtiStatus;
-  do_not_crush_status: DoNotCrushStatus;
-  review_required: boolean;
-  image_url?: string | null;
-}
-
-// ─────────────────────────────────────────────────────────────
-// C04 – Search results
-// ─────────────────────────────────────────────────────────────
-
-export type MatchMethod =
-  | "exact_ingredient"
-  | "fuzzy_name"
-  | "barcode"
-  | "phonetic"
-  | "partial_ingredient"
-  | "classification";
-
-export interface SearchHit {
-  product: DrugProduct;
-  score: number; // 0–1
-  match_method: MatchMethod;
-}
-
-export interface SearchResultData {
-  query: string;
-  hits: SearchHit[];
-  total: number;
+export interface SearchQueryParams {
+  q: string;
   limit: number;
-  offset: number;
-  has_more: boolean;
 }
 
-// ─────────────────────────────────────────────────────────────
-// C05 – Alternatives / Substitutions
-// ─────────────────────────────────────────────────────────────
-
-export type Assessment =
-  | "candidates_available"
-  | "review_required"
-  | "no_candidates";
-
-export type ReasonCode =
-  | "nti_block"
-  | "crush_mismatch"
-  | "release_mismatch"
-  | "form_mismatch"
-  | "strength_mismatch"
-  | "no_data"
-  | "single_source";
-
-export interface AlternativeCandidate {
-  product: DrugProduct;
-  score: number;
-  match_method: MatchMethod;
-}
-
-export interface AlternativesData {
-  reference_product_id: string;
-  assessment: Assessment;
-  reason_codes: ReasonCode[];
-  candidates: AlternativeCandidate[];
-}
-
-// ─────────────────────────────────────────────────────────────
-// C06 – Prescription scan
-// ─────────────────────────────────────────────────────────────
-
-export type Action = "navigate" | "search" | "none";
-
-export interface ExtractedLine {
-  raw_text: string;
-  confidence: number; // 0–1
-  ambiguous: boolean;
-  matched_product_id: string | null;
-  matched_name_ar: string | null;
-  matched_name_en: string | null;
-  candidates: SearchHit[];
-  suggested_action: Action;
-}
-
-export interface ScanResultData {
-  lines: ExtractedLine[];
-  image_hash: string;
-}
-
-// ─────────────────────────────────────────────────────────────
-// C07 – Evidence metadata
-// ─────────────────────────────────────────────────────────────
-
-export interface Evidence {
-  label: string;
-  source_id: string;
-  source_record_id: string | null;
-  source_version: string | null;
-  source_updated_at: string | null; // ISO 8601
-  retrieved_at: string; // ISO 8601
-  license: string | null;
-  url: string | null;
-}
-
-// ─────────────────────────────────────────────────────────────
-// C08 – API envelope: success & error
-// ─────────────────────────────────────────────────────────────
-
-export interface ApiSuccess<T> {
-  request_id: string;
-  api_version: string;
-  snapshot_id: string;
+export interface Envelope<T> {
+  success: true;
   data: T;
-  evidence: Evidence[];
 }
 
-export interface ApiFieldError {
+export interface ErrorDetail {
+  field: string | null;
+  message: string;
+}
+
+export interface ErrorBody {
   code: string;
   message: string;
-  field: string | null;
-  retryable: boolean;
+  details: ErrorDetail[];
 }
 
-export interface ApiError {
-  request_id: string;
-  api_version: string;
-  errors: ApiFieldError[];
+export interface ErrorEnvelope {
+  success: false;
+  error: ErrorBody;
 }
 
-// ─────────────────────────────────────────────────────────────
-// C09 – Chat (FRONTEND_GUIDE.md Section 6)
-// ─────────────────────────────────────────────────────────────
-
-export type ChatIntent =
-  | "DRUG_INFO"
-  | "ALTERNATIVES"
-  | "SEARCH"
-  | "EMERGENCY"
-  | "CRISIS"
-  | "REFUSE"
-  | "SYMPTOM_GUIDE";
-
-export type ChatRefusalReason =
-  | "EMERGENCY"
-  | "RED_FLAG"
-  | "CRISIS"
-  | "DOSE"
-  | "SPECIAL_POPULATION"
-  | "INTERACTION"
-  | "STOP_OR_CHANGE"
-  | "DIAGNOSIS"
-  | "SYMPTOM_UNAVAILABLE"
-  | "HANDOFF"
-  | "CONDITION"
-  | "CRUSH"
-  | (string & {});
-
-export interface ChatQuestionOption {
-  value: string;
-  label_ar: string;
+export interface Disclaimer {
+  message_ar: string;
+  message_en: string;
 }
 
-export interface ChatNextQuestion {
-  id: string;
-  text_ar: string;
-  options: ChatQuestionOption[];
+export interface DrugSummary {
+  id: number;
+  name_en: string;
+  name_ar: string | null;
+  active_ingredients: string[];
+  strength_display: string | null;
+  dosage_form: string | null;
+  release_type: ReleaseType;
+  price_egp: number | null;
+  price_updated_at: string | null;
+  price_stale: boolean;
+  manufacturer: string | null;
+  in_core: boolean;
+  image_url: string | null;
+}
+
+export interface SafetyFlagOut {
+  type: SafetyFlagType;
+  severity: SafetySeverity;
+  message_ar: string;
+  message_en: string;
+  source: string;
+  verification_status: VerificationStatus;
+}
+
+export interface DrugDetail extends DrugSummary {
+  category: string | null;
+  category_name_ar: string | null;
+  pharmacology_en: string | null;
+  usage_ar: string | null;
+  unavailable: boolean;
+  barcode?: string | null;
+  old_price_egp?: number | null;
+  pack_size?: number | null;
+  unit_price_egp?: number | null;
+  volume?: string | null;
+  usage_source?: string | null;
+  pharmacology_source?: string | null;
+  price_source?: string | null;
+  therapeutic_uses?: string[];
+  dispensing_status?: string | null;
+}
+
+export interface InteractionItem {
+  drug_a_id: number;
+  drug_a_name: string;
+  drug_b_id: number;
+  drug_b_name: string;
+  ingredient_a: string;
+  ingredient_b: string;
+  severity: InteractionSeverity;
+  message_ar: string;
+  message_en: string;
+  source: string;
+  verification_status: VerificationStatus;
+}
+
+export interface InteractionCheckResponse {
+  drug_ids: number[];
+  checked_drugs: DrugSummary[];
+  total_interactions: number;
+  has_contraindicated: boolean;
+  interactions: InteractionItem[];
+  disclaimer: Disclaimer;
+}
+
+export interface DrugCategory {
+  slug: string;
+  name_ar: string;
+  name_en: string;
+  description_ar: string;
+  icon_key: string;
+  core_count: number;
+  total_count: number;
+}
+
+export interface CategoryDrugPage {
+  slug: string;
+  page: number;
+  limit: number;
+  core_only: boolean;
+  total: number;
+  total_pages: number;
+  items: DrugSummary[];
+}
+
+export interface SearchItem extends DrugSummary {
+  match_score: number;
+  matched_on: MatchedOn;
+}
+
+export interface SearchResponse {
+  query: string;
+  normalized_query: string;
+  did_you_mean: string | null;
+  total: number;
+  items: SearchItem[];
+}
+
+export interface Evidence {
+  data_source: string;
+  data_updated_at: string | null;
+  verification_status: VerificationStatus;
+  bioequivalence: string;
+  matched_fields: Record<string, boolean>;
+}
+
+export interface AlternativeItem extends DrugSummary {
+  match_grade: MatchGrade;
+  compare_basis: CompareBasis | null;
+  compare_price_egp: number | null;
+  price_difference_egp: number | null;
+  price_difference_pct: number | null;
+  is_cheaper: boolean | null;
+  price_note: PriceNote | null;
+  safety_flags: SafetyFlagOut[];
+  evidence: Evidence;
+}
+
+export interface AlternativesResponse {
+  drug: DrugDetail;
+  safety_flags: SafetyFlagOut[];
+  equivalents: AlternativeItem[];
+  related_options: AlternativeItem[];
+  therapeutic_alternatives: AlternativeItem[];
+  equivalents_note: EquivalentsNote | null;
+  insufficient_reason: string | null;
+  disclaimer: Disclaimer;
+}
+
+export interface HealthData {
+  status: HealthStatus;
+  database: boolean;
+  drug_count: number;
+  data_version: string | null;
+  data_source: string | null;
+  data_updated_at: string | null;
 }
 
 export interface ChatState {
-  symptom_id: string;
+  symptom_id: string | null;
   answers: Record<string, string>;
-}
-
-export interface ChatDisclaimer {
-  message_ar: string;
-  message_en?: string;
 }
 
 export interface ChatRequest {
@@ -226,13 +191,48 @@ export interface ChatRequest {
   state: ChatState | null;
 }
 
+export interface QuestionOption {
+  value: string;
+  label_ar: string;
+}
+
+export interface NextQuestion {
+  id: string;
+  text_ar: string;
+  options: QuestionOption[];
+}
+
+export interface SourceRef {
+  name: string;
+  reviewed_by: string;
+  reviewed_at: string;
+}
+
 export interface ChatResponse {
-  intent: ChatIntent;
+  intent: string;
   answer: string | null;
-  drug_ids: Array<string | number>;
+  drug_ids: number[];
   refused: boolean;
-  refusal_reason: ChatRefusalReason | null;
-  next_question: ChatNextQuestion | null;
+  refusal_reason: string | null;
+  next_question: NextQuestion | null;
   state: ChatState | null;
-  disclaimer: ChatDisclaimer | null;
+  sources: SourceRef[];
+  disclaimer: Disclaimer;
+}
+
+// Local prescription demo shape; the backend reserves /rx/extract for now.
+export interface ExtractedLine {
+  raw_text: string;
+  confidence: number;
+  ambiguous: boolean;
+  matched_product_id: number | null;
+  matched_name_ar: string | null;
+  matched_name_en: string | null;
+  candidates: SearchItem[];
+  suggested_action: "navigate" | "search" | "none";
+}
+
+export interface ScanResultData {
+  lines: ExtractedLine[];
+  image_hash: string;
 }

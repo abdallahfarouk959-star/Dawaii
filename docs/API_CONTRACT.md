@@ -53,8 +53,9 @@ All JSON examples below were captured verbatim from FastAPI `TestClient` against
 | `AlternativeItem.compare_basis` | `"PER_UNIT"` \| `"PER_ML"` \| `"PER_G"` \| `null` |
 | `AlternativeItem.price_note` | `"STALE_PRICE"` \| `"PRICE_MISSING"` \| `"BASIS_MISMATCH"` \| `null` |
 | `AlternativesResponse.equivalents_note` | `"INSUFFICIENT_DATA"` \| `"NONE_FOUND"` \| `null` |
-| `SafetyFlagOut.type` | `"NTI"` \| `"DO_NOT_CRUSH"` |
+| `SafetyFlagOut.type` | `"NTI"` \| `"DO_NOT_CRUSH"` \| `"CONTROLLED"` \| `"PREGNANCY_RISK"` |
 | `SafetyFlagOut.severity` | `"INFO"` \| `"CAUTION"` |
+| `InteractionItem.severity` | `"CONTRAINDICATED"` \| `"MAJOR"` |
 | `SafetyFlagOut.verification_status` / `Evidence.verification_status` | `"PRELIMINARY"` \| `"PHARMACIST_REVIEWED"` |
 
 ### Stable Error Codes
@@ -63,6 +64,7 @@ All JSON examples below were captured verbatim from FastAPI `TestClient` against
 | --- | --- | --- |
 | `400` | `BAD_REQUEST` | Malformed request or invalid `Content-Length` header |
 | `404` | `DRUG_NOT_FOUND` | Unknown `drug_id` or integer outside `1 <= id < 2**53` |
+| `404` | `CATEGORY_NOT_FOUND` | Unknown patient category slug |
 | `404` | `NOT_FOUND` | Unknown route |
 | `405` | `METHOD_NOT_ALLOWED` | Disallowed HTTP method on a valid route |
 | `413` | `FILE_TOO_LARGE` | Request body exceeds `16 KiB` (or `8 MiB` on `/rx/extract`) |
@@ -110,6 +112,11 @@ Arabic/English normalized and typo-tolerant search.
 - Query params:
   - `q` (required string): NFKC-normalized; control (`\x00-\x1f`, `\x7f`), zero-width, and bidi characters stripped; trimmed; must have `2 <= length <= 100`.
   - `limit` (optional int, default `10`, range `1..25`).
+  - `dosage_form` (optional string, e.g. `TABLET`, `SYRUP`, `CAPSULE`).
+  - `max_price` (optional float > 0): filters out items without a price or priced above `max_price`.
+  - `exclude_ingredient` (optional string, `2..100` chars): allergy-safe filter excluding matching active ingredients.
+  - `in_core_only` (optional bool, default `false`): return only core catalog medicines.
+  - `hide_unavailable` (optional bool, default `false`): exclude products flagged as unavailable/discontinued.
 
 **Request:** `GET /api/v1/drugs/search?q=BrandA&limit=10`
 
@@ -240,6 +247,8 @@ Fetch single drug details. Path parameter `drug_id` must satisfy `1 <= drug_id <
     "manufacturer": "Example Pharma",
     "in_core": true,
     "category": "analgesic",
+    "category_name_ar": "المسكنات والصداع وخافضات الحرارة",
+    "pharmacology_en": null,
     "usage_ar": null,
     "unavailable": false,
     "image_url": null
@@ -260,6 +269,17 @@ Fetch single drug details. Path parameter `drug_id` must satisfy `1 <= drug_id <
 ```
 
 ---
+
+Drug details also include `category_name_ar: string | null` (the normalized patient category
+label, or `null` when the source category is absent) and `pharmacology_en: string | null`
+(the original database text). The existing `category` field preserves the source category.
+These fields also appear in `AlternativesResponse.drug`.
+
+The UI splits `usage_ar` on `|`, removes invisible formatting and leading list markers,
+and renders the remaining text as RTL bullets. When no content remains, it displays
+the recorded category, form, strength, ingredients, and any available pharmacology text,
+with the note: **الوصف التفصيلي قيد المراجعة الصيدلانية**.
+This summary adds no inferred indication, diagnosis, or dosage.
 
 ### 3.4 `GET /api/v1/drugs/{drug_id}/alternatives`
 
@@ -286,6 +306,8 @@ Returns drug details, safety flags, Grade A equivalents (`equivalents`, cap 30),
       "manufacturer": "Example Pharma",
       "in_core": true,
       "category": "analgesic",
+      "category_name_ar": "المسكنات والصداع وخافضات الحرارة",
+      "pharmacology_en": null,
       "usage_ar": null,
       "unavailable": false,
       "image_url": null
@@ -545,6 +567,8 @@ Returns drug details, safety flags, Grade A equivalents (`equivalents`, cap 30),
       "manufacturer": "Example Pharma",
       "in_core": true,
       "category": "analgesic",
+      "category_name_ar": "المسكنات والصداع وخافضات الحرارة",
+      "pharmacology_en": null,
       "usage_ar": null,
       "unavailable": false,
       "image_url": null
@@ -582,6 +606,8 @@ Returns drug details, safety flags, Grade A equivalents (`equivalents`, cap 30),
       "manufacturer": "Example Pharma",
       "in_core": true,
       "category": "other",
+      "category_name_ar": "الأورام والتخصصات الدقيقة",
+      "pharmacology_en": null,
       "usage_ar": null,
       "unavailable": false,
       "image_url": null
@@ -601,6 +627,107 @@ Returns drug details, safety flags, Grade A equivalents (`equivalents`, cap 30),
 ```
 
 ---
+
+### 3.4.1 `GET /api/v1/categories`
+
+Returns `{ "success": true, "data": DrugCategory[] }` with all 16 categories in the
+order below, including categories with zero records. Each category contains:
+
+| Field | Type |
+| --- | --- |
+| `slug` | string |
+| `name_ar` | string |
+| `name_en` | string |
+| `description_ar` | string |
+| `icon_key` | string |
+| `core_count` | integer; records with `in_core=true` |
+| `total_count` | integer; all catalog records in this category |
+
+| Slug | Arabic name | Icon key |
+| --- | --- | --- |
+| `pain-fever` | المسكنات والصداع وخافضات الحرارة | `pain` |
+| `cold-flu-cough` | البرد والإنفلونزا والكحة | `respiratory` |
+| `antibiotics` | المضادات الحيوية ومضادات العدوى | `infection` |
+| `digestive-stomach` | الجهاز الهضمي والمعدة والقولون | `digestive` |
+| `allergy-sinus` | الحساسية والجيوب الأنفية | `allergy` |
+| `vitamins-supplements` | الفيتامينات والمكملات الغذائية | `supplements` |
+| `heart-blood-pressure` | القلب والضغط والدهون والسيولة | `heart` |
+| `diabetes-endocrine` | السكري والغدد والهرمونات | `diabetes` |
+| `bones-joints-muscles` | العظام والمفاصل والعضلات | `bones` |
+| `neurology-psychiatry` | المخ والأعصاب والصحة النفسية | `neurology` |
+| `dermatology-skin` | الجلدية والعناية بالبشرة | `skin` |
+| `hair-care` | العناية بالشعر وتساقطه | `hair` |
+| `eye-ear-nasal` | العيون والأذن والأنف | `senses` |
+| `pediatrics-infant` | الأطفال وألبان الرضع | `children` |
+| `womens-health` | صحة المرأة | `womens-health` |
+| `oncology-specialty` | الأورام والتخصصات الدقيقة | `specialty` |
+
+Normalization is deterministic and uses only the source `category`, with no inference
+from the drug name or ingredients. Case and separators (including dots and hyphens)
+are normalized. Keywords match whole terms and common class/plural variants, including
+`couch`, `couph`, `myltivitamin`, `dietry`, and `antihyperlipidemic.statins`.
+The earliest matching term in the source label wins; ties use the table order.
+For example, `hair care.topical` maps to `hair-care`,
+`ophthalmic.antibiotic` to `eye-ear-nasal`, and
+`peptic ulcer.proton pump inhibitor` to `digestive-stomach`.
+Unknown, blank, and null source categories map to `oncology-specialty`;
+membership in this group does not imply that a product treats cancer.
+Each record belongs to exactly one category, so totals do not overlap.
+Counts include supplements, cosmetics, nutrition, and other catalog products.
+`in_core` indicates catalog membership, not independent regulatory verification.
+
+### 3.4.2 `GET /api/v1/categories/{slug}/drugs`
+
+Query parameters:
+
+| Parameter | Default | Accepted values |
+| --- | --- | --- |
+| `page` | `1` | integer, `1..10000` |
+| `limit` | `20` | integer, `1..100` |
+| `core_only` | `true` | boolean |
+
+Success envelope data is a `CategoryDrugPage`:
+
+```json
+{
+  "success": true,
+  "data": {
+    "slug": "hair-care",
+    "page": 1,
+    "limit": 20,
+    "core_only": true,
+    "total": 0,
+    "total_pages": 0,
+    "items": []
+  }
+}
+```
+
+The example shows an empty category; counts depend on the dataset. `items` contains
+standard `DrugSummary` objects with numeric IDs, nullable prices, and the same image URL
+filtering as search. Sorting is by lowercase English name, then numeric ID. `total`
+reflects the selected `core_only` filter; `total_pages = ceil(total / limit)`.
+An empty category has zero pages. A valid page beyond the final page returns an empty
+list while preserving totals. Invalid parameters return `422 VALIDATION_ERROR`;
+an unknown slug returns `404 CATEGORY_NOT_FOUND`; an unavailable catalog returns
+`503 SERVICE_UNAVAILABLE`. Counts and browsing use the same normalization service.
+
+The frontend route is `/categories`. Selection is stored in its URL query parameters
+`category`, `page`, and `core_only`; changing the category or core filter resets page to 1.
+
+### 3.4.3 `GET /api/v1/drugs/by-barcode/{barcode}`
+
+Look up a drug directly by its EAN-13 / GTIN-14 barcode or full **GS1 DataMatrix / QR** string printed on Egyptian medicine boxes (automatically extracts the 13-digit GTIN from `(01)` + GTIN-14 payloads). Returns `Envelope[DrugDetail]` (`200 OK`), `404 DRUG_NOT_FOUND` if not indexed, or `422 VALIDATION_ERROR` for malformed inputs.
+
+`DrugDetail` (returned by `/drugs/{id}`, `/drugs/by-barcode/{barcode}`, and `/drugs/{id}/alternatives`) also includes optional Schema v2 metadata fields: `barcode`, `old_price_egp`, `pack_size`, `unit_price_egp`, `volume`, `usage_source`, `pharmacology_source`, `price_source`, `therapeutic_uses`, and `dispensing_status` (`CONTROLLED`, `HOSPITAL_ONLY`, `RX`, `OTC`, or `null`).
+
+### 3.4.4 `GET /api/v1/interactions/check`
+
+Check curated major and contraindicated pairwise drug-drug interactions across **2 to 10** drugs in one call.
+
+- Query params: `drug_ids` (required string) — 2 to 10 unique comma-separated positive integer drug IDs (e.g. `?drug_ids=101,202`).
+- Returns `Envelope[InteractionCheckResponse]` containing `drug_ids`, `checked_drugs: DrugSummary[]`, `total_interactions`, `has_contraindicated`, `interactions: InteractionItem[]` (sorted `CONTRAINDICATED` before `MAJOR`), and `disclaimer`.
+- Returns `422 VALIDATION_ERROR` if fewer than 2 or more than 10 unique valid IDs are provided, and `404 DRUG_NOT_FOUND` if any requested drug ID does not exist.
 
 ### 3.5 `POST /api/v1/rx/extract` (Reserved)
 

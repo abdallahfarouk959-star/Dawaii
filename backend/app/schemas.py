@@ -24,6 +24,8 @@ DEFAULT_LIMIT = 10
 MIN_DRUG_ID = 1
 MAX_DRUG_ID = 2**53 - 1
 MAX_IMAGE_URL_LENGTH = 500
+MIN_INTERACTION_DRUGS = 2
+MAX_INTERACTION_DRUGS = 10
 
 # Precompiled single character class (linear time, zero backtracking).
 _STRIP_UNSAFE_QUERY_CHARS = re.compile(
@@ -36,8 +38,9 @@ MatchGrade = Literal["A", "B", "C", "D"]
 EquivalentsNote = Literal["INSUFFICIENT_DATA", "NONE_FOUND"]
 PriceNote = Literal["STALE_PRICE", "PRICE_MISSING", "BASIS_MISMATCH"]
 CompareBasis = Literal["PER_UNIT", "PER_ML", "PER_G"]
-SafetyFlagType = Literal["NTI", "DO_NOT_CRUSH"]
+SafetyFlagType = Literal["NTI", "DO_NOT_CRUSH", "CONTROLLED", "PREGNANCY_RISK"]
 SafetySeverity = Literal["INFO", "CAUTION"]
+InteractionSeverity = Literal["CONTRAINDICATED", "MAJOR"]
 VerificationStatus = Literal["PRELIMINARY", "PHARMACIST_REVIEWED"]
 HealthStatus = Literal["ok", "degraded"]
 MatchedOn = Literal["name_en", "name_ar", "active_ingredient"]
@@ -85,6 +88,72 @@ def validate_drug_id(drug_id: int) -> int:
     if drug_id < MIN_DRUG_ID or drug_id > MAX_DRUG_ID:
         raise AppError(404, "DRUG_NOT_FOUND", "Drug not found.")
     return drug_id
+
+
+def validate_drug_id_list(raw_ids: str) -> list[int]:
+    """Parse 2..10 unique comma-separated JS-safe positive drug IDs; else 422 VALIDATION_ERROR."""
+    cleaned = unicodedata.normalize("NFKC", raw_ids or "").strip()
+    parts = [p.strip() for p in cleaned.split(",") if p.strip()]
+    unique_ids: list[int] = []
+    seen: set[int] = set()
+    for part in parts:
+        if not part.isdigit():
+            raise AppError(
+                422,
+                "VALIDATION_ERROR",
+                "The request contains invalid fields.",
+                [{"field": "drug_ids", "message": "All drug IDs must be positive integers."}],
+            )
+        val = int(part)
+        if val < MIN_DRUG_ID or val > MAX_DRUG_ID:
+            raise AppError(
+                422,
+                "VALIDATION_ERROR",
+                "The request contains invalid fields.",
+                [{"field": "drug_ids", "message": "Drug ID out of valid range."}],
+            )
+        if val not in seen:
+            seen.add(val)
+            unique_ids.append(val)
+    if len(unique_ids) < MIN_INTERACTION_DRUGS or len(unique_ids) > MAX_INTERACTION_DRUGS:
+        raise AppError(
+            422,
+            "VALIDATION_ERROR",
+            "The request contains invalid fields.",
+            [
+                {
+                    "field": "drug_ids",
+                    "message": (
+                        f"Provide between {MIN_INTERACTION_DRUGS} and "
+                        f"{MAX_INTERACTION_DRUGS} unique drug IDs."
+                    ),
+                }
+            ],
+        )
+    return unique_ids
+
+
+_BARCODE_RE = re.compile(r"^\d{6,18}$")
+_GS1_GTIN14_RE = re.compile(r"^(?:\(01\)|01)(\d{14})(?:$|[\(\x1d]|1[07]|21)")
+
+
+def validate_barcode(raw_barcode: str) -> str:
+    """Validate EAN/GTIN barcode (6..18 digits) or extract GTIN from a GS1 DataMatrix/QR string."""
+    cleaned = unicodedata.normalize("NFKC", raw_barcode or "").strip()
+    gs1 = _GS1_GTIN14_RE.match(cleaned)
+    if gs1:
+        gtin14 = gs1.group(1)
+        cleaned = gtin14[1:] if gtin14.startswith("0") else gtin14
+    elif len(cleaned) == 14 and cleaned.startswith("0") and cleaned.isdigit():
+        cleaned = cleaned[1:]
+    if not _BARCODE_RE.fullmatch(cleaned) or set(cleaned) == {"0"}:
+        raise AppError(
+            422,
+            "VALIDATION_ERROR",
+            "The request contains invalid fields.",
+            [{"field": "barcode", "message": "Barcode must be 6 to 18 digits or a valid GS1 GTIN."}],
+        )
+    return cleaned
 
 
 def sanitize_image_url(
@@ -195,8 +264,63 @@ class SafetyFlagOut(BaseModel):
 
 class DrugDetail(DrugSummary):
     category: str | None
+    category_name_ar: str | None
+    pharmacology_en: str | None
     usage_ar: str | None
     unavailable: bool
+    barcode: str | None = None
+    old_price_egp: float | None = None
+    pack_size: int | None = None
+    unit_price_egp: float | None = None
+    volume: str | None = None
+    usage_source: str | None = None
+    pharmacology_source: str | None = None
+    price_source: str | None = None
+    therapeutic_uses: list[str] = []
+    dispensing_status: str | None = None
+
+
+class InteractionItem(BaseModel):
+    drug_a_id: int
+    drug_a_name: str
+    drug_b_id: int
+    drug_b_name: str
+    ingredient_a: str
+    ingredient_b: str
+    severity: InteractionSeverity
+    message_ar: str
+    message_en: str
+    source: str
+    verification_status: VerificationStatus
+
+
+class InteractionCheckResponse(BaseModel):
+    drug_ids: list[int]
+    checked_drugs: list[DrugSummary]
+    total_interactions: int
+    has_contraindicated: bool
+    interactions: list[InteractionItem]
+    disclaimer: Disclaimer
+
+
+class DrugCategory(BaseModel):
+    slug: str
+    name_ar: str
+    name_en: str
+    description_ar: str
+    icon_key: str
+    core_count: int
+    total_count: int
+
+
+class CategoryDrugPage(BaseModel):
+    slug: str
+    page: int
+    limit: int
+    core_only: bool
+    total: int
+    total_pages: int
+    items: list[DrugSummary]
 
 
 class SearchItem(DrugSummary):

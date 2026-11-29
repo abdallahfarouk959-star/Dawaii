@@ -18,7 +18,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from .database import Base
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 
 class UTCDateTime(TypeDecorator):
@@ -48,6 +48,9 @@ class Drug(Base):
     __tablename__ = "drugs_normalized"
     __table_args__ = (
         CheckConstraint("price_egp IS NULL OR price_egp > 0", name="ck_drugs_price_positive"),
+        CheckConstraint(
+            "old_price_egp IS NULL OR old_price_egp > 0", name="ck_drugs_old_price_positive"
+        ),
         CheckConstraint(
             "(price_missing AND price_egp IS NULL) OR (NOT price_missing AND price_egp IS NOT NULL)",
             name="ck_drugs_price_missing_consistent",
@@ -105,13 +108,52 @@ class Drug(Base):
     source_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
     data_sources: Mapped[str | None] = mapped_column(String(100), nullable=True)
 
+    # Schema v2 additive fields (barcode, pack/unit economics, provenance, Arabic uses)
+    barcode: Mapped[str | None] = mapped_column(String(32), index=True, nullable=True)
+    old_price_egp: Mapped[float | None] = mapped_column(Float, nullable=True)
+    pack_size: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    unit_price_egp: Mapped[float | None] = mapped_column(Float, nullable=True)
+    units_major: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    units_minor: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    volume: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    form_variant: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    strength_denominator: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    release_risk: Mapped[bool] = mapped_column(Boolean, default=False)
+    usage_source: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    pharmacology_source: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    price_source: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    price_verified_at: Mapped[date | None] = mapped_column(Date, nullable=True)
+    therapeutic_uses: Mapped[list] = mapped_column(JSON, default=list)
+    dispensing_status: Mapped[str | None] = mapped_column(String(20), index=True, nullable=True)
+
+
+class DrugIngredient(Base):
+    """Normalized drug-to-ingredient index for fast contains/excludes queries."""
+
+    __tablename__ = "drug_ingredients"
+
+    drug_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False)
+    ingredient_key: Mapped[str] = mapped_column(String(200), primary_key=True, index=True)
+
+
+class DrugTherapeuticUse(Base):
+    """Normalized drug-to-Arabic-therapeutic-use index (72+ Arabic use categories)."""
+
+    __tablename__ = "drug_therapeutic_uses"
+
+    drug_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False)
+    use_name: Mapped[str] = mapped_column(String(120), primary_key=True, index=True)
+
 
 class SafetyFlag(Base):
     """Fixed, team-written, pharmacist-reviewed safety texts. Never AI generated."""
 
     __tablename__ = "patient_safety_flags"
     __table_args__ = (
-        CheckConstraint("flag_type IN ('NTI','DO_NOT_CRUSH')", name="ck_safety_flag_type"),
+        CheckConstraint(
+            "flag_type IN ('NTI','DO_NOT_CRUSH','CONTROLLED','PREGNANCY_RISK')",
+            name="ck_safety_flag_type",
+        ),
         CheckConstraint("severity IN ('INFO','CAUTION')", name="ck_safety_severity"),
         CheckConstraint(
             "verification_status IN ('PRELIMINARY','PHARMACIST_REVIEWED')",
@@ -125,6 +167,31 @@ class SafetyFlag(Base):
     match_release_type: Mapped[str | None] = mapped_column(String(20), nullable=True)
     match_dosage_form: Mapped[str | None] = mapped_column(String(40), nullable=True)
     severity: Mapped[str] = mapped_column(String(10), default="CAUTION")  # INFO | CAUTION
+    message_ar: Mapped[str] = mapped_column(Text)
+    message_en: Mapped[str] = mapped_column(Text)
+    source: Mapped[str] = mapped_column(String(200))
+    verification_status: Mapped[str] = mapped_column(String(30), default="PRELIMINARY")
+    reviewed_at: Mapped[date | None] = mapped_column(Date, nullable=True)
+
+
+class DrugInteraction(Base):
+    """Curated major/contraindicated ingredient-pair interactions (never AI generated)."""
+
+    __tablename__ = "drug_interactions"
+    __table_args__ = (
+        CheckConstraint(
+            "severity IN ('CONTRAINDICATED','MAJOR')", name="ck_interaction_severity"
+        ),
+        CheckConstraint(
+            "verification_status IN ('PRELIMINARY','PHARMACIST_REVIEWED')",
+            name="ck_interaction_verification_status",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    ingredient_a: Mapped[str] = mapped_column(String(200), index=True)
+    ingredient_b: Mapped[str] = mapped_column(String(200), index=True)
+    severity: Mapped[str] = mapped_column(String(20), default="MAJOR")
     message_ar: Mapped[str] = mapped_column(Text)
     message_en: Mapped[str] = mapped_column(Text)
     source: Mapped[str] = mapped_column(String(200))

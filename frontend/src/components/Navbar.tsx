@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react";
 const links = [
   { to: "/", label: "الرئيسية", isRoute: true },
   { to: "/search", label: "بحث الأدوية", isRoute: true },
+  { to: "/categories", label: "تصنيفات الأدوية", isRoute: true },
   { to: "/scan-rx", label: "مسح الروشتة", isRoute: true },
   { to: "#how-it-works", label: "كيف يعمل دوائي", isRoute: false },
 ];

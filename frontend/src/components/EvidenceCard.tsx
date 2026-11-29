@@ -1,48 +1,38 @@
-import { ExternalLink } from "lucide-react";
 import type { Evidence } from "../types/api.ts";
 
-interface EvidenceCardProps {
-  evidence: Evidence;
-}
+const FIELD_AR: Record<string, string> = {
+  active_ingredient: "المادة الفعالة",
+  strength: "التركيز",
+  dosage_form: "الشكل الصيدلي",
+  release_type: "نوع الإطلاق",
+  route: "طريقة الاستخدام",
+};
 
-export function EvidenceCard({ evidence }: EvidenceCardProps) {
+export function EvidenceCard({ evidence }: { evidence: Evidence }) {
   return (
     <div className="rounded-xl border border-sage/50 bg-base p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-forest/85">
-        <span className="font-bold text-forest/95">{evidence.label}</span>
-        <span className="font-english" dir="ltr">
-          {evidence.source_id}
+      <p className="text-xs font-bold text-forest/95" dir="auto">{evidence.data_source}</p>
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs text-forest/80">
+        <span>تحديث البيانات: {evidence.data_updated_at ?? "غير متاح"}</span>
+        <span>
+          {evidence.verification_status === "PHARMACIST_REVIEWED"
+            ? "تمت المراجعة بواسطة صيدلي"
+            : "بيانات أولية"}
+        </span>
+        <span>
+          التكافؤ الحيوي: {evidence.bioequivalence === "NOT_VERIFIED"
+            ? "لم يتم التحقق منه"
+            : evidence.bioequivalence}
         </span>
       </div>
-
-      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-forest/80">
-        {evidence.source_version !== null && (
-          <span className="font-english" dir="ltr">
-            Version · {evidence.source_version}
-          </span>
-        )}
-        {evidence.source_updated_at !== null && (
-          <span className="font-english" dir="ltr">
-            Updated · {evidence.source_updated_at.slice(0, 10)}
-          </span>
-        )}
-        <span className="font-english" dir="ltr">
-          Retrieved · {evidence.retrieved_at.slice(0, 10)}
-        </span>
-      </div>
-
-      {evidence.url !== null && (
-        <a
-          href={evidence.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 inline-flex items-center gap-1.5 text-xs text-forest/90 transition-colors hover:text-forest"
-          dir="ltr"
-        >
-          <ExternalLink className="h-3 w-3" aria-hidden="true" />
-          عرض المصدر
-        </a>
-      )}
+      <dl className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs text-forest/85">
+        {Object.entries(evidence.matched_fields).map(([field, matched]) => (
+          <div key={field} className="flex gap-1">
+            <dt>{FIELD_AR[field] ?? field}:</dt>
+            <dd>{matched ? "مطابق" : "غير مطابق"}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import math
+import re
 from datetime import date, datetime
 from pathlib import Path
 
@@ -44,6 +45,35 @@ def _d(value: str | None) -> date | None:
     except ValueError:
         return None
     return parsed if 2000 <= parsed.year <= date.today().year + 1 else None
+
+
+def _i(value: str | None) -> int | None:
+    parsed = _f(value)
+    if parsed is None or parsed <= 0:
+        return None
+    val = int(round(parsed))
+    return val if val > 0 else None
+
+
+def _barcode(value: str | None) -> str | None:
+    digits = re.sub(r"\D+", "", (value or "").strip())
+    if len(digits) < 6 or len(digits) > 18 or set(digits) == {"0"}:
+        return None
+    return digits
+
+
+def _semicolon_list(value: str | None) -> list[str]:
+    cleaned = _s(value)
+    if not cleaned:
+        return []
+    seen: set[str] = set()
+    out: list[str] = []
+    for part in cleaned.split(";"):
+        item = part.strip()
+        if item and item not in seen:
+            seen.add(item)
+            out.append(item)
+    return out
 
 
 def parse_price(value: str | None) -> float | None:
@@ -128,6 +158,22 @@ def row_to_drug(row: dict[str, str], in_core: bool) -> dict:
         "image_url": _s(row.get("image_url")),
         "source_url": _s(row.get("source_url")),
         "data_sources": _s(row.get("data_sources")),
+        "barcode": _barcode(row.get("barcode")),
+        "old_price_egp": parse_price(row.get("old_price_egp")),
+        "pack_size": _i(row.get("pack_size")),
+        "unit_price_egp": parse_price(row.get("unit_price_egp")),
+        "units_major": _i(row.get("units_major")),
+        "units_minor": _i(row.get("units_minor")),
+        "volume": _s(row.get("volume")),
+        "form_variant": _s(row.get("form_variant")),
+        "strength_denominator": _s(row.get("strength_denominator")),
+        "release_risk": _b(row.get("release_risk")),
+        "usage_source": _s(row.get("usage_source")),
+        "pharmacology_source": _s(row.get("pharmacology_source")),
+        "price_source": _s(row.get("price_source")),
+        "price_verified_at": _d(row.get("price_verified_at")),
+        "therapeutic_uses": _semicolon_list(row.get("therapeutic_uses")),
+        "dispensing_status": _s(row.get("dispensing_status")),
     }
 
 

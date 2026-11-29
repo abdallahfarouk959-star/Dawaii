@@ -1,5 +1,5 @@
-import { useNavigate } from "react-router-dom";
-import { Camera, Search, ShieldAlert } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { Camera, Grid2X2, Search, ShieldAlert } from "lucide-react";
 import { Navbar } from "../components/Navbar";
 import { ArabicWordReveal } from "../components/reactbits/ArabicWordReveal";
 import { HeroAmbientField } from "../components/reactbits/HeroAmbientField";
@@ -38,6 +38,13 @@ export function LandingPage() {
                 <Search className="h-4 w-4" aria-hidden="true" />
                 ابحث عن دواء
               </MagneticPill>
+              <Link
+                to="/categories"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-sage/60 bg-card/80 px-6 py-3 text-sm font-bold text-pine transition-colors hover:border-forest"
+              >
+                <Grid2X2 className="h-4 w-4" aria-hidden="true" />
+                تصنيفات الأدوية
+              </Link>
               <MagneticPill
                 onClick={() => navigate("/scan-rx")}
                 ariaLabel="امسح الروشتة"
@@ -79,6 +86,7 @@ export function LandingPage() {
             <h2 className="text-sm font-bold text-pine">روابط سريعة</h2>
             <nav aria-label="روابط التذييل" className="mt-3 flex flex-col items-start gap-2">
               {footerLinks.map(({ href, label }) => <a key={href} href={href} className="text-sm text-forest/85 transition-colors hover:text-forest">{label}</a>)}
+              <Link to="/categories" className="text-sm text-forest/85 transition-colors hover:text-forest">تصنيفات الأدوية</Link>
             </nav>
           </div>
 

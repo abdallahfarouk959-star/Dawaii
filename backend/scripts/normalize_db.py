@@ -20,12 +20,20 @@ from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from sqlalchemy import insert
+from sqlalchemy import insert, text
 from sqlalchemy.orm import sessionmaker
 
 from app.config import REPO_ROOT
 from app.database import Base, make_write_engine
-from app.models import SCHEMA_VERSION, DatasetMeta, Drug, SafetyFlag
+from app.models import (
+    SCHEMA_VERSION,
+    DatasetMeta,
+    Drug,
+    DrugIngredient,
+    DrugInteraction,
+    DrugTherapeuticUse,
+    SafetyFlag,
+)
 
 from .importers.base import ImporterError, detect
 from .importers.dawai_csv import (
@@ -35,7 +43,7 @@ from .importers.dawai_csv import (
     compute_files_sha256,
     import_format_a,
 )
-from .importers.safety_csv import load_safety_csvs
+from .importers.safety_csv import load_interactions_csv, load_safety_csvs
 
 MAX_INVALID_RATIO = 0.005
 BULK_CHUNK_SIZE = 2000
@@ -62,6 +70,7 @@ class BuildReport:
     source_files: list[str]
     elapsed_seconds: float
     warnings: list[str]
+    interactions: int = 0
 
 
 def _is_protected_output_path(out_path: Path, input_dir: Path) -> bool:
@@ -186,9 +195,11 @@ def build_database(
 
     dataset = import_format_a(resolved_input)
     safety_flags, safety_files, safety_warnings = load_safety_csvs(resolved_safety)
+    interactions, interaction_files = load_interactions_csv(resolved_safety)
 
     all_source_paths: list[Path] = [resolved_input / name for name in dataset.source_files]
     all_source_paths.extend(safety_files)
+    all_source_paths.extend(interaction_files)
     source_files = sorted(p.name for p in all_source_paths)
     source_sha256 = compute_files_sha256(all_source_paths)
 
@@ -215,9 +226,38 @@ def build_database(
         with session_factory() as db:
             for idx in range(0, len(valid_drugs), BULK_CHUNK_SIZE):
                 db.execute(insert(Drug), valid_drugs[idx : idx + BULK_CHUNK_SIZE])
+
+            # Populate normalized relational index tables (drug_ingredients & drug_therapeutic_uses)
+            ing_rows: list[dict] = []
+            use_rows: list[dict] = []
+            for d in valid_drugs:
+                did = d["id"]
+                seen_ing: set[str] = set()
+                for ing in d.get("active_ingredients") or []:
+                    ing_k = ing.strip()
+                    if ing_k and ing_k not in seen_ing:
+                        seen_ing.add(ing_k)
+                        ing_rows.append({"drug_id": did, "ingredient_key": ing_k})
+                seen_use: set[str] = set()
+                for uname in d.get("therapeutic_uses") or []:
+                    u_k = uname.strip()
+                    if u_k and u_k not in seen_use:
+                        seen_use.add(u_k)
+                        use_rows.append({"drug_id": did, "use_name": u_k})
+
+            if ing_rows:
+                for idx in range(0, len(ing_rows), BULK_CHUNK_SIZE):
+                    db.execute(insert(DrugIngredient), ing_rows[idx : idx + BULK_CHUNK_SIZE])
+            if use_rows:
+                for idx in range(0, len(use_rows), BULK_CHUNK_SIZE):
+                    db.execute(insert(DrugTherapeuticUse), use_rows[idx : idx + BULK_CHUNK_SIZE])
+
             if safety_flags:
                 for idx in range(0, len(safety_flags), BULK_CHUNK_SIZE):
                     db.execute(insert(SafetyFlag), safety_flags[idx : idx + BULK_CHUNK_SIZE])
+            if interactions:
+                for idx in range(0, len(interactions), BULK_CHUNK_SIZE):
+                    db.execute(insert(DrugInteraction), interactions[idx : idx + BULK_CHUNK_SIZE])
             db.add(
                 DatasetMeta(
                     id=1,
@@ -235,6 +275,56 @@ def build_database(
                     version=version,
                 )
             )
+            db.commit()
+
+            # Build SQLite FTS5 full-text search index (Arabic + English + uses + pharmacology)
+            db.execute(
+                text(
+                    """
+                    CREATE VIRTUAL TABLE IF NOT EXISTS drugs_fts USING fts5(
+                        drug_id UNINDEXED,
+                        name_normalized,
+                        name_ar_normalized,
+                        active_ingredient_key,
+                        category,
+                        manufacturer,
+                        usage_ar,
+                        pharmacology_en,
+                        therapeutic_uses_text,
+                        tokenize='unicode61'
+                    )
+                    """
+                )
+            )
+            fts_rows = [
+                {
+                    "drug_id": d["id"],
+                    "name_normalized": d.get("name_normalized") or "",
+                    "name_ar_normalized": d.get("name_ar_normalized") or "",
+                    "active_ingredient_key": (d.get("active_ingredient_key") or "").replace("+", " "),
+                    "category": d.get("category") or "",
+                    "manufacturer": d.get("manufacturer") or "",
+                    "usage_ar": d.get("usage_ar") or "",
+                    "pharmacology_en": d.get("pharmacology_en") or "",
+                    "therapeutic_uses_text": " ".join(d.get("therapeutic_uses") or []),
+                }
+                for d in valid_drugs
+            ]
+            for idx in range(0, len(fts_rows), BULK_CHUNK_SIZE):
+                db.execute(
+                    text(
+                        """
+                        INSERT INTO drugs_fts (
+                            drug_id, name_normalized, name_ar_normalized, active_ingredient_key,
+                            category, manufacturer, usage_ar, pharmacology_en, therapeutic_uses_text
+                        ) VALUES (
+                            :drug_id, :name_normalized, :name_ar_normalized, :active_ingredient_key,
+                            :category, :manufacturer, :usage_ar, :pharmacology_en, :therapeutic_uses_text
+                        )
+                        """
+                    ),
+                    fts_rows[idx : idx + BULK_CHUNK_SIZE],
+                )
             db.commit()
 
         with engine.connect().execution_options(isolation_level="AUTOCOMMIT") as conn:
@@ -276,6 +366,7 @@ def build_database(
         source_files=source_files,
         elapsed_seconds=elapsed,
         warnings=safety_warnings,
+        interactions=len(interactions),
     )
 
 
@@ -289,6 +380,7 @@ def _print_report(report: BuildReport) -> None:
     print(f"No equivalence_key: {report.no_equivalence_key}")
     print(f"Stale prices:       {report.stale_prices}")
     print(f"Safety flags:       {report.flags}")
+    print(f"Interactions:       {report.interactions}")
     print(f"Duplicates skipped: {report.duplicate_rows_skipped}")
     print(f"Dropped by reason:  {report.dropped_by_reason or {}}")
     print(f"Source files:       {','.join(report.source_files)}")
