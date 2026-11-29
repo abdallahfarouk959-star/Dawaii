@@ -26,7 +26,7 @@ export function DrugImageSlot({
   const sizeClasses =
     size === "showcase"
       ? "h-28 w-28 sm:h-36 sm:w-36 shrink-0 rounded-xl"
-      : "h-16 w-16 shrink-0 rounded-xl";
+      : "h-20 w-20 shrink-0 rounded-xl";
 
   return (
     <div
@@ -43,7 +43,7 @@ export function DrugImageSlot({
       ) : (
         <div className="flex flex-col items-center justify-center gap-1.5 px-2 text-center text-forest/70">
           <Pill
-            className={size === "showcase" ? "h-8 w-8" : "h-5 w-5"}
+            className={size === "showcase" ? "h-8 w-8" : "h-6 w-6"}
             aria-hidden="true"
           />
           {size === "showcase" && (

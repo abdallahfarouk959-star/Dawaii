@@ -1,6 +1,9 @@
 import type {
   AlternativesData,
   ApiSuccess,
+  ChatRequest,
+  ChatResponse,
+  ChatState,
   DrugProduct,
   Evidence,
   ScanResultData,
@@ -448,5 +451,195 @@ export async function scanPrescription(
     () => mockScanRx(),
     signal,
   );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Chat API (FRONTEND_GUIDE.md Section 6 & 7)
+// ─────────────────────────────────────────────────────────────
+
+const ERROR_CODE_AR: Record<string, string> = {
+  QUERY_TOO_SHORT: "اكتب حرفين على الأقل.",
+  VALIDATION_ERROR: "راجع المدخلات وحاول مرة أخرى.",
+  NOT_FOUND: "الدوا مش موجود.",
+  RATE_LIMITED: "استنى شوية وحاول تاني.",
+  INTERNAL_ERROR: "حصل خطأ. حاول تاني.",
+  NOT_IMPLEMENTED: "الميزة لسه مش متاحة.",
+  NETWORK_ERROR: "تعذر الاتصال بالخادم.",
+};
+
+const DEFAULT_CHAT_DISCLAIMER = {
+  message_ar: "هذه المعلومات استرشادية فقط ولا تغني عن استشارة الطبيب أو الصيدلي.",
+};
+
+function mockChat(message: string, state: ChatState | null): ChatResponse {
+  const q = message.trim().toLowerCase();
+
+  if (q.includes("اموت") || q.includes("انتحر")) {
+    return {
+      intent: "CRISIS",
+      answer: "لو بتمر بأزمة نفسية صعبة، من فضلك اتصل فوراً بخط الدعم النفسي أو اطلب المساعدة من شخص قريب منك أو توجه لأقرب طوارئ.",
+      drug_ids: [],
+      refused: true,
+      refusal_reason: "CRISIS",
+      next_question: null,
+      state: null,
+      disclaimer: DEFAULT_CHAT_DISCLAIMER,
+    };
+  }
+
+  if (q.includes("اتنفس") || q.includes("صدر") || q.includes("طوارئ") || q.includes("نزيف")) {
+    return {
+      intent: "EMERGENCY",
+      answer: "دي أعراض طارئة تستدعي التدخل الطبي الفوري. توجه لأقرب مستشفى طوارئ أو اتصل بالإسعاف فوراً.",
+      drug_ids: [],
+      refused: true,
+      refusal_reason: "EMERGENCY",
+      next_question: null,
+      state: null,
+      disclaimer: DEFAULT_CHAT_DISCLAIMER,
+    };
+  }
+
+  if (q.includes("حباية") || q.includes("جرعة") || q.includes("كام قرص")) {
+    return {
+      intent: "REFUSE",
+      answer: "مقدرش أحدد الجرعة المناسبة لحالتك. من فضلك راجع الطبيب أو الصيدلي لتحديد الجرعة الآمنة.",
+      drug_ids: [],
+      refused: true,
+      refusal_reason: "DOSE",
+      next_question: null,
+      state: null,
+      disclaimer: DEFAULT_CHAT_DISCLAIMER,
+    };
+  }
+
+  if (q.includes("صداع") || q.includes("سخونية") || q.includes("كحة") || state !== null) {
+    return {
+      intent: "SYMPTOM_GUIDE",
+      answer: "ميزة دليل الأعراض غير متاحة حالياً. لو الأعراض مستمرة أو شديدة، استشر الطبيب أو الصيدلي.",
+      drug_ids: [],
+      refused: true,
+      refusal_reason: "SYMPTOM_UNAVAILABLE",
+      next_question: null,
+      state: null,
+      disclaimer: DEFAULT_CHAT_DISCLAIMER,
+    };
+  }
+
+  const matched = MOCK_PRODUCTS.filter(
+    (p) =>
+      p.name_ar.toLowerCase().includes(q) ||
+      (p.name_en?.toLowerCase().includes(q) ?? false) ||
+      p.ingredients.some((i) => i.inn.toLowerCase().includes(q)),
+  );
+
+  if (q.includes("بديل") || q.includes("مثيل")) {
+    const target = matched[0] ?? MOCK_PRODUCTS[0]!;
+    return {
+      intent: "ALTERNATIVES",
+      answer: `تقدر تشوف البدائل المتاحة لدواء ${target.name_ar} من صفحة البدائل.`,
+      drug_ids: [target.product_id],
+      refused: false,
+      refusal_reason: null,
+      next_question: null,
+      state: null,
+      disclaimer: DEFAULT_CHAT_DISCLAIMER,
+    };
+  }
+
+  if (matched.length === 1) {
+    const p = matched[0]!;
+    return {
+      intent: "DRUG_INFO",
+      answer: `الاسم: ${p.name_en ?? p.name_ar}\nالسعر الرسمي: ${p.price_egp ?? "غير متاح"} EGP\nالشركة: ${p.manufacturer ?? "غير محددة"}`,
+      drug_ids: [p.product_id],
+      refused: false,
+      refusal_reason: null,
+      next_question: null,
+      state: null,
+      disclaimer: DEFAULT_CHAT_DISCLAIMER,
+    };
+  }
+
+  if (matched.length > 1) {
+    return {
+      intent: "SEARCH",
+      answer: "تقصد أي دواء من الأدوية التالية؟",
+      drug_ids: matched.slice(0, 3).map((p) => p.product_id),
+      refused: false,
+      refusal_reason: null,
+      next_question: null,
+      state: null,
+      disclaimer: DEFAULT_CHAT_DISCLAIMER,
+    };
+  }
+
+  return {
+    intent: "SEARCH",
+    answer: "ملقيتش دواء مطابق لسؤالك. جرب تكتب اسم الدواء أو المادة الفعالة بشكل أوضح.",
+    drug_ids: [],
+    refused: false,
+    refusal_reason: null,
+    next_question: null,
+    state: null,
+    disclaimer: DEFAULT_CHAT_DISCLAIMER,
+  };
+}
+
+export async function sendChatMessage(
+  payload: ChatRequest,
+  signal?: AbortSignal,
+): Promise<ChatResponse> {
+  try {
+    const res = await fetch(`${API_BASE}/chat`, {
+      method: "POST",
+      signal,
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const json = (await res.json().catch(() => null)) as
+      | { success?: boolean; data?: ChatResponse; error?: { code?: string; message?: string } }
+      | ChatResponse
+      | null;
+
+    if (!res.ok || (json && "success" in json && json.success === false)) {
+      const code =
+        json && "error" in json && json.error?.code ? json.error.code : undefined;
+      const msg =
+        (code && ERROR_CODE_AR[code]) ??
+        (res.status === 429
+          ? ERROR_CODE_AR.RATE_LIMITED
+          : res.status === 422
+            ? ERROR_CODE_AR.VALIDATION_ERROR
+            : res.status === 404
+              ? ERROR_CODE_AR.NOT_FOUND
+              : ERROR_CODE_AR.INTERNAL_ERROR);
+      throw new ApiTransportError(
+        msg,
+        res.status,
+        res.status >= 500 || res.status === 429,
+      );
+    }
+
+    _demoMode = false;
+    if (json && "data" in json && json.data) {
+      return json.data;
+    }
+    if (json && "intent" in json) {
+      return json;
+    }
+    throw new ApiTransportError(ERROR_CODE_AR.INTERNAL_ERROR, res.status, true);
+  } catch (err) {
+    if (err instanceof ApiTransportError) throw err;
+    if (err instanceof DOMException && err.name === "AbortError") throw err;
+
+    signal?.throwIfAborted();
+    _demoMode = true;
+    return mockChat(payload.message, payload.state);
+  }
 }
 

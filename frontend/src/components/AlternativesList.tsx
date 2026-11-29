@@ -1,4 +1,4 @@
-import { ShieldAlert, ShieldCheck, RefreshCw } from "lucide-react";
+import { ShieldAlert, RefreshCw } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import type { AlternativesData, NtiStatus } from "../types/api.ts";
 import { DrugCard } from "./DrugCard.tsx";
@@ -20,7 +20,6 @@ const REASON_AR: Record<string, string> = {
 interface AlternativesListProps {
   data: AlternativesData | null;
   referenceNtiStatus: NtiStatus;
-  pharmacistMode?: boolean;
   loading?: boolean;
   error?: string | null;
   onRetry?: () => void;
@@ -30,7 +29,6 @@ interface AlternativesListProps {
 export function AlternativesList({
   data,
   referenceNtiStatus,
-  pharmacistMode = false,
   loading = false,
   error = null,
   onRetry,
@@ -86,7 +84,6 @@ export function AlternativesList({
         <div className="flex flex-wrap items-center gap-3">
           {data.assessment === "candidates_available" && !ntiBlocked && (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-forest px-3 py-1 text-xs font-bold text-base">
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               بدائل متاحة
             </span>
           )}
@@ -147,9 +144,6 @@ export function AlternativesList({
             <DrugCard
               key={alt.product.product_id}
               product={alt.product}
-              score={alt.score}
-              matchMethod={alt.match_method}
-              pharmacistMode={pharmacistMode}
               onClick={
                 onCandidateClick
                   ? () => onCandidateClick(alt.product.product_id)
