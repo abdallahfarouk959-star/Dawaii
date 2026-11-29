@@ -131,9 +131,7 @@ export default function DrugDetailsPage() {
             </Link>
           </div>
         </div>
-        <p className="font-english text-xs tracking-[0.16em] text-forest/80" dir="ltr">DRUG DETAILS</p>
-
-        <div className="mt-4 rounded-2xl border border-sage/50 bg-card">
+        <div className="rounded-2xl border border-sage/50 bg-card">
           <div className="flex flex-wrap items-start justify-between gap-4 p-5 sm:p-6">
             <div className="flex min-w-0 flex-1 items-start gap-4">
               <DrugImageSlot imageUrl={product.image_url} alt={product.name_ar ?? product.name_en} size="showcase" />
@@ -236,8 +234,7 @@ export default function DrugDetailsPage() {
         </div>
 
         <div className="mt-8">
-          <p className="font-english text-xs tracking-[0.16em] text-forest/80" dir="ltr">ALTERNATIVES</p>
-          <h2 className="mt-3 mb-4 text-xl font-bold text-pine">البدائل والخيارات المرتبطة</h2>
+          <h2 className="mt-0 mb-4 text-xl font-bold text-pine">البدائل والخيارات المرتبطة</h2>
           <AlternativesList
             data={alternatives}
             loading={altLoading}

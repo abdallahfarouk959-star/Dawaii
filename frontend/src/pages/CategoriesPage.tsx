@@ -95,8 +95,7 @@ export default function CategoriesPage() {
     <div className="min-h-screen bg-[#F7F6F2] text-[#3D5A3E]" dir="rtl">
       <Navbar />
       <main className="mx-auto max-w-6xl px-5 py-8 sm:px-6 sm:py-12">
-        <p className="font-english text-xs tracking-[0.16em]" dir="ltr">EXPLORE THE CATALOG</p>
-        <h1 className="mt-3 text-2xl font-bold sm:text-3xl">تصنيفات الأدوية</h1>
+        <h1 className="mt-0 text-2xl font-bold sm:text-3xl">تصنيفات الأدوية</h1>
         <p className="mt-3 max-w-2xl text-sm leading-7">
           استكشف الأدوية والمنتجات حسب التصنيف، واعرف المادة الفعالة والسعر المسجل.
         </p>
@@ -128,7 +127,6 @@ export default function CategoriesPage() {
               >
                 <Icon className="mb-4 h-5 w-5" aria-hidden="true" />
                 <h2 className="text-sm font-bold leading-7">{category.name_ar}</h2>
-                <p className="mt-1 font-english text-xs leading-5" dir="ltr">{category.name_en}</p>
                 <p className="mt-4 text-xs">
                   {formatCount(coreOnly ? category.core_count : category.total_count)} دواء / منتج
                 </p>

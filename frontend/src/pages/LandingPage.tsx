@@ -103,8 +103,7 @@ export function LandingPage() {
         <section id="safety" aria-labelledby="safety-heading" className="bg-base py-16">
           <div className="mx-auto max-w-6xl px-6">
             <div className="max-w-2xl">
-              <p className="font-english text-xs tracking-[0.16em] text-forest/80" dir="ltr">DETERMINISTIC SAFETY</p>
-              <h2 id="safety-heading" className="mt-3 text-2xl font-bold text-pine sm:text-3xl">لكل تطابق قاعدة واضحة</h2>
+              <h2 id="safety-heading" className="mt-0 text-2xl font-bold text-pine sm:text-3xl">لكل تطابق قاعدة واضحة</h2>
               <p className="mt-3 text-sm leading-7 text-forest/85">استكشف كيف نفرّق بين المثيل المطابق، والاختلاف الذي يحتاج مراجعة، وما لا يجوز خلطه.</p>
             </div>
             <div className="mt-9"><SafetyMarquee /></div>

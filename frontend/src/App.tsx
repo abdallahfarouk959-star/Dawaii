@@ -1,5 +1,5 @@
-import { lazy, Suspense } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { lazy, Suspense, useLayoutEffect } from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { LandingPage } from "./pages/LandingPage.tsx";
 import { CapsuleCursor } from "./components/reactbits/CapsuleCursor";
 import { ChatProvider } from "./context/ChatContext.tsx";
@@ -12,6 +12,18 @@ const ScanRxPage = lazy(() => import("./pages/ScanRxPage.tsx"));
 const ChatPage = lazy(() => import("./pages/ChatPage.tsx"));
 const AboutPage = lazy(() => import("./pages/AboutPage.tsx"));
 
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+
+  useLayoutEffect(() => {
+    if (hash) return;
+
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname, hash]);
+
+  return null;
+}
+
 function PageLoader() {
   return (
     <div className="flex min-h-[60vh] items-center justify-center bg-base" dir="rtl">
@@ -23,6 +35,7 @@ function PageLoader() {
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <ChatProvider>
         <CapsuleCursor />
         <Suspense fallback={<PageLoader />}>

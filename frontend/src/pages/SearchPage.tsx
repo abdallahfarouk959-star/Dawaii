@@ -74,8 +74,7 @@ export default function SearchPage() {
     <div className="min-h-screen bg-base text-pine" dir="rtl">
       <Navbar />
       <main className="mx-auto max-w-4xl px-6 py-8 sm:py-12">
-        <p className="font-english text-xs tracking-[0.16em] text-forest/80" dir="ltr">DRUG SEARCH</p>
-        <h1 className="mt-3 text-2xl font-bold text-pine sm:text-3xl">ابحث عن دواء</h1>
+        <h1 className="mt-0 text-2xl font-bold text-pine sm:text-3xl">ابحث عن دواء</h1>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm leading-7 text-forest/85">ابحث بالاسم العربي أو الإنجليزي أو المادة الفعالة.</p>
           <Link to="/scan-rx" className="inline-flex items-center gap-1.5 rounded-lg border border-sage/50 px-3 py-1.5 text-xs text-forest/90">

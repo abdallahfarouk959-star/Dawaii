@@ -117,8 +117,8 @@ export function RxUploader({
             <span className="truncate font-english" dir="ltr">
               {file.name}
             </span>
-            <span className="shrink-0 font-english" dir="ltr">
-              {(file.size / 1024).toFixed(0)} KB
+            <span className="shrink-0">
+              {(file.size / 1024).toFixed(0)} كيلوبايت
             </span>
           </div>
 

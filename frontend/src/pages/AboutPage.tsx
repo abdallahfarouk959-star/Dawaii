@@ -55,15 +55,9 @@ export default function AboutPage() {
         >
           <div className="mx-auto max-w-6xl px-6">
             <div className="max-w-3xl">
-              <p
-                className="font-english text-xs tracking-[0.16em] text-forest/80"
-                dir="ltr"
-              >
-                ABOUT DAWAI
-              </p>
               <h1
                 id="about-mission-heading"
-                className="mt-3 text-3xl font-bold leading-[1.35] text-pine sm:text-5xl"
+                className="mt-0 text-3xl font-bold leading-[1.35] text-pine sm:text-5xl"
               >
                 عن دوائي
               </h1>
@@ -88,15 +82,9 @@ export default function AboutPage() {
         >
           <div className="mx-auto max-w-6xl px-6">
             <div className="max-w-2xl">
-              <p
-                className="font-english text-xs tracking-[0.16em] text-forest/80"
-                dir="ltr"
-              >
-                PLATFORM CAPABILITIES
-              </p>
               <h2
                 id="about-features-heading"
-                className="mt-3 text-2xl font-bold text-pine sm:text-3xl"
+                className="mt-0 text-2xl font-bold text-pine sm:text-3xl"
               >
                 مميزات المنصة
               </h2>
@@ -141,15 +129,9 @@ export default function AboutPage() {
                   <ShieldAlert className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p
-                    className="font-english text-xs tracking-[0.16em] text-forest"
-                    dir="ltr"
-                  >
-                    MEDICAL DISCLAIMER
-                  </p>
                   <h2
                     id="about-disclaimer-heading"
-                    className="mt-2 text-2xl font-bold text-pine"
+                    className="mt-0 text-2xl font-bold text-pine"
                   >
                     إخلاء المسؤولية الطبي وحدود السلامة
                   </h2>
