@@ -22,7 +22,6 @@ PROCESSED_DIR = DATA_DIR / "processed"
 ARCHIVES: list[tuple[Path, Path]] = [
     (PROCESSED_DIR / "dawai.db.gz", DATA_DIR / "dawai.db"),
     (PROCESSED_DIR / "rag_documents.jsonl.gz", PROCESSED_DIR / "rag_documents.jsonl"),
-    (PROCESSED_DIR / "dwaprices.db.gz", PROCESSED_DIR / "dwaprices.db"),
 ]
 
 

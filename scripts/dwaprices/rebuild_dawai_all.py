@@ -6,8 +6,7 @@ or refresh Scrapling 2026 data, run this single command:
   python scripts/dwaprices/rebuild_dawai_all.py
 
 Steps executed atomically & deterministically:
-  1. Merge & enrich data/processed/dawai_core.csv + dawai_excluded.csv with:
-     - data/processed/dwaprices.db (uses_enriched, pharmacology_enriched, therapeutic_uses, barcode...)
+  1. Enrich & normalize data/processed/dawai_core.csv + dawai_excluded.csv with:
      - Scrapling 2026 cache (D:\\scrapling\\scrape_2026_cache.db if present)
      - data/processed/manual_overrides.csv (your manual UPSERT / DELETE edits)
      -> Rewrites dawai_core.csv, dawai_excluded.csv, missing_data_remaining.csv, DATA_COMPLETENESS_REPORT.md
@@ -17,7 +16,8 @@ Steps executed atomically & deterministically:
      plus drug_ingredients, drug_therapeutic_uses, and drugs_fts (FTS5).
   3. Package compressed data/processed/dawai.db.gz for fast 2-second team unpack
      (via scripts/dwaprices/unpack_data.py) and sync D:\\scrapling\\compination\\dawai.db.
-  4. Regenerate data/processed/rag_documents.jsonl (+ .gz) from the updated data/dawai.db.
+  4. Regenerate data/processed/rag_documents.jsonl (+ .gz) and data/samples/rag_sample_50.jsonl
+     from the updated data/dawai.db.
 """
 
 from __future__ import annotations
@@ -130,6 +130,16 @@ def regenerate_rag_jsonl(db_path: Path, out_jsonl: Path, write_gz: bool = True) 
             gz_path = out_jsonl.with_suffix(".jsonl.gz")
             with out_jsonl.open("rb") as src, gzip.open(gz_path, "wb", compresslevel=6) as dst:
                 shutil.copyfileobj(src, dst)
+
+        sample_path = REPO_ROOT / "data" / "samples" / "rag_sample_50.jsonl"
+        sample_path.parent.mkdir(parents=True, exist_ok=True)
+        with out_jsonl.open("r", encoding="utf-8") as src_txt, sample_path.open(
+            "w", encoding="utf-8"
+        ) as dst_sample:
+            for idx, line in enumerate(src_txt):
+                if idx >= 50:
+                    break
+                dst_sample.write(line)
         return count
     finally:
         conn.close()

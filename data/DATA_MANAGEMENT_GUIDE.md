@@ -48,11 +48,11 @@ python D:\scrapling\Dawaii\scripts\dwaprices\rebuild_dawai_all.py
 ```
 
 هذا الأمر يقوم تلقائيًا بـ:
-1. دمج `dwaprices.db` + كاش أسعار 2026 (`D:\scrapling\scrape_2026_cache.db`) + تعديلاتك اليدوية في `manual_overrides.csv`.
+1. تطبيق كاش أسعار 2026 (`D:\scrapling\scrape_2026_cache.db` إن وُجد) + تعديلاتك اليدوية في `manual_overrides.csv` (تم دمج كامل بيانات `dwaprices.db` السابقة نهائيًا داخل `dawai_core.csv` و`dawai_excluded.csv` وإزالة القاعدة القديمة لمنع أي التباس).
 2. تحديث `dawai_core.csv` و`dawai_excluded.csv` وتقارير النواقص.
-3. بناء `data/dawai.db` ذريًا مع الـ 117 قاعدة أمان + جداول `drug_ingredients` و`drug_therapeutic_uses` وفهرس `drugs_fts` (`FTS5`) وفحص `PRAGMA integrity_check`.
-4. مزامنة نسخة نظيفة إلى `D:\scrapling\compination\dawai.db`.
-5. إعادة توليد `data/processed/rag_documents.jsonl` و`rag_documents.jsonl.gz` لفريق الـ RAG.
+3. بناء `data/dawai.db` ذريًا مع الـ 189 قاعدة أمان (`NTI` / `DO_NOT_CRUSH` / `CONTROLLED` / `PREGNANCY_RISK`) والـ 60 تداخل دوائي (`drug_interactions`) + جداول `drug_ingredients` و`drug_therapeutic_uses` وفهرس `drugs_fts` (`FTS5`) وفحص `PRAGMA integrity_check`.
+4. ضغط `data/processed/dawai.db.gz` للتيم ومزامنة نسخة نظيفة إلى `D:\scrapling\compination\dawai.db`.
+5. إعادة توليد `data/processed/rag_documents.jsonl` (+ `.gz`) وعينة `data/samples/rag_sample_50.jsonl` لفريق الـ RAG.
 
 ---
 
