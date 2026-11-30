@@ -9,13 +9,13 @@ export type SafetyRule = {
 };
 
 export const SAFETY_RULES: SafetyRule[] = [
-  { id: "grade-a", title: "Grade A · مثيل مطابق", body: "نفس المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق  مرتب من الأرخص.", example: "Paracetamol 500 وBrandB 500 يمران عندما تتطابق الحقول الأربعة." },
-  { id: "grade-b", title: "Grade B · تركيز مختلف", body: "نفس المادة والشكل الصيدلي بتركيز مختلف  مطوي مع تنبيه استشارة الصيدلي وبدون حساب جرعات.", example: "يظهر الاختلاف في التركيز كخيار يحتاج مراجعة، ولا نحسب جرعة بديلة." },
-  { id: "grade-c", title: "Grade C · شكل أو إطلاق مختلف", body: "نفس المادة بشكل صيدلي أو نوع إطلاق مختلف (مثل أقراص عادية IR vs ممتدة المفعول XR).", example: "Metformin XR لا يندمج مع Metformin IR لأن نوع الإطلاق جزء من المطابقة." },
-  { id: "grade-d", title: "Grade D · بديل علاجي", body: "مادة فعالة مختلفة لنفس الاستخدام الطبي  يتطلب قرار الطبيب.", example: "البديل العلاجي لا يظهر كمثيل تلقائي؛ القرار للطبيب وحده." },
-  { id: "xr", title: "XR / DO_NOT_CRUSH", body: "الأقراص ممتدة المفعول لا تسحق ولا تخلط أبدا مع العادية.", example: "تظهر شارة DO_NOT_CRUSH ويُحجب خلط XR مع IR." },
-  { id: "nti", title: "NTI · أدوية حساسة", body: "أدوية ضيقة النطاق العلاجي  ثبت الاسم التجاري ولا تغيره دون استشارة.", example: "Warfarin 5mg يطلب تثبيت الاسم التجاري واستشارة الصيدلي أو الطبيب." },
-  { id: "insufficient", title: "INSUFFICIENT_DATA", body: "عند نقص بيانات التركيز أو الشكل نظهر «بيانات غير كافية» بدل اقتراح بديل غير مؤكد.", example: "غياب التركيز أو الشكل يوقف الترتيب حتى تصل بيانات موثوقة." },
+  { id: "grade-a", title: "مثيل مطابق (A)", body: "نفس المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق  مرتب من الأرخص.", example: "Paracetamol 500 وBrandB 500 يمران عندما تتطابق الحقول الأربعة." },
+  { id: "grade-b", title: "تركيز مختلف (B)", body: "نفس المادة والشكل الصيدلي بتركيز مختلف  مطوي مع تنبيه استشارة الصيدلي وبدون حساب جرعات.", example: "يظهر الاختلاف في التركيز كخيار يحتاج مراجعة، ولا نحسب جرعة بديلة." },
+  { id: "grade-c", title: "شكل أو إطلاق مختلف (C)", body: "نفس المادة بشكل صيدلي أو نوع إطلاق مختلف (مثل أقراص عادية IR مقابل ممتدة المفعول XR).", example: "Metformin XR لا يندمج مع Metformin IR لأن نوع الإطلاق جزء من المطابقة." },
+  { id: "grade-d", title: "بديل علاجي (D)", body: "مادة فعالة مختلفة لنفس الاستخدام الطبي  يتطلب قرار الطبيب.", example: "البديل العلاجي لا يظهر كمثيل تلقائي؛ القرار للطبيب وحده." },
+  { id: "xr", title: "ممتد المفعول (XR) · لا يسحق", body: "الأقراص ممتدة المفعول لا تسحق ولا تخلط أبدا مع العادية.", example: "تظهر شارة DO_NOT_CRUSH ويُحجب خلط XR مع IR." },
+  { id: "nti", title: "أدوية حساسة (NTI)", body: "أدوية ضيقة النطاق العلاجي  ثبت الاسم التجاري ولا تغيره دون استشارة.", example: "Warfarin 5mg يطلب تثبيت الاسم التجاري واستشارة الصيدلي أو الطبيب." },
+  { id: "insufficient", title: "بيانات غير كافية", body: "عند نقص بيانات التركيز أو الشكل نظهر «بيانات غير كافية» بدل اقتراح بديل غير مؤكد.", example: "غياب التركيز أو الشكل يوقف الترتيب حتى تصل بيانات موثوقة." },
 ];
 
 type MarqueeRowProps = {
@@ -212,8 +212,7 @@ function MarqueeRow({ items, reverse, onSelect, selectedId }: MarqueeRowProps) {
           className={"group w-[280px] shrink-0 rounded-2xl border bg-card p-5 text-start transition-colors md:w-[330px] " + (selectedId === rule.id ? "border-forest" : "border-sage/50 hover:border-forest")}
           dir="rtl"
         >
-          <span className="font-english text-xs tracking-[0.12em] text-forest/80" dir="ltr">{rule.id === "insufficient" ? "DATA GATE" : "RULE " + rule.id.toUpperCase()}</span>
-          <h3 className="mt-4 text-base font-bold leading-7 text-pine">{rule.title}</h3>
+          <h3 className="mt-0 text-base font-bold leading-7 text-pine">{rule.title}</h3>
           <p className="mt-2 text-sm leading-7 text-forest/85">{rule.body}</p>
         </button>
       ))}
@@ -259,7 +258,6 @@ export function SafetyMarquee() {
             <p className="text-xs text-forest/80">معاينة القاعدة الحتمية</p>
             <h3 className="mt-1 text-lg font-bold text-pine">{selectedRule.title}</h3>
           </div>
-          <span className="rounded-full bg-pine px-3 py-1 font-english text-xs font-bold text-base" dir="ltr">FIXED TABLE</span>
         </div>
         <p className="mt-4 text-sm leading-7 text-forest/90">{selectedRule.example}</p>
       </div>

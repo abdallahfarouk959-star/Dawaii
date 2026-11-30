@@ -321,6 +321,7 @@ async def run_egyptdwa(
     concurrency: int,
     delay: float,
     retry_failed: bool,
+    max_id: int = 0,
 ) -> None:
     from curl_cffi.requests import AsyncSession
 
@@ -336,6 +337,8 @@ async def run_egyptdwa(
     for item in catalog:
         mid = item["med_id"]
         if mid is None or mid in done_ids or mid in seen:
+            continue
+        if max_id > 0 and mid > max_id:
             continue
         if mode == "outdated" and not (item["is_old_price"] or item["miss_img"] or item["miss_usage"] or item["miss_bc"]):
             continue
@@ -752,6 +755,7 @@ def main() -> int:
     p.add_argument("--processed-dir", type=Path, default=PROCESSED_DIR)
     p.add_argument("--cache-db", type=Path, default=DEFAULT_CACHE_DB)
     p.add_argument("--limit", type=int, default=0)
+    p.add_argument("--max-id", type=int, default=0)
     p.add_argument("--concurrency", type=int, default=20)
     p.add_argument("--delay", type=float, default=0.02)
     p.add_argument("--retry-failed", action="store_true")
@@ -776,6 +780,7 @@ def main() -> int:
                 concurrency=args.concurrency,
                 delay=args.delay,
                 retry_failed=args.retry_failed,
+                max_id=args.max_id,
             )
         )
     if args.source in ("chefaa", "all"):

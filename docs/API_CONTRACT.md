@@ -75,6 +75,8 @@ All JSON examples below were captured verbatim from FastAPI `TestClient` against
 | `500` | `INTERNAL_ERROR` | Unexpected server error (generic message, never leaks internals) |
 | `501` | `NOT_IMPLEMENTED` | Reserved endpoints (`POST /rx/extract`, `POST /chat`) |
 | `503` | `SERVICE_UNAVAILABLE` | Database unavailable or schema mismatch in development degraded mode |
+| `503` | `PHARMACIES_UNAVAILABLE` | Every Overpass mirror failed, or the pharmacy proxy is temporarily saturated |
+| `503` | `GEOCODING_UNAVAILABLE` | The configured area-search provider is unavailable, rate limited, or returned an invalid response |
 
 ---
 
@@ -714,6 +716,113 @@ an unknown slug returns `404 CATEGORY_NOT_FOUND`; an unavailable catalog returns
 
 The frontend route is `/categories`. Selection is stored in its URL query parameters
 `category`, `page`, and `core_only`; changing the category or core filter resets page to 1.
+
+### 3.4.3 `GET /api/v1/pharmacies/nearby`
+
+Anonymous, API-key-free nearby-pharmacy lookup backed by OpenStreetMap Overpass.
+This endpoint is independent of catalog database readiness and uses the normal gateway
+rate limit and success/error envelopes. Pharmacy locations do not imply drug availability,
+an open-now guarantee, or verified pharmacy contact information.
+
+| Parameter | Default | Behavior |
+| --- | --- | --- |
+| `lat` | required | Finite float, `-90..90`; invalid values return `422 VALIDATION_ERROR` |
+| `lon` | required | Finite float, `-180..180`; invalid values return `422 VALIDATION_ERROR` |
+| `radius` | `3000` | Integer meters, clamped to `500..10000` |
+| `limit` | `30` | Integer, clamped to `1..60` |
+
+Malformed numeric values return `422 VALIDATION_ERROR`; out-of-range integer radius
+and limit values are clamped rather than rejected.
+
+Success data is `NearbyPharmaciesResponse`:
+
+| Field | Type / meaning |
+| --- | --- |
+| `lat`, `lon` | floats; the original request coordinates |
+| `radius` | integer; the effective clamped radius in meters |
+| `total` | integer; all normalized pharmacies within the radius before applying `limit` |
+| `items` | `Pharmacy[]`, sorted by exact `distance_m`, then stable ID |
+
+Each `Pharmacy` contains:
+
+| Field | Type / meaning |
+| --- | --- |
+| `id` | string; OSM element type and ID, e.g. `node/123` or `way/456` |
+| `name` | string; `name:ar`, then `name`, then `name:en`, then `صيدلية (بدون اسم مسجل)` |
+| `name_en` | string or null; `name:en` when different from the primary name |
+| `lat`, `lon` | finite floats; node coordinates or the center reported for a way |
+| `distance_m` | float; straight-line Haversine distance in meters from the original request coordinates |
+| `address` | string or null; distinct, nonempty `addr:street`, `addr:district`, `addr:city` joined with Arabic commas |
+| `phone` | string or null; `phone`, falling back to `contact:phone` |
+| `opening_hours` | string or null; recorded OSM opening-hours text |
+| `is_24_7` | boolean; true only when recorded `opening_hours` contains `24/7` |
+| `navigation_url` | string; `https://www.google.com/maps/dir/?api=1&destination={lat},{lon}` |
+
+Both `node["amenity"="pharmacy"]` and `way["amenity"="pharmacy"]` are queried,
+using `out center tags;`. The proxy tries these mirrors in order:
+
+1. `https://overpass-api.de/api/interpreter`
+2. `https://overpass.kumi.systems/api/interpreter`
+3. `https://maps.mail.ru/osm/tools/overpass/api/interpreter`
+
+Each mirror has an eight-second request deadline. Timeouts, network errors, unsuccessful
+HTTP responses (including `429` and `5xx`), invalid JSON, and Overpass runtime remarks
+fall through to the next mirror. If all mirrors fail, the response is `503` with code
+`PHARMACIES_UNAVAILABLE` and a fixed Arabic message; upstream details are not exposed.
+Clients should allow at least 30 seconds for this endpoint's ordered fallback sequence.
+
+Normalized candidates, including successful empty results, are cached for 1800 seconds
+under `(round(lat, 3), round(lon, 3), radius)` in a bounded 128-entry LRU cache. The
+upstream query uses that rounded center plus a 100-meter radius buffer, so reuse within
+the grid does not drop pharmacies near the requested circle's edge. Every response
+recomputes Haversine distances, filters to the original radius, sorts, and only then
+applies `limit`. A small-limit request therefore cannot truncate later cached results,
+and neighboring requests do not inherit the first caller's distances. Concurrent
+requests for the same grid/radius share one upstream lookup. Failed lookups are not cached.
+
+This cache and request coalescing are process-local. Public upstream services are free
+and require no API key, but provide no uptime or unlimited-capacity guarantee. Keep
+OpenStreetMap attribution visible and contact the pharmacy to confirm medicine stock.
+The application access logger records route paths without query strings; deployment
+and reverse-proxy logs should likewise avoid retaining precise location parameters.
+
+### 3.4.4 `GET /api/v1/pharmacies/areas`
+
+Submit-only Egyptian city/area search through a cached Nominatim proxy. The frontend
+must call this endpoint only after an explicit search submission, never as autocomplete
+or on each keystroke. Static city presets and GPS do not need geocoding requests.
+
+| Parameter | Behavior |
+| --- | --- |
+| `q` | Required string; 2..120 characters after whitespace/invisible-character normalization |
+
+Success is `{ "success": true, "data": PharmacyArea[] }`. Each `PharmacyArea` has
+`id: string`, `display_name: string`, `lat: number`, and `lon: number`. At most five
+valid, distinct results are returned; an unsuccessful search returns an empty array.
+The upstream request sets `format=json`, `countrycodes=eg`, `accept-language=ar`,
+`limit=5`, and `addressdetails=1`; results carrying a foreign country code or invalid
+coordinates are discarded.
+
+Area results, including empty arrays, are cached for 1800 seconds using the normalized,
+case-insensitive query in a separate bounded 128-entry cache. A shared application
+service serializes upstream geocoding and spaces request starts at least one second
+apart across all users. The identifying User-Agent defaults to
+`Dawaii/0.3 (nearby-pharmacies)`; set `DAWAI_OSM_USER_AGENT` to an identifying ASCII
+application string with real operator contact information when appropriate. No
+invented contact details or API keys are required. The HTTPS provider can be switched
+without code changes through `DAWAI_NOMINATIM_SEARCH_URL` (default
+`https://nominatim.openstreetmap.org/search`).
+
+`422 VALIDATION_ERROR` indicates an invalid query. Provider timeouts, HTTP errors,
+and malformed responses return `503 GEOCODING_UNAVAILABLE` with a fixed Arabic
+message and are not cached. Follow the public service's acceptable-use policy at
+`https://operations.osmfoundation.org/policies/nominatim/`: explicit searches only,
+cache results, identify the application, and keep total application traffic at or
+below one request per second. Deploy one shared geocoding proxy instance, or use a
+shared limiter/cache across workers; independent multi-worker in-memory limiters
+cannot enforce the public service's application-wide quota. For larger traffic,
+switch the provider or self-host Nominatim. Do not send medicine names or patient
+health data to area search.
 
 ### 3.4.3 `GET /api/v1/drugs/by-barcode/{barcode}`
 

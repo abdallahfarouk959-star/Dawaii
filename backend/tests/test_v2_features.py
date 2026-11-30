@@ -3,7 +3,11 @@
 import csv
 import sqlite3
 
+import pytest
+
+from app.engines.matcher import Matcher
 from app.engines.safety import get_flags
+from app.engines.text_norm import normalize
 from app.models import DrugInteraction, SafetyFlag
 from scripts import normalize_db
 from scripts.importers.base import REQUIRED_FORMAT_A_COLUMNS
@@ -75,6 +79,84 @@ def test_barcode_endpoint_valid_404_and_422(client, db):
     r_bad = client.get("/api/v1/drugs/by-barcode/abc-123")
     assert r_bad.status_code == 422
     assert r_bad.json()["error"]["code"] == "VALIDATION_ERROR"
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "6224009552078",
+        "06224009552078",
+        "(01)06224009552078",
+        "(01)06224009552078(17)280500(10)BATCH9",
+        "01062240095520781728050010BATCH9",
+    ],
+)
+def test_search_resolves_barcode_and_gs1_strings(client, db, query):
+    drug = db.get(make_drug(1, "tmp").__class__, 1)
+    drug.barcode = "6224009552078"
+    db.commit()
+
+    response = client.get("/api/v1/drugs/search", params={"q": query})
+
+    assert response.status_code == 200
+    data = response.json()["data"]
+    assert data["total"] == 1
+    assert data["items"][0]["id"] == drug.id
+    assert data["items"][0]["barcode"] == "6224009552078"
+    assert data["items"][0]["matched_on"] == "barcode"
+    assert data["items"][0]["match_score"] == 100
+
+
+def test_search_merges_deduplicates_and_filters_barcode_matches(client, db):
+    query = "6224009552078"
+    barcode_drug = db.get(make_drug(1, "tmp").__class__, 1)
+    barcode_drug.barcode = query
+    barcode_drug.name_en = query
+    barcode_drug.name_normalized = normalize(query)
+    db.add_all(
+        [
+            make_drug(101, query, dosage_form="CAPSULE", price_egp=24.0,
+                      active_ingredient_key="ibuprofen", active_ingredients=["ibuprofen"]),
+            make_drug(102, "Another pack", barcode=query, in_core=False),
+        ]
+    )
+    db.commit()
+    client.app.state.matcher = Matcher.from_session(db)
+
+    response = client.get("/api/v1/drugs/search", params={"q": query, "limit": 3})
+
+    assert response.status_code == 200
+    items = response.json()["data"]["items"]
+    assert [item["id"] for item in items] == [1, 102, 101]
+    assert [item["matched_on"] for item in items] == ["barcode", "barcode", "name_en"]
+    assert len({item["id"] for item in items}) == len(items)
+
+    limited = client.get("/api/v1/drugs/search", params={"q": query, "limit": 1})
+    assert [item["id"] for item in limited.json()["data"]["items"]] == [1]
+
+    filtered = client.get(
+        "/api/v1/drugs/search",
+        params={
+            "q": query,
+            "limit": 3,
+            "dosage_form": "CAPSULE",
+            "max_price": 25,
+            "exclude_ingredient": "paracetamol",
+        },
+    )
+    filtered_items = filtered.json()["data"]["items"]
+    assert [item["id"] for item in filtered_items] == [101]
+    assert filtered_items[0]["barcode"] is None
+
+
+def test_search_ignores_invalid_and_unmatched_barcode_candidates(client, db):
+    invalid = client.get("/api/v1/drugs/search", params={"q": "000000"})
+    missing = client.get("/api/v1/drugs/search", params={"q": "9999999999999"})
+
+    assert invalid.status_code == 200
+    assert missing.status_code == 200
+    assert invalid.json()["data"]["total"] == 0
+    assert missing.json()["data"]["total"] == 0
 
 
 def test_search_optional_filters(client):

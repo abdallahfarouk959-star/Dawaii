@@ -9,7 +9,10 @@ import type {
   Envelope,
   ErrorDetail,
   ErrorEnvelope,
+  NearbyPharmaciesResponse,
+  PharmacyArea,
   ScanResultData,
+  SearchFilters,
   SearchItem,
   SearchResponse,
 } from "../types/api.ts";
@@ -48,6 +51,7 @@ async function fetchApi<T>(
   path: string,
   signal?: AbortSignal,
   init?: RequestInit,
+  timeoutMs = 10_000,
 ): Promise<T> {
   const headers = new Headers(init?.headers);
   headers.set("Accept", "application/json");
@@ -58,7 +62,7 @@ async function fetchApi<T>(
       headers,
       signal: AbortSignal.any([
         ...(signal ? [signal] : []),
-        AbortSignal.timeout(10_000),
+        AbortSignal.timeout(timeoutMs),
       ]),
     });
   } catch (error) {
@@ -123,8 +127,14 @@ export function searchDrugs(
   query: string,
   limit = 10,
   signal?: AbortSignal,
+  filters: SearchFilters = {},
 ): Promise<SearchResponse> {
   const params = new URLSearchParams({ q: query, limit: String(limit) });
+  if (filters.dosage_form?.trim()) params.set("dosage_form", filters.dosage_form.trim());
+  if (filters.max_price !== undefined) params.set("max_price", String(filters.max_price));
+  if (filters.exclude_ingredient?.trim()) params.set("exclude_ingredient", filters.exclude_ingredient.trim());
+  if (filters.in_core_only !== undefined) params.set("in_core_only", String(filters.in_core_only));
+  if (filters.hide_unavailable !== undefined) params.set("hide_unavailable", String(filters.hide_unavailable));
   return fetchApi<SearchResponse>(`/drugs/search?${params}`, signal);
 }
 
@@ -137,6 +147,10 @@ function drugPath(drugId: number): string {
 
 export function getProduct(drugId: number, signal?: AbortSignal): Promise<DrugDetail> {
   return fetchApi<DrugDetail>(drugPath(drugId), signal);
+}
+
+export function getDrugByBarcode(barcode: string, signal?: AbortSignal): Promise<DrugDetail> {
+  return fetchApi<DrugDetail>(`/drugs/by-barcode/${encodeURIComponent(barcode)}`, signal);
 }
 
 export function getAlternatives(
@@ -166,6 +180,30 @@ export function getCategoryDrugs(
     `/categories/${encodeURIComponent(slug)}/drugs?${params}`,
     signal,
   );
+}
+
+export function getNearbyPharmacies(
+  lat: number,
+  lon: number,
+  radius = 3000,
+  limit = 30,
+  signal?: AbortSignal,
+): Promise<NearbyPharmaciesResponse> {
+  const params = new URLSearchParams({
+    lat: String(lat),
+    lon: String(lon),
+    radius: String(radius),
+    limit: String(limit),
+  });
+  return fetchApi<NearbyPharmaciesResponse>(`/pharmacies/nearby?${params}`, signal, undefined, 40_000);
+}
+
+export function searchPharmacyAreas(
+  query: string,
+  signal?: AbortSignal,
+): Promise<PharmacyArea[]> {
+  const params = new URLSearchParams({ q: query });
+  return fetchApi<PharmacyArea[]>(`/pharmacies/areas?${params}`, signal, undefined, 15_000);
 }
 
 // Resolve demo references through the real catalog so their IDs remain navigable.

@@ -75,11 +75,7 @@ export default function ScanRxPage() {
       <Navbar />
 
       <main className="mx-auto max-w-4xl px-6 py-8 sm:py-12">
-        {/* Section header */}
-        <p className="font-english text-xs tracking-[0.16em] text-forest/80" dir="ltr">
-          PRESCRIPTION SCAN
-        </p>
-        <h1 className="mt-3 text-2xl font-bold text-pine sm:text-3xl">
+        <h1 className="mt-0 text-2xl font-bold text-pine sm:text-3xl">
           اقرأ روشتتك
         </h1>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
