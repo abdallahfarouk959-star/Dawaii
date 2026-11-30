@@ -151,13 +151,13 @@ def test_body_size_limits_and_cors_on_413(db):
     assert r_rx_big.headers.get("access-control-allow-origin") == origin
     _assert_security_headers(r_rx_big)
 
-    # Small upload to /rx/extract -> 501, never 500
+    # Small invalid upload to /rx/extract -> 415 UNSUPPORTED_MEDIA_TYPE, never 500
     r_rx_small = client.post(
         "/api/v1/rx/extract",
         files={"image": ("rx.png", b"1234", "image/png")},
     )
-    assert r_rx_small.status_code == 501
-    assert r_rx_small.json()["error"]["code"] == "NOT_IMPLEMENTED"
+    assert r_rx_small.status_code == 415
+    assert r_rx_small.json()["error"]["code"] == "UNSUPPORTED_MEDIA_TYPE"
 
 
 def test_chunked_body_over_limit_rejected_with_413(db):
@@ -381,12 +381,14 @@ def test_drug_id_invalid_and_out_of_bounds_never_500(db):
             assert r.json()["error"]["code"] == "VALIDATION_ERROR"
 
 
-def test_rx_extract_takes_no_body_and_returns_501(db):
+def test_rx_extract_missing_file_returns_422_envelope(db):
     client = _make_test_client(db)
-    # No body at all -> still 501 (proves UploadFile parsing was removed per H3)
     r = client.post("/api/v1/rx/extract")
-    assert r.status_code == 501
-    assert r.json()["error"]["code"] == "NOT_IMPLEMENTED"
+    assert r.status_code == 422
+    body = r.json()
+    assert body["success"] is False
+    assert body["error"]["code"] == "VALIDATION_ERROR"
+    assert "meta" not in body
 
 
 def test_image_url_gating_on_drug_detail_endpoint(db):

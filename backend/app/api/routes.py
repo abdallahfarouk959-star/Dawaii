@@ -4,7 +4,7 @@ Route handlers contain no business rules and no SQL beyond primary-key lookups,
 bounded id IN (...) fetches, and the /health readiness probe.
 """
 
-from fastapi import APIRouter, Depends, Query, Request
+from fastapi import APIRouter, Depends, File, Query, Request, UploadFile
 from sqlalchemy import func, select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
@@ -16,7 +16,8 @@ from ..engines.safety import check_interactions, get_flags
 from ..engines.serializers import detail_fields, summary_fields
 from ..engines.substitute import find_alternatives
 from ..engines.text_norm import normalize
-from ..errors import AppError
+from ..engines.vision import extract_from_image, resolve_extraction
+from ..errors import CODE_FILE_TOO_LARGE, AppError
 from ..models import DatasetMeta, Drug
 from ..routers.drugs import router as categories_router
 from ..routers.pharmacies import router as pharmacies_router
@@ -31,6 +32,7 @@ from ..schemas import (
     Envelope,
     HealthData,
     InteractionCheckResponse,
+    RxExtractResponse,
     SearchItem,
     SearchResponse,
     sanitize_search_query,
@@ -38,6 +40,7 @@ from ..schemas import (
     validate_drug_id,
     validate_drug_id_list,
 )
+from ..security import RX_MAX_BODY_BYTES
 from .deps import get_matcher
 
 router = APIRouter()
@@ -326,10 +329,39 @@ def interactions_check(
     )
 
 
-@router.post("/rx/extract")
-async def rx_extract():
-    """Reserved: prescription reading is not implemented yet (PRD Feature 5, H3)."""
-    raise AppError(501, "NOT_IMPLEMENTED", "Prescription reading is not available yet.")
+@router.post("/rx/extract", response_model=Envelope[RxExtractResponse])
+async def rx_extract(
+    request: Request,
+    image: UploadFile = File(...),
+    db: Session = Depends(get_db),
+    matcher: Matcher = Depends(get_matcher),
+):
+    _require_db_ready(request)
+    settings = _request_settings(request)
+    try:
+        chunks: list[bytes] = []
+        total_bytes = 0
+        while True:
+            chunk = await image.read(65536)
+            if not chunk:
+                break
+            total_bytes += len(chunk)
+            if total_bytes > RX_MAX_BODY_BYTES:
+                raise AppError(413, CODE_FILE_TOO_LARGE, "Request body is too large.")
+            chunks.append(chunk)
+        raw_bytes = b"".join(chunks)
+    finally:
+        await image.close()
+
+    extraction = await extract_from_image(raw_bytes, settings)
+    result = resolve_extraction(
+        extraction,
+        db,
+        matcher,
+        expose_image_urls=settings.expose_image_urls,
+        allowed_image_hosts=settings.allowed_image_host_set,
+    )
+    return Envelope(data=result)
 
 
 @router.post("/chat")

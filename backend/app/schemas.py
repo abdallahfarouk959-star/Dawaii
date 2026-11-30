@@ -44,6 +44,7 @@ InteractionSeverity = Literal["CONTRAINDICATED", "MAJOR"]
 VerificationStatus = Literal["PRELIMINARY", "PHARMACIST_REVIEWED"]
 HealthStatus = Literal["ok", "degraded"]
 MatchedOn = Literal["name_en", "name_ar", "active_ingredient", "barcode"]
+RxMatchStatus = Literal["MATCHED", "AMBIGUOUS", "NOT_FOUND"]
 
 DISCLAIMER_AR = (
     "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، "
@@ -209,6 +210,11 @@ class SearchQueryParams(BaseModel):
 
     q: str
     limit: int = Field(default=DEFAULT_LIMIT, ge=MIN_LIMIT, le=MAX_LIMIT)
+    dosage_form: str | None = Field(default=None, max_length=40)
+    max_price: float | None = Field(default=None, gt=0, le=1000000)
+    exclude_ingredient: str | None = Field(default=None, min_length=2, max_length=100)
+    in_core_only: bool = False
+    hide_unavailable: bool = False
 
 
 class Envelope(BaseModel, Generic[T]):
@@ -404,6 +410,33 @@ class HealthData(BaseModel):
     data_version: str | None
     data_source: str | None
     data_updated_at: str | None
+
+
+class RxExtractedFields(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    name: str
+    strength: str | None = None
+    form: str | None = None
+    instructions: str | None = None
+
+
+class RxExtractItem(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    raw_text: str
+    extracted: RxExtractedFields
+    confidence: float = Field(ge=0.0, le=1.0)
+    status: RxMatchStatus
+    candidates: list[DrugSummary]
+
+
+class RxExtractResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    items: list[RxExtractItem]
+    lab_tests: list[str] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
 
 
 class ChatState(BaseModel):

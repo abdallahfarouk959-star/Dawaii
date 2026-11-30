@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
 
-from pydantic import Field, field_validator
+from pydantic import AliasChoices, Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
@@ -57,6 +57,24 @@ class Settings(BaseSettings):
     expose_image_urls: bool = True
     allowed_image_hosts: str = DEFAULT_ALLOWED_IMAGE_HOST
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
+    vision_api_url: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("DAWAI_VISION_API_URL", "VISION_API_URL", "vision_api_url"),
+    )
+    vision_api_token: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices(
+            "DAWAI_VISION_API_TOKEN", "VISION_API_TOKEN", "vision_api_token"
+        ),
+    )
+    vision_timeout_seconds: float = Field(
+        default=45.0,
+        gt=0,
+        le=300.0,
+        validation_alias=AliasChoices(
+            "DAWAI_VISION_TIMEOUT_SECONDS", "VISION_TIMEOUT_SECONDS", "vision_timeout_seconds"
+        ),
+    )
     nominatim_search_url: str = "https://nominatim.openstreetmap.org/search"
     osm_user_agent: str = "Dawaii/0.3 (nearby-pharmacies)"
 
@@ -138,6 +156,43 @@ class Settings(BaseSettings):
         if isinstance(value, str):
             return value.strip().upper()
         return value
+
+    @field_validator("vision_api_url", mode="before")
+    @classmethod
+    def _validate_vision_api_url(cls, value: object) -> object:
+        if value is None:
+            return None
+        if not isinstance(value, str):
+            return value
+        cleaned = value.strip()
+        if not cleaned:
+            return None
+        parsed = urlsplit(cleaned)
+        if parsed.scheme.lower() not in ("http", "https") or not parsed.netloc or "@" in parsed.netloc:
+            raise ValueError("VISION_API_URL must be a valid http:// or https:// URL.")
+        return cleaned.rstrip("/")
+
+    @field_validator("vision_api_token", mode="before")
+    @classmethod
+    def _normalize_vision_api_token(cls, value: object) -> object:
+        if value is None:
+            return None
+        if not isinstance(value, str):
+            return value
+        cleaned = value.strip()
+        return cleaned or None
+
+    @property
+    def VISION_API_URL(self) -> str | None:
+        return self.vision_api_url
+
+    @property
+    def VISION_API_TOKEN(self) -> str | None:
+        return self.vision_api_token
+
+    @property
+    def VISION_TIMEOUT_SECONDS(self) -> float:
+        return self.vision_timeout_seconds
 
     @property
     def cors_list(self) -> list[str]:
