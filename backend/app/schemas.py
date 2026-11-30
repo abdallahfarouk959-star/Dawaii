@@ -210,6 +210,11 @@ class SearchQueryParams(BaseModel):
 
     q: str
     limit: int = Field(default=DEFAULT_LIMIT, ge=MIN_LIMIT, le=MAX_LIMIT)
+    dosage_form: str | None = Field(default=None, max_length=40)
+    max_price: float | None = Field(default=None, gt=0, le=1000000)
+    exclude_ingredient: str | None = Field(default=None, min_length=2, max_length=100)
+    in_core_only: bool = False
+    hide_unavailable: bool = False
 
 
 class Envelope(BaseModel, Generic[T]):
