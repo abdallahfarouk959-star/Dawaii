@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import {
   Camera,
   GitCompareArrows,
@@ -7,6 +6,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { Navbar } from "../components/Navbar";
+import { DawaiiLogo } from "../components/DawaiiLogo.tsx";
 
 const features = [
   {
@@ -48,19 +48,21 @@ export default function AboutPage() {
       <Navbar />
 
       <main>
-        {/* Pillar 1: Platform Mission */}
         <section
           aria-labelledby="about-mission-heading"
           className="border-b border-sage/40 bg-base py-16 sm:py-20"
         >
           <div className="mx-auto max-w-6xl px-6">
             <div className="max-w-3xl">
-              <h1
-                id="about-mission-heading"
-                className="mt-0 text-3xl font-bold leading-[1.35] text-pine sm:text-5xl"
-              >
-                عن دوائي
-              </h1>
+              <div className="flex items-center gap-3">
+                <DawaiiLogo variant="mark" className="h-14 w-14 shrink-0" />
+                <h1
+                  id="about-mission-heading"
+                  className="mt-0 text-3xl font-bold leading-[1.35] text-pine sm:text-5xl"
+                >
+                  عن دوائي
+                </h1>
+              </div>
               <p className="mt-5 text-base leading-relaxed text-pine/85 sm:text-lg">
                 رسالة{" "}
                 <span className="font-bold text-pine">
@@ -75,7 +77,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Pillar 2: Core Platform Features */}
         <section
           aria-labelledby="about-features-heading"
           className="bg-base py-16"
@@ -117,7 +118,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Pillar 3: Medical Disclaimer & Safety Boundary */}
         <section
           aria-labelledby="about-disclaimer-heading"
           className="bg-base pb-16 pt-4"
@@ -156,100 +156,26 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+        <section id="privacy" aria-labelledby="privacy-heading" className="scroll-mt-24 bg-base pb-16">
+          <div className="mx-auto max-w-6xl px-6">
+            <h2 id="privacy-heading" className="text-2xl font-bold">خصوصية صور الروشتات</h2>
+            <p className="max-w-3xl text-sm leading-7">
+              تُرسل الصورة عبر اتصال مشفّر وتُعالج مؤقتًا لاستخراج أسماء الأدوية ومطابقتها بالكتالوج فقط. لا يخزّن دوائي صور الروشتات أو نصوصها في قاعدة البيانات ولا يبيعها. أخفِ الاسم ورقم الهاتف وأي بيانات شخصية قبل الرفع، ولا تشارك معلومات صحية خاصة في البلاغات العامة.
+            </p>
+            <p className="max-w-3xl text-sm leading-7">يمكنك استخدام البحث بالاسم أو الباركود دون رفع أي صورة. المنصة لا تتطلب إنشاء حساب أو بيانات دفع.</p>
+          </div>
+        </section>
+        <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-24 bg-base pb-16">
+          <div className="mx-auto max-w-6xl px-6">
+            <h2 id="contact-heading" className="text-2xl font-bold">الفريق والتواصل</h2>
+            <p className="max-w-3xl text-sm leading-7">دوائي مشروع يطوره فريق <bdi dir="ltr">Dawaii / AO Nexus</bdi>. للإبلاغ عن رابط معطل أو مشكلة تقنية أو بيانات دواء تحتاج المراجعة، تواصل عبر صفحة المشروع.</p>
+            <a href="https://github.com/abdallahfarouk959-star/Dawaii/issues" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-xl border border-sage px-4 py-3 text-sm underline">التواصل مع الفريق والإبلاغ عن مشكلة</a>
+            <p className="max-w-3xl text-sm leading-7">قناة التواصل للملاحظات التقنية وليست للطوارئ أو الاستشارات الطبية الشخصية؛ راجع الطبيب أو الصيدلي المختص.</p>
+          </div>
+        </section>
       </main>
 
-      <footer className="border-t border-sage/50 bg-base">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-6 py-12 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <Link to="/" className="inline-flex items-center gap-2 text-pine">
-              <span className="text-xl font-bold">دوائي</span>
-              <span className="font-english text-xs text-forest/80" dir="ltr">
-                Dawai
-              </span>
-            </Link>
-            <p className="mt-4 max-w-sm text-sm leading-7 text-forest/85">
-              مساعدة المريض المصري في معرفة السعر الرسمي والمثيل المطابق الآمن
-              بوضوح وشفافية.
-            </p>
-          </div>
 
-          <div className="md:col-span-3">
-            <h2 className="text-sm font-bold text-pine">روابط سريعة</h2>
-            <nav
-              aria-label="روابط التذييل"
-              className="mt-3 flex flex-col items-start gap-2"
-            >
-              <Link
-                to="/"
-                className="text-sm text-forest/85 transition-colors hover:text-forest"
-              >
-                الرئيسية
-              </Link>
-              <Link
-                to="/search"
-                className="text-sm text-forest/85 transition-colors hover:text-forest"
-              >
-                بحث الأدوية
-              </Link>
-              <Link
-                to="/categories"
-                className="text-sm text-forest/85 transition-colors hover:text-forest"
-              >
-                تصنيفات الأدوية
-              </Link>
-              <Link
-                to="/scan-rx"
-                className="text-sm text-forest/85 transition-colors hover:text-forest"
-              >
-                مسح الروشتة
-              </Link>
-              <Link
-                to="/#how-it-works"
-                className="text-sm text-forest/85 transition-colors hover:text-forest"
-              >
-                كيف يعمل دوائي
-              </Link>
-              <Link
-                to="/about"
-                className="text-sm text-forest/85 transition-colors hover:text-forest"
-              >
-                عن دوائي
-              </Link>
-            </nav>
-          </div>
-
-          <div className="md:col-span-4">
-            <div className="rounded-xl border border-sage/60 bg-card p-4">
-              <div className="flex items-start gap-3">
-                <ShieldAlert
-                  className="mt-0.5 h-5 w-5 shrink-0 text-forest/90"
-                  aria-hidden="true"
-                />
-                <div>
-                  <h2 className="text-sm font-bold text-pine">تنبيه طبي</h2>
-                  <p className="mt-2 text-sm leading-7 text-forest/90">
-                    هذه المعلومات استرشادية فقط راجع الصيدلي أو الطبيب قبل
-                    تغيير أي دواء وتأكد من السعر في الصيدلية.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="border-t border-sage/50">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5 text-xs text-forest/80">
-            <p>© 2026 دوائي (Dawai) · جميع الحقوق محفوظة</p>
-            <button
-              type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="rounded-lg border border-sage/50 px-3 py-2 text-forest/90 transition-colors hover:border-forest hover:text-forest"
-            >
-              العودة للأعلى ↑
-            </button>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

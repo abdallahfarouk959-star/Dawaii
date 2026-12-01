@@ -21,22 +21,22 @@ export function DrugCard({ product, safetyFlags = [], onClick }: DrugCardProps) 
       className="group min-w-0 rounded-2xl border border-sage/50 bg-card"
     >
       <div className="flex flex-wrap items-start justify-between gap-4 p-5">
-        <div className="flex min-w-0 flex-1 items-start gap-3.5">
+        <div className="flex min-w-0 basis-full items-start gap-3.5 sm:flex-1 sm:basis-0">
           <DrugImageSlot
             imageUrl={product.image_url}
             alt={product.name_ar ?? product.name_en}
             size="compact"
           />
           <div className="min-w-0 flex-1">
-            <h3 className="text-base font-bold text-pine" dir="auto">
+            <h3 className="break-words text-base font-bold text-pine [overflow-wrap:anywhere]" dir="auto">
               {product.name_ar ?? product.name_en}
             </h3>
             {product.name_ar !== null && (
-              <p className="mt-1 font-english text-sm text-forest/85" dir="ltr">
+              <p className="mt-1 break-words font-english text-sm text-forest/85 [overflow-wrap:anywhere]" dir="ltr">
                 {product.name_en}
               </p>
             )}
-            <p className="mt-2 text-xs text-forest/80">
+            <p className="mt-2 break-words text-xs text-forest/80 [overflow-wrap:anywhere]">
               {product.manufacturer ?? "الشركة المصنعة غير محددة"}
             </p>
             {product.barcode?.trim() && (

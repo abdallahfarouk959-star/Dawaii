@@ -155,7 +155,7 @@ export default function ScanRxPage() {
       if (controller.signal.aborted) return;
       setError(
         err instanceof ApiTransportError
-          ? RX_ERROR_MESSAGES[err.code] ?? "تعذر تحليل الروشتة. تأكد من اتصالك بالإنترنت وحاول مرة أخرى."
+          ? RX_ERROR_MESSAGES[err.code] ?? err.message
           : "حدث خطأ أثناء تحليل الروشتة. يُرجى المحاولة مرة أخرى.",
       );
     } finally {
@@ -193,7 +193,7 @@ export default function ScanRxPage() {
           </p>
           <Link
             to="/search"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-sage/50 px-3 py-1.5 text-xs text-forest/90 transition-colors hover:border-forest hover:text-forest"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-sage/50 px-3 py-1.5 text-xs text-forest/90 transition-colors hover:border-forest hover:text-forest"
           >
             <Search className="h-3.5 w-3.5" aria-hidden="true" />
             أو ابحث باسم الدواء
@@ -256,7 +256,7 @@ export default function ScanRxPage() {
             ) : (
               <div className="rounded-2xl border border-sage/50 bg-card p-5">
                 <p className="text-sm leading-7 text-forest/85">لم تُستخرج أسماء أدوية من هذه الصورة. يمكنك اختيار صورة أوضح أو البحث يدويًا.</p>
-                <Link to="/search" className="mt-3 inline-block text-sm text-forest underline">البحث عن دواء</Link>
+                <Link to="/search" className="mt-3 inline-flex min-h-10 items-center text-sm text-forest underline">البحث عن دواء</Link>
               </div>
             )}
 

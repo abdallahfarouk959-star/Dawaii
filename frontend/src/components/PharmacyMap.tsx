@@ -172,17 +172,17 @@ export function PharmacyMap({ center, radius, pharmacies, selectedId, onSelect }
     const position: L.LatLngTuple = [latitude, longitude];
     const circle = L.circle(position, {
       radius,
-      color: "#344E41",
+      color: "var(--color-pine)",
       weight: 1.5,
-      fillColor: "#58856B",
+      fillColor: "var(--color-forest)",
       fillOpacity: 0.07,
       interactive: false,
     }).addTo(layer);
     L.circleMarker(position, {
       radius: 7,
-      color: "#FAFAF5",
+      color: "var(--color-base)",
       weight: 3,
-      fillColor: "#344E41",
+      fillColor: "var(--color-pine)",
       fillOpacity: 1,
     }).bindTooltip("الموقع المحدد", { direction: "top" }).addTo(layer);
     map.fitBounds(circle.getBounds(), { padding: [24, 24], maxZoom: 15, animate: false });

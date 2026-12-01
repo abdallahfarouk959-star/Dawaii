@@ -1,8 +1,10 @@
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Maximize2, MessageSquare, Minimize2, RotateCcw, X } from "lucide-react";
+import { Maximize2, Minimize2, RotateCcw, X } from "lucide-react";
 import { useChat } from "../context/ChatContext.tsx";
 import { ChatPanel } from "./ChatPanel.tsx";
+import { DawaiiLogo } from "./DawaiiLogo.tsx";
 
 export function ChatWidget() {
   const { pathname } = useLocation();
@@ -15,15 +17,24 @@ export function ChatWidget() {
     setIsExpanded,
     handleNewChat,
   } = useChat();
+  const panelRef = useRef<HTMLElement | null>(null);
+  const closeRef = useRef<HTMLButtonElement | null>(null);
 
-  // Avoid rendering a duplicate floating widget on the dedicated /chat page
+  useEffect(() => {
+    if (!isOpen || pathname === "/chat") return;
+    const previousFocus = document.activeElement;
+    closeRef.current?.focus();
+    return () => {
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();
+    };
+  }, [isOpen, pathname]);
+
   if (pathname === "/chat") {
     return null;
   }
 
   return (
     <div dir="rtl">
-      {/* Floating / side trigger button */}
       {!isOpen && (
         <button
           type="button"
@@ -31,12 +42,11 @@ export function ChatWidget() {
           aria-label="افتح المساعد الطبي دوائي"
           className="fixed bottom-6 end-6 z-50 inline-flex items-center gap-2 rounded-full border border-forest/40 bg-pine px-5 py-3.5 text-sm font-bold text-base transition-transform hover:scale-[1.03] hover:opacity-95"
         >
-          <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <DawaiiLogo variant="mark" className="h-8 w-8 shrink-0" />
           <span>اسأل دوائي</span>
         </button>
       )}
 
-      {/* Drawer / Expanded panel */}
       <AnimatePresence>
         {isOpen && (
           <>
@@ -53,8 +63,27 @@ export function ChatWidget() {
             )}
 
             <motion.aside
+              ref={panelRef}
               role="dialog"
+              aria-modal={isExpanded || undefined}
               aria-label="المساعد الطبي دوائي"
+              onKeyDown={(event) => {
+                if (event.key === "Escape") {
+                  event.stopPropagation();
+                  setIsOpen(false);
+                }
+                if (event.key !== "Tab" || !isExpanded) return;
+                const controls = panelRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], textarea:not([disabled]), input:not([disabled]), [tabindex="0"]');
+                const first = controls?.[0];
+                const last = controls?.[controls.length - 1];
+                if (event.shiftKey && document.activeElement === first && last) {
+                  event.preventDefault();
+                  last.focus();
+                } else if (!event.shiftKey && document.activeElement === last && first) {
+                  event.preventDefault();
+                  first.focus();
+                }
+              }}
               initial={reducedMotion ? false : { opacity: 0, y: 16, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={reducedMotion ? undefined : { opacity: 0, y: 16, scale: 0.98 }}
@@ -65,13 +94,9 @@ export function ChatWidget() {
                   : "bottom-4 end-4 h-[34rem] max-h-[82vh] w-[calc(100vw-2rem)] sm:bottom-6 sm:end-6 sm:w-[26rem]"
               }`}
             >
-              {/* Drawer Header */}
               <div className="flex shrink-0 items-center justify-between gap-2 border-b border-sage bg-card px-4 py-3">
                 <div className="flex items-center gap-2 min-w-0">
-                  <MessageSquare
-                    className="h-4 w-4 shrink-0 text-pine"
-                    aria-hidden="true"
-                  />
+                  <DawaiiLogo variant="mark" className="h-8 w-8 shrink-0" />
                   <div className="min-w-0">
                     <h2 className="truncate text-sm font-bold text-pine">
                       اسأل دوائي
@@ -89,7 +114,7 @@ export function ChatWidget() {
                       onClick={handleNewChat}
                       aria-label="محادثة جديدة"
                       title="محادثة جديدة"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-forest/40 bg-base text-pine transition-colors hover:bg-pine hover:text-base"
+                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-forest/40 bg-base text-pine transition-colors hover:bg-pine hover:text-base"
                     >
                       <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -100,7 +125,7 @@ export function ChatWidget() {
                     onClick={() => setIsExpanded(!isExpanded)}
                     aria-label={isExpanded ? "تصغير المحادثة" : "توسيع المحادثة"}
                     title={isExpanded ? "تصغير المحادثة" : "توسيع المحادثة"}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-forest/40 bg-base text-pine transition-colors hover:bg-pine hover:text-base"
+                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-forest/40 bg-base text-pine transition-colors hover:bg-pine hover:text-base"
                   >
                     {isExpanded ? (
                       <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -110,18 +135,18 @@ export function ChatWidget() {
                   </button>
 
                   <button
+                    ref={closeRef}
                     type="button"
                     onClick={() => setIsOpen(false)}
                     aria-label="إغلاق المحادثة"
                     title="إغلاق المحادثة"
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-forest/40 bg-base text-pine transition-colors hover:bg-pine hover:text-base"
+                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-forest/40 bg-base text-pine transition-colors hover:bg-pine hover:text-base"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
               </div>
 
-              {/* Drawer Body */}
               <div className="flex-1 min-h-0 p-4">
                 <ChatPanel compact={!isExpanded} />
               </div>

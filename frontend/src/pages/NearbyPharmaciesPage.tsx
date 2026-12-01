@@ -117,7 +117,7 @@ function PharmacyCard({ pharmacy, selected, onSelect }: {
             <Phone className="h-4 w-4" aria-hidden="true" /> اتصال
           </a>
         )}
-        <a href={pharmacy.navigation_url} target="_blank" rel="noopener noreferrer" aria-label={`الاتجاهات إلى ${pharmacy.name}`} className="inline-flex items-center gap-2 rounded-xl bg-pine px-4 py-2.5 text-sm font-bold text-base no-underline transition-opacity hover:opacity-90">
+        <a href={`https://www.google.com/maps/dir/?api=1&destination=${pharmacy.lat},${pharmacy.lon}`} target="_blank" rel="noopener noreferrer" aria-label={`الاتجاهات إلى ${pharmacy.name}`} className="inline-flex items-center gap-2 rounded-xl bg-pine px-4 py-2.5 text-sm font-bold text-base no-underline transition-opacity hover:opacity-90">
           <Navigation className="h-4 w-4" aria-hidden="true" /> الاتجاهات
         </a>
       </div>
@@ -357,7 +357,7 @@ export default function NearbyPharmaciesPage() {
                 ))}
               </div>
             </fieldset>
-            <label className="inline-flex cursor-pointer items-center gap-2 text-sm">
+            <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 text-sm">
               <input type="checkbox" checked={only24Hours} onChange={(event) => {
                 setOnly24Hours(event.target.checked);
                 setSelectedId(null);

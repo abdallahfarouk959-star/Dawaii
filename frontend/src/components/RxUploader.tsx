@@ -104,13 +104,18 @@ export function RxUploader({
               <img
                 src={previewUrl}
                 alt="معاينة صورة الروشتة"
+                onError={() => {
+                  revokePreview();
+                  setPreviewUrl(null);
+                  setValidationError("تعذر عرض الصورة. تأكد من أنها صورة سليمة واختر ملفًا آخر عند الحاجة.");
+                }}
                 className="max-h-64 w-full object-contain bg-base"
               />
             </div>
           )}
 
           <div className="flex items-center justify-between gap-3 text-xs text-forest/85">
-            <span className="truncate font-english" dir="ltr">
+            <span className="min-w-0 truncate font-english" dir="ltr">
               {file.name}
             </span>
             <span className="shrink-0">

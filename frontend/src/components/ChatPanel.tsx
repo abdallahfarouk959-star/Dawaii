@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   AlertTriangle,
-  Bot,
   HeartHandshake,
   Info,
   Phone,
@@ -14,6 +13,7 @@ import {
 } from "lucide-react";
 import { DrugCard } from "./DrugCard.tsx";
 import { MAX_CHAT_MESSAGE_LENGTH, useChat } from "../context/ChatContext.tsx";
+import { DawaiiLogo } from "./DawaiiLogo.tsx";
 
 const EXAMPLE_PROMPTS = [
   "سعر كونكور 5",
@@ -65,25 +65,28 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
     trimmedLen >= 1 && trimmedLen <= MAX_CHAT_MESSAGE_LENGTH && !loading;
 
   return (
-    <div className="flex h-full min-h-0 flex-col" dir="rtl">
-      {/* Demo mode indicator */}
+    <div className="flex h-full min-h-0 min-w-0 flex-col" dir="rtl">
       {demoMode && (
         <div className="mb-3 flex items-center gap-2 rounded-lg border border-forest/40 bg-card px-3 py-2 text-xs font-medium text-pine">
           <WifiOff className="h-3.5 w-3.5 shrink-0 text-forest" aria-hidden="true" />
-          <span>وضع تجريبي – الردود من المحاكي المحلي</span>
+          <span>المساعد المباشر غير متاح — إرشادات محلية محدودة وليست استشارة طبية.</span>
         </div>
       )}
 
-      {/* Messages / Empty state */}
       <div
-        className={`flex-1 space-y-4 overflow-y-auto ${
+        role="log"
+        aria-label="رسائل المحادثة"
+        aria-live="polite"
+        aria-busy={loading}
+        data-lenis-prevent
+        className={`min-w-0 flex-1 space-y-4 overflow-y-auto [overflow-wrap:anywhere] ${
           compact ? "px-1 py-2" : "py-2"
         }`}
       >
         {messages.length === 0 && !loading && (
           <div className="rounded-2xl border border-sage bg-card p-5 sm:p-6">
             <div className="flex items-center gap-2.5 text-pine">
-              <Bot className="h-5 w-5 text-pine" aria-hidden="true" />
+              <DawaiiLogo variant="mark" className="h-9 w-9 shrink-0" />
               <h2 className="text-base font-bold text-pine">ابدأ محادثة جديدة</h2>
             </div>
             <p className="mt-2 text-sm leading-7 text-pine/85">
@@ -116,7 +119,7 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
                 className="flex justify-start"
               >
                 <div className="max-w-[85%] rounded-2xl bg-pine px-4 py-3 text-sm leading-7 text-base sm:max-w-[78%]">
-                  <p className="whitespace-pre-line">{msg.text}</p>
+                  <p className="whitespace-pre-line" dir="auto">{msg.text}</p>
                 </div>
               </motion.div>
             );
@@ -152,29 +155,28 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
               transition={{ duration: reducedMotion ? 0 : 0.25 }}
               className="space-y-3"
             >
-              {/* Emergency banner */}
               {isEmergency && (
                 <div
                   role="alert"
-                  className="rounded-2xl border-2 border-[#B91C1C] bg-[#FEF2F2] p-4 sm:p-5 text-[#7F1D1D]"
+                  className="rounded-2xl border-2 border-[var(--error-border)] bg-[var(--error-base)] p-4 sm:p-5 text-[var(--error-text)]"
                 >
                   <div className="flex items-start gap-3">
                     <AlertTriangle
-                      className="mt-0.5 h-5 w-5 shrink-0 text-[#B91C1C]"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-[var(--error-border)]"
                       aria-hidden="true"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-bold text-[#991B1B]">
+                      <p className="text-sm font-bold text-[var(--error-heading)]">
                         تنبيه طارئ
                       </p>
                       {res.answer !== null && (
-                        <p className="mt-2 whitespace-pre-line text-sm font-medium leading-7 text-[#7F1D1D]">
+                        <p className="mt-2 whitespace-pre-line text-sm font-medium leading-7 text-[var(--error-text)]">
                           {res.answer}
                         </p>
                       )}
                       <a
                         href="tel:123"
-                        className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#B91C1C] px-4 py-2 text-xs font-bold text-[#FFFFFF] transition-colors hover:bg-[#991B1B]"
+                        className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[var(--error-border)] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[var(--error-heading)]"
                       >
                         <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>اتصال بالإسعاف (123)</span>
@@ -184,7 +186,6 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
                 </div>
               )}
 
-              {/* Crisis support banner */}
               {isCrisis && (
                 <div
                   role="alert"
@@ -216,7 +217,6 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
                 </div>
               )}
 
-              {/* Standard refusal / unknown refusal reason */}
               {isRefusal && (
                 <div
                   role="status"
@@ -238,7 +238,6 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
                 </div>
               )}
 
-              {/* Normal / Symptom Guide / Search / Alternatives / Drug Info */}
               {!isEmergency && !isCrisis && !isRefusal && (
                 <div className="rounded-2xl border border-sage bg-card p-4 sm:p-5">
                   {res.next_question !== null ? (
@@ -299,7 +298,6 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
                 </div>
               )}
 
-              {/* Drug cards */}
               {msg.drugs && msg.drugs.length > 0 && (
                 <div className="space-y-3">
                   {res.intent === "SEARCH" && (
@@ -317,7 +315,6 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
                 </div>
               )}
 
-              {/* Disclaimer */}
               {res.disclaimer?.message_ar && (
                 <p className="px-1 text-xs font-medium leading-6 text-pine/80">
                   {res.disclaimer.message_ar}
@@ -327,7 +324,6 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
           );
         })}
 
-        {/* Loading state */}
         {loading && (
           <div className="flex items-center gap-3 rounded-2xl border border-sage bg-card p-4 text-pine">
             <motion.div
@@ -339,20 +335,18 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
           </div>
         )}
 
-        {/* Error state */}
         {error !== null && (
           <div
             role="alert"
-            className="rounded-2xl border-2 border-[#B91C1C]/60 bg-[#FEF2F2] p-4"
+            className="rounded-2xl border-2 border-[var(--error-border)] bg-[var(--error-base)] p-4"
           >
-            <p className="text-sm font-medium text-[#7F1D1D]">{error}</p>
+            <p className="text-sm font-medium text-[var(--error-text)]">{error}</p>
           </div>
         )}
 
         <div ref={bottomRef} />
       </div>
 
-      {/* Input bar */}
       <form
         onSubmit={handleFormSubmit}
         className="mt-3 shrink-0 border-t border-sage bg-base pt-3"
@@ -362,7 +356,7 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
+              if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                 e.preventDefault();
                 if (canSend) {
                   submitMessage(input, chatState);
@@ -374,7 +368,8 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
             placeholder="اكتب سؤالك هنا (مثال: سعر كونكور 5)..."
             aria-label="رسالتك إلى دوائي"
             disabled={loading}
-            className="max-h-28 min-h-[2.5rem] flex-1 resize-none bg-transparent px-2 py-2 text-sm text-pine placeholder:text-pine/60 focus:outline-none disabled:opacity-60"
+            dir="auto"
+            className="max-h-28 min-h-[2.5rem] min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-sm text-pine placeholder:text-pine/60 focus:outline-none disabled:opacity-60"
           />
           <button
             type="submit"
@@ -386,8 +381,8 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
             <span>إرسال</span>
           </button>
         </div>
-        <div className="mt-1.5 flex items-center justify-between px-1 text-xs text-pine/80">
-          <div className="flex items-center gap-3">
+        <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-pine/80">
+          <div className="flex flex-wrap items-center gap-3">
             <span>اضغط مفتاح الإدخال للإرسال</span>
             {compact && messages.length > 0 && (
               <button

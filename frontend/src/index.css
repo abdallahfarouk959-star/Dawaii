@@ -3,23 +3,55 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
+  --color-base: #f6f7f6;
+  --color-base-rgb: 246 247 246;
+  --color-card: #eef3ee;
+  --color-card-rgb: 238 243 238;
+  --color-pine: #2f4d3c;
+  --color-pine-rgb: 47 77 60;
+  --color-forest: #3b5e4a;
+  --color-forest-rgb: 59 94 74;
+  --color-sage: #8ca893;
+  --color-sage-rgb: 140 168 147;
+  --error-base: #fef2f2;
+  --error-border: #b91c1c;
+  --error-text: #7f1d1d;
+  --error-heading: #991b1b;
   font-family: "Cairo", "Inter", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-variant-numeric: tabular-nums;
-  background: #FAFAF5;
-  color: #344E41;
+  background: var(--color-base);
+  color: var(--color-pine);
   scroll-behavior: smooth;
   --page-edge: clamp(1.25rem, 5vw, 4.5rem);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --color-base: #1a2e23;
+  --color-base-rgb: 26 46 35;
+  --color-card: #22382c;
+  --color-card-rgb: 34 56 44;
+  --color-pine: #f6f7f6;
+  --color-pine-rgb: 246 247 246;
+  --color-forest: #d6e4da;
+  --color-forest-rgb: 214 228 218;
+  --color-sage: #8ca893;
+  --error-base: #4a2525;
+  --error-border: #f87171;
+  --error-text: #fecaca;
+  --error-heading: #fca5a5;
 }
 
 *, *::before, *::after {
   box-sizing: border-box;
   border-width: 0;
   border-style: solid;
-  border-color: #A3BFA8;
+  border-color: var(--color-sage);
 }
 
 html,
@@ -32,8 +64,8 @@ body,
 html,
 body {
   margin: 0;
-  background: #FAFAF5;
-  color: #344E41;
+  background: var(--color-base);
+  color: var(--color-pine);
 }
 
 body {
@@ -42,8 +74,8 @@ body {
 }
 
 body::selection {
-  background-color: #344E41;
-  color: #FAFAF5;
+  background-color: var(--color-pine);
+  color: var(--color-base);
 }
 
 button,
@@ -58,7 +90,28 @@ textarea {
   -webkit-appearance: none;
 }
 
-button { cursor: pointer; }
+button { cursor: pointer; min-height: 40px; }
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]),
+select,
+textarea {
+  min-height: 40px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  appearance: auto;
+  -webkit-appearance: auto;
+}
+
+textarea { resize: vertical; }
+
+img,
+video { max-width: 100%; }
+
+[dir="ltr"] { unicode-bidi: isolate; }
 
 svg {
   display: inline-block;
@@ -71,23 +124,34 @@ a {
   text-decoration: none;
 }
 
+.dawaii-logo {
+  --logo-ink: #2f4d3c;
+  --logo-sage: #8ca893;
+}
+
+.dark .dawaii-logo {
+  --logo-ink: #f6f7f6;
+}
+
 button:focus-visible,
 input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
 a:focus-visible {
-  outline: 2px solid #58856B;
+  outline: 2px solid var(--color-forest);
   outline-offset: 4px;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #58856B;
-  opacity: 0.56;
+  color: var(--color-forest);
+  opacity: 0.8;
 }
 
 .page-gutter { padding-inline: var(--page-edge); }
 .font-english { font-family: "Inter", sans-serif; }
 .hero-glow {
-  background: radial-gradient(circle at 78% 36%, rgba(163, 191, 168, 0.2), rgba(250, 250, 245, 0) 44%);
+  background: radial-gradient(circle at 78% 36%, color-mix(in srgb, var(--color-sage) 20%, transparent), transparent 44%);
 }
 
 .spotlight-card { isolation: isolate; }
@@ -95,7 +159,7 @@ textarea::placeholder {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: radial-gradient(460px circle at var(--spotlight-x, 50%) var(--spotlight-y, 35%), rgba(88, 133, 107, 0.16), rgba(250, 250, 245, 0) 72%);
+  background: radial-gradient(460px circle at var(--spotlight-x, 50%) var(--spotlight-y, 35%), color-mix(in srgb, var(--color-forest) 16%, transparent), transparent 72%);
   content: "";
   opacity: 0;
   pointer-events: none;
@@ -106,6 +170,12 @@ textarea::placeholder {
 
 @media (max-width: 680px) {
   .hide-mobile { display: none; }
+}
+
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea { font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -147,9 +217,9 @@ textarea::placeholder {
   left: 1px;
   width: 20px;
   height: 20px;
-  border: 1px solid rgba(163, 191, 168, 0.35);
+  border: 1px solid color-mix(in srgb, var(--color-sage) 50%, transparent);
   border-radius: 999px;
-  background: rgba(163, 191, 168, 0.35);
+  background: color-mix(in srgb, var(--color-sage) 35%, transparent);
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.7);
   transition: opacity 160ms ease, transform 160ms ease;
@@ -181,7 +251,7 @@ textarea::placeholder {
   width: 2px;
   height: 20px;
   border-radius: 999px;
-  background: #344E41;
+  background: var(--color-pine);
   opacity: 0;
   transform: scaleY(0.7);
   transform-origin: top;

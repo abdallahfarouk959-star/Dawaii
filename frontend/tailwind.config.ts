@@ -12,11 +12,11 @@ export default {
   },
   theme: {
     colors: {
-      base: "#FAFAF5",
-      card: "#EAF1E9",
-      pine: "#344E41",
-      forest: "#58856B",
-      sage: "#A3BFA8",
+      base: "rgb(var(--color-base-rgb) / <alpha-value>)",
+      card: "rgb(var(--color-card-rgb) / <alpha-value>)",
+      pine: "rgb(var(--color-pine-rgb) / <alpha-value>)",
+      forest: "rgb(var(--color-forest-rgb) / <alpha-value>)",
+      sage: "rgb(var(--color-sage-rgb) / <alpha-value>)",
     },
     extend: {
       fontFamily: {

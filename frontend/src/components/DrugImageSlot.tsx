@@ -37,6 +37,7 @@ export function DrugImageSlot({
           src={trimmedUrl}
           alt={alt}
           loading="lazy"
+          decoding="async"
           onError={() => setHasError(true)}
           className="h-full w-full object-contain p-1.5"
         />

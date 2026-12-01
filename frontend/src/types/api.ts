@@ -6,7 +6,6 @@ export type PriceNote = "STALE_PRICE" | "PRICE_MISSING" | "BASIS_MISMATCH";
 export type CompareBasis = "PER_UNIT" | "PER_ML" | "PER_G";
 export type SafetyFlagType = "NTI" | "DO_NOT_CRUSH" | "CONTROLLED" | "PREGNANCY_RISK";
 export type SafetySeverity = "INFO" | "CAUTION";
-export type InteractionSeverity = "CONTRAINDICATED" | "MAJOR";
 export type VerificationStatus = "PRELIMINARY" | "PHARMACIST_REVIEWED";
 export type HealthStatus = "ok" | "degraded";
 export type MatchedOn = "name_en" | "name_ar" | "active_ingredient" | "barcode";
@@ -97,29 +96,6 @@ export interface DrugDetail extends DrugSummary {
   price_source?: string | null;
   therapeutic_uses?: string[];
   dispensing_status?: string | null;
-}
-
-export interface InteractionItem {
-  drug_a_id: number;
-  drug_a_name: string;
-  drug_b_id: number;
-  drug_b_name: string;
-  ingredient_a: string;
-  ingredient_b: string;
-  severity: InteractionSeverity;
-  message_ar: string;
-  message_en: string;
-  source: string;
-  verification_status: VerificationStatus;
-}
-
-export interface InteractionCheckResponse {
-  drug_ids: number[];
-  checked_drugs: DrugSummary[];
-  total_interactions: number;
-  has_contraindicated: boolean;
-  interactions: InteractionItem[];
-  disclaimer: Disclaimer;
 }
 
 export interface DrugCategory {

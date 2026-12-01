@@ -56,7 +56,6 @@ interface ChatContextValue {
 const ChatContext = createContext<ChatContextValue | null>(null);
 
 export function ChatProvider({ children }: { children: ReactNode }) {
-  // Health/symptom state is kept strictly in memory only — never persisted or logged.
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [chatState, setChatState] = useState<ChatState | null>(null);
   const [input, setInput] = useState("");
@@ -67,6 +66,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const [isExpanded, setIsExpanded] = useState(false);
 
   const abortRef = useRef<AbortController | null>(null);
+  const submittingRef = useRef(false);
 
   useEffect(() => {
     return () => abortRef.current?.abort();
@@ -75,9 +75,10 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const submitMessage = useCallback(
     async (rawMessage: string, nextState: ChatState | null) => {
       const trimmed = rawMessage.trim();
-      if (trimmed.length < 1 || trimmed.length > MAX_CHAT_MESSAGE_LENGTH || loading) {
+      if (trimmed.length < 1 || trimmed.length > MAX_CHAT_MESSAGE_LENGTH || submittingRef.current) {
         return;
       }
+      submittingRef.current = true;
 
       abortRef.current?.abort();
       const controller = new AbortController();
@@ -99,6 +100,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
           { message: trimmed, state: nextState },
           controller.signal,
         );
+        if (controller.signal.aborted) return;
 
         setDemoMode(isDemoMode());
         setChatState(res.state ?? null);
@@ -130,17 +132,21 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 
         setMessages((prev) => [...prev, assistantMsg]);
       } catch (err) {
-        if (err instanceof DOMException && err.name === "AbortError") return;
+        if (controller.signal.aborted) return;
         const msg =
           err instanceof ApiTransportError
             ? err.message
             : "حصل خطأ. حاول تاني.";
         setError(msg);
+        setInput(trimmed);
       } finally {
-        if (!controller.signal.aborted) setLoading(false);
+        if (abortRef.current === controller) {
+          submittingRef.current = false;
+          if (!controller.signal.aborted) setLoading(false);
+        }
       }
     },
-    [loading],
+    [],
   );
 
   const handleOptionSelect = useCallback(
@@ -173,11 +179,14 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 
   const handleNewChat = useCallback(() => {
     abortRef.current?.abort();
+    abortRef.current = null;
+    submittingRef.current = false;
     setLoading(false);
     setMessages([]);
     setChatState(null);
     setError(null);
     setInput("");
+    setDemoMode(false);
   }, []);
 
   return (

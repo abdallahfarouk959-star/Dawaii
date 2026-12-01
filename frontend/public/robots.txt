@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /search
+Disallow: /chat
+Disallow: /scan-rx
+
+Sitemap: https://dawai-ivory.vercel.app/sitemap.xml
