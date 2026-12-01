@@ -9,6 +9,7 @@ from sqlalchemy import (
     Date,
     DateTime,
     Float,
+    ForeignKey,
     Integer,
     String,
     Text,
@@ -18,7 +19,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from .database import Base
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 
 class UTCDateTime(TypeDecorator):
@@ -269,6 +270,23 @@ class Drug(Base):
     side_effects_ar: Mapped[str | None] = mapped_column(Text, nullable=True)
     contraindications_ar: Mapped[str | None] = mapped_column(Text, nullable=True)
     warnings_ar: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class DrugDuplicateAlias(Base):
+    """Confirmed duplicate rows retained for legacy links, hidden from catalog lists."""
+
+    __tablename__ = "drug_duplicate_aliases"
+    __table_args__ = (
+        CheckConstraint("duplicate_drug_id != canonical_drug_id", name="ck_duplicate_alias_not_self"),
+    )
+
+    duplicate_drug_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("drugs_normalized.id"), primary_key=True,
+    )
+    canonical_drug_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("drugs_normalized.id"), nullable=False, index=True,
+    )
+    reason: Mapped[str] = mapped_column(Text, nullable=False)
 
 
 class DrugIngredient(Base):

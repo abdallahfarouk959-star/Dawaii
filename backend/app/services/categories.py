@@ -7,7 +7,7 @@ from functools import lru_cache
 from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 
-from ..models import Drug
+from ..models import Drug, DrugDuplicateAlias
 
 
 @dataclass(frozen=True, slots=True)
@@ -159,6 +159,7 @@ def category_counts(db: Session) -> dict[str, dict[str, int]]:
             func.count(Drug.id),
             func.sum(case((Drug.in_core.is_(True), 1), else_=0)),
         )
+        .where(Drug.id.not_in(select(DrugDuplicateAlias.duplicate_drug_id)))
         .group_by(Drug.category)
     )
     for raw_category, total_count, core_count in rows:
@@ -180,7 +181,7 @@ def category_drug_page(
     predicate = Drug.category.in_(raw_categories)
     if slug == CATEGORIES[-1].slug:
         predicate = predicate | Drug.category.is_(None)
-    filters = [predicate]
+    filters = [predicate, Drug.id.not_in(select(DrugDuplicateAlias.duplicate_drug_id))]
     if core_only:
         filters.append(Drug.in_core.is_(True))
     total = db.scalar(select(func.count()).select_from(Drug).where(*filters)) or 0

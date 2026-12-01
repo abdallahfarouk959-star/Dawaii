@@ -55,7 +55,11 @@ def regenerate_rag_jsonl(db_path: Path, out_jsonl: Path, write_gz: bool = True) 
 
         count = 0
         with out_jsonl.open("w", encoding="utf-8") as fh:
-            for r in conn.execute("SELECT * FROM drugs_normalized ORDER BY in_core DESC, id ASC"):
+            for r in conn.execute(
+                "SELECT * FROM drugs_normalized "
+                "WHERE id NOT IN (SELECT duplicate_drug_id FROM drug_duplicate_aliases) "
+                "ORDER BY in_core DESC, id ASC"
+            ):
                 ings = json.loads(r["active_ingredients"] or "[]")
                 tuses = json.loads(r["therapeutic_uses"] or "[]")
                 raw_price = r["price_egp"]
@@ -219,7 +223,7 @@ def main() -> int:
     ]
     print(
         "[2/5] Building unified data/dawai.db "
-        "(Schema v2 + NTI/DNC/Controlled/Pregnancy + Interactions + FTS5) ...",
+        "(Schema v3 + confirmed duplicate aliases + clinical/safety indexes + FTS5) ...",
         flush=True,
     )
     res2 = subprocess.run(norm_cmd, cwd=str(BACKEND_DIR), check=False)

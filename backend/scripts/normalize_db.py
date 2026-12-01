@@ -23,12 +23,14 @@ from pathlib import Path
 from sqlalchemy import insert, text
 from sqlalchemy.orm import sessionmaker
 
+from app.catalog_identity import confirmed_duplicate_aliases, read_reviewed_aliases
 from app.config import REPO_ROOT
 from app.database import Base, make_write_engine
 from app.models import (
     SCHEMA_VERSION,
     DatasetMeta,
     Drug,
+    DrugDuplicateAlias,
     DrugIngredient,
     DrugInteraction,
     DrugTherapeuticUse,
@@ -71,6 +73,7 @@ class BuildReport:
     elapsed_seconds: float
     warnings: list[str]
     interactions: int = 0
+    confirmed_duplicates: int = 0
 
 
 def _is_protected_output_path(out_path: Path, input_dir: Path) -> bool:
@@ -550,6 +553,9 @@ def build_database(
     all_source_paths: list[Path] = [resolved_input / name for name in dataset.source_files]
     all_source_paths.extend(safety_files)
     all_source_paths.extend(interaction_files)
+    alias_source = resolved_input / "manual_duplicate_aliases.csv"
+    if alias_source.is_file():
+        all_source_paths.append(alias_source)
     source_files = sorted(p.name for p in all_source_paths)
     source_sha256 = compute_files_sha256(all_source_paths)
 
@@ -560,6 +566,11 @@ def build_database(
         dataset.total_raw_rows,
     )
 
+    try:
+        duplicate_aliases = confirmed_duplicate_aliases(valid_drugs, read_reviewed_aliases(alias_source))
+    except ValueError as exc:
+        raise ImporterError(str(exc)) from exc
+    duplicate_ids = {alias["duplicate_drug_id"] for alias in duplicate_aliases}
     core_count = sum(1 for r in valid_drugs if r["in_core"])
     excluded_count = len(valid_drugs) - core_count
     missing_price = sum(1 for r in valid_drugs if r["price_missing"])
@@ -584,6 +595,7 @@ def build_database(
             "therapeutic_uses_text": " ".join(d.get("therapeutic_uses") or []),
         }
         for d in valid_drugs
+        if d["id"] not in duplicate_ids
     ]
     materialized_drugs = _materialize_clean_display_fields(valid_drugs)
 
@@ -594,6 +606,9 @@ def build_database(
         with session_factory() as db:
             for idx in range(0, len(materialized_drugs), BULK_CHUNK_SIZE):
                 db.execute(insert(Drug), materialized_drugs[idx : idx + BULK_CHUNK_SIZE])
+
+            if duplicate_aliases:
+                db.execute(insert(DrugDuplicateAlias), duplicate_aliases)
 
             # Populate normalized relational index tables (drug_ingredients & drug_therapeutic_uses)
             ing_rows: list[dict] = []
@@ -731,6 +746,7 @@ def build_database(
                         CAST(price_verified_at AS TEXT) AS price_verified_at,
                         price_status_ar
                     FROM drugs_normalized
+                    WHERE id NOT IN (SELECT duplicate_drug_id FROM drug_duplicate_aliases)
                     """
                 )
             )
@@ -784,6 +800,7 @@ def build_database(
         elapsed_seconds=elapsed,
         warnings=safety_warnings,
         interactions=len(interactions),
+        confirmed_duplicates=len(duplicate_aliases),
     )
 
 
@@ -799,6 +816,7 @@ def _print_report(report: BuildReport) -> None:
     print(f"Safety flags:       {report.flags}")
     print(f"Interactions:       {report.interactions}")
     print(f"Duplicates skipped: {report.duplicate_rows_skipped}")
+    print(f"Confirmed aliases:  {report.confirmed_duplicates}")
     print(f"Dropped by reason:  {report.dropped_by_reason or {}}")
     print(f"Source files:       {','.join(report.source_files)}")
     print(f"Source SHA-256:     {report.source_sha256}")

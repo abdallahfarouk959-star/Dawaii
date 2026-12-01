@@ -7,7 +7,7 @@ from rapidfuzz import fuzz, process
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..models import Drug
+from ..models import Drug, DrugDuplicateAlias
 from .text_norm import normalize
 
 CONFIDENT = 90.0  # >= : confident match (proposed, tune with fixtures)
@@ -83,7 +83,7 @@ class Matcher:
             Drug.in_core,
             Drug.unavailable,
             Drug.possible_duplicate,
-        )
+        ).where(Drug.id.not_in(select(DrugDuplicateAlias.duplicate_drug_id)))
         return cls([tuple(r) for r in db.execute(stmt).all()])
 
     def __len__(self) -> int:

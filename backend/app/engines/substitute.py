@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..models import DatasetMeta, Drug
+from ..models import DatasetMeta, Drug, DrugDuplicateAlias
 from ..schemas import AlternativeItem, Evidence, SafetyFlagOut
 from .safety import get_flags_batch
 from .serializers import summary_fields
@@ -152,7 +152,17 @@ def find_alternatives(
         return res
 
     meta = db.get(DatasetMeta, 1)
-    base_filter = (Drug.id != drug.id, Drug.in_core.is_(True), Drug.unavailable.is_(False))
+    canonical_id = db.scalar(
+        select(DrugDuplicateAlias.canonical_drug_id)
+        .where(DrugDuplicateAlias.duplicate_drug_id == drug.id)
+    )
+    base_filter = (
+        Drug.id != drug.id,
+        Drug.id != (canonical_id if canonical_id is not None else drug.id),
+        Drug.in_core.is_(True),
+        Drug.unavailable.is_(False),
+        Drug.id.not_in(select(DrugDuplicateAlias.duplicate_drug_id)),
+    )
 
     a_rows = sorted(
         db.scalars(select(Drug).where(Drug.equivalence_key == drug.equivalence_key, *base_filter)),

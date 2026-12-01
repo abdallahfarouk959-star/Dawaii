@@ -1,5 +1,7 @@
 import csv
+import hashlib
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 import pytest
@@ -308,6 +310,93 @@ def test_idempotent_ids_and_sha256(tmp_path):
     finally:
         e1.dispose()
         e2.dispose()
+
+
+def test_confirmed_alias_build_preserves_raw_rows_and_filters_discovery_indexes(tmp_path):
+    in_dir = tmp_path / "in"
+    in_dir.mkdir()
+    out_db = tmp_path / "dawai.db"
+    core_path = in_dir / "dawai_core.csv"
+    alias_path = in_dir / "manual_duplicate_aliases.csv"
+    _write_csv(
+        core_path,
+        [
+            _base_row(product_id="101", name_en="Panadol 500 mg 10 tabs", pack_size="10"),
+            _base_row(
+                product_id="102", name_en="PANADOL 500 MG 10 TABS.(N/A YET)",
+                pack_size="10", data_sources="egyptian_drugs", possible_duplicate="True",
+            ),
+            # Missing package quantities must never become identity evidence via display fallbacks.
+            _base_row(product_id="201", name_en="Panadol 500 mg syrup", dosage_form="SYRUP"),
+            _base_row(
+                product_id="202", name_en="PANADOL 500 MG SYRUP(N/A YET)",
+                dosage_form="SYRUP", data_sources="egyptian_drugs", possible_duplicate="True",
+            ),
+            _base_row(product_id="303", name_en="Separate product", possible_duplicate="True"),
+        ],
+        columns=(*REQUIRED_FORMAT_A_COLUMNS, "pack_size"),
+    )
+
+    without_review = normalize_db.build_database(input_dir=in_dir, out_path=out_db, version="test")
+    assert without_review.confirmed_duplicates == 1
+    with closing(sqlite3.connect(out_db)) as conn:
+        assert {row[0] for row in conn.execute("SELECT id FROM v_drugs_clean")} == {101, 201, 202, 303}
+
+    _write_csv(
+        alias_path,
+        [{"duplicate_product_id": "202", "canonical_product_id": "201", "reason": "REVIEWED_SOURCE_ALIAS"}],
+        columns=("duplicate_product_id", "canonical_product_id", "reason"),
+    )
+    report = normalize_db.build_database(input_dir=in_dir, out_path=out_db, version="test")
+    expected_hash = hashlib.sha256(core_path.read_bytes() + alias_path.read_bytes()).hexdigest()
+    assert report.total == report.core == 5
+    assert report.excluded == report.duplicate_rows_skipped == 0
+    assert report.confirmed_duplicates == 2
+    assert report.source_files == ["dawai_core.csv", "manual_duplicate_aliases.csv"]
+    assert report.source_sha256 == expected_hash != without_review.source_sha256
+
+    with closing(sqlite3.connect(out_db)) as conn:
+        assert conn.execute("PRAGMA integrity_check").fetchone() == ("ok",)
+        assert conn.execute("PRAGMA foreign_key_check").fetchall() == []
+        assert {row[0] for row in conn.execute("SELECT id FROM drugs_normalized")} == {101, 102, 201, 202, 303}
+        assert conn.execute("SELECT name_en FROM drugs_normalized WHERE id = 102").fetchone() == (
+            "PANADOL 500 MG 10 TABS.(N/A YET)",
+        )
+        assert conn.execute(
+            "SELECT duplicate_drug_id, canonical_drug_id, reason FROM drug_duplicate_aliases ORDER BY 1"
+        ).fetchall() == [(102, 101, "EXACT_PRODUCT_IDENTITY"), (202, 201, "REVIEWED_SOURCE_ALIAS")]
+        assert {row[0] for row in conn.execute("SELECT id FROM v_drugs_clean")} == {101, 201, 303}
+        assert {row[0] for row in conn.execute("SELECT drug_id FROM drugs_fts")} == {101, 201, 303}
+        assert {row[0] for row in conn.execute(
+            "SELECT drug_id FROM drugs_fts WHERE drugs_fts MATCH 'panadol'"
+        )} == {101, 201}
+        assert conn.execute(
+            "SELECT schema_version, row_count, core_count, source_files, source_sha256 FROM dataset_meta"
+        ).fetchone() == (SCHEMA_VERSION, 5, 5, ",".join(report.source_files), expected_hash)
+
+
+def test_conflicting_reviewed_alias_keeps_existing_database_unchanged(tmp_path):
+    in_dir = tmp_path / "in"
+    in_dir.mkdir()
+    out_db = tmp_path / "dawai.db"
+    _write_csv(
+        in_dir / "dawai_core.csv",
+        [
+            _base_row(product_id="101", name_en="Panadol 500 mg"),
+            _base_row(product_id="102", name_en="Panadol 250 mg", strength_key="250mg"),
+        ],
+    )
+    normalize_db.build_database(input_dir=in_dir, out_path=out_db, version="valid")
+    original_bytes = out_db.read_bytes()
+    _write_csv(
+        in_dir / "manual_duplicate_aliases.csv",
+        [{"duplicate_product_id": "102", "canonical_product_id": "101", "reason": "INVALID_REVIEW"}],
+        columns=("duplicate_product_id", "canonical_product_id", "reason"),
+    )
+    with pytest.raises(ImporterError, match="conflicting product identity"):
+        normalize_db.build_database(input_dir=in_dir, out_path=out_db, version="invalid")
+    assert out_db.read_bytes() == original_bytes
+    assert not list(tmp_path.glob(".dawai.db.tmp-*"))
 
 
 def test_empty_safety_csv_warns_and_loads_zero_flags(tmp_path, capsys):
