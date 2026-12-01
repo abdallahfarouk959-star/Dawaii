@@ -341,6 +341,14 @@ class Pharmacy(BaseModel):
     opening_hours: str | None
     is_24_7: bool
     navigation_url: str
+    district: str | None = None
+    has_delivery: bool | None = None
+
+
+class PharmacyDistrict(BaseModel):
+    district: str
+    lat: float
+    lon: float
 
 
 class NearbyPharmaciesResponse(BaseModel):
@@ -349,6 +357,8 @@ class NearbyPharmaciesResponse(BaseModel):
     radius: int
     total: int
     items: list[Pharmacy]
+    districts: list[PharmacyDistrict] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
 
 
 class PharmacyArea(BaseModel):

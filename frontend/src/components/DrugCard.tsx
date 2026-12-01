@@ -25,6 +25,8 @@ export function DrugCard({ product, safetyFlags = [], onClick }: DrugCardProps) 
           <DrugImageSlot
             imageUrl={product.image_url}
             alt={product.name_ar ?? product.name_en}
+            priceEgp={product.price_egp}
+            barcode={product.barcode}
             size="compact"
           />
           <div className="min-w-0 flex-1">
@@ -97,14 +99,19 @@ export function DrugCard({ product, safetyFlags = [], onClick }: DrugCardProps) 
       )}
 
       {onClick && (
-        <button
-          type="button"
-          onClick={onClick}
-          className="flex w-full items-center justify-between rounded-b-2xl border-t border-sage/50 px-5 py-3 text-sm text-forest/90 transition-colors hover:bg-base hover:text-forest"
-        >
-          <span>عرض التفاصيل والبدائل</span>
-          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-        </button>
+        <div className="border-t border-sage/50 p-4">
+          <button
+            type="button"
+            onClick={onClick}
+            className="group/details flex min-h-12 w-full items-center justify-between gap-3 rounded-lg border border-pine bg-pine px-4 py-3 text-start text-sm font-semibold leading-6 text-[color:theme(colors.base)] transition-colors duration-200 md:border-forest/60 md:bg-forest/15 md:text-pine md:hover:border-pine md:hover:bg-pine md:hover:text-[color:theme(colors.base)] focus-visible:border-pine focus-visible:bg-pine focus-visible:text-[color:theme(colors.base)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+          >
+            <span>عرض التفاصيل والبدائل</span>
+            <ChevronLeft
+              className="h-4 w-4 shrink-0 transition-transform duration-200 motion-safe:-translate-x-1 md:motion-safe:translate-x-0 md:motion-safe:group-hover/details:-translate-x-1 md:motion-safe:group-focus-visible/details:-translate-x-1"
+              aria-hidden="true"
+            />
+          </button>
+        </div>
       )}
     </motion.article>
   );

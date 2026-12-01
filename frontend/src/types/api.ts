@@ -154,6 +154,19 @@ export interface Pharmacy {
   opening_hours: string | null;
   is_24_7: boolean;
   navigation_url: string;
+  district: string | null;
+  has_delivery: boolean | null;
+}
+
+export interface PharmacyDistrict {
+  district: string;
+  lat: number;
+  lon: number;
+}
+
+export interface NearbyPharmacyFilters {
+  only_24_hours?: boolean;
+  only_delivery?: boolean;
 }
 
 export interface NearbyPharmaciesResponse {
@@ -162,6 +175,8 @@ export interface NearbyPharmaciesResponse {
   radius: number;
   total: number;
   items: Pharmacy[];
+  districts: PharmacyDistrict[];
+  warnings: string[];
 }
 
 export interface PharmacyArea {

@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight, RefreshCw } from "lucide-react";
+import Lenis from "lenis";
 import { Navbar } from "../components/Navbar.tsx";
 import { DrugCard } from "../components/DrugCard.tsx";
 import { CategoryIllustration } from "../components/CategoryIllustration.tsx";
@@ -26,6 +27,8 @@ export default function CategoriesPage() {
   const [error, setError] = useState<string | null>(null);
   const [retryCategories, setRetryCategories] = useState(0);
   const [retryDrugs, setRetryDrugs] = useState(0);
+  const resultsSectionRef = useRef<HTMLElement>(null);
+  const lastScrolledSlugRef = useRef<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -42,6 +45,40 @@ export default function CategoriesPage() {
     });
     return () => controller.abort();
   }, [retryCategories]);
+
+  useEffect(() => {
+    if (!slug) {
+      lastScrolledSlugRef.current = null;
+      return;
+    }
+    if (categoriesLoading || lastScrolledSlugRef.current === slug) return;
+
+    let lenis: Lenis | undefined;
+    const scrollData = { categoryResults: slug };
+    const frame = window.requestAnimationFrame(() => {
+      const section = resultsSectionRef.current;
+      if (!section) return;
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      lenis = Lenis.get(document.documentElement);
+      if (lenis) {
+        lenis.resize();
+        lenis.scrollTo(section, { immediate: reducedMotion, lock: false, userData: scrollData });
+      } else {
+        section.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
+      }
+      lastScrolledSlugRef.current = slug;
+    });
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      // Cancel only this selection's animation, never a later user-initiated scroll.
+      if (lenis && Lenis.get(document.documentElement) === lenis
+          && lenis.isScrolling === "smooth" && lenis.userData === scrollData) {
+        lenis.scrollTo(lenis.actualScroll, { immediate: true });
+      }
+    };
+  }, [slug, categoriesLoading]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -118,7 +155,12 @@ export default function CategoriesPage() {
           })}
         </div>
 
-        <section id="category-medicines" aria-labelledby="category-heading" className="mt-10 scroll-mt-24">
+        <section
+          ref={resultsSectionRef}
+          id="category-medicines"
+          aria-labelledby="category-heading"
+          className={`mt-10 scroll-mt-24 ${slug ? "min-h-[calc(100svh-6rem)]" : ""}`}
+        >
           <div className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-sage/50 bg-[#FAF9F6] p-5">
             <div>
               <h2 id="category-heading" className="text-xl font-bold">{selected?.name_ar ?? "اختر تصنيفاً لاستعراض الأدوية"}</h2>
