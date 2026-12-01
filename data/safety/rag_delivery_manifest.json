@@ -1,0 +1,312 @@
+{
+  "status": "completed_preparation_pending_owner_and_pharmacist_approval",
+  "branch": "rag",
+  "date": "2026-12-01",
+  "venv": "D:\\Coding\\Dawaii\\.venv",
+  "knowledge_cards": 58,
+  "chunks": 398,
+  "knowledge_review_items": 547,
+  "triage_review_items": 112,
+  "nhs_sources": 17,
+  "pytest_passed": 350,
+  "original_tests_passed": 318,
+  "new_regressions_passed": 32,
+  "changed_scope_ruff": "PASS",
+  "whole_backend_ruff": "FAIL: 9 unchanged baseline issues",
+  "actual_app_smoke_checks": 13,
+  "models_modified": false,
+  "triage_runtime_modified": false,
+  "otc_apply_enabled": false,
+  "production_draft_rag_enabled": false,
+  "protected_scope_unchanged": true,
+  "artifacts": {
+    "backend/app/rag/cards.py": {
+      "bytes": 5595,
+      "sha256": "c530f3cb0675ea22562a69285715cbe6748c0ec300ce76550d709e34c090c53e"
+    },
+    "backend/app/rag/policy.py": {
+      "bytes": 3544,
+      "sha256": "7294f1952057d97734a8ba2b4928a34676bd5827797c641f09ab3b421f06538e"
+    },
+    "backend/app/rag/bootstrap.py": {
+      "bytes": 2157,
+      "sha256": "9194f04a43def3508d38e12e7eab6e50b7887db11a94a53df343e0de58fb2e65"
+    },
+    "backend/scripts/build_index.py": {
+      "bytes": 3040,
+      "sha256": "9a3d8cd9d5fc7e17c75ea4e300d067baa4e3fbaffa68821a089993d293142ff9"
+    },
+    "backend/scripts/generate_knowledge_cards.py": {
+      "bytes": 11732,
+      "sha256": "5bcf8987d1b4870501b899c3316866e6c965cccf5ceb1a6ffbbf39a0cecfaeeb"
+    },
+    "backend/scripts/load_otc.py": {
+      "bytes": 2935,
+      "sha256": "f630302d453df81945a86c8fe5cb05c307d25bc3aeee1c1b853bff146eaee239"
+    },
+    "backend/scripts/otc_import_validation.py": {
+      "bytes": 14713,
+      "sha256": "97ff8321b2e7fafdcf0f35b6dae3cdf6851fb5786dc8701399e5e1859bfa36f4"
+    },
+    "backend/scripts/test_rag_release_guards.py": {
+      "bytes": 5994,
+      "sha256": "2a0b3ff492be08135df807785c8de1b1e7fe9732e81fdbb4a4a6ddb30563df6e"
+    },
+    "backend/scripts/validate_triage.py": {
+      "bytes": 6163,
+      "sha256": "db1c8e424fa73236113ccd56490a50c69bf3f11e8656ba970393c61a93c9078a"
+    },
+    "backend/rag.db": {
+      "bytes": 1953792,
+      "sha256": "8c52ac6424868cb67ac0b8ec46780965fe48562c3f0251e3c198ec4a7536d74c"
+    },
+    "data/RAG_AND_TRIAGE_REPORT_AR.md": {
+      "bytes": 18321,
+      "sha256": "4e82726bf5f81d65aa04a4472484f54246c5dc85984d32d1c575213b1d9cc699"
+    },
+    "data/safety/OTC_PRODUCT_GATE_PROPOSAL.md": {
+      "bytes": 13818,
+      "sha256": "1d083adb36bd8ac6eebdcea07ec77d0a75873bc7c5cdfa147911be2e1b9cd5ed"
+    },
+    "data/safety/knowledge_cards_review_pack.csv": {
+      "bytes": 212279,
+      "sha256": "e82cc7f8e6eb0a4dd9f05abba7fc9f308a51bb01d9becb928b16d94878f8c4b5"
+    },
+    "data/safety/triage_review_pack.csv": {
+      "bytes": 71376,
+      "sha256": "550b643553fc44f390d3c0e63e68d840c269de878e641561d9da97e435f511bc"
+    },
+    "data/knowledge_cards/acetylcysteine.md": {
+      "bytes": 865,
+      "sha256": "ee031f66190312368d1a7ae445642a82ce438c031384d42c1c6535aa3c3d5645"
+    },
+    "data/knowledge_cards/acetylsalicylicacid.md": {
+      "bytes": 1099,
+      "sha256": "6e9ccf3c054506792f543ac4fbadcb9fea5b08ea8a8f5c3c91eca8da01c167cf"
+    },
+    "data/knowledge_cards/adapalene.md": {
+      "bytes": 763,
+      "sha256": "95ac43e0748061af0d9bb191ac6d3e1a8a77b1eeab97956bffd2a0b7b2fb1c1f"
+    },
+    "data/knowledge_cards/aluminiumhydroxide.md": {
+      "bytes": 848,
+      "sha256": "54183b356ab92f8f675a32c9e4c76ba7f4c712b69372dc47474a71828c6be0c4"
+    },
+    "data/knowledge_cards/ambroxol.md": {
+      "bytes": 828,
+      "sha256": "da7c78609338dd154c7e1a88d8271b991c567cbe5d4bfe8f4b6a112744883bf4"
+    },
+    "data/knowledge_cards/bilastine.md": {
+      "bytes": 840,
+      "sha256": "406adb3e20b3e4d05dd95cedb7b77a6609aef39cda07f87dae8e4c152e0baa13"
+    },
+    "data/knowledge_cards/bisacodyl.md": {
+      "bytes": 875,
+      "sha256": "c12c97792d4fb0a04ec2f76783ca50dde4b2ac96bccb474f688ec041ea44dad3"
+    },
+    "data/knowledge_cards/budesonide.md": {
+      "bytes": 1125,
+      "sha256": "9bf074dc6cc117274ffd6543470ee922b43de374138a0b2288d12b50557c4383"
+    },
+    "data/knowledge_cards/butamirate.md": {
+      "bytes": 747,
+      "sha256": "512253eba2c9efc6e3d068409ed542409245158788224f5fd8170cad0ea5b7dd"
+    },
+    "data/knowledge_cards/caffeine.md": {
+      "bytes": 808,
+      "sha256": "7279fe7737b2e64070a0a54cba778571c683f942666f7bddabcabcbc4539a21d"
+    },
+    "data/knowledge_cards/calciumcarbonate.md": {
+      "bytes": 853,
+      "sha256": "89077b70f883aca7991d66af18cba37108428364b7a074207ff9895f3b1625e3"
+    },
+    "data/knowledge_cards/cetirizine.md": {
+      "bytes": 880,
+      "sha256": "8cabbc11bf1e0cd547970ad6178aade02804e1da03f91d7596f86e8f26ac2874"
+    },
+    "data/knowledge_cards/chlorpheniramine.md": {
+      "bytes": 1008,
+      "sha256": "5a1d67ef08fc290cf325e17a54335c19f6871a6fb90b72c1a4858e0cbb577f72"
+    },
+    "data/knowledge_cards/cholecalciferol.md": {
+      "bytes": 672,
+      "sha256": "44cd3448f59b754c70aa5cc9954ef236f1fbd5b11c9ac93e4054ac741c63dd58"
+    },
+    "data/knowledge_cards/cloperastine.md": {
+      "bytes": 832,
+      "sha256": "2335aea0c22c89b74c8a96d0770a123bf2e25f9dee85e440695c7d95e153c4f7"
+    },
+    "data/knowledge_cards/desloratadine.md": {
+      "bytes": 888,
+      "sha256": "67256fe8b4e23c44a19d79565f94a374b446e13050521e24aecdbe2f1159ca73"
+    },
+    "data/knowledge_cards/diclofenacsodium.md": {
+      "bytes": 1439,
+      "sha256": "56b42f9e09dac3d0b602bc6645573b9468fe13090951947e58962423b534fca9"
+    },
+    "data/knowledge_cards/diosmin.md": {
+      "bytes": 770,
+      "sha256": "5ade2646c4e7d001b77703bb419986917219659e32a1f75d0c796ca523de3b5c"
+    },
+    "data/knowledge_cards/diphenhydramine.md": {
+      "bytes": 999,
+      "sha256": "15b76ce5823ab5819c80f1fbf6dfeecc550afa1e8af7186fb49bbc0cc335c472"
+    },
+    "data/knowledge_cards/docusate.md": {
+      "bytes": 626,
+      "sha256": "b8211e1a7bb2562fa4172ca7d1b4d40ae75bffde8580598a2bd3ddf6ee6f14bc"
+    },
+    "data/knowledge_cards/ebastine.md": {
+      "bytes": 758,
+      "sha256": "14697e6387e5c2033b68bf5aa84a113cbb309d93a3188aeaa1049547c20da1db"
+    },
+    "data/knowledge_cards/esomeprazole.md": {
+      "bytes": 1151,
+      "sha256": "134ade2e32e70c747d7c71ae32d0f5b212a2888d17a7c5e77aa212c0dbcd0efb"
+    },
+    "data/knowledge_cards/famotidine.md": {
+      "bytes": 932,
+      "sha256": "f7decd9950092d57f43fcc4fbf6215729179e857faae7650ed3a2ca6e814177d"
+    },
+    "data/knowledge_cards/fexofenadine.md": {
+      "bytes": 753,
+      "sha256": "4919588ee62d2377fbc215e389fd3b1d82ae1b68f81722fe1e6e0885eea2585c"
+    },
+    "data/knowledge_cards/fluticasone.md": {
+      "bytes": 943,
+      "sha256": "d7608708e39873d034051a7af6a7c2080826b77e22912dbd0e43ac3e88567c59"
+    },
+    "data/knowledge_cards/guaifenesin.md": {
+      "bytes": 801,
+      "sha256": "31aa145afd33c14d411860c1bc86d98bc9b5d42df8e2192daeb660d157b613c0"
+    },
+    "data/knowledge_cards/hyoscinebutylbromide.md": {
+      "bytes": 1051,
+      "sha256": "7e01fccc3c646dccb8ffe0a82e1c6496dead265040ea5eb80efc6f348eb2e638"
+    },
+    "data/knowledge_cards/ibuprofen.md": {
+      "bytes": 1430,
+      "sha256": "ac6d04805725840933de2814686ee26eb4881e52f508a88e03f6750d0b14aef3"
+    },
+    "data/knowledge_cards/ketoconazole.md": {
+      "bytes": 975,
+      "sha256": "819679c3b14b7b94d0daa20f6db3486c28251a286064b26bdd3f038eb1c55f0a"
+    },
+    "data/knowledge_cards/ketoprofen.md": {
+      "bytes": 1210,
+      "sha256": "dd5b735e5ba92adfb5a40da97450224c093d577cd2c01417bd3f829d8343713f"
+    },
+    "data/knowledge_cards/lactulose.md": {
+      "bytes": 746,
+      "sha256": "09cc47bebe3e4037e1549afea5baf1b81a87707fef7aa92c9416d135d2aa8b81"
+    },
+    "data/knowledge_cards/levocetirizine.md": {
+      "bytes": 818,
+      "sha256": "48a5ee3de533fc22d56997cb8e4bf57c97885a3baaf21c9ed469c325c657396a"
+    },
+    "data/knowledge_cards/levodropropizine.md": {
+      "bytes": 850,
+      "sha256": "88320139a17e8d89aad93dd1799a0d4c2b6fa021c60ba00bbcd35003f5056dad"
+    },
+    "data/knowledge_cards/loperamide.md": {
+      "bytes": 851,
+      "sha256": "40e21877f9b2475149bde3215bbec1e36cb6f7251c411c359be091507bb9e5e5"
+    },
+    "data/knowledge_cards/loratadine.md": {
+      "bytes": 921,
+      "sha256": "1b1e0f46ab4fe6a4ec9441915b5ee8c3e8e79c3c2d4196abf59cec40e2a39213"
+    },
+    "data/knowledge_cards/magnesiumhydroxide.md": {
+      "bytes": 891,
+      "sha256": "920ea068c0786cea8ab685975da4284bd9c445b8d29fd890078949c51e55963e"
+    },
+    "data/knowledge_cards/mebeverine.md": {
+      "bytes": 978,
+      "sha256": "46231223ec6ca321e7aa36cf9faae141e49fbbb2655163c0395b3aa933151a62"
+    },
+    "data/knowledge_cards/meclizine.md": {
+      "bytes": 823,
+      "sha256": "a3b21bd9bb487b11b1a9215ac852639229896dc616808a21177cef0ff416dad1"
+    },
+    "data/knowledge_cards/melatonin.md": {
+      "bytes": 967,
+      "sha256": "9fbe79f29ef97265da780ae1b0af656719b6fd5315fb197e9a63ed030b59076d"
+    },
+    "data/knowledge_cards/miconazole.md": {
+      "bytes": 882,
+      "sha256": "d15cdf6d14b88fab27b6335219dbca786327b0769bae5fed1f2c020ee6284641"
+    },
+    "data/knowledge_cards/minoxidil.md": {
+      "bytes": 890,
+      "sha256": "daae947b3775f5de37f5509570c3833c8f91dda802eed20fc40df84ff8e10301"
+    },
+    "data/knowledge_cards/mometasone.md": {
+      "bytes": 906,
+      "sha256": "ae20c75e9aa72f0b586fdb3699096f4ee0d57b31064e7185154c3ccb4b1dab8b"
+    },
+    "data/knowledge_cards/nicotine.md": {
+      "bytes": 940,
+      "sha256": "570adaf18460ce3c2a6f75fcfad1b25f010ea958506eb777bd9f66a4ff5824d8"
+    },
+    "data/knowledge_cards/omeprazole.md": {
+      "bytes": 1177,
+      "sha256": "593c1933eb3a108bc8e4fef5a116ab0d6b172f1462747978688243e34703a905"
+    },
+    "data/knowledge_cards/orlistat.md": {
+      "bytes": 756,
+      "sha256": "cdae10986604ef64d541c62b81fe69ebd66e9ae51a6a2c34ff37f0668a88ba1c"
+    },
+    "data/knowledge_cards/oxymetazoline.md": {
+      "bytes": 924,
+      "sha256": "1844e0962c876760174cdc00ae1482e215d5c66974670ac69219cf546adede26"
+    },
+    "data/knowledge_cards/pantoprazole.md": {
+      "bytes": 1036,
+      "sha256": "21986d6435e196668a85437b7727f1f00e2424f9cd24e21d07bffa40d8025a10"
+    },
+    "data/knowledge_cards/paracetamol.md": {
+      "bytes": 860,
+      "sha256": "6124a218870f75eb6781d6fc403c5acf38dd2c6875adafcfeba0c3c2cea5fef0"
+    },
+    "data/knowledge_cards/phenylephrine.md": {
+      "bytes": 860,
+      "sha256": "1a0a484feecbd87a5fdc5ca5848aceb8523c0e54080f4c0d232006a25b8f7ff8"
+    },
+    "data/knowledge_cards/povidoneiodine.md": {
+      "bytes": 842,
+      "sha256": "8493e3c65d24987e4f69c7fa44bb4bdf793c993acd47b831506fe4b3d6f3d8de"
+    },
+    "data/knowledge_cards/racecadotril.md": {
+      "bytes": 1069,
+      "sha256": "88233032227a53ce9c80a20d17f7527763f7a3a5fb6e1c25870ecef936fb8d1b"
+    },
+    "data/knowledge_cards/simethicone.md": {
+      "bytes": 855,
+      "sha256": "26d0adb73e4bd62a0ea54f413016e152f9545e88764ec30f46827e42acc905be"
+    },
+    "data/knowledge_cards/sodiumalginate.md": {
+      "bytes": 1128,
+      "sha256": "8a590edfd7d79be8df0e7a065381ee6d144b45d73c92364ffb4084b00280198b"
+    },
+    "data/knowledge_cards/sodiumbicarbonate.md": {
+      "bytes": 910,
+      "sha256": "7b83406501cf32756a1a623d3a62327b9607054c425a71f09cf58ef695144fcb"
+    },
+    "data/knowledge_cards/triamcinolone.md": {
+      "bytes": 913,
+      "sha256": "b692f647ab514f717aa99134fa6a51edda56741dea8f1e9f9080643945c0ba62"
+    },
+    "data/knowledge_cards/ulipristal.md": {
+      "bytes": 691,
+      "sha256": "0c771752b5f49ed95a52c459c3f19c84c6088515c053523372ea5a5da27ce5ba"
+    },
+    "data/knowledge_cards/vitaminb12.md": {
+      "bytes": 894,
+      "sha256": "dc5c22c2663c1552a46d8564475a5a9fa05a590a6a4dfa73930115634c1c1c58"
+    },
+    "data/knowledge_cards/xylometazoline.md": {
+      "bytes": 925,
+      "sha256": "2306b3c6ff30cc443f0fdbae04bd62e46691ead99c03624ce23ef8b9b5ceb27e"
+    }
+  }
+}

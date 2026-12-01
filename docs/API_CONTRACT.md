@@ -860,7 +860,7 @@ Returns `501 NOT_IMPLEMENTED` immediately without parsing any body. Requests lar
 
 ### 3.6 `POST /api/v1/chat`
 
-One stateless chat turn. The server uses deterministic guardrails and catalog tools; RAG answers use reviewed knowledge cards when available. No external LLM provider is enabled. The server does not persist conversation transcripts or client-held state.
+One stateless chat turn. The server uses deterministic guardrails and catalog tools; RAG answers use reviewed knowledge cards when available. An optional OpenAI-compatible provider may arrange approved fact IDs; it cannot author new clinical text, change a decision, or receive the raw question, profile, triage answers, or transcript. Any provider failure falls back locally. The server does not persist conversation transcripts or client-held state.
 
 **Request fields:**
 
@@ -870,8 +870,21 @@ One stateless chat turn. The server uses deterministic guardrails and catalog to
 | `state` | Optional `ChatState` object or `null`; omit it or send `null` for a new turn. |
 | `state.symptom_id` | Optional string or `null`; on turns admitted by the input guardrail, a non-null value must identify a symptom in the loaded reviewed triage KB. |
 | `state.answers` | String-valued object, default `{}`. On admitted turns, keys must identify known questions/red flags and values must be `"yes"`, `"no"`, or `"unknown"`; other IDs/values are rejected. |
+| `health_profile` | Optional `HealthProfile` or `null`. Send only after explicit confirmation for this conversation. |
+| `health_profile.adult_confirmed` | `"yes"`, `"no"`, or `"unknown"` (default). Self-reported confirmation of the adult scope; not an authorization. |
+| `health_profile.allergies` | Same enum; presence of a known medicine/component allergy. No free-text names. |
+| `health_profile.chronic_conditions` | Same enum; presence of a chronic condition. No free-text diagnoses. |
+| `health_profile.regular_medicines` | Same enum; presence of regular medicines. No medicine list. |
 
 Unknown fields are rejected in both the request and `state`; there is no `history`, `conversation_id`, or client-supplied system/tool message field. The client keeps returned state, records each selected answer under the corresponding question ID, and sends the updated state with the next turn. An `"unknown"` answer never establishes eligibility.
+
+Unknown profile fields and non-enum values are also rejected. Confirmed profile
+facts apply only to compatible reviewed global gates for this request and are
+never copied into returned `state.answers`. Unknown stored facts leave the
+question unanswered; a risky/unknown explicit answer cannot be made safer by a
+profile. Removing the profile from the next request reopens gates that were
+supplied only ephemerally. Profile facts never fill red flags or pregnancy
+questions. The response schema is unchanged.
 
 **Request example:** `POST /api/v1/chat`
 

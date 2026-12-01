@@ -42,7 +42,9 @@ def parse_age(text: str) -> AgeInfo:
     low = english.lower()
     info.as_in_leaflet = "insert leaflet" in low
 
-    mentions_adult = bool(re.search(r"\badults?\b|\bmen\b|\bwomen\b|\bfemale adults\b|patients? [≥>]|\bpatients? (aged )?\d", low))
+    mentions_adult = bool(re.search(
+        r"\badults?\b|\bmen\b|\bwomen\b|\bfemale adults\b|patients? [≥>]|\bpatients? (aged )?\d", low,
+    ))
     mentions_child = bool(re.search(r"\bchild|\bpediatric|\binfants?\b|\badolescents?\b", low))
 
     # "adults >= 18", "18 years and over/above/older", "aged 18 years or older", ">= 12 years"
@@ -100,7 +102,9 @@ def parse_age(text: str) -> AgeInfo:
     info.pediatric_only = (info.adult_ok is False) if info.adult_ok is not None else None
 
     if info.arabic and not re.search(r"[a-z]", low):
-        # pdfplumber returns Arabic in visual (reversed) order: adults = "\u0646\u064a\u063a\u0644\u0627\u0628\u0644\u0627", children = "\u0644\u0627\u0641\u0637\u0644\u0623\u0627"
+        # pdfplumber returns Arabic in visual (reversed) order:
+        # adults = "\u0646\u064a\u063a\u0644\u0627\u0628\u0644\u0627"
+        # children = "\u0644\u0627\u0641\u0637\u0644\u0623\u0627"
         ar = t
         if "\u0646\u064a\u063a\u0644\u0627\u0628\u0644\u0627" in ar:
             info.adult_ok = True
@@ -118,7 +122,10 @@ def parse_age(text: str) -> AgeInfo:
         info.flags.append("AGE_GROUP_UNCLEAR")
     if info.adult_ok and info.min_age_years is None:
         info.flags.append("ADULT_NO_AGE_STATED")
-    if re.search(r"adults?,? (?:and )?(?:adolescents?,? )?(?:children )?(?:and )?infants", low) and info.min_age_years is None:
+    if (
+        re.search(r"adults?,? (?:and )?(?:adolescents?,? )?(?:children )?(?:and )?infants", low)
+        and info.min_age_years is None
+    ):
         info.flags.append("INFANTS_NO_AGE_STATED")
     ranges = set(re.findall(rf"aged\s*{_NUM}\s*(?:-|–|to)\s*{_NUM}", low))
     if len(ranges) > 1:

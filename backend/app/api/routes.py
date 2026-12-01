@@ -4,6 +4,8 @@ Route handlers contain no business rules and no SQL beyond primary-key lookups,
 bounded id IN (...) fetches, and the /health readiness probe.
 """
 
+from typing import Annotated
+
 from fastapi import APIRouter, Depends, File, Query, Request, UploadFile
 from sqlalchemy import func, select, text
 from sqlalchemy.exc import SQLAlchemyError
@@ -337,7 +339,7 @@ def interactions_check(
 @router.post("/rx/extract", response_model=Envelope[RxExtractResponse])
 async def rx_extract(
     request: Request,
-    image: UploadFile = File(...),
+    image: Annotated[UploadFile, File()],
     db: Session = Depends(get_db),
     matcher: Matcher = Depends(get_matcher),
 ):

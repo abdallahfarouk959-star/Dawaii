@@ -1,0 +1,30 @@
+{
+  "command": [
+    "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "tests",
+    "scripts/test_rag_release_guards.py",
+    "-o",
+    "cache_dir=D:\\Coding\\Dawaii\\tmp\\rag-final-pytest-sbnydc_w\\cache",
+    "--basetemp=D:\\Coding\\Dawaii\\tmp\\rag-final-pytest-sbnydc_w\\temp",
+    "--junitxml=D:\\Coding\\Dawaii\\tmp\\rag-final-pytest-sbnydc_w\\junit.xml"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 20.469,
+  "junit_xml": "tmp\\rag-final-pytest-sbnydc_w\\junit.xml",
+  "suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "350",
+      "time": "16.768",
+      "timestamp": "2026-12-01T15:48:43.958107+02:00",
+      "hostname": "DESKTOP-AH75"
+    }
+  ],
+  "log": "data/safety/rag_pytest.log"
+}

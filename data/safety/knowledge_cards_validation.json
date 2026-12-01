@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "status": "PHARMACIST_REVIEWED",
+  "reviewed_by": "Ahmed Mostafa",
+  "reviewed_at": "2026-12-01",
+  "card_count": 58,
+  "ingredient_count": 58,
+  "approved_chunks": 405,
+  "unsigned_chunks": 0,
+  "empty_sections_filled": 7,
+  "numeric_characters_in_patient_body": 0,
+  "source_policy": "NHS/BNF/EDA reference metadata retained with source provenance; reviewer correction fields are recorded in the review pack.",
+  "symptom_recommendations_enabled": false
+}

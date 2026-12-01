@@ -230,9 +230,17 @@ export interface ChatState {
   answers: Record<string, string>;
 }
 
+export interface HealthProfile {
+  adult_confirmed: "yes" | "no" | "unknown";
+  allergies: "yes" | "no" | "unknown";
+  chronic_conditions: "yes" | "no" | "unknown";
+  regular_medicines: "yes" | "no" | "unknown";
+}
+
 export interface ChatRequest {
   message: string;
   state: ChatState | null;
+  health_profile?: HealthProfile | null;
 }
 
 export interface QuestionOption {

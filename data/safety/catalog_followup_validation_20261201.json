@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-01",
+  "pytest": {
+    "tests": 438,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 438,
+    "warnings": [
+      "Starlette/httpx deprecation",
+      "Pytest cache write denied; suite completed successfully"
+    ],
+    "junit_xml": "data/safety/catalog_followup_pytest_20261201.xml"
+  },
+  "frontend_build": {
+    "command": "npm.cmd run build",
+    "exit_code": 0,
+    "typescript": "passed",
+    "vite": "passed",
+    "dependency_setup": "npm install completed; manifests and sources unchanged",
+    "note": "Locked binary cleanup warnings did not prevent install/build."
+  },
+  "type_parity": "types in sync",
+  "chat_state": {
+    "browser_storage_references": [],
+    "fields": [
+      "symptom_id",
+      "answers"
+    ],
+    "messages_and_state": "React memory only"
+  },
+  "smoke_artifact": "data/safety/catalog_followup_smoke_20261201.json",
+  "smoke_checks_passed": 45,
+  "smoke_checks_total": 45,
+  "report": "data/RAG_AND_TRIAGE_REPORT_AR.md",
+  "report_sha256": "b5104fee8d090de25c230cca8af223956b567415ccdab57b014a0275072ddafd",
+  "top_200_rows_verified": 200,
+  "data_sources_unchanged_during_audit": true
+}

@@ -1,18 +1,1549 @@
-# symptoms -> candidate ingredients, and per-ingredient exclusion rules.
-# A candidate must (1) be in data/safety/otc_ingredients.csv and (2) have a reviewed rule here.
-# Every fact in `requires` must exist in question_bank.yaml; exclude_if facts must be in `requires`.
-#
-# rules:
-#   - ingredient: <active_ingredient_key>
-#     requires: [<fact_id>, ...]
-#     exclude_if: [{fact: <fact_id>, value: "yes"}]
-#     reason_ar: "..."
-#     review: {reviewed_by: "<name>", reviewed_at: "YYYY-MM-DD"}
-# symptoms:
-#   - id: <symptom_id>
-#     name_ar: "..."
-#     synonyms_ar: ["..."]
-#     candidates: [<active_ingredient_key>, ...]
-#     review: {reviewed_by: "<name>", reviewed_at: "YYYY-MM-DD"}
+schema_version: 1
+clinical_status: PHARMACIST_REVIEWED
+runtime_status: PRODUCTION_READY_SAFE_HANDOFF_ONLY
+accessed_at: '2026-12-01'
+allowed_answers:
+- 'yes'
+- 'no'
+- unknown
+unknown_action: HANDOFF
 rules: []
-symptoms: []
+symptoms:
+- id: headache
+  name_ar: الصداع
+  synonyms_ar:
+  - صداع
+  - وجع راس
+  - وجع الرأس
+  candidates: []
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_headaches
+    name: NHS - Headaches
+    url: https://www.nhs.uk/symptoms/headaches/
+    section: 'Headaches; Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:;
+      Non-urgent advice: See a GP if:'
+    section_locators:
+    - Headaches
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  required_question_ids:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  - q_headache_jaw_scalp
+  - q_headache_vomit_vision
+  - q_headache_triggers
+  - q_headache_persistent
+  red_flag_ids:
+  - rf_airway_swelling
+  - rf_severe_breathing
+  - rf_dangerous_chest_pain
+  - rf_collapse_confusion
+  - rf_headache_sudden
+  - rf_headache_neurological
+  - rf_headache_neck
+  - rf_headache_injury
+  - rf_nonblanching_rash
+  screening_rule_ids:
+  - screen_adult
+  - screen_pregnancy_breastfeeding
+  - screen_chronic_conditions_medicines
+  - screen_medicine_allergy
+  - screen_headache_jaw_scalp
+  - screen_headache_vomit_vision
+  - screen_headache_triggers
+  - screen_headache_persistent
+  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
+  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
+    loader.
+- id: fever
+  name_ar: السخونية
+  synonyms_ar:
+  - سخونية
+  - حمى
+  - حرارتي عالية
+  candidates: []
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_fever
+    name: NHS - High temperature (fever) in adults
+    url: https://www.nhs.uk/symptoms/fever-in-adults/
+    section: 'High temperature (fever) in adults; Urgent advice: Ask for an urgent GP appointment or get
+      help from NHS 111 if you have:'
+    section_locators:
+    - High temperature (fever) in adults
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if you have:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  required_question_ids:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  - q_fever_not_improving
+  red_flag_ids:
+  - rf_airway_swelling
+  - rf_severe_breathing
+  - rf_dangerous_chest_pain
+  - rf_collapse_confusion
+  - rf_headache_sudden
+  - rf_headache_neurological
+  - rf_headache_neck
+  - rf_nonblanching_rash
+  screening_rule_ids:
+  - screen_adult
+  - screen_pregnancy_breastfeeding
+  - screen_chronic_conditions_medicines
+  - screen_medicine_allergy
+  - screen_fever_not_improving
+  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
+  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
+    loader.
+- id: reflux
+  name_ar: الحموضة وارتجاع الحمض
+  synonyms_ar:
+  - حموضة
+  - حرقان المعدة
+  - ارتجاع
+  candidates: []
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_reflux
+    name: NHS - Heartburn and acid reflux
+    url: https://www.nhs.uk/conditions/heartburn-and-acid-reflux/
+    section: 'Heartburn and acid reflux; Non-urgent advice: See a GP if:'
+    section_locators:
+    - Heartburn and acid reflux
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  required_question_ids:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  - q_reflux_most_days
+  - q_reflux_alarm
+  - q_reflux_no_improvement
+  red_flag_ids:
+  - rf_airway_swelling
+  - rf_severe_breathing
+  - rf_dangerous_chest_pain
+  - rf_collapse_confusion
+  - rf_abdominal_severe
+  - rf_vomit_blood
+  - rf_black_stool
+  screening_rule_ids:
+  - screen_adult
+  - screen_pregnancy_breastfeeding
+  - screen_chronic_conditions_medicines
+  - screen_medicine_allergy
+  - screen_reflux_most_days
+  - screen_reflux_alarm
+  - screen_reflux_no_improvement
+  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
+  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
+    loader.
+- id: diarrhoea
+  name_ar: الإسهال
+  synonyms_ar:
+  - إسهال
+  - اسهال
+  - بطني سايبة
+  candidates: []
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_diarrhoea
+    name: NHS - Diarrhoea and vomiting
+    url: https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/
+    section: 'Diarrhoea and vomiting; Urgent advice: Call 111 now if:'
+    section_locators:
+    - Diarrhoea and vomiting
+    - 'Urgent advice: Call 111 now if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  required_question_ids:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  - q_diarrhoea_fluids
+  - q_diarrhoea_blood
+  - q_diarrhoea_duration
+  red_flag_ids:
+  - rf_airway_swelling
+  - rf_severe_breathing
+  - rf_dangerous_chest_pain
+  - rf_collapse_confusion
+  - rf_abdominal_severe
+  - rf_vomit_blood
+  - rf_vomit_green
+  - rf_black_stool
+  screening_rule_ids:
+  - screen_adult
+  - screen_pregnancy_breastfeeding
+  - screen_chronic_conditions_medicines
+  - screen_medicine_allergy
+  - screen_diarrhoea_fluids
+  - screen_diarrhoea_blood
+  - screen_diarrhoea_duration
+  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
+  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
+    loader.
+- id: constipation
+  name_ar: الإمساك
+  synonyms_ar:
+  - إمساك
+  - امساك
+  - صعوبة التبرز
+  candidates: []
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_constipation
+    name: NHS - Constipation
+    url: https://www.nhs.uk/conditions/constipation/
+    section: 'Constipation; Non-urgent advice: See a GP if you:'
+    section_locators:
+    - Constipation
+    - 'Non-urgent advice: See a GP if you:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  required_question_ids:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  - q_constipation_alarm
+  - q_constipation_persistent
+  - q_constipation_medicine
+  red_flag_ids:
+  - rf_airway_swelling
+  - rf_severe_breathing
+  - rf_dangerous_chest_pain
+  - rf_collapse_confusion
+  - rf_abdominal_severe
+  - rf_black_stool
+  - rf_cannot_pass
+  screening_rule_ids:
+  - screen_adult
+  - screen_pregnancy_breastfeeding
+  - screen_chronic_conditions_medicines
+  - screen_medicine_allergy
+  - screen_constipation_alarm
+  - screen_constipation_persistent
+  - screen_constipation_medicine
+  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
+  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
+    loader.
+- id: abdominal_pain
+  name_ar: ألم أو مغص البطن
+  synonyms_ar:
+  - مغص
+  - وجع بطن
+  - ألم البطن
+  candidates: []
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_abdominal
+    name: NHS - Stomach ache
+    url: https://www.nhs.uk/symptoms/stomach-ache/
+    section: 'Stomach ache; Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:;
+      Non-urgent advice: See a GP if:'
+    section_locators:
+    - Stomach ache
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  required_question_ids:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  - q_abdomen_worsening
+  - q_abdomen_associated
+  red_flag_ids:
+  - rf_airway_swelling
+  - rf_severe_breathing
+  - rf_dangerous_chest_pain
+  - rf_collapse_confusion
+  - rf_abdominal_severe
+  - rf_vomit_blood
+  - rf_vomit_green
+  - rf_black_stool
+  - rf_cannot_pass
+  screening_rule_ids:
+  - screen_adult
+  - screen_pregnancy_breastfeeding
+  - screen_chronic_conditions_medicines
+  - screen_medicine_allergy
+  - screen_abdomen_worsening
+  - screen_abdomen_associated
+  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
+  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
+    loader.
+- id: allergic_rhinitis
+  name_ar: أعراض حساسية الأنف
+  synonyms_ar:
+  - حساسية الأنف
+  - عطس
+  - رشح وحكة
+  candidates: []
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_rhinitis
+    name: NHS - Allergic rhinitis
+    url: https://www.nhs.uk/conditions/allergic-rhinitis/
+    section: 'Allergic rhinitis; Non-urgent advice: See a GP if:'
+    section_locators:
+    - Allergic rhinitis
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  required_question_ids:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  - q_rhinitis_asthma
+  - q_rhinitis_daily_life
+  - q_rhinitis_unclear
+  red_flag_ids:
+  - rf_airway_swelling
+  - rf_severe_breathing
+  - rf_dangerous_chest_pain
+  - rf_collapse_confusion
+  screening_rule_ids:
+  - screen_adult
+  - screen_pregnancy_breastfeeding
+  - screen_chronic_conditions_medicines
+  - screen_medicine_allergy
+  - screen_rhinitis_asthma
+  - screen_rhinitis_daily_life
+  - screen_rhinitis_unclear
+  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
+  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
+    loader.
+- id: allergic_eyes
+  name_ar: حكة أو احمرار العين
+  synonyms_ar:
+  - حساسية العين
+  - حكة العين
+  - عين حمرا
+  candidates: []
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_eye
+    name: NHS - Red eye
+    url: https://www.nhs.uk/symptoms/red-eye/
+    section: 'Red eye; Urgent advice: Ask for an urgent appointment with a GP or optician, or get help
+      from NHS 111 if:; Non-urgent advice: See a GP or optician if:'
+    section_locators:
+    - Red eye
+    - 'Urgent advice: Ask for an urgent appointment with a GP or optician, or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP or optician if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  required_question_ids:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  - q_eye_pain_contact_lens
+  - q_eye_persistent_discharge
+  red_flag_ids:
+  - rf_airway_swelling
+  - rf_severe_breathing
+  - rf_dangerous_chest_pain
+  - rf_collapse_confusion
+  - rf_eye_vision
+  - rf_eye_injury
+  - rf_eye_light
+  - rf_eye_headache
+  screening_rule_ids:
+  - screen_adult
+  - screen_pregnancy_breastfeeding
+  - screen_chronic_conditions_medicines
+  - screen_medicine_allergy
+  - screen_eye_pain_contact_lens
+  - screen_eye_persistent_discharge
+  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
+  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
+    loader.
+- id: dry_cough
+  name_ar: الكحة الجافة
+  synonyms_ar:
+  - كحة جافة
+  - كحة ناشفة
+  - سعال جاف
+  candidates: []
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_cough
+    name: NHS - Cough
+    url: https://www.nhs.uk/symptoms/cough/
+    section: 'Cough; Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:; Non-urgent
+      advice: See a GP if:'
+    section_locators:
+    - Cough
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  required_question_ids:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  - q_cough_urgent
+  - q_cough_duration
+  - q_cough_weight_immunity
+  - q_cough_phlegm
+  red_flag_ids:
+  - rf_airway_swelling
+  - rf_severe_breathing
+  - rf_dangerous_chest_pain
+  - rf_collapse_confusion
+  screening_rule_ids:
+  - screen_adult
+  - screen_pregnancy_breastfeeding
+  - screen_chronic_conditions_medicines
+  - screen_medicine_allergy
+  - screen_cough_urgent
+  - screen_cough_duration
+  - screen_cough_weight_immunity
+  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
+  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
+    loader.
+- id: productive_cough
+  name_ar: الكحة المصحوبة ببلغم
+  synonyms_ar:
+  - كحة ببلغم
+  - سعال ببلغم
+  - كحة مع بلغم
+  candidates: []
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_cough
+    name: NHS - Cough
+    url: https://www.nhs.uk/symptoms/cough/
+    section: 'Cough; Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:; Non-urgent
+      advice: See a GP if:'
+    section_locators:
+    - Cough
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  required_question_ids:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  - q_cough_urgent
+  - q_cough_duration
+  - q_cough_weight_immunity
+  - q_cough_phlegm
+  red_flag_ids:
+  - rf_airway_swelling
+  - rf_severe_breathing
+  - rf_dangerous_chest_pain
+  - rf_collapse_confusion
+  screening_rule_ids:
+  - screen_adult
+  - screen_pregnancy_breastfeeding
+  - screen_chronic_conditions_medicines
+  - screen_medicine_allergy
+  - screen_cough_urgent
+  - screen_cough_duration
+  - screen_cough_weight_immunity
+  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
+  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
+    loader.
+- id: nasal_congestion
+  name_ar: انسداد الأنف
+  synonyms_ar:
+  - انسداد الأنف
+  - أنفي مسدود
+  - مناخيري مسدودة
+  - احتقان الأنف
+  candidates: []
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_sinusitis
+    name: NHS - Sinusitis (sinus infection)
+    url: https://www.nhs.uk/conditions/sinusitis-sinus-infection/
+    section: 'Sinusitis (sinus infection); Urgent advice: Ask for an urgent GP appointment or get help
+      from NHS 111 if:; Non-urgent advice: See a pharmacist if:'
+    section_locators:
+    - Sinusitis (sinus infection)
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a pharmacist if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  required_question_ids:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  - q_nasal_severe
+  - q_nasal_duration
+  - q_nasal_recurring
+  red_flag_ids:
+  - rf_airway_swelling
+  - rf_severe_breathing
+  - rf_dangerous_chest_pain
+  - rf_collapse_confusion
+  screening_rule_ids:
+  - screen_adult
+  - screen_pregnancy_breastfeeding
+  - screen_chronic_conditions_medicines
+  - screen_medicine_allergy
+  - screen_nasal_severe
+  - screen_nasal_duration
+  - screen_nasal_recurring
+  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
+  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
+    loader.
+- id: muscle_pain
+  name_ar: ألم العضلات
+  synonyms_ar:
+  - ألم عضلات
+  - وجع عضلات
+  - شد عضلي
+  candidates: []
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_sprains
+    name: NHS - Sprains and strains
+    url: https://www.nhs.uk/conditions/sprains-and-strains/
+    section: 'Sprains and strains; Urgent advice: Get help from NHS 111 if:; Non-urgent advice: See a
+      GP if:'
+    section_locators:
+    - Sprains and strains
+    - 'Urgent advice: Get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  required_question_ids:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  - q_muscle_worsening
+  - q_muscle_function
+  - q_muscle_fever
+  - q_muscle_unclear
+  red_flag_ids:
+  - rf_airway_swelling
+  - rf_severe_breathing
+  - rf_dangerous_chest_pain
+  - rf_collapse_confusion
+  - rf_injury_deformity
+  - rf_injury_sensation
+  screening_rule_ids:
+  - screen_adult
+  - screen_pregnancy_breastfeeding
+  - screen_chronic_conditions_medicines
+  - screen_medicine_allergy
+  - screen_muscle_worsening
+  - screen_muscle_function
+  - screen_muscle_fever
+  - screen_muscle_unclear
+  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
+  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
+    loader.
+- id: joint_pain
+  name_ar: ألم المفاصل
+  synonyms_ar:
+  - ألم مفاصل
+  - وجع المفاصل
+  - مفصلي بيوجعني
+  candidates: []
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_joint
+    name: NHS - Joint pain
+    url: https://www.nhs.uk/symptoms/joint-pain/
+    section: 'Joint pain; Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:;
+      Non-urgent advice: See a GP if:'
+    section_locators:
+    - Joint pain
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  required_question_ids:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  - q_joint_hot_fever
+  - q_joint_persistent
+  - q_joint_morning_stiffness
+  red_flag_ids:
+  - rf_airway_swelling
+  - rf_severe_breathing
+  - rf_dangerous_chest_pain
+  - rf_collapse_confusion
+  - rf_injury_deformity
+  - rf_injury_sensation
+  - rf_joint_severe_injury
+  - rf_joint_unable_walk
+  screening_rule_ids:
+  - screen_adult
+  - screen_pregnancy_breastfeeding
+  - screen_chronic_conditions_medicines
+  - screen_medicine_allergy
+  - screen_joint_hot_fever
+  - screen_joint_persistent
+  - screen_joint_morning_stiffness
+  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
+  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
+    loader.
+screening_rules:
+- id: screen_adult
+  fact: q_adult
+  symptom_ids:
+  - '*'
+  handoff_if:
+  - 'no'
+  action: HANDOFF
+  priority: POLICY
+  reason_ar: الخدمة المقترحة للبالغين فقط؛ السن الأصغر أو غير المعروف يحتاج إحالة لصيدلي.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_fever
+    name: NHS - High temperature (fever) in adults
+    url: https://www.nhs.uk/symptoms/fever-in-adults/
+    section: High temperature (fever) in adults
+    section_locators:
+    - High temperature (fever) in adults
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_pregnancy_breastfeeding
+  fact: q_pregnancy_breastfeeding
+  symptom_ids:
+  - '*'
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: ROUTINE
+  reason_ar: الحمل والرضاعة خارج نطاق ترشيح المنتجات في المشروع؛ يلزم سؤال الطبيب أو الصيدلي.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_pregnancy
+    name: NHS - Medicines in pregnancy
+    url: https://www.nhs.uk/pregnancy/keeping-well/medicines/
+    section: Medicines in pregnancy
+    section_locators:
+    - Medicines in pregnancy
+    accessed_at: '2026-12-01'
+    http_status: 200
+  - source_id: nhs_breastfeeding
+    name: NHS - Breastfeeding and medicines
+    url: https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-and-lifestyle/medicines/
+    section: Breastfeeding and medicines
+    section_locators:
+    - Breastfeeding and medicines
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_chronic_conditions_medicines
+  fact: q_chronic_conditions_medicines
+  symptom_ids:
+  - '*'
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: ROUTINE
+  reason_ar: يلزم تقييم صيدلي للأمراض والأدوية؛ دي سياسة محافظة للمشروع وليست منعًا عامًا لكل الأدوية.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_decongestants
+    name: NHS - Decongestants
+    url: https://www.nhs.uk/medicines/decongestants/
+    section: Who can and cannot use decongestants
+    section_locators:
+    - Who can and cannot use decongestants
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_medicine_allergy
+  fact: q_medicine_allergy
+  symptom_ids:
+  - '*'
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: ROUTINE
+  reason_ar: تاريخ التحسس يستلزم مراجعة مختص قبل اختيار منتج، كسياسة محافظة للمشروع.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_anaphylaxis
+    name: NHS - Anaphylaxis
+    url: https://www.nhs.uk/conditions/anaphylaxis/
+    section: Causes of anaphylaxis; Things you can do to help prevent anaphylaxis
+    section_locators:
+    - Causes of anaphylaxis
+    - Things you can do to help prevent anaphylaxis
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_headache_jaw_scalp
+  fact: q_headache_jaw_scalp
+  symptom_ids:
+  - headache
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: URGENT
+  reason_ar: الصداع مع الأعراض دي محتاج تقييم طبي عاجل.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_headaches
+    name: NHS - Headaches
+    url: https://www.nhs.uk/symptoms/headaches/
+    section: 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    section_locators:
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_headache_vomit_vision
+  fact: q_headache_vomit_vision
+  symptom_ids:
+  - headache
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: URGENT
+  reason_ar: يلزم تقييم عاجل؛ فقدان النظر له مسار طوارئ منفصل.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_headaches
+    name: NHS - Headaches
+    url: https://www.nhs.uk/symptoms/headaches/
+    section: 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    section_locators:
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_headache_triggers
+  fact: q_headache_triggers
+  symptom_ids:
+  - headache
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: URGENT
+  reason_ar: الصداع المرتبط بالمحفزات دي يستلزم تقييمًا طبيًا عاجلًا.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_headaches
+    name: NHS - Headaches
+    url: https://www.nhs.uk/symptoms/headaches/
+    section: 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    section_locators:
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_headache_persistent
+  fact: q_headache_persistent
+  symptom_ids:
+  - headache
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: ROUTINE
+  reason_ar: الصداع المتكرر أو المتزايد يحتاج مراجعة طبيب.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_headaches
+    name: NHS - Headaches
+    url: https://www.nhs.uk/symptoms/headaches/
+    section: 'Non-urgent advice: See a GP if:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_fever_not_improving
+  fact: q_fever_not_improving
+  symptom_ids:
+  - fever
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: URGENT
+  reason_ar: السخونية المتزايدة أو غير المتحسنة بالرعاية المنزلية تحتاج تقييمًا عاجلًا.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_fever
+    name: NHS - High temperature (fever) in adults
+    url: https://www.nhs.uk/symptoms/fever-in-adults/
+    section: 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if you have:'
+    section_locators:
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if you have:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_reflux_most_days
+  fact: q_reflux_most_days
+  symptom_ids:
+  - reflux
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: ROUTINE
+  reason_ar: الحموضة المتكررة أغلب الأيام تستدعي مراجعة طبيب.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_reflux
+    name: NHS - Heartburn and acid reflux
+    url: https://www.nhs.uk/conditions/heartburn-and-acid-reflux/
+    section: 'Non-urgent advice: See a GP if:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_reflux_alarm
+  fact: q_reflux_alarm
+  symptom_ids:
+  - reflux
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: ROUTINE
+  reason_ar: أعراض البلع أو القيء المتكرر أو نقص الوزن تستلزم تقييمًا طبيًا قبل الترشيح.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_reflux
+    name: NHS - Heartburn and acid reflux
+    url: https://www.nhs.uk/conditions/heartburn-and-acid-reflux/
+    section: 'Non-urgent advice: See a GP if:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_reflux_no_improvement
+  fact: q_reflux_no_improvement
+  symptom_ids:
+  - reflux
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: PROMPT
+  reason_ar: يلزم التواصل مع طبيب؛ لو الأعراض بتسوء يلزم طلب مساعدة طبية عاجلة بحسب شدتها.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_reflux
+    name: NHS - Heartburn and acid reflux
+    url: https://www.nhs.uk/conditions/heartburn-and-acid-reflux/
+    section: 'Non-urgent advice: See a GP if:; Treatment for heartburn and acid reflux from a GP'
+    section_locators:
+    - 'Non-urgent advice: See a GP if:'
+    - Treatment for heartburn and acid reflux from a GP
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_diarrhoea_fluids
+  fact: q_diarrhoea_fluids
+  symptom_ids:
+  - diarrhoea
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: URGENT
+  reason_ar: عدم الاحتفاظ بالسوائل أو الجفاف المستمر يحتاج مساعدة طبية عاجلة.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_diarrhoea
+    name: NHS - Diarrhoea and vomiting
+    url: https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/
+    section: 'Urgent advice: Call 111 now if:'
+    section_locators:
+    - 'Urgent advice: Call 111 now if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_diarrhoea_blood
+  fact: q_diarrhoea_blood
+  symptom_ids:
+  - diarrhoea
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: URGENT
+  reason_ar: الدم المصاحب للإسهال يحتاج تقييمًا عاجلًا؛ النزيف الشديد له مسار طوارئ منفصل.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_diarrhoea
+    name: NHS - Diarrhoea and vomiting
+    url: https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/
+    section: 'Urgent advice: Call 111 now if:'
+    section_locators:
+    - 'Urgent advice: Call 111 now if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_diarrhoea_duration
+  fact: q_diarrhoea_duration
+  symptom_ids:
+  - diarrhoea
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: URGENT
+  reason_ar: استمرار الأعراض للمدة دي يحتاج تقييمًا عاجلًا؛ دي حدود إحالة وليست مدة علاج.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_diarrhoea
+    name: NHS - Diarrhoea and vomiting
+    url: https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/
+    section: 'Urgent advice: Call 111 now if:'
+    section_locators:
+    - 'Urgent advice: Call 111 now if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_constipation_alarm
+  fact: q_constipation_alarm
+  symptom_ids:
+  - constipation
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: ROUTINE
+  reason_ar: الأعراض المصاحبة دي تحتاج تقييمًا طبيًا.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_constipation
+    name: NHS - Constipation
+    url: https://www.nhs.uk/conditions/constipation/
+    section: 'Non-urgent advice: See a GP if you:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if you:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_constipation_persistent
+  fact: q_constipation_persistent
+  symptom_ids:
+  - constipation
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: ROUTINE
+  reason_ar: الإمساك المستمر أو التغير المفاجئ في التبرز يحتاج مراجعة طبيب.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_constipation
+    name: NHS - Constipation
+    url: https://www.nhs.uk/conditions/constipation/
+    section: 'Non-urgent advice: See a GP if you:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if you:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_constipation_medicine
+  fact: q_constipation_medicine
+  symptom_ids:
+  - constipation
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: ROUTINE
+  reason_ar: اسأل الطبيب عن الدواء المحتمل؛ ما توقفش أي دواء موصوف من نفسك.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_constipation
+    name: NHS - Constipation
+    url: https://www.nhs.uk/conditions/constipation/
+    section: 'Non-urgent advice: See a GP if you:; What causes constipation'
+    section_locators:
+    - 'Non-urgent advice: See a GP if you:'
+    - What causes constipation
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_abdomen_worsening
+  fact: q_abdomen_worsening
+  symptom_ids:
+  - abdominal_pain
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: PROMPT
+  reason_ar: الألم المستمر أو المتكرر يحتاج تقييمًا؛ التدهور الواضح يستدعي مساعدة عاجلة.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_abdominal
+    name: NHS - Stomach ache
+    url: https://www.nhs.uk/symptoms/stomach-ache/
+    section: 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:; Non-urgent
+      advice: See a GP if:'
+    section_locators:
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_abdomen_associated
+  fact: q_abdomen_associated
+  symptom_ids:
+  - abdominal_pain
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: URGENT
+  reason_ar: الأعراض المصاحبة دي تحتاج تقييمًا طبيًا عاجلًا.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_abdominal
+    name: NHS - Stomach ache
+    url: https://www.nhs.uk/symptoms/stomach-ache/
+    section: 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    section_locators:
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_rhinitis_asthma
+  fact: q_rhinitis_asthma
+  symptom_ids:
+  - allergic_rhinitis
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: PROMPT
+  reason_ar: زيادة أعراض الربو تستلزم مراجعة طبيب؛ صعوبة التنفس الشديدة لها مسار طوارئ.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_rhinitis
+    name: NHS - Allergic rhinitis
+    url: https://www.nhs.uk/conditions/allergic-rhinitis/
+    section: 'Non-urgent advice: See a GP if:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_rhinitis_daily_life
+  fact: q_rhinitis_daily_life
+  symptom_ids:
+  - allergic_rhinitis
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: ROUTINE
+  reason_ar: تأثر النوم أو النشاط يستدعي مراجعة طبيب.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_rhinitis
+    name: NHS - Allergic rhinitis
+    url: https://www.nhs.uk/conditions/allergic-rhinitis/
+    section: 'Non-urgent advice: See a GP if:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_rhinitis_unclear
+  fact: q_rhinitis_unclear
+  symptom_ids:
+  - allergic_rhinitis
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: ROUTINE
+  reason_ar: السبب غير الواضح أو عدم التحسن يحتاج تقييمًا بدل افتراض إن السبب حساسية.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_rhinitis
+    name: NHS - Allergic rhinitis
+    url: https://www.nhs.uk/conditions/allergic-rhinitis/
+    section: 'Non-urgent advice: See a GP if:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_eye_pain_contact_lens
+  fact: q_eye_pain_contact_lens
+  symptom_ids:
+  - allergic_eyes
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: URGENT
+  reason_ar: العين الحمرا المؤلمة أو مع العدسات تحتاج تقييمًا عاجلًا.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_eye
+    name: NHS - Red eye
+    url: https://www.nhs.uk/symptoms/red-eye/
+    section: 'Urgent advice: Ask for an urgent appointment with a GP or optician, or get help from NHS
+      111 if:'
+    section_locators:
+    - 'Urgent advice: Ask for an urgent appointment with a GP or optician, or get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_eye_persistent_discharge
+  fact: q_eye_persistent_discharge
+  symptom_ids:
+  - allergic_eyes
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: ROUTINE
+  reason_ar: يلزم تقييم السبب؛ مش كل احمرار في العين معناه حساسية.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_eye
+    name: NHS - Red eye
+    url: https://www.nhs.uk/symptoms/red-eye/
+    section: 'Non-urgent advice: See a GP or optician if:'
+    section_locators:
+    - 'Non-urgent advice: See a GP or optician if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_cough_urgent
+  fact: q_cough_urgent
+  symptom_ids:
+  - dry_cough
+  - productive_cough
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: URGENT
+  reason_ar: يلزم تقييم عاجل؛ ضيق النفس الشديد وألم الصدر الخطير ليهم مسار طوارئ.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_cough
+    name: NHS - Cough
+    url: https://www.nhs.uk/symptoms/cough/
+    section: 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    section_locators:
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_cough_duration
+  fact: q_cough_duration
+  symptom_ids:
+  - dry_cough
+  - productive_cough
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: ROUTINE
+  reason_ar: الكحة المستمرة تحتاج طبيب؛ المدة هنا حد إحالة وليست مدة علاج.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_cough
+    name: NHS - Cough
+    url: https://www.nhs.uk/symptoms/cough/
+    section: 'Non-urgent advice: See a GP if:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_cough_weight_immunity
+  fact: q_cough_weight_immunity
+  symptom_ids:
+  - dry_cough
+  - productive_cough
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: ROUTINE
+  reason_ar: الكحة مع نقص الوزن أو ضعف المناعة تحتاج تقييمًا طبيًا.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_cough
+    name: NHS - Cough
+    url: https://www.nhs.uk/symptoms/cough/
+    section: 'Non-urgent advice: See a GP if:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_nasal_severe
+  fact: q_nasal_severe
+  symptom_ids:
+  - nasal_congestion
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: URGENT
+  reason_ar: الأعراض الشديدة أو المتزايدة أو ضعف المناعة مع أعراض الجيوب تحتاج تقييمًا عاجلًا.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_sinusitis
+    name: NHS - Sinusitis (sinus infection)
+    url: https://www.nhs.uk/conditions/sinusitis-sinus-infection/
+    section: 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    section_locators:
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_nasal_duration
+  fact: q_nasal_duration
+  symptom_ids:
+  - nasal_congestion
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: ROUTINE
+  reason_ar: عدم التحسن يستدعي طبيبًا؛ المدد هنا حدود إحالة وليست تعليمات علاج.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_sinusitis
+    name: NHS - Sinusitis (sinus infection)
+    url: https://www.nhs.uk/conditions/sinusitis-sinus-infection/
+    section: 'Non-urgent advice: See a pharmacist if:'
+    section_locators:
+    - 'Non-urgent advice: See a pharmacist if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_nasal_recurring
+  fact: q_nasal_recurring
+  symptom_ids:
+  - nasal_congestion
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: ROUTINE
+  reason_ar: الأعراض المتكررة تحتاج تقييمًا للسبب.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_sinusitis
+    name: NHS - Sinusitis (sinus infection)
+    url: https://www.nhs.uk/conditions/sinusitis-sinus-infection/
+    section: 'Non-urgent advice: See a pharmacist if:'
+    section_locators:
+    - 'Non-urgent advice: See a pharmacist if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_muscle_worsening
+  fact: q_muscle_worsening
+  symptom_ids:
+  - muscle_pain
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: URGENT
+  reason_ar: الألم أو التورم المتزايد بعد إصابة يحتاج تقييمًا عاجلًا.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_sprains
+    name: NHS - Sprains and strains
+    url: https://www.nhs.uk/conditions/sprains-and-strains/
+    section: 'Urgent advice: Get help from NHS 111 if:'
+    section_locators:
+    - 'Urgent advice: Get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_muscle_function
+  fact: q_muscle_function
+  symptom_ids:
+  - muscle_pain
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: URGENT
+  reason_ar: صعوبة الحركة أو تحمل الوزن بعد الإصابة تستلزم تقييمًا عاجلًا.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_sprains
+    name: NHS - Sprains and strains
+    url: https://www.nhs.uk/conditions/sprains-and-strains/
+    section: 'Urgent advice: Get help from NHS 111 if:'
+    section_locators:
+    - 'Urgent advice: Get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_muscle_fever
+  fact: q_muscle_fever
+  symptom_ids:
+  - muscle_pain
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: URGENT
+  reason_ar: السخونية أو الرعشة مع الإصابة تحتاج تقييمًا عاجلًا.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_sprains
+    name: NHS - Sprains and strains
+    url: https://www.nhs.uk/conditions/sprains-and-strains/
+    section: 'Urgent advice: Get help from NHS 111 if:'
+    section_locators:
+    - 'Urgent advice: Get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_muscle_unclear
+  fact: q_muscle_unclear
+  symptom_ids:
+  - muscle_pain
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: PROMPT
+  reason_ar: عدم التحسن يحتاج مختص؛ إحالة الألم غير المفسر سياسة محافظة لأن مرجع الإصابات لا يغطي كل أسبابه.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_sprains
+    name: NHS - Sprains and strains
+    url: https://www.nhs.uk/conditions/sprains-and-strains/
+    section: 'Urgent advice: Get help from NHS 111 if:'
+    section_locators:
+    - 'Urgent advice: Get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_joint_hot_fever
+  fact: q_joint_hot_fever
+  symptom_ids:
+  - joint_pain
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: URGENT
+  reason_ar: المفصل الساخن المتورم أو الألم مع السخونية يحتاج تقييمًا عاجلًا.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_joint
+    name: NHS - Joint pain
+    url: https://www.nhs.uk/symptoms/joint-pain/
+    section: 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    section_locators:
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_joint_persistent
+  fact: q_joint_persistent
+  symptom_ids:
+  - joint_pain
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: ROUTINE
+  reason_ar: الألم المستمر أو المؤثر على الحياة اليومية يحتاج مراجعة طبيب.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_joint
+    name: NHS - Joint pain
+    url: https://www.nhs.uk/symptoms/joint-pain/
+    section: 'Non-urgent advice: See a GP if:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+- id: screen_joint_morning_stiffness
+  fact: q_joint_morning_stiffness
+  symptom_ids:
+  - joint_pain
+  handoff_if:
+  - 'yes'
+  action: HANDOFF
+  priority: ROUTINE
+  reason_ar: التيبس الصباحي المطول يحتاج تقييمًا، ولا يثبت تشخيصًا بعينه.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-01'
+  sources:
+  - source_id: nhs_joint
+    name: NHS - Joint pain
+    url: https://www.nhs.uk/symptoms/joint-pain/
+    section: 'Non-urgent advice: See a GP if:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+proposed_question_tree:
+  order:
+  - relevant_immediate_red_flags
+  - adult_gate
+  - special_population_and_medicine_gates
+  - symptom_specific_referral_questions
+  - pharmacist_handoff
+  any_unknown: HANDOFF
+  all_clear: HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
+  product_recommendation_enabled: false
+  runtime_note: Proposed metadata only; the current FSM does not execute this tree or screening_rules.

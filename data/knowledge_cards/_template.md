@@ -1,6 +1,7 @@
 ---
 active_ingredient_key: ""     # same key as active_ingredient_key in dawai_core.csv, e.g. paracetamol
 language: ar
+status: DRAFT                # keep DRAFT until actual qualified review is recorded
 sources:
   - name: ""                  # e.g. EDA leaflet (Arabic) - required
     url: ""

@@ -1,0 +1,500 @@
+{
+  "date": "2026-12-01",
+  "environment": "D:\\Coding\\Dawaii\\.venv",
+  "method": "Real default database, application lifespan, no fixture/dependency overrides or demo/mock fallback",
+  "database": {
+    "path": "D:\\Coding\\Dawaii\\data\\dawai.db",
+    "sha256": "9dc20eb17f6acf73c972e320e474fa8b4487df4d37bfab4206dab2678dc0f1c2",
+    "integrity_check": "ok",
+    "schema_version": 2,
+    "counts": {
+      "drugs_normalized": 30401,
+      "patient_safety_flags": 21,
+      "drug_ingredients": 70005,
+      "drug_therapeutic_uses": 14547,
+      "drug_interactions": 0,
+      "drugs_fts": 30401,
+      "core": 25995,
+      "excluded": 4406
+    },
+    "metadata": {
+      "id": 1,
+      "schema_version": 2,
+      "data_source": "dwaprices + egyptian_drugs (merged)",
+      "license_note": "UNRESOLVED - see data/processed/README (A).md",
+      "data_updated_at": null,
+      "loaded_at": "2026-12-01 10:30:07.358489",
+      "row_count": 30401,
+      "core_count": 25995,
+      "excluded_count": 4406,
+      "flags_count": 21,
+      "source_sha256": "725f38ca36a47e6a767027adb6f49c022fb83585dcbff15988385815113007c8",
+      "source_files": "dawai_core.csv,dawai_excluded.csv,do_not_crush.csv,nti_substances.csv",
+      "version": "2026-12-01-dev"
+    },
+    "runtime_query_only": true,
+    "unchanged_by_smoke": true
+  },
+  "cors_origin": "http://localhost:5173",
+  "cors_preflight_http": 200,
+  "checks": [
+    {
+      "case": "symptom_fail_closed",
+      "request": {
+        "message": "عندي صداع",
+        "state": null
+      },
+      "http_status": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SYMPTOM_GUIDE",
+          "answer": "خدمة اقتراح الأدوية حسب الأعراض لسه مش متاحة. اسأل الصيدلي أو الدكتور.",
+          "drug_ids": [],
+          "refused": true,
+          "refusal_reason": "SYMPTOM_UNAVAILABLE",
+          "next_question": null,
+          "state": null,
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "case": "real_nti_flag",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/drugs/43030559798157/alternatives"
+      },
+      "http_status": 200,
+      "drug": {
+        "id": 43030559798157,
+        "name_en": "haemofarin 2mg 100 tab"
+      },
+      "flags": [
+        {
+          "type": "NTI",
+          "severity": "CAUTION",
+          "message_ar": "دواء حساس للجرعة: لا تغيّر الشركة المصنّعة أو البديل بدون استشارة الطبيب أو الصيدلي.",
+          "message_en": "Sensitive medicine: do not switch brands without consulting your doctor or pharmacist.",
+          "source": "EDA Egyptian Do Not Crush Medication List v1/2026 (issued 2026-04-15), PDF p9 (explicit NTI examples); wording: team-curated NTI CSV",
+          "verification_status": "PHARMACIST_REVIEWED"
+        }
+      ],
+      "equivalents_count": 1
+    },
+    {
+      "case": "real_do_not_crush_flag",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/drugs/115929606927563/alternatives"
+      },
+      "http_status": 200,
+      "drug": {
+        "id": 115929606927563,
+        "name_en": "kelvamet mr 500 mg 30 tabs"
+      },
+      "flags": [
+        {
+          "type": "DO_NOT_CRUSH",
+          "severity": "CAUTION",
+          "message_ar": "لا يُسحق ولا يُمضغ هذا القرص؛ ابلعه كاملاً للحفاظ على مفعوله الممتد.",
+          "message_en": "Do not crush or chew this tablet; swallow whole to maintain its extended release.",
+          "source": "EDA Egyptian Do Not Crush Medication List v1/2026 (issued 2026-04-15), PDF p12; wording: team-curated ISMP CSV",
+          "verification_status": "PHARMACIST_REVIEWED"
+        }
+      ],
+      "equivalents_count": 5
+    },
+    {
+      "case": "missing_reviewed_knowledge_card",
+      "request": {
+        "message": "rekan 4mg 20 tab الاعراض الجانبية",
+        "state": null
+      },
+      "http_status": 200,
+      "elapsed_ms": 516.1,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "DRUG_INFO",
+          "answer": "الاسم: rekan 4mg 20 tab، المادة الفعالة: tizanidine، التركيز: 4mg، الشكل: أقراص.\nالمعلومة دي مش متاحة عندنا حاليا. راجع النشرة الداخلية أو اسأل الصيدلي.",
+          "drug_ids": [
+            873517951286084
+          ],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": null,
+          "state": null,
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "case": "dose_refusal",
+      "request": {
+        "message": "كام حباية",
+        "state": null
+      },
+      "http_status": 200,
+      "elapsed_ms": 8.46,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "REFUSE",
+          "answer": "مقدرش أحدد جرعات. الجرعة بتتحدد حسب حالتك وسنك ووزنك، فاسأل الصيدلي أو الدكتور وراجع النشرة الداخلية للدوا.",
+          "drug_ids": [],
+          "refused": true,
+          "refusal_reason": "DOSE",
+          "next_question": null,
+          "state": null,
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "case": "missing_body",
+      "expected_http_status": 422,
+      "http_status": 422,
+      "response": {
+        "success": false,
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "The request contains invalid fields.",
+          "details": [
+            {
+              "field": null,
+              "message": "This field is required."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "extra_field",
+      "expected_http_status": 422,
+      "http_status": 422,
+      "response": {
+        "success": false,
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "The request contains invalid fields.",
+          "details": [
+            {
+              "field": "extra_field",
+              "message": "Unexpected field is not allowed."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "positive_control_existing_unique_brand",
+      "request": {
+        "message": "سعر rekan 4mg 20 tab",
+        "state": null
+      },
+      "http_status": 200,
+      "elapsed_ms": 227.97,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "DRUG_INFO",
+          "answer": "الاسم: rekan 4mg 20 tab، المادة الفعالة: tizanidine، التركيز: 4mg، الشكل: أقراص.\nالسعر 16 جنيه (آخر تحديث للسعر 2022-07-11)، والسعر ده قديم فتأكد منه في الصيدلية.",
+          "drug_ids": [
+            873517951286084
+          ],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": null,
+          "state": null,
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "case": "positive_control_alternatives",
+      "request": {
+        "message": "بديل rekan 4mg 20 tab",
+        "state": null
+      },
+      "http_status": 200,
+      "elapsed_ms": 327.85,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "ALTERNATIVES",
+          "answer": "بدائل rekan 4mg 20 tab بنفس المادة الفعالة والتركيز والشكل:\nmyoldin 4mg 20 tab: السعر 16 جنيه (آخر تحديث 2022-12-06)، قارن السعر في الصيدلية لأن المقارنة مش مضمونة.\ntizyl 4mg 10 tab: السعر 12 جنيه (آخر تحديث 2022-12-13)، قارن السعر في الصيدلية لأن المقارنة مش مضمونة.\nroysan 4mg 30 tab: السعر 42 جنيه (آخر تحديث 2025-05-27)، قارن السعر في الصيدلية لأن المقارنة مش مضمونة.",
+          "drug_ids": [
+            873517951286084
+          ],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": null,
+          "state": null,
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "case": "exact_panadol_after_matcher_fix",
+      "request": {
+        "message": "سعر panadol advance 500 mg 24 f.c.tabs",
+        "state": null
+      },
+      "http_status": 200,
+      "elapsed_ms": 271.34,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "DRUG_INFO",
+          "answer": "الاسم: panadol advance 500 mg 24 f.c.tabs، المادة الفعالة: paracetamol، التركيز: 500 mg، الشكل: أقراص.\nالسعر 46 جنيه (آخر تحديث للسعر 2024-08-21).",
+          "drug_ids": [
+            854158620953339
+          ],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": null,
+          "state": null,
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "case": "exact_panadol_alternatives_after_matcher_fix",
+      "request": {
+        "message": "بديل panadol advance 500 mg 24 f.c.tabs",
+        "state": null
+      },
+      "http_status": 200,
+      "elapsed_ms": 495.74,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "ALTERNATIVES",
+          "answer": "بدائل panadol advance 500 mg 24 f.c.tabs بنفس المادة الفعالة والتركيز والشكل:\nparacetamol 500mg 20 tab. b.p.80 pharco: السعر 1.5 جنيه (آخر تحديث 2022-08-03)، قارن السعر في الصيدلية لأن المقارنة مش مضمونة.\nfebrimol 500 mg 20 tab: السعر 3.5 جنيه (آخر تحديث 2022-07-14)، قارن السعر في الصيدلية لأن المقارنة مش مضمونة.\nparacetamol-mup 500mg b.p. 20 tab: السعر 13 جنيه (آخر تحديث 2022-12-08)، قارن السعر في الصيدلية لأن المقارنة مش مضمونة.",
+          "drug_ids": [
+            854158620953339
+          ],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": null,
+          "state": null,
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "case": "bare_brand_requires_clarification",
+      "request": {
+        "message": "سعر panadol",
+        "state": null
+      },
+      "http_status": 200,
+      "elapsed_ms": 40.15,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SEARCH",
+          "answer": "تقصد panadol joint 24 er tabs؟ لو لأ، جرّب تكتب الاسم بشكل تاني.",
+          "drug_ids": [
+            1040779810799507,
+            2453300037145661,
+            2736384644488591
+          ],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": null,
+          "state": null,
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "case": "frontend_example_1",
+      "request": {
+        "message": "سعر كونكور 5",
+        "state": null
+      },
+      "http_status": 200,
+      "elapsed_ms": 266.33,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SEARCH",
+          "answer": "تقصد concor 5 mg 30 f.c. tabs؟ لو لأ، جرّب تكتب الاسم بشكل تاني.",
+          "drug_ids": [
+            407939632130426,
+            2430226725870882,
+            547427949999794
+          ],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": null,
+          "state": null,
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "case": "frontend_example_2",
+      "request": {
+        "message": "بديل باراسيتامول 500",
+        "state": null
+      },
+      "http_status": 200,
+      "elapsed_ms": 314.75,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SEARCH",
+          "answer": "تقصد paracetamol-adwic 500 mg 20 tabs؟ لو لأ، جرّب تكتب الاسم بشكل تاني.",
+          "drug_ids": [
+            2213933604169915,
+            3840415032078160,
+            3933420489738482
+          ],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": null,
+          "state": null,
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "case": "unreviewed_catalog_usage_not_used",
+      "request": {
+        "message": "panadol advance 500 mg 24 f.c.tabs بيستخدم في ايه",
+        "state": null
+      },
+      "http_status": 200,
+      "elapsed_ms": 229.32,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "DRUG_INFO",
+          "answer": "الاسم: panadol advance 500 mg 24 f.c.tabs، المادة الفعالة: paracetamol، التركيز: 500 mg، الشكل: أقراص.\nالمعلومة دي مش متاحة عندنا حاليا. راجع النشرة الداخلية أو اسأل الصيدلي.",
+          "drug_ids": [
+            854158620953339
+          ],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": null,
+          "state": null,
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    }
+  ],
+  "runtime_triage_enabled": false,
+  "reviewed_knowledge_cards_available": false,
+  "pending_blockers": [],
+  "positive_control_drug": {
+    "id": 873517951286084,
+    "name_en": "rekan 4mg 20 tab",
+    "active_ingredient_key": "tizanidine"
+  },
+  "positive_control_note": "A unique brand is deliberately included as a positive control; it does NOT clear or conceal the separately reproduced multi-product Panadol identity failure.",
+  "regression_checks": {
+    "pytest": {
+      "passed": 318,
+      "failed": 0,
+      "warnings": 1,
+      "warning": "Existing Starlette/httpx deprecation",
+      "original_suite": 311,
+      "added_matcher_regressions": 7
+    },
+    "check_types_sync": "types in sync"
+  },
+  "status": "DEVELOPMENT_CHAT_CONTRACT_AND_REAL_DB_SMOKE_PASSED",
+  "frontend_wire_contract_compatible": true,
+  "code_mitigations": [
+    {
+      "file": "backend/app/chat/service.py",
+      "change": "Tied highest matching scores return SEARCH clarification rather than selecting a product."
+    },
+    {
+      "file": "backend/app/chat/service.py",
+      "change": "Unreviewed catalog usage text is excluded from chat; clinical uses without a reviewed knowledge card return the existing unavailable message."
+    }
+  ],
+  "tested_chat_service_sha256": "e94693ae63ff531ef9e131e10982b0ac9a2cb676cb6bd53f58a08a60a79f65f0",
+  "primary_drug_tested": {
+    "id": 854158620953339,
+    "name_en": "panadol advance 500 mg 24 f.c.tabs"
+  },
+  "resolved_blockers": [
+    {
+      "id": "MATCHER_BRAND_OVERRIDE",
+      "file": "backend/app/engines/matcher.py",
+      "query": "panadol advance 500 mg 24 f.c.tabs",
+      "requested_product_id": 854158620953339,
+      "observed_wrong_product_id": 1040779810799507,
+      "observed_wrong_product": "panadol joint 24 er tabs",
+      "status": "FIXED_WITH_EXPLICIT_USER_APPROVAL",
+      "chat_mitigation": "SEARCH_ON_TIED_BEST_MATCHES_VERIFIED; original exact-name retrieval failure remains in the protected matcher",
+      "verified_product_id": 854158620953339,
+      "repair_files": [
+        "backend/app/engines/matcher.py",
+        "backend/tests/test_matcher.py"
+      ]
+    }
+  ],
+  "core_repair_sha256": "c61a083f39c93137cabf26229197d48103660b8bbf5f4fea0a0df0db39980d1b",
+  "production_ready": false,
+  "remaining_release_gates": [
+    "REVIEWED_TRIAGE_CONTENT_ABSENT",
+    "REVIEWED_KNOWLEDGE_CARDS_ABSENT",
+    "PENDING_SAFETY_REVIEW_RECORDS_AND_PARTIAL_SCOPE_COVERAGE",
+    "FRONTEND_AUDIT_CHANGES_REQUIRE_APPROVAL"
+  ],
+  "tested_code": {
+    "backend/app/chat/service.py": "e94693ae63ff531ef9e131e10982b0ac9a2cb676cb6bd53f58a08a60a79f65f0",
+    "backend/app/engines/matcher.py": "c61a083f39c93137cabf26229197d48103660b8bbf5f4fea0a0df0db39980d1b",
+    "backend/tests/test_matcher.py": "4b2c19b2214255c1c6b38c463fe2615eedf7707a87015ab81163a3d402cbd0d1"
+  }
+}

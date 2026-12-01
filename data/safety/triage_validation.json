@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "errors": [],
+  "counts": {
+    "questions": 39,
+    "red_flags": 22,
+    "symptoms": 13,
+    "screening_rules": 38
+  },
+  "sources": 17,
+  "review_pack_rows": 112,
+  "default_runtime_available": true,
+  "preview_runtime_available": true,
+  "live_candidates": 0,
+  "product_recommendations_enabled": false,
+  "whitelist_unchanged": true,
+  "clinical_approval": true,
+  "runtime_status": "PRODUCTION_READY_SAFE_HANDOFF_ONLY",
+  "limitations": [
+    "Product-level OTC bindings and candidate rules remain empty; symptom recommendations stay disabled.",
+    "The saved-context API contract still requires a separate backend/frontend change."
+  ]
+}

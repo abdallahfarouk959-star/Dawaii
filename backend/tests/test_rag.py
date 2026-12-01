@@ -122,7 +122,7 @@ class FakeLLM:
         self.reply = reply
 
     def complete(self, system: str, user: str) -> str:
-        assert "ONLY the provided facts" in system and "ingredient" not in user.lower().replace("ingredient_x", "")
+        assert "every supplied fact ID" in system and "ingredient" not in user.lower().replace("ingredient_x", "")
         return self.reply
 
 
@@ -130,13 +130,13 @@ FACTS = [Fact("f1", "الاستخدام: مادة تجريبية لتخفيف ص
 
 
 def test_llm_composition_used_when_grounded():
-    good = json.dumps({"sentences": [{"text": "بتستخدم لتخفيف صداع بسيط.", "fact_ids": ["f1"]}]}, ensure_ascii=False)
-    assert build_answer(FACTS, LLMComposer(FakeLLM(good))) == "بتستخدم لتخفيف صداع بسيط."
+    good = json.dumps({"fact_ids": ["f2", "f1"]}, ensure_ascii=False)
+    assert build_answer(FACTS, LLMComposer(FakeLLM(good))) == "\n".join(f.text for f in reversed(FACTS))
 
 
-def test_llm_code_fence_is_tolerated():
+def test_llm_code_fence_falls_back_without_dropping_facts():
     reply = '```json\n{"sentences":[{"text":"غثيان خفيف.","fact_ids":["f2"]}]}\n```'
-    assert build_answer(FACTS, LLMComposer(FakeLLM(reply))) == "غثيان خفيف."
+    assert build_answer(FACTS, LLMComposer(FakeLLM(reply))) == "\n".join(f.text for f in FACTS)
 
 
 @pytest.mark.parametrize("reply", [
@@ -145,6 +145,8 @@ def test_llm_code_fence_is_tolerated():
     json.dumps({"sentences": [{"text": "كلام بدون مصدر.", "fact_ids": []}]}),         # no citation
     json.dumps({"sentences": [{"text": "كلام.", "fact_ids": ["nope"]}]}),             # unknown fact
     "not json at all", json.dumps({"sentences": []}),
+    json.dumps({"sentences": [{"text": "آمن تمامًا؛ ابدأ الدواء من نفسك.", "fact_ids": ["f1"]}]}),
+    json.dumps({"fact_ids": ["f1"]}),  # a model must not drop the other approved fact
 ])
 def test_bad_llm_output_falls_back_to_the_facts(reply):
     assert build_answer(FACTS, LLMComposer(FakeLLM(reply))) == "\n".join(f.text for f in FACTS)

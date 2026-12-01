@@ -83,7 +83,13 @@ def test_dnc_helpers():
     assert names == ["alendronate"] and combo
     assert dnc_ingredients("Carbidopa / Levodopa")[0] == ["carbidopa", "levodopa"]
     assert _section_of("Enteric Coated Tablets").startswith("Enteric")
-    xr = {"name_en": "metformin 1000 xr tab", "site_dosage_form": "", "dosage_form": "TABLET", "release_type": "IMMEDIATE"}
-    plain = {"name_en": "metformin 500 tab", "site_dosage_form": "", "dosage_form": "TABLET", "release_type": "IMMEDIATE"}
+    xr = {
+        "name_en": "metformin 1000 xr tab", "site_dosage_form": "",
+        "dosage_form": "TABLET", "release_type": "IMMEDIATE",
+    }
+    plain = {
+        "name_en": "metformin 500 tab", "site_dosage_form": "",
+        "dosage_form": "TABLET", "release_type": "IMMEDIATE",
+    }
     assert category_ok("MODIFIED_RELEASE", xr)[0] and not category_ok("MODIFIED_RELEASE", plain)[0]
     assert category_ok("IRRITANT", plain)[0]

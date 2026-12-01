@@ -141,7 +141,9 @@ def match_rows(otc_rows: list[dict], db_rows: list[dict]) -> list[dict]:
                 continue
             if not ingredient_match(names, d.get("active_ingredient_key", "")):
                 continue
-            rel = strength_relation(o["strength_raw"], d.get("strength_display", "") or d.get("strength_key", ""), d["name_en"])
+            rel = strength_relation(
+                o["strength_raw"], d.get("strength_display", "") or d.get("strength_key", ""), d["name_en"],
+            )
             frel = form_relation(o["form_group"], d.get("dosage_form", ""))
             if rel == "DIFFERENT" or frel == "CONFLICT":
                 continue
@@ -149,7 +151,8 @@ def match_rows(otc_rows: list[dict], db_rows: list[dict]) -> list[dict]:
                 "otc_id": o["otc_id"], "otc_trade_name": o["trade_name"], "product_id": d["product_id"],
                 "db_name": d["name_en"], "db_ingredient_key": d.get("active_ingredient_key", ""),
                 "db_strength": d.get("strength_display", ""), "db_form": d.get("dosage_form", ""),
-                "otc_form_group": o["form_group"], "match_class": "STRONG" if (rel == "EQUAL" and frel == "OK") else "MEDIUM",
+                "otc_form_group": o["form_group"],
+                "match_class": "STRONG" if (rel == "EQUAL" and frel == "OK") else "MEDIUM",
                 "strength_relation": rel, "form_relation": frel,
                 "in_core": d["_in_core"], "verification_status": "PRELIMINARY",
             })

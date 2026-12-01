@@ -9,6 +9,7 @@ from sqlalchemy import (
     Date,
     DateTime,
     Float,
+    ForeignKey,
     Integer,
     String,
     Text,
@@ -225,3 +226,71 @@ class DatasetMeta(Base):
     # Comma-separated file names only, never paths.
     source_files: Mapped[str] = mapped_column(Text, default="", nullable=False)
     version: Mapped[str] = mapped_column(String(40))
+
+
+class OtcProduct(Base):
+    """Reviewed source product; restrictions remain data, not recommendation approval."""
+
+    __tablename__ = "otc_products"
+    __table_args__ = (
+        CheckConstraint("min_age_years IS NULL OR min_age_years >= 0", name="ck_otc_min_age"),
+        CheckConstraint(
+            "max_age_years IS NULL OR (max_age_years >= 0 AND "
+            "(min_age_years IS NULL OR max_age_years >= min_age_years))", name="ck_otc_age_range",
+        ),
+        CheckConstraint("weight_min_kg IS NULL OR weight_min_kg > 0", name="ck_otc_min_weight"),
+        CheckConstraint("max_duration_days IS NULL OR max_duration_days > 0", name="ck_otc_duration"),
+        CheckConstraint(
+            "verification_status IN ('PRELIMINARY','PHARMACIST_REVIEWED')", name="ck_otc_review_status",
+        ),
+        CheckConstraint(
+            "verification_status != 'PHARMACIST_REVIEWED' OR "
+            "(reviewed_by IS NOT NULL AND length(trim(reviewed_by)) > 0 AND reviewed_at IS NOT NULL)",
+            name="ck_otc_review_metadata",
+        ),
+    )
+
+    otc_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    trade_name: Mapped[str] = mapped_column(String(300))
+    ingredient_names: Mapped[str] = mapped_column(Text)
+    form_group: Mapped[str] = mapped_column(String(40))
+    release_hint: Mapped[str] = mapped_column(String(40))
+    strength_raw: Mapped[str] = mapped_column(String(200))
+    adult_ok: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    pediatric_only: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    min_age_years: Mapped[float | None] = mapped_column(Float, nullable=True)
+    max_age_years: Mapped[float | None] = mapped_column(Float, nullable=True)
+    weight_min_kg: Mapped[float | None] = mapped_column(Float, nullable=True)
+    max_duration_days: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    sex_restriction: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    as_in_leaflet: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    needs_review: Mapped[bool] = mapped_column(Boolean, default=True)
+    review_reasons: Mapped[str | None] = mapped_column(Text, nullable=True)
+    duplicate_of: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    source: Mapped[str] = mapped_column(Text)
+    verification_status: Mapped[str] = mapped_column(String(30), default="PRELIMINARY")
+    reviewed_by: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    reviewed_at: Mapped[date | None] = mapped_column(Date, nullable=True)
+
+
+class OtcLink(Base):
+    """Exact reviewed product link, invalidated when catalog clinical identity changes."""
+
+    __tablename__ = "otc_links"
+    __table_args__ = (
+        CheckConstraint("match_class = 'STRONG'", name="ck_otc_link_strong"),
+        CheckConstraint("verification_status = 'PHARMACIST_REVIEWED'", name="ck_otc_link_reviewed"),
+        CheckConstraint("length(trim(reviewed_by)) > 0", name="ck_otc_link_reviewer"),
+    )
+
+    otc_id: Mapped[str] = mapped_column(ForeignKey("otc_products.otc_id"), primary_key=True)
+    product_id: Mapped[int] = mapped_column(ForeignKey("drugs_normalized.id"), primary_key=True)
+    match_class: Mapped[str] = mapped_column(String(20))
+    source: Mapped[str] = mapped_column(Text)
+    verification_status: Mapped[str] = mapped_column(String(30))
+    needs_review: Mapped[bool] = mapped_column(Boolean, default=True)
+    review_reasons: Mapped[str | None] = mapped_column(Text, nullable=True)
+    reviewed_by: Mapped[str] = mapped_column(String(200))
+    reviewed_at: Mapped[date] = mapped_column(Date)
+    catalog_identity_sha256: Mapped[str] = mapped_column(String(64))
+    validated_catalog_sha256: Mapped[str] = mapped_column(String(64))

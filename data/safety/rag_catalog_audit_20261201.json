@@ -1,0 +1,1748 @@
+{
+  "audit_version": 1,
+  "generated_at_utc": "2026-12-01T18:38:39.637293+00:00",
+  "source_access": {
+    "database_uri_options": "mode=ro&immutable=1",
+    "query_only": true,
+    "nonempty_wal_policy": "reject to avoid ignoring uncheckpointed changes",
+    "source_files_written": false,
+    "source_files_unchanged": true,
+    "input_fingerprints_before": {
+      "data/dawai.db": {
+        "path": "data/dawai.db",
+        "bytes": 77778944,
+        "sha256": "a782ebeb5a2c938615ea926f7f478cf317591c07401fd9f2aab4cbb88bcebbfc"
+      },
+      "data/processed/rag_documents.jsonl": {
+        "path": "data/processed/rag_documents.jsonl",
+        "bytes": 54861104,
+        "sha256": "addb626d98df5bc443c93af153df5fc7834f27c197e96b9f5023bc578d0b42f0"
+      },
+      "data/processed/rag_documents.jsonl.gz": {
+        "path": "data/processed/rag_documents.jsonl.gz",
+        "bytes": 10713812,
+        "sha256": "cc21f8ca1b5b658fbc169534a47dc8b42c5c2a245dec13bb472103e12b4a9b5a"
+      },
+      "backend/rag.db": {
+        "path": "backend/rag.db",
+        "bytes": 1986560,
+        "sha256": "b6dbb643bf73b47fb5a0fa2b8b8746b2dbd287ec735d953cda4c600a5a85fa87"
+      }
+    },
+    "input_fingerprints_after": {
+      "data/dawai.db": {
+        "path": "data/dawai.db",
+        "bytes": 77778944,
+        "sha256": "a782ebeb5a2c938615ea926f7f478cf317591c07401fd9f2aab4cbb88bcebbfc"
+      },
+      "data/processed/rag_documents.jsonl": {
+        "path": "data/processed/rag_documents.jsonl",
+        "bytes": 54861104,
+        "sha256": "addb626d98df5bc443c93af153df5fc7834f27c197e96b9f5023bc578d0b42f0"
+      },
+      "data/processed/rag_documents.jsonl.gz": {
+        "path": "data/processed/rag_documents.jsonl.gz",
+        "bytes": 10713812,
+        "sha256": "cc21f8ca1b5b658fbc169534a47dc8b42c5c2a245dec13bb472103e12b4a9b5a"
+      },
+      "backend/rag.db": {
+        "path": "backend/rag.db",
+        "bytes": 1986560,
+        "sha256": "b6dbb643bf73b47fb5a0fa2b8b8746b2dbd287ec735d953cda4c600a5a85fa87"
+      }
+    }
+  },
+  "catalog": {
+    "database": "data/dawai.db",
+    "integrity_check": "ok",
+    "product_count": 30401,
+    "core_product_count": 25995,
+    "excluded_product_count": 4406,
+    "drug_ingredients_row_count": 70005,
+    "distinct_ingredient_key_count": 8785,
+    "distinct_product_active_ingredient_key_nonnull_count": 9392,
+    "products_with_ingredient_rows": 27680,
+    "products_without_ingredient_rows": 2721,
+    "dataset_meta": [
+      {
+        "id": 1,
+        "schema_version": 2,
+        "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+        "license_note": "UNRESOLVED - see data/processed/README (A).md",
+        "data_updated_at": "2026-11-30",
+        "loaded_at": "2026-11-29 23:02:02.746987",
+        "row_count": 30401,
+        "core_count": 25995,
+        "excluded_count": 4406,
+        "flags_count": 189,
+        "source_sha256": "a59203fadeb1ee7f19ff982031e64cdc3a55a79f3eb9550045fb27e905bfe91d",
+        "source_files": "dawai_core.csv,dawai_excluded.csv,drug_interactions.csv,egypt_controlled_substances.csv,ismp_do_not_crush.csv,nti_substances.csv,pregnancy_lactation_flags.csv",
+        "version": "2026-11-30"
+      }
+    ]
+  },
+  "jsonl": {
+    "path": "data/processed/rag_documents.jsonl",
+    "physical_lines": 30401,
+    "blank_lines": 0,
+    "valid_records": 30401,
+    "invalid_records": 0,
+    "invalid_record_examples": [],
+    "top_level_field_occurrences": {
+      "id": 30401,
+      "text": 30401,
+      "metadata": 30401
+    },
+    "unique_document_ids": 30401,
+    "duplicate_document_ids": 0,
+    "unique_metadata_drug_ids": 30401,
+    "unique_metadata_product_ids": 30401,
+    "unique_text_sha256": 30401,
+    "empty_or_invalid_texts": 0,
+    "invalid_metadata_objects": 0,
+    "metadata_field_occurrences": {
+      "drug_id": 30401,
+      "product_id": 30401,
+      "name_ar": 30401,
+      "name_en": 30401,
+      "active_ingredient_key": 30401,
+      "ingredients": 30401,
+      "strength_display": 30401,
+      "dosage_form": 30401,
+      "release_type": 30401,
+      "route": 30401,
+      "category": 30401,
+      "manufacturer": 30401,
+      "price_egp": 30401,
+      "old_price_egp": 30401,
+      "price_updated_at": 30401,
+      "price_stale": 30401,
+      "price_source": 30401,
+      "barcode": 30401,
+      "dispensing_status": 30401,
+      "safety_flag_types": 30401,
+      "in_core": 30401,
+      "image_url": 30401,
+      "therapeutic_uses": 30401,
+      "usage_source": 30401,
+      "pharmacology_source": 30401
+    },
+    "metadata_nonempty_counts": {
+      "drug_id": 30401,
+      "product_id": 30401,
+      "name_ar": 30401,
+      "name_en": 30401,
+      "active_ingredient_key": 27680,
+      "ingredients": 27680,
+      "strength_display": 15665,
+      "dosage_form": 30401,
+      "release_type": 30401,
+      "route": 25415,
+      "category": 29636,
+      "manufacturer": 29911,
+      "price_egp": 30285,
+      "price_stale": 30401,
+      "price_source": 30401,
+      "dispensing_status": 30401,
+      "in_core": 30401,
+      "image_url": 26661,
+      "therapeutic_uses": 13510,
+      "usage_source": 19404,
+      "pharmacology_source": 21466,
+      "price_updated_at": 25673,
+      "old_price_egp": 12313,
+      "barcode": 11350,
+      "safety_flag_types": 4555
+    },
+    "metadata_nonempty_pct_of_catalog": {
+      "drug_id": 100.0,
+      "product_id": 100.0,
+      "name_ar": 100.0,
+      "name_en": 100.0,
+      "active_ingredient_key": 91.049637,
+      "ingredients": 91.049637,
+      "strength_display": 51.52791,
+      "dosage_form": 100.0,
+      "release_type": 100.0,
+      "route": 83.599224,
+      "category": 97.483635,
+      "manufacturer": 98.388211,
+      "price_egp": 99.618434,
+      "price_stale": 100.0,
+      "price_source": 100.0,
+      "dispensing_status": 100.0,
+      "in_core": 100.0,
+      "image_url": 87.697773,
+      "therapeutic_uses": 44.439328,
+      "usage_source": 63.826848,
+      "pharmacology_source": 70.609519,
+      "price_updated_at": 84.44788,
+      "old_price_egp": 40.501957,
+      "barcode": 37.334298,
+      "safety_flag_types": 14.98306
+    },
+    "metadata_distributions": {
+      "in_core": {
+        "True": 25995,
+        "False": 4406
+      },
+      "usage_source": {
+        "direct": 8396,
+        "None": 10997,
+        "inherited": 10998,
+        "scraped": 10
+      },
+      "pharmacology_source": {
+        "inherited": 7748,
+        "None": 8935,
+        "direct": 13718
+      },
+      "dispensing_status": {
+        "UNKNOWN": 11191,
+        "RX": 7590,
+        "OTC": 11076,
+        "CONTROLLED": 471,
+        "HOSPITAL_ONLY": 73
+      }
+    },
+    "metadata_active_ingredient_key_distinct_nonempty": 9392,
+    "metadata_direct_field_mismatch_counts": {
+      "drug_id": 0,
+      "product_id": 0,
+      "name_ar": 0,
+      "name_en": 0,
+      "active_ingredient_key": 0,
+      "ingredients": 0,
+      "strength_display": 0,
+      "dosage_form": 0,
+      "release_type": 0,
+      "route": 0,
+      "category": 0,
+      "manufacturer": 0,
+      "price_egp": 0,
+      "old_price_egp": 0,
+      "price_updated_at": 0,
+      "price_stale": 0,
+      "price_source": 0,
+      "barcode": 0,
+      "dispensing_status": 0,
+      "safety_flag_types": 0,
+      "in_core": 0,
+      "image_url": 0,
+      "therapeutic_uses": 0,
+      "usage_source": 0,
+      "pharmacology_source": 0
+    },
+    "safety_flag_types_not_compared_to_direct_product_column": true,
+    "missing_catalog_drug_ids": [],
+    "extra_document_drug_ids": [],
+    "missing_catalog_product_ids": [],
+    "extra_document_product_ids": [],
+    "catalog_product_id_set_exact_match": true,
+    "catalog_drug_id_set_exact_match": true,
+    "catalog_coverage_pct": 100.0,
+    "text_length_characters": {
+      "min": 214,
+      "max": 9207,
+      "mean": 658.504654
+    },
+    "decompressed_bytes": 54861104,
+    "decompressed_sha256": "addb626d98df5bc443c93af153df5fc7834f27c197e96b9f5023bc578d0b42f0"
+  },
+  "gzip": {
+    "path": "data/processed/rag_documents.jsonl.gz",
+    "physical_lines": 30401,
+    "blank_lines": 0,
+    "valid_records": 30401,
+    "invalid_records": 0,
+    "invalid_record_examples": [],
+    "top_level_field_occurrences": {
+      "id": 30401,
+      "text": 30401,
+      "metadata": 30401
+    },
+    "unique_document_ids": 30401,
+    "duplicate_document_ids": 0,
+    "unique_metadata_drug_ids": 30401,
+    "unique_metadata_product_ids": 30401,
+    "unique_text_sha256": 30401,
+    "empty_or_invalid_texts": 0,
+    "invalid_metadata_objects": 0,
+    "metadata_field_occurrences": {
+      "drug_id": 30401,
+      "product_id": 30401,
+      "name_ar": 30401,
+      "name_en": 30401,
+      "active_ingredient_key": 30401,
+      "ingredients": 30401,
+      "strength_display": 30401,
+      "dosage_form": 30401,
+      "release_type": 30401,
+      "route": 30401,
+      "category": 30401,
+      "manufacturer": 30401,
+      "price_egp": 30401,
+      "old_price_egp": 30401,
+      "price_updated_at": 30401,
+      "price_stale": 30401,
+      "price_source": 30401,
+      "barcode": 30401,
+      "dispensing_status": 30401,
+      "safety_flag_types": 30401,
+      "in_core": 30401,
+      "image_url": 30401,
+      "therapeutic_uses": 30401,
+      "usage_source": 30401,
+      "pharmacology_source": 30401
+    },
+    "metadata_nonempty_counts": {
+      "drug_id": 30401,
+      "product_id": 30401,
+      "name_ar": 30401,
+      "name_en": 30401,
+      "active_ingredient_key": 27680,
+      "ingredients": 27680,
+      "strength_display": 15665,
+      "dosage_form": 30401,
+      "release_type": 30401,
+      "route": 25415,
+      "category": 29636,
+      "manufacturer": 29911,
+      "price_egp": 30285,
+      "price_stale": 30401,
+      "price_source": 30401,
+      "dispensing_status": 30401,
+      "in_core": 30401,
+      "image_url": 26661,
+      "therapeutic_uses": 13510,
+      "usage_source": 19404,
+      "pharmacology_source": 21466,
+      "price_updated_at": 25673,
+      "old_price_egp": 12313,
+      "barcode": 11350,
+      "safety_flag_types": 4555
+    },
+    "metadata_nonempty_pct_of_catalog": {
+      "drug_id": 100.0,
+      "product_id": 100.0,
+      "name_ar": 100.0,
+      "name_en": 100.0,
+      "active_ingredient_key": 91.049637,
+      "ingredients": 91.049637,
+      "strength_display": 51.52791,
+      "dosage_form": 100.0,
+      "release_type": 100.0,
+      "route": 83.599224,
+      "category": 97.483635,
+      "manufacturer": 98.388211,
+      "price_egp": 99.618434,
+      "price_stale": 100.0,
+      "price_source": 100.0,
+      "dispensing_status": 100.0,
+      "in_core": 100.0,
+      "image_url": 87.697773,
+      "therapeutic_uses": 44.439328,
+      "usage_source": 63.826848,
+      "pharmacology_source": 70.609519,
+      "price_updated_at": 84.44788,
+      "old_price_egp": 40.501957,
+      "barcode": 37.334298,
+      "safety_flag_types": 14.98306
+    },
+    "metadata_distributions": {
+      "in_core": {
+        "True": 25995,
+        "False": 4406
+      },
+      "usage_source": {
+        "direct": 8396,
+        "None": 10997,
+        "inherited": 10998,
+        "scraped": 10
+      },
+      "pharmacology_source": {
+        "inherited": 7748,
+        "None": 8935,
+        "direct": 13718
+      },
+      "dispensing_status": {
+        "UNKNOWN": 11191,
+        "RX": 7590,
+        "OTC": 11076,
+        "CONTROLLED": 471,
+        "HOSPITAL_ONLY": 73
+      }
+    },
+    "metadata_active_ingredient_key_distinct_nonempty": 9392,
+    "metadata_direct_field_mismatch_counts": {
+      "drug_id": 0,
+      "product_id": 0,
+      "name_ar": 0,
+      "name_en": 0,
+      "active_ingredient_key": 0,
+      "ingredients": 0,
+      "strength_display": 0,
+      "dosage_form": 0,
+      "release_type": 0,
+      "route": 0,
+      "category": 0,
+      "manufacturer": 0,
+      "price_egp": 0,
+      "old_price_egp": 0,
+      "price_updated_at": 0,
+      "price_stale": 0,
+      "price_source": 0,
+      "barcode": 0,
+      "dispensing_status": 0,
+      "safety_flag_types": 0,
+      "in_core": 0,
+      "image_url": 0,
+      "therapeutic_uses": 0,
+      "usage_source": 0,
+      "pharmacology_source": 0
+    },
+    "safety_flag_types_not_compared_to_direct_product_column": true,
+    "missing_catalog_drug_ids": [],
+    "extra_document_drug_ids": [],
+    "missing_catalog_product_ids": [],
+    "extra_document_product_ids": [],
+    "catalog_product_id_set_exact_match": true,
+    "catalog_drug_id_set_exact_match": true,
+    "catalog_coverage_pct": 100.0,
+    "text_length_characters": {
+      "min": 214,
+      "max": 9207,
+      "mean": 658.504654
+    },
+    "decompressed_bytes": 54861104,
+    "decompressed_sha256": "addb626d98df5bc443c93af153df5fc7834f27c197e96b9f5023bc578d0b42f0"
+  },
+  "gzip_payload_equals_jsonl_bytes": true,
+  "reviewed_knowledge_index": {
+    "database": "backend/rag.db",
+    "integrity_check": "ok",
+    "meta": {
+      "embedder": "hash-1024",
+      "dim": "1024",
+      "has_unreviewed": "0",
+      "index_purpose": "REVIEWED_CONTENT"
+    },
+    "chunk_count": 405,
+    "fts_row_count": 405,
+    "distinct_ingredient_key_count": 58,
+    "ingredient_chunk_counts": {
+      "acetylcysteine": 9,
+      "acetylsalicylicacid": 9,
+      "adapalene": 6,
+      "aluminiumhydroxide": 7,
+      "ambroxol": 7,
+      "bilastine": 6,
+      "bisacodyl": 7,
+      "budesonide": 8,
+      "butamirate": 6,
+      "caffeine": 6,
+      "calciumcarbonate": 6,
+      "cetirizine": 7,
+      "chlorpheniramine": 8,
+      "cholecalciferol": 4,
+      "cloperastine": 7,
+      "desloratadine": 6,
+      "diclofenacsodium": 8,
+      "diosmin": 5,
+      "diphenhydramine": 8,
+      "docusate": 5,
+      "ebastine": 6,
+      "esomeprazole": 8,
+      "famotidine": 9,
+      "fexofenadine": 5,
+      "fluticasone": 8,
+      "guaifenesin": 7,
+      "hyoscinebutylbromide": 10,
+      "ibuprofen": 12,
+      "ketoconazole": 7,
+      "ketoprofen": 8,
+      "lactulose": 6,
+      "levocetirizine": 7,
+      "levodropropizine": 7,
+      "loperamide": 9,
+      "loratadine": 6,
+      "magnesiumhydroxide": 7,
+      "mebeverine": 7,
+      "meclizine": 7,
+      "melatonin": 7,
+      "miconazole": 6,
+      "minoxidil": 7,
+      "mometasone": 7,
+      "nicotine": 8,
+      "omeprazole": 7,
+      "orlistat": 5,
+      "oxymetazoline": 6,
+      "pantoprazole": 7,
+      "paracetamol": 6,
+      "phenylephrine": 7,
+      "povidoneiodine": 7,
+      "racecadotril": 9,
+      "simethicone": 6,
+      "sodiumalginate": 7,
+      "sodiumbicarbonate": 6,
+      "triamcinolone": 7,
+      "ulipristal": 7,
+      "vitaminb12": 6,
+      "xylometazoline": 6
+    },
+    "unsigned_chunks": 0,
+    "vector_byte_lengths": [
+      {
+        "bytes": 4096,
+        "chunks": 405
+      }
+    ],
+    "catalog_ingredient_keys_present": 54,
+    "ingredient_keys_absent_from_catalog": [
+      "butamirate",
+      "docusate",
+      "hyoscinebutylbromide",
+      "ulipristal"
+    ],
+    "pct_of_catalog_distinct_ingredient_keys": 0.614684,
+    "product_coverage_by_ingredient_key": {
+      "ingredient_key_count": 58,
+      "products_any_ingredient": 3936,
+      "products_any_ingredient_pct_of_catalog": 12.946943,
+      "products_all_known_ingredients": 1823,
+      "products_all_known_ingredients_pct_of_catalog": 5.996513,
+      "core_products_any_ingredient": 3715,
+      "core_products_all_known_ingredients": 1760,
+      "core_product_denominator": 25995,
+      "catalog_product_denominator": 30401,
+      "all_rule_excludes_products_without_ingredient_rows": true
+    }
+  },
+  "top_200": {
+    "ordering": "COUNT(DISTINCT drug_id) DESC, ingredient_key ASC",
+    "denominator": "all drugs_normalized products, including non-core products",
+    "rows": [
+      {
+        "rank": 1,
+        "ingredient_key": "vitaminc",
+        "product_count": 1625,
+        "pct_of_catalog_products": 5.345219
+      },
+      {
+        "rank": 2,
+        "ingredient_key": "vitamine",
+        "product_count": 1110,
+        "pct_of_catalog_products": 3.651196
+      },
+      {
+        "rank": 3,
+        "ingredient_key": "zinc",
+        "product_count": 1072,
+        "pct_of_catalog_products": 3.5262
+      },
+      {
+        "rank": 4,
+        "ingredient_key": "panthenol",
+        "product_count": 1061,
+        "pct_of_catalog_products": 3.490017
+      },
+      {
+        "rank": 5,
+        "ingredient_key": "cholecalciferol",
+        "product_count": 874,
+        "pct_of_catalog_products": 2.874905
+      },
+      {
+        "rank": 6,
+        "ingredient_key": "folicacid",
+        "product_count": 745,
+        "pct_of_catalog_products": 2.450577
+      },
+      {
+        "rank": 7,
+        "ingredient_key": "menthol",
+        "product_count": 699,
+        "pct_of_catalog_products": 2.299266
+      },
+      {
+        "rank": 8,
+        "ingredient_key": "glycerin",
+        "product_count": 693,
+        "pct_of_catalog_products": 2.27953
+      },
+      {
+        "rank": 9,
+        "ingredient_key": "vitaminb12",
+        "product_count": 615,
+        "pct_of_catalog_products": 2.02296
+      },
+      {
+        "rank": 10,
+        "ingredient_key": "iron",
+        "product_count": 586,
+        "pct_of_catalog_products": 1.927568
+      },
+      {
+        "rank": 11,
+        "ingredient_key": "calcium",
+        "product_count": 528,
+        "pct_of_catalog_products": 1.736785
+      },
+      {
+        "rank": 12,
+        "ingredient_key": "vitaminb6",
+        "product_count": 517,
+        "pct_of_catalog_products": 1.700602
+      },
+      {
+        "rank": 13,
+        "ingredient_key": "magnesium",
+        "product_count": 479,
+        "pct_of_catalog_products": 1.575606
+      },
+      {
+        "rank": 14,
+        "ingredient_key": "oliveoil",
+        "product_count": 476,
+        "pct_of_catalog_products": 1.565738
+      },
+      {
+        "rank": 15,
+        "ingredient_key": "zincoxide",
+        "product_count": 468,
+        "pct_of_catalog_products": 1.539423
+      },
+      {
+        "rank": 16,
+        "ingredient_key": "teatreeoil",
+        "product_count": 463,
+        "pct_of_catalog_products": 1.522976
+      },
+      {
+        "rank": 17,
+        "ingredient_key": "hyaluronicacid",
+        "product_count": 389,
+        "pct_of_catalog_products": 1.279563
+      },
+      {
+        "rank": 18,
+        "ingredient_key": "aloevera",
+        "product_count": 375,
+        "pct_of_catalog_products": 1.233512
+      },
+      {
+        "rank": 19,
+        "ingredient_key": "caffeine",
+        "product_count": 363,
+        "pct_of_catalog_products": 1.19404
+      },
+      {
+        "rank": 20,
+        "ingredient_key": "selenium",
+        "product_count": 359,
+        "pct_of_catalog_products": 1.180882
+      },
+      {
+        "rank": 21,
+        "ingredient_key": "copper",
+        "product_count": 351,
+        "pct_of_catalog_products": 1.154567
+      },
+      {
+        "rank": 22,
+        "ingredient_key": "biotin",
+        "product_count": 343,
+        "pct_of_catalog_products": 1.128252
+      },
+      {
+        "rank": 23,
+        "ingredient_key": "paracetamol",
+        "product_count": 337,
+        "pct_of_catalog_products": 1.108516
+      },
+      {
+        "rank": 24,
+        "ingredient_key": "salicylicacid",
+        "product_count": 324,
+        "pct_of_catalog_products": 1.065754
+      },
+      {
+        "rank": 25,
+        "ingredient_key": "chamomile",
+        "product_count": 317,
+        "pct_of_catalog_products": 1.042729
+      },
+      {
+        "rank": 26,
+        "ingredient_key": "camphor",
+        "product_count": 315,
+        "pct_of_catalog_products": 1.03615
+      },
+      {
+        "rank": 27,
+        "ingredient_key": "vitaminb1",
+        "product_count": 315,
+        "pct_of_catalog_products": 1.03615
+      },
+      {
+        "rank": 28,
+        "ingredient_key": "vitamina",
+        "product_count": 294,
+        "pct_of_catalog_products": 0.967073
+      },
+      {
+        "rank": 29,
+        "ingredient_key": "allantoin",
+        "product_count": 280,
+        "pct_of_catalog_products": 0.921022
+      },
+      {
+        "rank": 30,
+        "ingredient_key": "lactoferrin",
+        "product_count": 278,
+        "pct_of_catalog_products": 0.914444
+      },
+      {
+        "rank": 31,
+        "ingredient_key": "hydrochlorothiazide",
+        "product_count": 264,
+        "pct_of_catalog_products": 0.868392
+      },
+      {
+        "rank": 32,
+        "ingredient_key": "jojobaoil",
+        "product_count": 261,
+        "pct_of_catalog_products": 0.858524
+      },
+      {
+        "rank": 33,
+        "ingredient_key": "vitamind",
+        "product_count": 252,
+        "pct_of_catalog_products": 0.82892
+      },
+      {
+        "rank": 34,
+        "ingredient_key": "eucalyptusoil",
+        "product_count": 249,
+        "pct_of_catalog_products": 0.819052
+      },
+      {
+        "rank": 35,
+        "ingredient_key": "sodiumchloride",
+        "product_count": 248,
+        "pct_of_catalog_products": 0.815763
+      },
+      {
+        "rank": 36,
+        "ingredient_key": "chlorhexidine",
+        "product_count": 247,
+        "pct_of_catalog_products": 0.812473
+      },
+      {
+        "rank": 37,
+        "ingredient_key": "b6",
+        "product_count": 242,
+        "pct_of_catalog_products": 0.796026
+      },
+      {
+        "rank": 38,
+        "ingredient_key": "metformin",
+        "product_count": 241,
+        "pct_of_catalog_products": 0.792737
+      },
+      {
+        "rank": 39,
+        "ingredient_key": "amoxicillin",
+        "product_count": 235,
+        "pct_of_catalog_products": 0.773001
+      },
+      {
+        "rank": 40,
+        "ingredient_key": "cloveoil",
+        "product_count": 235,
+        "pct_of_catalog_products": 0.773001
+      },
+      {
+        "rank": 41,
+        "ingredient_key": "collagen",
+        "product_count": 230,
+        "pct_of_catalog_products": 0.756554
+      },
+      {
+        "rank": 42,
+        "ingredient_key": "amlodipine",
+        "product_count": 216,
+        "pct_of_catalog_products": 0.710503
+      },
+      {
+        "rank": 43,
+        "ingredient_key": "eucalyptus",
+        "product_count": 216,
+        "pct_of_catalog_products": 0.710503
+      },
+      {
+        "rank": 44,
+        "ingredient_key": "dimethicone",
+        "product_count": 215,
+        "pct_of_catalog_products": 0.707214
+      },
+      {
+        "rank": 45,
+        "ingredient_key": "honey",
+        "product_count": 211,
+        "pct_of_catalog_products": 0.694056
+      },
+      {
+        "rank": 46,
+        "ingredient_key": "almondoil",
+        "product_count": 208,
+        "pct_of_catalog_products": 0.684188
+      },
+      {
+        "rank": 47,
+        "ingredient_key": "b12",
+        "product_count": 206,
+        "pct_of_catalog_products": 0.677609
+      },
+      {
+        "rank": 48,
+        "ingredient_key": "wheatgermoil",
+        "product_count": 204,
+        "pct_of_catalog_products": 0.671031
+      },
+      {
+        "rank": 49,
+        "ingredient_key": "aloeveraextract",
+        "product_count": 202,
+        "pct_of_catalog_products": 0.664452
+      },
+      {
+        "rank": 50,
+        "ingredient_key": "thyme",
+        "product_count": 201,
+        "pct_of_catalog_products": 0.661162
+      },
+      {
+        "rank": 51,
+        "ingredient_key": "peppermintoil",
+        "product_count": 200,
+        "pct_of_catalog_products": 0.657873
+      },
+      {
+        "rank": 52,
+        "ingredient_key": "manganese",
+        "product_count": 189,
+        "pct_of_catalog_products": 0.62169
+      },
+      {
+        "rank": 53,
+        "ingredient_key": "beeswax",
+        "product_count": 185,
+        "pct_of_catalog_products": 0.608533
+      },
+      {
+        "rank": 54,
+        "ingredient_key": "chamomileextract",
+        "product_count": 183,
+        "pct_of_catalog_products": 0.601954
+      },
+      {
+        "rank": 55,
+        "ingredient_key": "omega3",
+        "product_count": 181,
+        "pct_of_catalog_products": 0.595375
+      },
+      {
+        "rank": 56,
+        "ingredient_key": "comingsoon",
+        "product_count": 175,
+        "pct_of_catalog_products": 0.575639
+      },
+      {
+        "rank": 57,
+        "ingredient_key": "sheabutter",
+        "product_count": 171,
+        "pct_of_catalog_products": 0.562481
+      },
+      {
+        "rank": 58,
+        "ingredient_key": "e",
+        "product_count": 165,
+        "pct_of_catalog_products": 0.542745
+      },
+      {
+        "rank": 59,
+        "ingredient_key": "b2",
+        "product_count": 162,
+        "pct_of_catalog_products": 0.532877
+      },
+      {
+        "rank": 60,
+        "ingredient_key": "glucosedextrose",
+        "product_count": 160,
+        "pct_of_catalog_products": 0.526298
+      },
+      {
+        "rank": 61,
+        "ingredient_key": "camphoroil",
+        "product_count": 158,
+        "pct_of_catalog_products": 0.51972
+      },
+      {
+        "rank": 62,
+        "ingredient_key": "vitaminbcomplex",
+        "product_count": 157,
+        "pct_of_catalog_products": 0.51643
+      },
+      {
+        "rank": 63,
+        "ingredient_key": "vitaminb2",
+        "product_count": 155,
+        "pct_of_catalog_products": 0.509852
+      },
+      {
+        "rank": 64,
+        "ingredient_key": "arganoil",
+        "product_count": 154,
+        "pct_of_catalog_products": 0.506562
+      },
+      {
+        "rank": 65,
+        "ingredient_key": "c",
+        "product_count": 148,
+        "pct_of_catalog_products": 0.486826
+      },
+      {
+        "rank": 66,
+        "ingredient_key": "glucosamine",
+        "product_count": 143,
+        "pct_of_catalog_products": 0.470379
+      },
+      {
+        "rank": 67,
+        "ingredient_key": "rosuvastatin",
+        "product_count": 139,
+        "pct_of_catalog_products": 0.457222
+      },
+      {
+        "rank": 68,
+        "ingredient_key": "vitamins",
+        "product_count": 138,
+        "pct_of_catalog_products": 0.453932
+      },
+      {
+        "rank": 69,
+        "ingredient_key": "niacinamide",
+        "product_count": 137,
+        "pct_of_catalog_products": 0.450643
+      },
+      {
+        "rank": 70,
+        "ingredient_key": "valsartan",
+        "product_count": 137,
+        "pct_of_catalog_products": 0.450643
+      },
+      {
+        "rank": 71,
+        "ingredient_key": "alphalipoicacid",
+        "product_count": 136,
+        "pct_of_catalog_products": 0.447354
+      },
+      {
+        "rank": 72,
+        "ingredient_key": "clavulanicacid",
+        "product_count": 135,
+        "pct_of_catalog_products": 0.444064
+      },
+      {
+        "rank": 73,
+        "ingredient_key": "sodiumhyaluronate",
+        "product_count": 134,
+        "pct_of_catalog_products": 0.440775
+      },
+      {
+        "rank": 74,
+        "ingredient_key": "diclofenacsodium",
+        "product_count": 133,
+        "pct_of_catalog_products": 0.437486
+      },
+      {
+        "rank": 75,
+        "ingredient_key": "ibuprofen",
+        "product_count": 130,
+        "pct_of_catalog_products": 0.427618
+      },
+      {
+        "rank": 76,
+        "ingredient_key": "lidocaine",
+        "product_count": 130,
+        "pct_of_catalog_products": 0.427618
+      },
+      {
+        "rank": 77,
+        "ingredient_key": "propolis",
+        "product_count": 130,
+        "pct_of_catalog_products": 0.427618
+      },
+      {
+        "rank": 78,
+        "ingredient_key": "triclosan",
+        "product_count": 130,
+        "pct_of_catalog_products": 0.427618
+      },
+      {
+        "rank": 79,
+        "ingredient_key": "ezetimibe",
+        "product_count": 129,
+        "pct_of_catalog_products": 0.424328
+      },
+      {
+        "rank": 80,
+        "ingredient_key": "calciumcarbonate",
+        "product_count": 128,
+        "pct_of_catalog_products": 0.421039
+      },
+      {
+        "rank": 81,
+        "ingredient_key": "kojicacid",
+        "product_count": 127,
+        "pct_of_catalog_products": 0.417749
+      },
+      {
+        "rank": 82,
+        "ingredient_key": "iodine",
+        "product_count": 124,
+        "pct_of_catalog_products": 0.407881
+      },
+      {
+        "rank": 83,
+        "ingredient_key": "lcarnitine",
+        "product_count": 123,
+        "pct_of_catalog_products": 0.404592
+      },
+      {
+        "rank": 84,
+        "ingredient_key": "propyleneglycol",
+        "product_count": 123,
+        "pct_of_catalog_products": 0.404592
+      },
+      {
+        "rank": 85,
+        "ingredient_key": "titaniumdioxide",
+        "product_count": 121,
+        "pct_of_catalog_products": 0.398013
+      },
+      {
+        "rank": 86,
+        "ingredient_key": "citricacid",
+        "product_count": 120,
+        "pct_of_catalog_products": 0.394724
+      },
+      {
+        "rank": 87,
+        "ingredient_key": "chromium",
+        "product_count": 117,
+        "pct_of_catalog_products": 0.384856
+      },
+      {
+        "rank": 88,
+        "ingredient_key": "keratin",
+        "product_count": 117,
+        "pct_of_catalog_products": 0.384856
+      },
+      {
+        "rank": 89,
+        "ingredient_key": "minerals",
+        "product_count": 116,
+        "pct_of_catalog_products": 0.381566
+      },
+      {
+        "rank": 90,
+        "ingredient_key": "mentholcrystals",
+        "product_count": 114,
+        "pct_of_catalog_products": 0.374988
+      },
+      {
+        "rank": 91,
+        "ingredient_key": "sunprotectionformula",
+        "product_count": 114,
+        "pct_of_catalog_products": 0.374988
+      },
+      {
+        "rank": 92,
+        "ingredient_key": "b1",
+        "product_count": 113,
+        "pct_of_catalog_products": 0.371698
+      },
+      {
+        "rank": 93,
+        "ingredient_key": "esomeprazole",
+        "product_count": 113,
+        "pct_of_catalog_products": 0.371698
+      },
+      {
+        "rank": 94,
+        "ingredient_key": "liquorice",
+        "product_count": 113,
+        "pct_of_catalog_products": 0.371698
+      },
+      {
+        "rank": 95,
+        "ingredient_key": "pseudoephedrine",
+        "product_count": 113,
+        "pct_of_catalog_products": 0.371698
+      },
+      {
+        "rank": 96,
+        "ingredient_key": "sodiumbicarbonate",
+        "product_count": 113,
+        "pct_of_catalog_products": 0.371698
+      },
+      {
+        "rank": 97,
+        "ingredient_key": "larginine",
+        "product_count": 112,
+        "pct_of_catalog_products": 0.368409
+      },
+      {
+        "rank": 98,
+        "ingredient_key": "atorvastatin",
+        "product_count": 111,
+        "pct_of_catalog_products": 0.36512
+      },
+      {
+        "rank": 99,
+        "ingredient_key": "thymol",
+        "product_count": 110,
+        "pct_of_catalog_products": 0.36183
+      },
+      {
+        "rank": 100,
+        "ingredient_key": "azithromycin",
+        "product_count": 109,
+        "pct_of_catalog_products": 0.358541
+      },
+      {
+        "rank": 101,
+        "ingredient_key": "bromelain",
+        "product_count": 109,
+        "pct_of_catalog_products": 0.358541
+      },
+      {
+        "rank": 102,
+        "ingredient_key": "castoroil",
+        "product_count": 107,
+        "pct_of_catalog_products": 0.351962
+      },
+      {
+        "rank": 103,
+        "ingredient_key": "glycolicacid",
+        "product_count": 106,
+        "pct_of_catalog_products": 0.348673
+      },
+      {
+        "rank": 104,
+        "ingredient_key": "multivitamins",
+        "product_count": 106,
+        "pct_of_catalog_products": 0.348673
+      },
+      {
+        "rank": 105,
+        "ingredient_key": "potassiumchloride",
+        "product_count": 106,
+        "pct_of_catalog_products": 0.348673
+      },
+      {
+        "rank": 106,
+        "ingredient_key": "thymeextract",
+        "product_count": 104,
+        "pct_of_catalog_products": 0.342094
+      },
+      {
+        "rank": 107,
+        "ingredient_key": "lacticacid",
+        "product_count": 103,
+        "pct_of_catalog_products": 0.338805
+      },
+      {
+        "rank": 108,
+        "ingredient_key": "msm",
+        "product_count": 103,
+        "pct_of_catalog_products": 0.338805
+      },
+      {
+        "rank": 109,
+        "ingredient_key": "chondroitin",
+        "product_count": 100,
+        "pct_of_catalog_products": 0.328937
+      },
+      {
+        "rank": 110,
+        "ingredient_key": "empagliflozin",
+        "product_count": 100,
+        "pct_of_catalog_products": 0.328937
+      },
+      {
+        "rank": 111,
+        "ingredient_key": "pantothenicacid",
+        "product_count": 100,
+        "pct_of_catalog_products": 0.328937
+      },
+      {
+        "rank": 112,
+        "ingredient_key": "pregabalin",
+        "product_count": 100,
+        "pct_of_catalog_products": 0.328937
+      },
+      {
+        "rank": 113,
+        "ingredient_key": "tocopherol",
+        "product_count": 100,
+        "pct_of_catalog_products": 0.328937
+      },
+      {
+        "rank": 114,
+        "ingredient_key": "triethanolamine",
+        "product_count": 100,
+        "pct_of_catalog_products": 0.328937
+      },
+      {
+        "rank": 115,
+        "ingredient_key": "levofloxacin",
+        "product_count": 99,
+        "pct_of_catalog_products": 0.325647
+      },
+      {
+        "rank": 116,
+        "ingredient_key": "thymeoil",
+        "product_count": 99,
+        "pct_of_catalog_products": 0.325647
+      },
+      {
+        "rank": 117,
+        "ingredient_key": "methylsalicylate",
+        "product_count": 98,
+        "pct_of_catalog_products": 0.322358
+      },
+      {
+        "rank": 118,
+        "ingredient_key": "trypsin",
+        "product_count": 98,
+        "pct_of_catalog_products": 0.322358
+      },
+      {
+        "rank": 119,
+        "ingredient_key": "lanolin",
+        "product_count": 97,
+        "pct_of_catalog_products": 0.319068
+      },
+      {
+        "rank": 120,
+        "ingredient_key": "betamethasone",
+        "product_count": 96,
+        "pct_of_catalog_products": 0.315779
+      },
+      {
+        "rank": 121,
+        "ingredient_key": "chlorpheniramine",
+        "product_count": 96,
+        "pct_of_catalog_products": 0.315779
+      },
+      {
+        "rank": 122,
+        "ingredient_key": "ceftriaxone",
+        "product_count": 95,
+        "pct_of_catalog_products": 0.31249
+      },
+      {
+        "rank": 123,
+        "ingredient_key": "ciprofloxacin",
+        "product_count": 95,
+        "pct_of_catalog_products": 0.31249
+      },
+      {
+        "rank": 124,
+        "ingredient_key": "paraffinoil",
+        "product_count": 95,
+        "pct_of_catalog_products": 0.31249
+      },
+      {
+        "rank": 125,
+        "ingredient_key": "sawpalmetto",
+        "product_count": 94,
+        "pct_of_catalog_products": 0.3092
+      },
+      {
+        "rank": 126,
+        "ingredient_key": "coconutoil",
+        "product_count": 92,
+        "pct_of_catalog_products": 0.302622
+      },
+      {
+        "rank": 127,
+        "ingredient_key": "omeprazole",
+        "product_count": 92,
+        "pct_of_catalog_products": 0.302622
+      },
+      {
+        "rank": 128,
+        "ingredient_key": "stearicacid",
+        "product_count": 92,
+        "pct_of_catalog_products": 0.302622
+      },
+      {
+        "rank": 129,
+        "ingredient_key": "rosemary",
+        "product_count": 91,
+        "pct_of_catalog_products": 0.299332
+      },
+      {
+        "rank": 130,
+        "ingredient_key": "etoricoxib",
+        "product_count": 90,
+        "pct_of_catalog_products": 0.296043
+      },
+      {
+        "rank": 131,
+        "ingredient_key": "ampicillin",
+        "product_count": 89,
+        "pct_of_catalog_products": 0.292754
+      },
+      {
+        "rank": 132,
+        "ingredient_key": "coenzymeq10",
+        "product_count": 88,
+        "pct_of_catalog_products": 0.289464
+      },
+      {
+        "rank": 133,
+        "ingredient_key": "alphaamylase",
+        "product_count": 86,
+        "pct_of_catalog_products": 0.282885
+      },
+      {
+        "rank": 134,
+        "ingredient_key": "royaljelly",
+        "product_count": 86,
+        "pct_of_catalog_products": 0.282885
+      },
+      {
+        "rank": 135,
+        "ingredient_key": "sildenafil",
+        "product_count": 86,
+        "pct_of_catalog_products": 0.282885
+      },
+      {
+        "rank": 136,
+        "ingredient_key": "sucralose",
+        "product_count": 86,
+        "pct_of_catalog_products": 0.282885
+      },
+      {
+        "rank": 137,
+        "ingredient_key": "vitamink2",
+        "product_count": 86,
+        "pct_of_catalog_products": 0.282885
+      },
+      {
+        "rank": 138,
+        "ingredient_key": "citicoline",
+        "product_count": 85,
+        "pct_of_catalog_products": 0.279596
+      },
+      {
+        "rank": 139,
+        "ingredient_key": "ketoprofen",
+        "product_count": 85,
+        "pct_of_catalog_products": 0.279596
+      },
+      {
+        "rank": 140,
+        "ingredient_key": "d3",
+        "product_count": 83,
+        "pct_of_catalog_products": 0.273017
+      },
+      {
+        "rank": 141,
+        "ingredient_key": "dexamethasone",
+        "product_count": 83,
+        "pct_of_catalog_products": 0.273017
+      },
+      {
+        "rank": 142,
+        "ingredient_key": "vitaminb3",
+        "product_count": 83,
+        "pct_of_catalog_products": 0.273017
+      },
+      {
+        "rank": 143,
+        "ingredient_key": "peppermint",
+        "product_count": 82,
+        "pct_of_catalog_products": 0.269728
+      },
+      {
+        "rank": 144,
+        "ingredient_key": "urea",
+        "product_count": 82,
+        "pct_of_catalog_products": 0.269728
+      },
+      {
+        "rank": 145,
+        "ingredient_key": "ginseng",
+        "product_count": 81,
+        "pct_of_catalog_products": 0.266439
+      },
+      {
+        "rank": 146,
+        "ingredient_key": "nicotinamide",
+        "product_count": 80,
+        "pct_of_catalog_products": 0.263149
+      },
+      {
+        "rank": 147,
+        "ingredient_key": "gentamicin",
+        "product_count": 79,
+        "pct_of_catalog_products": 0.25986
+      },
+      {
+        "rank": 148,
+        "ingredient_key": "neomycin",
+        "product_count": 78,
+        "pct_of_catalog_products": 0.256571
+      },
+      {
+        "rank": 149,
+        "ingredient_key": "gabapentin",
+        "product_count": 77,
+        "pct_of_catalog_products": 0.253281
+      },
+      {
+        "rank": 150,
+        "ingredient_key": "simvastatin",
+        "product_count": 77,
+        "pct_of_catalog_products": 0.253281
+      },
+      {
+        "rank": 151,
+        "ingredient_key": "levetiracetam",
+        "product_count": 76,
+        "pct_of_catalog_products": 0.249992
+      },
+      {
+        "rank": 152,
+        "ingredient_key": "olmesartan",
+        "product_count": 76,
+        "pct_of_catalog_products": 0.249992
+      },
+      {
+        "rank": 153,
+        "ingredient_key": "calendula",
+        "product_count": 75,
+        "pct_of_catalog_products": 0.246702
+      },
+      {
+        "rank": 154,
+        "ingredient_key": "cetrimide",
+        "product_count": 74,
+        "pct_of_catalog_products": 0.243413
+      },
+      {
+        "rank": 155,
+        "ingredient_key": "ginger",
+        "product_count": 74,
+        "pct_of_catalog_products": 0.243413
+      },
+      {
+        "rank": 156,
+        "ingredient_key": "b3",
+        "product_count": 73,
+        "pct_of_catalog_products": 0.240124
+      },
+      {
+        "rank": 157,
+        "ingredient_key": "betacarotene",
+        "product_count": 73,
+        "pct_of_catalog_products": 0.240124
+      },
+      {
+        "rank": 158,
+        "ingredient_key": "melatonin",
+        "product_count": 73,
+        "pct_of_catalog_products": 0.240124
+      },
+      {
+        "rank": 159,
+        "ingredient_key": "metronidazole",
+        "product_count": 72,
+        "pct_of_catalog_products": 0.236834
+      },
+      {
+        "rank": 160,
+        "ingredient_key": "povidoneiodine",
+        "product_count": 72,
+        "pct_of_catalog_products": 0.236834
+      },
+      {
+        "rank": 161,
+        "ingredient_key": "boron",
+        "product_count": 71,
+        "pct_of_catalog_products": 0.233545
+      },
+      {
+        "rank": 162,
+        "ingredient_key": "diclofenacpotassium",
+        "product_count": 71,
+        "pct_of_catalog_products": 0.233545
+      },
+      {
+        "rank": 163,
+        "ingredient_key": "folate",
+        "product_count": 71,
+        "pct_of_catalog_products": 0.233545
+      },
+      {
+        "rank": 164,
+        "ingredient_key": "lavenderoil",
+        "product_count": 71,
+        "pct_of_catalog_products": 0.233545
+      },
+      {
+        "rank": 165,
+        "ingredient_key": "emuoil",
+        "product_count": 70,
+        "pct_of_catalog_products": 0.230256
+      },
+      {
+        "rank": 166,
+        "ingredient_key": "glimepiride",
+        "product_count": 70,
+        "pct_of_catalog_products": 0.230256
+      },
+      {
+        "rank": 167,
+        "ingredient_key": "greenteaextract",
+        "product_count": 70,
+        "pct_of_catalog_products": 0.230256
+      },
+      {
+        "rank": 168,
+        "ingredient_key": "moxifloxacin",
+        "product_count": 70,
+        "pct_of_catalog_products": 0.230256
+      },
+      {
+        "rank": 169,
+        "ingredient_key": "avocadooil",
+        "product_count": 69,
+        "pct_of_catalog_products": 0.226966
+      },
+      {
+        "rank": 170,
+        "ingredient_key": "licoriceextract",
+        "product_count": 69,
+        "pct_of_catalog_products": 0.226966
+      },
+      {
+        "rank": 171,
+        "ingredient_key": "vitaminsa",
+        "product_count": 69,
+        "pct_of_catalog_products": 0.226966
+      },
+      {
+        "rank": 172,
+        "ingredient_key": "niacin",
+        "product_count": 68,
+        "pct_of_catalog_products": 0.223677
+      },
+      {
+        "rank": 173,
+        "ingredient_key": "seawater",
+        "product_count": 68,
+        "pct_of_catalog_products": 0.223677
+      },
+      {
+        "rank": 174,
+        "ingredient_key": "chamomileoil",
+        "product_count": 67,
+        "pct_of_catalog_products": 0.220387
+      },
+      {
+        "rank": 175,
+        "ingredient_key": "fennel",
+        "product_count": 67,
+        "pct_of_catalog_products": 0.220387
+      },
+      {
+        "rank": 176,
+        "ingredient_key": "vitamink",
+        "product_count": 67,
+        "pct_of_catalog_products": 0.220387
+      },
+      {
+        "rank": 177,
+        "ingredient_key": "guaifenesin",
+        "product_count": 66,
+        "pct_of_catalog_products": 0.217098
+      },
+      {
+        "rank": 178,
+        "ingredient_key": "pantoprazole",
+        "product_count": 66,
+        "pct_of_catalog_products": 0.217098
+      },
+      {
+        "rank": 179,
+        "ingredient_key": "gelatincollagenhydrolysate",
+        "product_count": 65,
+        "pct_of_catalog_products": 0.213809
+      },
+      {
+        "rank": 180,
+        "ingredient_key": "simethicone",
+        "product_count": 65,
+        "pct_of_catalog_products": 0.213809
+      },
+      {
+        "rank": 181,
+        "ingredient_key": "cyclopentasiloxane",
+        "product_count": 64,
+        "pct_of_catalog_products": 0.210519
+      },
+      {
+        "rank": 182,
+        "ingredient_key": "dpanthenol",
+        "product_count": 64,
+        "pct_of_catalog_products": 0.210519
+      },
+      {
+        "rank": 183,
+        "ingredient_key": "wheyprotein",
+        "product_count": 64,
+        "pct_of_catalog_products": 0.210519
+      },
+      {
+        "rank": 184,
+        "ingredient_key": "acetylcysteine",
+        "product_count": 63,
+        "pct_of_catalog_products": 0.20723
+      },
+      {
+        "rank": 185,
+        "ingredient_key": "cyanocobalamin",
+        "product_count": 63,
+        "pct_of_catalog_products": 0.20723
+      },
+      {
+        "rank": 186,
+        "ingredient_key": "retinol",
+        "product_count": 63,
+        "pct_of_catalog_products": 0.20723
+      },
+      {
+        "rank": 187,
+        "ingredient_key": "ginkgobiloba",
+        "product_count": 62,
+        "pct_of_catalog_products": 0.203941
+      },
+      {
+        "rank": 188,
+        "ingredient_key": "prednisolone",
+        "product_count": 62,
+        "pct_of_catalog_products": 0.203941
+      },
+      {
+        "rank": 189,
+        "ingredient_key": "tadalafil",
+        "product_count": 62,
+        "pct_of_catalog_products": 0.203941
+      },
+      {
+        "rank": 190,
+        "ingredient_key": "calciumchloride",
+        "product_count": 61,
+        "pct_of_catalog_products": 0.200651
+      },
+      {
+        "rank": 191,
+        "ingredient_key": "cefotaxime",
+        "product_count": 61,
+        "pct_of_catalog_products": 0.200651
+      },
+      {
+        "rank": 192,
+        "ingredient_key": "sesameoil",
+        "product_count": 61,
+        "pct_of_catalog_products": 0.200651
+      },
+      {
+        "rank": 193,
+        "ingredient_key": "alphaarbutin",
+        "product_count": 60,
+        "pct_of_catalog_products": 0.197362
+      },
+      {
+        "rank": 194,
+        "ingredient_key": "anise",
+        "product_count": 60,
+        "pct_of_catalog_products": 0.197362
+      },
+      {
+        "rank": 195,
+        "ingredient_key": "perindopril",
+        "product_count": 60,
+        "pct_of_catalog_products": 0.197362
+      },
+      {
+        "rank": 196,
+        "ingredient_key": "rosemaryoil",
+        "product_count": 60,
+        "pct_of_catalog_products": 0.197362
+      },
+      {
+        "rank": 197,
+        "ingredient_key": "timolol",
+        "product_count": 60,
+        "pct_of_catalog_products": 0.197362
+      },
+      {
+        "rank": 198,
+        "ingredient_key": "greentea",
+        "product_count": 59,
+        "pct_of_catalog_products": 0.194073
+      },
+      {
+        "rank": 199,
+        "ingredient_key": "methylparaben",
+        "product_count": 59,
+        "pct_of_catalog_products": 0.194073
+      },
+      {
+        "rank": 200,
+        "ingredient_key": "montelukast",
+        "product_count": 59,
+        "pct_of_catalog_products": 0.194073
+      }
+    ],
+    "product_coverage": {
+      "ingredient_key_count": 200,
+      "products_any_ingredient": 14043,
+      "products_any_ingredient_pct_of_catalog": 46.192559,
+      "products_all_known_ingredients": 6937,
+      "products_all_known_ingredients_pct_of_catalog": 22.818328,
+      "core_products_any_ingredient": 13174,
+      "core_products_all_known_ingredients": 6555,
+      "core_product_denominator": 25995,
+      "catalog_product_denominator": 30401,
+      "all_rule_excludes_products_without_ingredient_rows": true
+    }
+  },
+  "interpretation": {
+    "catalog_coverage": "JSONL document-ID/product-ID coverage of catalog rows; not clinical completeness.",
+    "knowledge_coverage": "Exact ingredient-key presence in existing rag.db chunks; not proof of full clinical review or suitability for an individual product.",
+    "any_rule": "Product has at least one ingredient row whose exact key exists in the selected key set.",
+    "all_rule": "Product has at least one ingredient row and every known ingredient key exists in the selected key set.",
+    "top_200_percentages_overlap": "A combination product can occur under several keys, so row percentages must not be summed.",
+    "active_ingredient_key_warning": "Product-level composite keys differ from atomic drug_ingredients.ingredient_key; counts are intentionally separate.",
+    "merge_policy": "Audit only; no import into rag.db. Catalog descriptions must not inherit reviewed clinical-card status."
+  }
+}

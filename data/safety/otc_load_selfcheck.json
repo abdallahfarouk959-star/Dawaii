@@ -1,0 +1,39 @@
+{
+  "checks": {
+    "reject_number_NaN": true,
+    "reject_number_Infinity": true,
+    "reject_number_-1": true,
+    "reject_number_not a number": true,
+    "invalid_boolean": true,
+    "exact_mass_conversion": true,
+    "exact_concentration": true,
+    "denominator_difference": true,
+    "reject_partial_strength": true,
+    "reject_zero_denominator": true,
+    "no_percent_mass_conversion": true,
+    "percent_basis_preserved": true,
+    "no_periodic_rounding": true,
+    "salt_not_erased": true,
+    "ingredient_multiset": true,
+    "duplicate_components_counted": true,
+    "no_fabricated_review": true,
+    "apply_requires_model_approval": true,
+    "apply_did_not_write": true,
+    "malformed_age_not_importable": true
+  },
+  "checks_passed": 20,
+  "database_sha256_before": "e5847cd3eddfd29b6d204addc13a10392ccc1e462be8fc2a81679b731703d0c0",
+  "database_sha256_after": "e5847cd3eddfd29b6d204addc13a10392ccc1e462be8fc2a81679b731703d0c0",
+  "ruff": "passed",
+  "validation_statistics": {
+    "products": 268,
+    "reviewed_product_rows": 203,
+    "publication_products": 203,
+    "adult_metadata_products": 87,
+    "links": 259,
+    "publication_links": 46,
+    "adult_metadata_links": 23,
+    "future_gate_candidates": 21,
+    "runtime_eligible": 0
+  }
+}

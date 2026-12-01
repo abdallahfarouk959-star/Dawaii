@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
 
-from pydantic import AliasChoices, Field, field_validator
+from pydantic import AliasChoices, Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
@@ -90,6 +90,14 @@ class Settings(BaseSettings):
     rag_embedder: str = "hash"
     rag_top_k: int = Field(default=4, ge=1, le=25)
     rag_min_dense: float = Field(default=0.35, ge=-1.0, le=1.0)
+
+    # Optional presentation only. Incomplete/invalid provider settings fall back locally.
+    llm_enabled: bool = False
+    llm_base_url: str | None = None
+    llm_api_key: SecretStr | None = Field(default=None, repr=False)
+    llm_model: str | None = None
+    llm_timeout_seconds: float = Field(default=2.0, ge=0.1, le=10.0)
+    llm_max_response_bytes: int = Field(default=16384, ge=1024, le=65536)
 
     @field_validator("nominatim_search_url")
     @classmethod

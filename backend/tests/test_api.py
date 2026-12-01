@@ -1,3 +1,12 @@
+from dataclasses import replace
+from datetime import date
+
+from app.chat.triage.kb import Question
+from app.chat.triage.otc_identity import identity_digest
+from app.chat.triage.products import ReviewedProductContext
+from app.models import Drug, OtcLink, OtcProduct
+
+
 def test_health(client):
     j = client.get("/api/v1/health").json()
     assert j["success"] and j["data"]["drug_count"] == 12 and j["data"]["data_version"] == "test"
@@ -74,16 +83,50 @@ def test_chat_refuses_and_escalates(client):
     assert chat(client, "أنا حامل")["refusal_reason"] == "SPECIAL_POPULATION"
 
 
-def test_chat_symptom_flow_end_to_end(client):
-    r = chat(client, "عندي عرض تجريبي")
+def test_chat_symptom_flow_end_to_end(client, db):
+    """A result requires the adult gate and an exact reviewed OTC product/link."""
+    kb = client.app.state.triage_kb
+    kb.questions["q_adult"] = Question(
+        "q_adult", "Adult test gate", gate=True, handoff_if=("no",), reviewed=True,
+    )
+    kb.adult_question_id = "q_adult"
+    context = ReviewedProductContext(
+        otc_id="test-otc-ingredient-x", ingredient_key="ingredient_x", dosage_form="TABLET",
+        route="ORAL", release_type="IMMEDIATE", max_duration_days=7,
+        reviewed_by="test reviewer", reviewed_at=date(2026, 1, 1), source="test source",
+        clinical_status="PHARMACIST_REVIEWED", symptom_id="test_symptom",
+    )
+    kb.rules["ingredient_x"] = replace(kb.rules["ingredient_x"], product_contexts=(context,))
+    drug = db.get(Drug, 12)
+    db.add(OtcProduct(
+        otc_id=context.otc_id, trade_name="Test OTC ingredient_x", ingredient_names="ingredient_x",
+        form_group="TABLET", release_hint="IMMEDIATE_OR_UNSPECIFIED", strength_raw="500 mg",
+        adult_ok=True, pediatric_only=False, min_age_years=18, as_in_leaflet=False,
+        needs_review=False, source="test source", verification_status="PHARMACIST_REVIEWED",
+        reviewed_by="test reviewer", reviewed_at=date(2026, 1, 1),
+    ))
+    db.add(OtcLink(
+        otc_id=context.otc_id, product_id=drug.id, match_class="STRONG", source="test source",
+        verification_status="PHARMACIST_REVIEWED", needs_review=False, reviewed_by="test reviewer",
+        reviewed_at=date(2026, 1, 1), catalog_identity_sha256=identity_digest(drug),
+        validated_catalog_sha256="0" * 64,
+    ))
+    db.commit()
+    symptom_message = "".join(map(chr, [
+        0x639, 0x646, 0x62f, 0x64a, 0x20, 0x639, 0x631, 0x636, 0x20,
+        0x62a, 0x62c, 0x631, 0x64a, 0x628, 0x64a,
+    ]))
+    r = chat(client, symptom_message)
     assert r["intent"] == "SYMPTOM_GUIDE" and r["next_question"]["id"] == "rf_one"
     state = r["state"]
-    for qid, ans in [("rf_one", "no"), ("gate_other", "no"), ("fact_a", "yes")]:
+    for qid, ans in [("rf_one", "no"), ("q_adult", "yes"), ("gate_other", "no"), ("fact_a", "no")]:
         assert state["answers"].get(qid) is None
         state["answers"][qid] = ans
-        r = chat(client, "نعم" if ans == "yes" else "لا", state)
+        message = "".join(map(chr, [0x646,0x639,0x645])) if ans == "yes" else "".join(map(chr, [0x644,0x627]))
+        r = chat(client, message, state)
         state = r["state"] or state
-    assert r["answer"] and "ingredient_y" in r["answer"] and "ingredient_x" in r["answer"]
+    assert r["answer"] and "TestDrugX 500" in r["answer"]
+    assert r["drug_ids"] == [12]
     assert not r["refused"]
 
 

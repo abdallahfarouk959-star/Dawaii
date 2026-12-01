@@ -50,6 +50,16 @@ def is_forbidden_heading(heading: str) -> bool:
 def lint_text(text: str) -> list[str]:
     """Return the dose-like fragments found in text (empty list = clean)."""
     found: list[str] = []
+    found += [ch for ch in text if ch.isdigit()]
+    # Standalone measurement tokens only: never match letters inside Arabic words.
+    found += re.findall(r"(?<!\w)(?:mg|mcg|ug|µg|ml|iu|g|gm|kg|مجم|ملجم|جرام|مل)(?!\w)", text, re.I)
+    restricted = (
+        r"pregnan\w*|breastfeed\w*|pediatric\w*|paediatric\w*|children|overdose|dosage|"
+        r"\bdoses?\b|\binteractions?\b|(?:ال|لل|بال|و|ل)?(?:جرع\w*|حوامل|حامل|حمل|"
+        r"رضاع\w*|أطفال\w*|اطفال\w*|طفل\w*|تداخلات|تداخل|تفاعلات)|برضع|بترض\w*|حباي\w*|مميعات|وارفارين|"
+        r"كلوبيدوجريل|ميثوتريكسات|سيكلوسبورين"
+    )
+    found += [m.group(0) for m in re.finditer(r"(?<!\w)(?:" + restricted + r")(?!\w)", text, re.I)]
     for pat in DOSE_PATTERNS:
         found += [m.group(0) for m in pat.finditer(text)]
     return found

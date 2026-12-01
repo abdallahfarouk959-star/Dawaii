@@ -1,0 +1,201 @@
+﻿rank,ingredient_key,product_count,catalog_coverage_pct,cumulative_distinct_product_count,cumulative_catalog_coverage_pct,decision,reason,source_urls,card_path,status
+1,vitaminc,1625,5.345219,1625,5.345219,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-c/,data/knowledge_cards/vitaminc.md,DRAFT
+2,vitamine,1110,3.651196,2340,7.697115,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-e/,data/knowledge_cards/vitamine.md,DRAFT
+3,zinc,1072,3.5262,2892,9.512845,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/conditions/vitamins-and-minerals/others/,data/knowledge_cards/zinc.md,DRAFT
+4,panthenol,1061,3.490017,3595,11.825269,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+5,cholecalciferol,874,2.874905,4088,13.446926,EXISTING_REVIEWED,Preserved existing reviewed card.,,data/knowledge_cards/cholecalciferol.md,PHARMACIST_REVIEWED
+6,folicacid,745,2.450577,4332,14.249531,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/folic-acid/about-folic-acid/,data/knowledge_cards/folicacid.md,DRAFT
+7,menthol,699,2.299266,4883,16.061972,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://primarycare.northeastlondon.icb.nhs.uk/wp-content/uploads/2025/01/NEL-Emollient-Guidelines-v1.1-DEC-2024.pdf,data/knowledge_cards/menthol.md,DRAFT
+8,glycerin,693,2.27953,5122,16.84813,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.plymouthhospitals.nhs.uk/display-pil/pil-suppositories-how-to-use-them--6294/,data/knowledge_cards/glycerin.md,DRAFT
+9,vitaminb12,615,2.02296,5276,17.354692,EXISTING_REVIEWED,Preserved existing reviewed card.,,data/knowledge_cards/vitaminb12.md,PHARMACIST_REVIEWED
+10,iron,586,1.927568,5390,17.72968,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/conditions/vitamins-and-minerals/iron/,data/knowledge_cards/iron.md,DRAFT
+11,calcium,528,1.736785,5497,18.081642,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/conditions/vitamins-and-minerals/calcium/,data/knowledge_cards/calcium.md,DRAFT
+12,vitaminb6,517,1.700602,5574,18.334923,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-b/,data/knowledge_cards/vitaminb6.md,DRAFT
+13,magnesium,479,1.575606,5606,18.440183,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/conditions/vitamins-and-minerals/others/,data/knowledge_cards/magnesium.md,DRAFT
+14,oliveoil,476,1.565738,5761,18.950035,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+15,zincoxide,468,1.539423,5875,19.325022,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+16,teatreeoil,463,1.522976,6012,19.775665,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+17,hyaluronicacid,389,1.279563,6142,20.203283,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+18,aloevera,375,1.233512,6189,20.357883,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+19,caffeine,363,1.19404,6350,20.887471,EXISTING_REVIEWED,Preserved existing reviewed card.,,data/knowledge_cards/caffeine.md,PHARMACIST_REVIEWED
+20,selenium,359,1.180882,6359,20.917075,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/conditions/vitamins-and-minerals/others/,data/knowledge_cards/selenium.md,DRAFT
+21,copper,351,1.154567,6371,20.956547,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/conditions/vitamins-and-minerals/others/,data/knowledge_cards/copper.md,DRAFT
+22,biotin,343,1.128252,6414,21.09799,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-b/,data/knowledge_cards/biotin.md,DRAFT
+23,paracetamol,337,1.108516,6687,21.995987,EXISTING_REVIEWED,Preserved existing reviewed card.,,data/knowledge_cards/paracetamol.md,PHARMACIST_REVIEWED
+24,salicylicacid,324,1.065754,6782,22.308477,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.wmic.wales.nhs.uk/wp-content/uploads/2026/11/Warts-and-Verrucas-v2-Nov-26.pdf,data/knowledge_cards/salicylicacid.md,DRAFT
+25,chamomile,317,1.042729,6847,22.522285,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+26,camphor,315,1.03615,6893,22.673596,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+27,vitaminb1,315,1.03615,6916,22.749252,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/thiamine-vitamin-b1/about-thiamine/,data/knowledge_cards/vitaminb1.md,DRAFT
+28,vitamina,294,0.967073,6932,22.801882,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-a/,data/knowledge_cards/vitamina.md,DRAFT
+29,allantoin,280,0.921022,6958,22.887405,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+30,lactoferrin,278,0.914444,7032,23.130818,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+31,hydrochlorothiazide,264,0.868392,7296,23.999211,OFFICIAL_SOURCE_OR_FORMULATION_REVIEW_HOLD,Ingredient-specific patient reference covering uses and adverse effects not verified; class-only inference from other thiazides avoided.,,,
+32,jojobaoil,261,0.858524,7316,24.064998,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+33,vitamind,252,0.82892,7360,24.20973,IDENTITY_REVIEW_HOLD,Vitamin family; confirm chemical form before mapping to cholecalciferol.,,,
+34,eucalyptusoil,249,0.819052,7411,24.377488,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+35,sodiumchloride,248,0.815763,7644,25.14391,OFFICIAL_SOURCE_OR_FORMULATION_REVIEW_HOLD,"Catalog key spans nutritional salt and ophthalmic, nasal and parenteral products; route/formulation and product source require clinical resolution.",,,
+36,chlorhexidine,247,0.812473,7713,25.370876,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/chlorhexidine/,data/knowledge_cards/chlorhexidine.md,DRAFT
+37,b6,242,0.796026,7736,25.446531,IDENTITY_REVIEW_HOLD,Short key; confirm exact chemical identity before aliasing.,,,
+38,metformin,241,0.792737,7977,26.239268,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/metformin/,data/knowledge_cards/metformin.md,DRAFT
+39,amoxicillin,235,0.773001,8212,27.012269,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/amoxicillin/about-amoxicillin/,data/knowledge_cards/amoxicillin.md,DRAFT
+40,cloveoil,235,0.773001,8233,27.081346,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+41,collagen,230,0.756554,8269,27.199763,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+42,amlodipine,216,0.710503,8436,27.749087,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/amlodipine/about-amlodipine/,data/knowledge_cards/amlodipine.md,DRAFT
+43,eucalyptus,216,0.710503,8458,27.821453,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+44,dimethicone,215,0.707214,8497,27.949738,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.wmic.wales.nhs.uk/wp-content/uploads/2016/07/Head-Lice-Final.pdf,data/knowledge_cards/dimethicone.md,DRAFT
+45,honey,211,0.694056,8527,28.048419,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+46,almondoil,208,0.684188,8537,28.081313,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+47,b12,206,0.677609,8540,28.091181,IDENTITY_REVIEW_HOLD,Short key; confirm exact cobalamin identity before aliasing.,,,
+48,wheatgermoil,204,0.671031,8592,28.262228,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+49,aloeveraextract,202,0.664452,8612,28.328016,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+50,thyme,201,0.661162,8693,28.594454,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+51,peppermintoil,200,0.657873,8726,28.703003,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/peppermint-oil/,data/knowledge_cards/peppermintoil.md,DRAFT
+52,manganese,189,0.62169,8726,28.703003,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/conditions/vitamins-and-minerals/others/,data/knowledge_cards/manganese.md,DRAFT
+53,beeswax,185,0.608533,8738,28.742476,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+54,chamomileextract,183,0.601954,8748,28.775369,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+55,omega3,181,0.595375,8819,29.008914,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+56,comingsoon,175,0.575639,8994,29.584553,EXCLUDED_NOT_THERAPEUTIC_INGREDIENT,"Placeholder, not an ingredient identity.",,,
+57,sheabutter,171,0.562481,9008,29.630604,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+58,e,165,0.542745,9012,29.643762,IDENTITY_REVIEW_HOLD,Ambiguous short key; do not assume vitamin E.,,,
+59,b2,162,0.532877,9013,29.647051,IDENTITY_REVIEW_HOLD,Short key; confirm exact vitamin/chemical identity before aliasing.,,,
+60,glucosedextrose,160,0.526298,9098,29.926647,OFFICIAL_SOURCE_OR_FORMULATION_REVIEW_HOLD,Unresolved composite key and formulation/route; oral and parenteral products cannot share assumed instructions or safety.,,,
+61,camphoroil,158,0.51972,9102,29.939805,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+62,vitaminbcomplex,157,0.51643,9128,30.025328,EXCLUDED_NOT_THERAPEUTIC_INGREDIENT,Unspecified multi-ingredient mixture.,,,
+63,vitaminb2,155,0.509852,9129,30.028617,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-b/,data/knowledge_cards/vitaminb2.md,DRAFT
+64,arganoil,154,0.506562,9133,30.041775,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+65,c,148,0.486826,9139,30.061511,IDENTITY_REVIEW_HOLD,Ambiguous short key; do not assume vitamin C.,,,
+66,glucosamine,143,0.470379,9196,30.249005,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+67,rosuvastatin,139,0.457222,9335,30.706227,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/rosuvastatin/,data/knowledge_cards/rosuvastatin.md,DRAFT
+68,vitamins,138,0.453932,9438,31.045031,EXCLUDED_NOT_THERAPEUTIC_INGREDIENT,Unspecified ingredient group.,,,
+69,niacinamide,137,0.450643,9451,31.087793,IDENTITY_REVIEW_HOLD,Confirm identity and route; related names are not merged automatically.,,,
+70,valsartan,137,0.450643,9497,31.239104,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/valsartan/about-valsartan/,data/knowledge_cards/valsartan.md,DRAFT
+71,alphalipoicacid,136,0.447354,9546,31.400283,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+72,clavulanicacid,135,0.444064,9546,31.400283,OFFICIAL_SOURCE_OR_FORMULATION_REVIEW_HOLD,Usually a combination ingredient; do not assign amoxicillin or co-amoxiclav clinical effects to standalone clavulanic acid.,,,
+73,sodiumhyaluronate,134,0.440775,9629,31.6733,IDENTITY_REVIEW_HOLD,Salt/formulation/route must be distinguished from hyaluronic acid.,,,
+74,diclofenacsodium,133,0.437486,9758,32.097628,EXISTING_REVIEWED,Preserved existing reviewed card.,,data/knowledge_cards/diclofenacsodium.md,PHARMACIST_REVIEWED
+75,ibuprofen,130,0.427618,9874,32.479195,EXISTING_REVIEWED,Preserved existing reviewed card.,,data/knowledge_cards/ibuprofen.md,PHARMACIST_REVIEWED
+76,lidocaine,130,0.427618,9966,32.781816,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.guysandstthomas.nhs.uk/health-information/lidocaine-lutrol-gel-pain-relief,data/knowledge_cards/lidocaine.md,DRAFT
+77,propolis,130,0.427618,9976,32.81471,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+78,triclosan,130,0.427618,9985,32.844314,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+79,ezetimibe,129,0.424328,10078,33.150225,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/ezetimibe/,data/knowledge_cards/ezetimibe.md,DRAFT
+80,calciumcarbonate,128,0.421039,10130,33.321272,EXISTING_REVIEWED,Preserved existing reviewed card.,,data/knowledge_cards/calciumcarbonate.md,PHARMACIST_REVIEWED
+81,kojicacid,127,0.417749,10136,33.341009,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+82,iodine,124,0.407881,10138,33.347587,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/conditions/vitamins-and-minerals/others/,data/knowledge_cards/iodine.md,DRAFT
+83,lcarnitine,123,0.404592,10182,33.492319,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+84,propyleneglycol,123,0.404592,10202,33.558107,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+85,titaniumdioxide,121,0.398013,10212,33.591,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+86,citricacid,120,0.394724,10237,33.673234,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+87,chromium,117,0.384856,10273,33.791652,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/conditions/vitamins-and-minerals/others/,data/knowledge_cards/chromium.md,DRAFT
+88,keratin,117,0.384856,10275,33.79823,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+89,minerals,116,0.381566,10325,33.962699,EXCLUDED_NOT_THERAPEUTIC_INGREDIENT,Unspecified ingredient group.,,,
+90,mentholcrystals,114,0.374988,10337,34.002171,IDENTITY_REVIEW_HOLD,Resolve product/formulation scope before sharing a menthol card.,,,
+91,sunprotectionformula,114,0.374988,10451,34.377159,EXCLUDED_NOT_THERAPEUTIC_INGREDIENT,"Marketing/formulation label, not a single identified substance.",,,
+92,b1,113,0.371698,10451,34.377159,IDENTITY_REVIEW_HOLD,Short key; confirm exact vitamin/chemical identity before aliasing.,,,
+93,esomeprazole,113,0.371698,10564,34.748857,EXISTING_REVIEWED,Preserved existing reviewed card.,,data/knowledge_cards/esomeprazole.md,PHARMACIST_REVIEWED
+94,liquorice,113,0.371698,10579,34.798197,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+95,pseudoephedrine,113,0.371698,10612,34.906746,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/pseudoephedrine/,data/knowledge_cards/pseudoephedrine.md,DRAFT
+96,sodiumbicarbonate,113,0.371698,10691,35.166606,EXISTING_REVIEWED,Preserved existing reviewed card.,,data/knowledge_cards/sodiumbicarbonate.md,PHARMACIST_REVIEWED
+97,larginine,112,0.368409,10713,35.238972,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+98,atorvastatin,111,0.36512,10779,35.456071,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/atorvastatin/,data/knowledge_cards/atorvastatin.md,DRAFT
+99,thymol,110,0.36183,10781,35.462649,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+100,azithromycin,109,0.358541,10890,35.82119,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/azithromycin/about-azithromycin/,data/knowledge_cards/azithromycin.md,DRAFT
+101,bromelain,109,0.358541,10979,36.113944,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+102,castoroil,107,0.351962,10982,36.123812,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+103,glycolicacid,106,0.348673,10986,36.136969,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+104,multivitamins,106,0.348673,11035,36.298148,EXCLUDED_NOT_THERAPEUTIC_INGREDIENT,"Unspecified mixture, not one ingredient identity.",,,
+105,potassiumchloride,106,0.348673,11049,36.344199,OFFICIAL_SOURCE_OR_FORMULATION_REVIEW_HOLD,Oral and intravenous formulations have materially different risks; ingredient-level card withheld pending route-specific clinical review.,,,
+106,thymeextract,104,0.342094,11072,36.419855,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+107,lacticacid,103,0.338805,11082,36.452748,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+108,msm,103,0.338805,11091,36.482353,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+109,chondroitin,100,0.328937,11091,36.482353,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+110,empagliflozin,100,0.328937,11144,36.656689,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/empagliflozin/about-empagliflozin/,data/knowledge_cards/empagliflozin.md,DRAFT
+111,pantothenicacid,100,0.328937,11144,36.656689,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-b/,data/knowledge_cards/pantothenicacid.md,DRAFT
+112,pregabalin,100,0.328937,11244,36.985625,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/pregabalin/about-pregabalin/,data/knowledge_cards/pregabalin.md,DRAFT
+113,tocopherol,100,0.328937,11256,37.025098,IDENTITY_REVIEW_HOLD,Vitamin E family/form; do not silently merge identities.,,,
+114,triethanolamine,100,0.328937,11258,37.031677,EXCLUDED_NOT_THERAPEUTIC_INGREDIENT,Formulation excipient; no therapeutic ingredient indication established here.,,,
+115,levofloxacin,99,0.325647,11357,37.357324,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.cuh.nhs.uk/patient-information/fluoroquinolone-antibiotics/,data/knowledge_cards/levofloxacin.md,DRAFT
+116,thymeoil,99,0.325647,11365,37.383639,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+117,methylsalicylate,98,0.322358,11368,37.393507,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+118,trypsin,98,0.322358,11390,37.465873,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+119,lanolin,97,0.319068,11392,37.472452,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+120,betamethasone,96,0.315779,11475,37.745469,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/betamethasone-skin/,data/knowledge_cards/betamethasone.md,DRAFT
+121,chlorpheniramine,96,0.315779,11519,37.890201,EXISTING_REVIEWED,Preserved existing reviewed card.,,data/knowledge_cards/chlorpheniramine.md,PHARMACIST_REVIEWED
+122,ceftriaxone,95,0.31249,11614,38.202691,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.cuh.nhs.uk/patient-information/self-administration-of-ceftriaxone/,data/knowledge_cards/ceftriaxone.md,DRAFT
+123,ciprofloxacin,95,0.31249,11709,38.51518,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/ciprofloxacin/about-ciprofloxacin/,data/knowledge_cards/ciprofloxacin.md,DRAFT
+124,paraffinoil,95,0.31249,11711,38.521759,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+125,sawpalmetto,94,0.3092,11722,38.557942,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+126,coconutoil,92,0.302622,11722,38.557942,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+127,omeprazole,92,0.302622,11782,38.755304,EXISTING_REVIEWED,Preserved existing reviewed card.,,data/knowledge_cards/omeprazole.md,PHARMACIST_REVIEWED
+128,stearicacid,92,0.302622,11782,38.755304,EXCLUDED_NOT_THERAPEUTIC_INGREDIENT,Formulation excipient; no therapeutic ingredient indication established here.,,,
+129,rosemary,91,0.299332,11788,38.77504,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+130,etoricoxib,90,0.296043,11878,39.071083,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/nsaids/,data/knowledge_cards/etoricoxib.md,DRAFT
+131,ampicillin,89,0.292754,11967,39.363837,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.dbth.nhs.uk/penicillin-allergy-de-labelling-program-pre-test-information/,data/knowledge_cards/ampicillin.md,DRAFT
+132,coenzymeq10,88,0.289464,11986,39.426335,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+133,alphaamylase,86,0.282885,12068,39.696063,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+134,royaljelly,86,0.282885,12099,39.798033,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+135,sildenafil,86,0.282885,12185,40.080918,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/sildenafil-viagra/,data/knowledge_cards/sildenafil.md,DRAFT
+136,sucralose,86,0.282885,12259,40.324331,EXCLUDED_NOT_THERAPEUTIC_INGREDIENT,Sweetener/excipient; no therapeutic ingredient indication established here.,,,
+137,vitamink2,86,0.282885,12262,40.3342,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+138,citicoline,85,0.279596,12335,40.574323,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+139,ketoprofen,85,0.279596,12418,40.847341,EXISTING_REVIEWED,Preserved existing reviewed card.,,data/knowledge_cards/ketoprofen.md,PHARMACIST_REVIEWED
+140,d3,83,0.273017,12420,40.853919,IDENTITY_REVIEW_HOLD,Short key; confirm exact product identity before aliasing.,,,
+141,dexamethasone,83,0.273017,12485,41.067728,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/dexamethasone-tablets-and-liquid/,data/knowledge_cards/dexamethasone.md,DRAFT
+142,vitaminb3,83,0.273017,12486,41.071017,IDENTITY_REVIEW_HOLD,Vitamin family; distinguish nicotinic acid from nicotinamide.,,,
+143,peppermint,82,0.269728,12503,41.126937,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+144,urea,82,0.269728,12510,41.149962,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://primarycare.northeastlondon.icb.nhs.uk/wp-content/uploads/2025/01/NEL-Emollient-Guidelines-v1.1-DEC-2024.pdf,data/knowledge_cards/urea.md,DRAFT
+145,ginseng,81,0.266439,12527,41.205881,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+146,nicotinamide,80,0.263149,12530,41.215749,IDENTITY_REVIEW_HOLD,Confirm identity and route; related names are not merged automatically.,,,
+147,gentamicin,79,0.25986,12593,41.42298,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nth.nhs.uk/resources/gentamicin/,data/knowledge_cards/gentamicin.md,DRAFT
+148,neomycin,78,0.256571,12665,41.659814,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.cuh.nhs.uk/patient-information/use-of-neomycin-prior-to-bowel-surgery/,data/knowledge_cards/neomycin.md,DRAFT
+149,gabapentin,77,0.253281,12742,41.913095,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/gabapentin/about-gabapentin/,data/knowledge_cards/gabapentin.md,DRAFT
+150,simvastatin,77,0.253281,12764,41.985461,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/simvastatin/about-simvastatin/,data/knowledge_cards/simvastatin.md,DRAFT
+151,levetiracetam,76,0.249992,12840,42.235453,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/levetiracetam/,data/knowledge_cards/levetiracetam.md,DRAFT
+152,olmesartan,76,0.249992,12859,42.297951,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.southtees.nhs.uk/resources/commonly-used-heart-medicines/,data/knowledge_cards/olmesartan.md,DRAFT
+153,calendula,75,0.246702,12860,42.30124,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+154,cetrimide,74,0.243413,12875,42.350581,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+155,ginger,74,0.243413,12898,42.426236,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+156,b3,73,0.240124,12898,42.426236,IDENTITY_REVIEW_HOLD,Short key; distinguish nicotinic acid from nicotinamide.,,,
+157,betacarotene,73,0.240124,12900,42.432815,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/conditions/vitamins-and-minerals/others/,data/knowledge_cards/betacarotene.md,DRAFT
+158,melatonin,73,0.240124,12959,42.626887,EXISTING_REVIEWED,Preserved existing reviewed card.,,data/knowledge_cards/melatonin.md,PHARMACIST_REVIEWED
+159,metronidazole,72,0.236834,13028,42.853853,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/metronidazole/about-metronidazole/,data/knowledge_cards/metronidazole.md,DRAFT
+160,povidoneiodine,72,0.236834,13100,43.090688,EXISTING_REVIEWED,Preserved existing reviewed card.,,data/knowledge_cards/povidoneiodine.md,PHARMACIST_REVIEWED
+161,boron,71,0.233545,13102,43.097267,OFFICIAL_SOURCE_OR_FORMULATION_REVIEW_HOLD,No suitable verified ingredient-specific NHS/BNF/EDA clinical reference for the required card sections; a product listing is insufficient evidence.,,,
+162,diclofenacpotassium,71,0.233545,13171,43.324233,OFFICIAL_SOURCE_OR_FORMULATION_REVIEW_HOLD,"Potassium identity confirmed in NHS product sources, but no salt-specific patient reference covering all card sections verified; do not silently copy diclofenac sodium card.",,,
+163,folate,71,0.233545,13172,43.327522,IDENTITY_REVIEW_HOLD,Folate family; do not silently equate every folate form with folic acid.,,,
+164,lavenderoil,71,0.233545,13175,43.33739,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+165,emuoil,70,0.230256,13175,43.33739,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+166,glimepiride,70,0.230256,13240,43.551199,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.gatesheadhealth.nhs.uk/resources/gliclazide-glimepiride/,data/knowledge_cards/glimepiride.md,DRAFT
+167,greenteaextract,70,0.230256,13252,43.590671,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+168,moxifloxacin,70,0.230256,13318,43.807769,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.cuh.nhs.uk/patient-information/fluoroquinolone-antibiotics/,data/knowledge_cards/moxifloxacin.md,DRAFT
+169,avocadooil,69,0.226966,13331,43.850531,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+170,licoriceextract,69,0.226966,13335,43.863689,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+171,vitaminsa,69,0.226966,13335,43.863689,IDENTITY_REVIEW_HOLD,Possibly malformed key; no automatic correction.,,,
+172,niacin,68,0.223677,13338,43.873557,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-b/,data/knowledge_cards/niacin.md,DRAFT
+173,seawater,68,0.223677,13351,43.916319,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+174,chamomileoil,67,0.220387,13353,43.922897,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+175,fennel,67,0.220387,13371,43.982106,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+176,vitamink,67,0.220387,13371,43.982106,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-k/,data/knowledge_cards/vitamink.md,DRAFT
+177,guaifenesin,66,0.217098,13412,44.11697,EXISTING_REVIEWED,Preserved existing reviewed card.,,data/knowledge_cards/guaifenesin.md,PHARMACIST_REVIEWED
+178,pantoprazole,66,0.217098,13478,44.334068,EXISTING_REVIEWED,Preserved existing reviewed card.,,data/knowledge_cards/pantoprazole.md,PHARMACIST_REVIEWED
+179,gelatincollagenhydrolysate,65,0.213809,13482,44.347225,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+180,simethicone,65,0.213809,13526,44.491958,EXISTING_REVIEWED,Preserved existing reviewed card.,,data/knowledge_cards/simethicone.md,PHARMACIST_REVIEWED
+181,cyclopentasiloxane,64,0.210519,13536,44.524851,EXCLUDED_NOT_THERAPEUTIC_INGREDIENT,Cosmetic/formulation excipient; no therapeutic indication established here.,,,
+182,dpanthenol,64,0.210519,13543,44.547877,IDENTITY_REVIEW_HOLD,Resolve stereochemistry and formulation before assigning a card/alias.,,,
+183,wheyprotein,64,0.210519,13578,44.663005,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+184,acetylcysteine,63,0.20723,13625,44.817605,EXISTING_REVIEWED,Preserved existing reviewed card.,,data/knowledge_cards/acetylcysteine.md,PHARMACIST_REVIEWED
+185,cyanocobalamin,63,0.20723,13653,44.909707,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/cyanocobalamin/about-cyanocobalamin/,data/knowledge_cards/cyanocobalamin.md,DRAFT
+186,retinol,63,0.20723,13657,44.922864,IDENTITY_REVIEW_HOLD,Related to vitamin A; formulation and route must be resolved.,,,
+187,ginkgobiloba,62,0.203941,13689,45.028124,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+188,prednisolone,62,0.203941,13742,45.20246,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/prednisolone/,data/knowledge_cards/prednisolone.md,DRAFT
+189,tadalafil,62,0.203941,13804,45.406401,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/tadalafil/,data/knowledge_cards/tadalafil.md,DRAFT
+190,calciumchloride,61,0.200651,13806,45.41298,OFFICIAL_SOURCE_OR_FORMULATION_REVIEW_HOLD,Specialist parenteral medicine requiring product and route review; not equivalent to calcium gluconate or nutritional calcium.,,,
+191,cefotaxime,61,0.200651,13867,45.613631,OFFICIAL_SOURCE_OR_FORMULATION_REVIEW_HOLD,BNF monograph access blocked; available NHS allergy/antimicrobial guidelines do not provide all required ingredient-specific patient card sections.,,,
+192,sesameoil,61,0.200651,13867,45.613631,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+193,alphaarbutin,60,0.197362,13870,45.623499,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+194,anise,60,0.197362,13880,45.656393,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+195,perindopril,60,0.197362,13901,45.72547,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/perindopril/about-perindopril/,data/knowledge_cards/perindopril.md,DRAFT
+196,rosemaryoil,60,0.197362,13903,45.732048,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+197,timolol,60,0.197362,13963,45.92941,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/timolol-eye-drops/,data/knowledge_cards/timolol.md,DRAFT
+198,greentea,59,0.194073,13983,45.995198,FORMULATION_AND_SOURCE_HOLD,Specific botanical/excipient/formulation or route requires clinical identity and source review.,,,
+199,methylparaben,59,0.194073,13984,45.998487,EXCLUDED_NOT_THERAPEUTIC_INGREDIENT,Preservative/excipient; no therapeutic ingredient indication established here.,,,
+200,montelukast,59,0.194073,14043,46.192559,DRAFT_PENDING_PHARMACIST_REVIEW,Source-grounded research draft; not reviewed or production-indexable.,https://www.nhs.uk/medicines/montelukast/,data/knowledge_cards/montelukast.md,DRAFT

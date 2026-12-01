@@ -3,8 +3,11 @@
 ## ADR-1: The LLM never decides anything medical
 Prices, equivalence, grades, safety flags, red-flag handling and exclusion rules come from code and
 reviewed data. Chat pipeline: gate -> router -> engines -> composer -> verifier -> fixed disclaimer.
-The composer is extractive by default; an LLM composer is optional and is verified sentence by
-sentence (numbers and Latin names must appear in the cited facts), with fallback to the extractive text.
+The composer is extractive by default. The optional provider may return only a
+permutation of all supplied fact IDs. Every displayed sentence is then copied
+from local facts; missing/duplicate/foreign IDs or extra output cause extractive
+fallback. Number/Latin checks remain a second check, not proof that an arbitrary
+Arabic medical paraphrase is grounded.
 
 ## ADR-2: The LLM never receives the health profile
 Only facts about drugs and fixed texts go to a composer. Triage decisions are made by
@@ -17,6 +20,19 @@ server stores and logs nothing. Sending it per request is still processing under
 stateless processing in Egypt, (b) port `fsm.py` + reviewed rules to the client so the profile never
 leaves the device. Decide before public launch. Profile rules: structured facts only, explicit
 confirmation of anything parsed from free text, re-confirm critical facts every session.
+
+### December 2026 implementation update
+
+The optional browser profile requires an unchecked opt-in to persist and separate
+confirmation for each conversation. Only four yes/no/unknown fields are stored;
+there are no names, free-text medical details, messages, or triage answers. The
+versioned profile expires after thirty days and deletion affects its own key only.
+The API accepts optional `health_profile` per request, applies it to compatible
+reviewed global gates ephemerally, and does not copy it into returned `state.answers`.
+Unknown stored facts do not answer questions; risky/conflicting explicit answers
+cannot be overwritten by reassuring stored facts. Red flags always remain first.
+The LLM never receives the profile, triage answers, raw question, or transcript.
+See `CHAT_RAG_HANDOFF_AR.md` for consent, deletion, and provider behavior.
 
 ## ADR-4: Reviewed content only
 Triage questions, red flags, rules and symptoms load only with `review.reviewed_by` and

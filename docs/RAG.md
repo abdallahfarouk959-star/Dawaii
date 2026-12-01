@@ -37,11 +37,22 @@ pytest tests/test_rag.py
 ```
 
 ## LLM (optional, off by default)
-`app/rag/llm.py` re-phrases facts as JSON sentences that cite fact ids. `chat.composer.build_answer`
-verifies every sentence (numbers and Latin names must come from the cited facts) and falls back to the
-extractive text on any failure. No provider is wired: choose one after the legal review (ADR-3). The
-model never receives the health profile.
+`app/chat/llm.py` wires an optional OpenAI-compatible Chat Completions provider.
+It returns a permutation of every supplied fact ID, never new patient-facing text.
+Missing, repeated, foreign IDs, extra fields, malformed output, provider errors,
+and timeouts trigger the local extractive answer silently. Number/Latin checks
+alone cannot prove Arabic clinical paraphrases grounded, so arbitrary paraphrasing
+is not enabled. No raw question, profile, triage answers, or transcript reaches
+the provider. Egyptian catalog-query cleanup is local and follows the original
+input gate and intent classifier. See `CHAT_RAG_HANDOFF_AR.md` and `.env.example`.
+
+New generated cards remain `DRAFT` until an actual pharmacist review. They do
+not inherit the existing batch's reviewer or approval date. A separate explicit
+draft-preview index may be used in development; it must never replace the reviewed
+index or change OTC eligibility. Exact filtered counts are recorded in the latest
+Arabic report and knowledge-expansion manifest.
 
 ## Not done yet
 Reranker (bge-reranker-v2-m3 plugs into `HybridRetriever(reranker=...)`), pgvector store for a larger
-corpus, free-text questions without a detected sub-intent, the real cards and their golden set.
+corpus, free-text questions without a detected sub-intent, expanded-card clinical sign-off,
+and a clinically reviewed evaluation set. The local hash embedder is still a development tool.

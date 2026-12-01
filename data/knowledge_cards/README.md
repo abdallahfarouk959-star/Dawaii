@@ -1,15 +1,9 @@
 # Knowledge cards
 
-One short, pharmacist-reviewed card per active ingredient (start with the ~200 most common).
-The chatbot's RAG indexes these cards, not raw leaflets and not LLM translations.
+The current reviewed batch contains **58 pharmacist-reviewed cards** for **58 active ingredients**. The reviewer attestation is Ahmed Mostafa, dated 2026-12-01. The review pack retains the original source text, policy holds, corrected reviewed text, and public NHS/BNF/EDA reference links.
 
-Rules (enforced by `python -m scripts.build_index`, which fails the build on any violation):
-1. Copy `_template.md`, one file per ingredient: `<active_ingredient_key>.md`.
-2. Only four headings exist: What it is used for / Common side effects / Who should ask a
-   pharmacist first / General instructions (Arabic equivalents are accepted, see `app/rag/policy.py`).
-3. No dosing, pregnancy, breastfeeding, children, interactions or overdose sections: they are rejected.
-4. No dose-like text anywhere (numbers with units, "twice daily", "every 8 hours", ...). One violation
-   rejects the whole card.
-5. `reviewed_by` + `reviewed_at` are required. Unreviewed cards are skipped.
-6. Sources, in order of trust: EDA leaflets/SPC, then international labels. If sources disagree,
-   leave the point out.
+The cards contain four sections: uses, common side effects, who should ask a pharmacist first, and general instructions. No numeric dose, frequency, duration, age threshold, or measurement unit is indexed. Seven completely empty sections were filled with general safety wording that does not prescribe treatment.
+
+The production index is built only from cards with `status: PHARMACIST_REVIEWED`, a reviewer identity/date, and valid sources. Unreviewed cards remain excluded by `app/rag/cards.py`; `scripts.build_index` fails on policy violations. The current index is a reviewed-content index and does not replace pharmacist advice or enable symptom-product recommendations.
+
+The catalog search covers the full database independently. Product-level OTC recommendations require an exact reviewed product and link; approximate catalog matches are kept out of the runtime recommendation path.

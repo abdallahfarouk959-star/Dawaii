@@ -26,8 +26,24 @@ def build_retriever(settings: Settings) -> HybridRetriever | None:
             log.warning("RAG disabled: index and configured embedder do not match; rebuild the index.")
             store.conn.close()
             return None
-        if settings.is_production and store.meta("has_unreviewed") == "1":
+        review_marker = store.meta("has_unreviewed")
+        if review_marker not in {"0", "1"}:
+            log.warning("RAG disabled: index review metadata is missing or invalid; rebuild the index.")
+            store.conn.close()
+            return None
+        # Persisted flags alone cannot promote unsigned chunks to reviewed content.
+        unsigned = store.conn.execute(
+            "SELECT 1 FROM chunks WHERE reviewed_by IS NULL OR trim(reviewed_by) = '' "
+            "OR upper(trim(reviewed_by)) = 'UNREVIEWED' "
+            "OR reviewed_at IS NULL OR trim(reviewed_at) = '' LIMIT 1"
+        ).fetchone() is not None
+        unreviewed = review_marker == "1" or unsigned
+        if settings.is_production and unreviewed:
             raise RuntimeError("The RAG index contains unreviewed cards; not allowed in production.")
+        if unreviewed and not settings.allow_unreviewed_rules:
+            log.warning("RAG disabled: draft preview index requires explicit development opt-in.")
+            store.conn.close()
+            return None
         return HybridRetriever(
             store,
             embedder,

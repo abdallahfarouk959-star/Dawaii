@@ -7,7 +7,9 @@ so CI fails instead of silently indexing less. Unreviewed cards are skipped unle
 --allow-unreviewed (development only; the index is then marked and refused in production)."""
 
 import argparse
+import os
 import sys
+import tempfile
 from pathlib import Path
 
 from app.rag.cards import load_cards
@@ -29,17 +31,44 @@ def main() -> int:
     for n in loaded.skipped_unreviewed:
         print("skipped (not reviewed):", n)
 
+    if loaded.errors:
+        return 1  # Never replace a working index with a partial or invalid build.
+    if not loaded.chunks:
+        print("ERROR: no approved content (or explicit draft preview); index not replaced")
+        return 1
+    ids = [chunk.id for chunk in loaded.chunks]
+    if len(ids) != len(set(ids)):
+        print("ERROR: duplicate chunk identifiers; index not replaced")
+        return 1
     embedder = make_embedder(args.embedder)
-    store = SqliteStore(args.out)
-    store.reset(embedder.name, embedder.dim)
-    if loaded.chunks:
-        store.add(loaded.chunks, embedder.embed([c.search_text for c in loaded.chunks]))
-    unreviewed = args.allow_unreviewed and any(c.reviewed_by == "UNREVIEWED" for c in loaded.chunks)
-    store.conn.execute("INSERT OR REPLACE INTO meta VALUES ('has_unreviewed', ?)", ("1" if unreviewed else "0",))
-    store.conn.commit()
-    print(f"indexed {store.count()} chunks for {len(store.ingredients())} ingredients "
-          f"with {embedder.name} -> {args.out}")
-    return 1 if loaded.errors else 0
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    descriptor, temporary = tempfile.mkstemp(prefix=f".{args.out.name}.tmp-", dir=args.out.parent)
+    os.close(descriptor)
+    path = Path(temporary)
+    store = None
+    try:
+        store = SqliteStore(path)
+        store.reset(embedder.name, embedder.dim)
+        if loaded.chunks:
+            store.add(loaded.chunks, embedder.embed([c.search_text for c in loaded.chunks]))
+        unreviewed = any(c.reviewed_by == "UNREVIEWED" for c in loaded.chunks)
+        store.conn.executemany("INSERT OR REPLACE INTO meta VALUES (?, ?)", [
+            ("has_unreviewed", "1" if unreviewed else "0"),
+            ("index_purpose", "DRAFT_PREVIEW" if unreviewed else "REVIEWED_CONTENT"),
+        ])
+        store.conn.commit()
+        if store.conn.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
+            raise RuntimeError("Index integrity check failed")
+        count, ingredients = store.count(), len(store.ingredients())
+        store.conn.close()
+        store = None
+        os.replace(path, args.out)
+    finally:
+        if store is not None:
+            store.conn.close()
+        path.unlink(missing_ok=True)
+    print(f"indexed {count} chunks for {ingredients} ingredients with {embedder.name} -> {args.out}")
+    return 0
 
 
 if __name__ == "__main__":

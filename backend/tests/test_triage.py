@@ -17,6 +17,17 @@ def test_unreviewed_loads_only_when_explicitly_allowed():
     assert "unreviewed_q" in kb.questions and kb.has_unreviewed
 
 
+def test_invalid_candidate_blocks_entire_symptom_path(kb):
+    assert "ingredient_x" in kb.rules
+    assert "ingredient_z" not in kb.rules
+    assert "invalid_candidate_symptom" not in kb.symptoms
+    assert next_step(kb, "invalid_candidate_symptom", {}).kind == "UNAVAILABLE"
+    assert any(
+        warning == "symptom invalid_candidate_symptom: dropped (invalid or unreviewed candidate)"
+        for warning in kb.warnings
+    )
+
+
 def test_empty_kb_is_unavailable(tmp_path):
     kb = load_kb(tmp_path, tmp_path / "none.csv")
     assert not kb.available

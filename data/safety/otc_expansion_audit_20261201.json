@@ -1,0 +1,44 @@
+{
+  "audit_date": "2026-12-01",
+  "status": "NO_AUTOMATIC_OTC_EXPANSION",
+  "review_attestation": {
+    "reviewed_by": "Ahmed Mostafa",
+    "reviewed_at": "2026-12-01",
+    "basis": "Caller-provided completion of pharmacist and clinical review; candidate links still require exact row-level evidence."
+  },
+  "database": {
+    "path": "data/dawai.db",
+    "drug_rows": 30401,
+    "ingredient_rows": 70005
+  },
+  "published_now": {
+    "otc_products": 203,
+    "otc_links": 46,
+    "reviewed_products": 203,
+    "reviewed_links": 46
+  },
+  "source_csv": {
+    "otc_product_rows": 268,
+    "preliminary_products": 65,
+    "otc_link_rows": 259,
+    "preliminary_links": 213
+  },
+  "heuristic_catalog_scan": {
+    "source_ingredient_tokens": 187,
+    "joined_catalog_rows": 5383,
+    "joined_unique_products": 4435,
+    "strict_nonprescription_shape_rows": 1430,
+    "dispensing_status_counts": {
+      "UNKNOWN": 1349,
+      "CONTROLLED": 23,
+      "RX": 58
+    },
+    "strict_otc_status_rows": 0,
+    "unknown_status_rows": 1349
+  },
+  "decision": "No candidate was inserted into otc_products or otc_links. Approximate ingredient matches with UNKNOWN dispensing status, non-medicine product types, uncertain form/strength, or absent row-level pharmacist evidence remain excluded from symptom recommendations.",
+  "runtime_guardrails": [
+    "No antibiotics, controlled medicines, prescription medicines, injections, or UNKNOWN-dispensing rows are auto-approved.",
+    "Only existing exact PHARMACIST_REVIEWED rows remain publishable."
+  ]
+}

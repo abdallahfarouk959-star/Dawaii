@@ -19,7 +19,12 @@ symptoms:
   - id: test_symptom
     name_ar: "عرض تجريبي"
     synonyms_ar: ["عرض تجريبي"]
-    candidates: [ingredient_x, ingredient_y, ingredient_z]
+    candidates: [ingredient_x, ingredient_y]
+    review: {reviewed_by: "test", reviewed_at: "2026-01-01"}
+  - id: invalid_candidate_symptom
+    name_ar: "Invalid candidate fixture"
+    synonyms_ar: ["invalid candidate fixture"]
+    candidates: [ingredient_x, ingredient_z]
     review: {reviewed_by: "test", reviewed_at: "2026-01-01"}
   - id: unreviewed_symptom
     name_ar: "بدون مراجعة"

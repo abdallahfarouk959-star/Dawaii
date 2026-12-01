@@ -66,7 +66,9 @@ def candidates(dnc_rows: list[dict], db_rows: list[dict]) -> list[dict]:
             if any_combo:
                 ok = all(any(t.startswith(n) or n.startswith(t) for t in toks) for n in names)
             else:
-                ok = len(toks) == len(names) and all(any(t.startswith(n) or n.startswith(t) for t in toks) for n in names)
+                ok = len(toks) == len(names) and all(
+                    any(t.startswith(n) or n.startswith(t) for t in toks) for n in names
+                )
             if not ok:
                 continue
             ok2, basis = category_ok(r["category"], d)

@@ -1,0 +1,209 @@
+{
+  "changed_scope": {
+    "exit_code": 0,
+    "issues": [],
+    "command": [
+      "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "ruff",
+      "check",
+      "backend/app/chat",
+      "backend/app/rag",
+      "backend/scripts/build_index.py",
+      "backend/scripts/generate_knowledge_cards.py",
+      "backend/scripts/load_otc.py",
+      "backend/scripts/otc_import_validation.py",
+      "backend/scripts/test_rag_release_guards.py",
+      "backend/scripts/validate_triage.py",
+      "--output-format",
+      "json"
+    ]
+  },
+  "whole_backend": {
+    "exit_code": 1,
+    "issues": [
+      {
+        "cell": null,
+        "code": "B008",
+        "end_location": {
+          "column": 34,
+          "row": 340
+        },
+        "filename": "D:\\Coding\\Dawaii\\backend\\app\\api\\routes.py",
+        "fix": null,
+        "location": {
+          "column": 25,
+          "row": 340
+        },
+        "message": "Do not perform function call `File` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+        "name": "function-call-in-default-argument",
+        "noqa_row": 340,
+        "severity": "error",
+        "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument"
+      },
+      {
+        "cell": null,
+        "code": "E501",
+        "end_location": {
+          "column": 132,
+          "row": 45
+        },
+        "filename": "D:\\Coding\\Dawaii\\backend\\scripts\\eda\\age.py",
+        "fix": null,
+        "location": {
+          "column": 121,
+          "row": 45
+        },
+        "message": "Line too long (131 > 120)",
+        "name": "line-too-long",
+        "noqa_row": 45,
+        "severity": "error",
+        "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+      },
+      {
+        "cell": null,
+        "code": "E501",
+        "end_location": {
+          "column": 181,
+          "row": 103
+        },
+        "filename": "D:\\Coding\\Dawaii\\backend\\scripts\\eda\\age.py",
+        "fix": null,
+        "location": {
+          "column": 121,
+          "row": 103
+        },
+        "message": "Line too long (180 > 120)",
+        "name": "line-too-long",
+        "noqa_row": 103,
+        "severity": "error",
+        "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+      },
+      {
+        "cell": null,
+        "code": "E501",
+        "end_location": {
+          "column": 128,
+          "row": 121
+        },
+        "filename": "D:\\Coding\\Dawaii\\backend\\scripts\\eda\\age.py",
+        "fix": null,
+        "location": {
+          "column": 121,
+          "row": 121
+        },
+        "message": "Line too long (127 > 120)",
+        "name": "line-too-long",
+        "noqa_row": 121,
+        "severity": "error",
+        "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+      },
+      {
+        "cell": null,
+        "code": "E501",
+        "end_location": {
+          "column": 123,
+          "row": 69
+        },
+        "filename": "D:\\Coding\\Dawaii\\backend\\scripts\\eda\\dnc_match.py",
+        "fix": null,
+        "location": {
+          "column": 121,
+          "row": 69
+        },
+        "message": "Line too long (122 > 120)",
+        "name": "line-too-long",
+        "noqa_row": 69,
+        "severity": "error",
+        "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+      },
+      {
+        "cell": null,
+        "code": "E501",
+        "end_location": {
+          "column": 129,
+          "row": 144
+        },
+        "filename": "D:\\Coding\\Dawaii\\backend\\scripts\\eda\\match_db.py",
+        "fix": null,
+        "location": {
+          "column": 121,
+          "row": 144
+        },
+        "message": "Line too long (128 > 120)",
+        "name": "line-too-long",
+        "noqa_row": 144,
+        "severity": "error",
+        "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+      },
+      {
+        "cell": null,
+        "code": "E501",
+        "end_location": {
+          "column": 127,
+          "row": 152
+        },
+        "filename": "D:\\Coding\\Dawaii\\backend\\scripts\\eda\\match_db.py",
+        "fix": null,
+        "location": {
+          "column": 121,
+          "row": 152
+        },
+        "message": "Line too long (126 > 120)",
+        "name": "line-too-long",
+        "noqa_row": 152,
+        "severity": "error",
+        "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+      },
+      {
+        "cell": null,
+        "code": "E501",
+        "end_location": {
+          "column": 124,
+          "row": 86
+        },
+        "filename": "D:\\Coding\\Dawaii\\backend\\tests\\test_eda_parsers.py",
+        "fix": null,
+        "location": {
+          "column": 121,
+          "row": 86
+        },
+        "message": "Line too long (123 > 120)",
+        "name": "line-too-long",
+        "noqa_row": 86,
+        "severity": "error",
+        "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+      },
+      {
+        "cell": null,
+        "code": "E501",
+        "end_location": {
+          "column": 123,
+          "row": 87
+        },
+        "filename": "D:\\Coding\\Dawaii\\backend\\tests\\test_eda_parsers.py",
+        "fix": null,
+        "location": {
+          "column": 121,
+          "row": 87
+        },
+        "message": "Line too long (122 > 120)",
+        "name": "line-too-long",
+        "noqa_row": 87,
+        "severity": "error",
+        "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+      }
+    ],
+    "command": [
+      "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "ruff",
+      "check",
+      "backend",
+      "--output-format",
+      "json"
+    ]
+  }
+}

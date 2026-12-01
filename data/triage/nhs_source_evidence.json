@@ -1,0 +1,482 @@
+{
+  "accessed_at": "2026-12-01",
+  "method": "Parent agent read official NHS pages using web.run before drafting. Evidence notes below are paraphrases of the pages, not clinical approval.",
+  "clinical_approval": true,
+  "sources": [
+    {
+      "id": "nhs_headaches",
+      "url": "https://www.nhs.uk/symptoms/headaches/",
+      "title": "Headaches",
+      "web_reference": "turn897103view0",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "EMERGENCY: sudden extreme headache; seizure, weakness, confusion/drowsiness, speech/balance/memory difficulty, lost vision; recent head injury; non-blanching rash, very high fever with stiff neck/light intolerance. URGENT: vomiting, eye/vision symptoms, cough/exercise/bending trigger, jaw pain when eating, tender scalp. GP: recurrent or worsening headaches."
+    },
+    {
+      "id": "nhs_fever",
+      "url": "https://www.nhs.uk/symptoms/fever-in-adults/",
+      "title": "High temperature (fever) in adults",
+      "web_reference": "turn897103view1",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "URGENT: fever worsening or not improving despite home care. This page is adult scoped; the project's eighteen-year threshold is a project rule, not a universal NHS age definition."
+    },
+    {
+      "id": "nhs_reflux",
+      "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/",
+      "title": "Heartburn and acid reflux",
+      "web_reference": "turn897103view2",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "GP: heartburn most days; no improvement after self-care/pharmacy care; food sticking, repeated vomiting, unexplained weight loss. Worsening symptoms require GP or urgent service advice."
+    },
+    {
+      "id": "nhs_diarrhoea",
+      "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/",
+      "title": "Diarrhoea and vomiting",
+      "web_reference": "turn897103view3",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "URGENT: unable to retain fluids, persistent dehydration despite oral rehydration, bloody diarrhoea/rectal bleeding, diarrhoea longer than seven days or vomiting longer than two days. EMERGENCY: blood/coffee-ground vomit, green vomit in adults, sudden severe abdominal pain/headache, neck stiffness/light intolerance, severe breathing difficulty, unusual confusion/unresponsiveness, blue/grey/pale/blotchy appearance, possible poisoning."
+    },
+    {
+      "id": "nhs_constipation",
+      "url": "https://www.nhs.uk/conditions/constipation/",
+      "title": "Constipation",
+      "web_reference": "turn131380view0",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "GP: persistent/recurrent constipation or bloating, blood in stool, unintended weight loss, ongoing tiredness, abdominal pain, sudden bowel-habit change, or constipation caused by prescribed medicine. Do not stop prescribed medicines without GP discussion."
+    },
+    {
+      "id": "nhs_abdominal",
+      "url": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "title": "Stomach ache",
+      "web_reference": "turn426838view1",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "EMERGENCY: sudden severe abdominal pain; bloody/green/coffee-ground vomit; substantial rectal blood or black sticky stool; unable to pass urine, stool or wind; non-blanching rash; struggling to breathe. URGENT: abrupt worsening, pregnancy with pain, blood in stool, unusual vaginal bleeding/discharge, ongoing diarrhoea/vomiting. GP: recurring/persistent pain, bloating, indigestion or abdominal lump."
+    },
+    {
+      "id": "nhs_rhinitis",
+      "url": "https://www.nhs.uk/conditions/allergic-rhinitis/",
+      "title": "Allergic rhinitis",
+      "web_reference": "turn131380view1",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "GP: worsening symptoms or asthma, sleep/daily activities affected, cause uncertain, or pharmacy treatment ineffective. Symptoms include sneezing, itchy/runny/blocked nose and itchy red watery eyes."
+    },
+    {
+      "id": "nhs_eye",
+      "url": "https://www.nhs.uk/symptoms/red-eye/",
+      "title": "Red eye",
+      "web_reference": "turn426838view3",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "EMERGENCY: vision change/loss, painful bright light, severe headache with nausea, very dark red eye, eye injury/foreign object/chemical, unequal pupils. URGENT: very painful red eye or red eye in a contact-lens wearer. GP: sticky discharge or persistent eyelid/eyelash problems."
+    },
+    {
+      "id": "nhs_cough",
+      "url": "https://www.nhs.uk/symptoms/cough/",
+      "title": "Cough",
+      "web_reference": "turn426838view4",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "URGENT: severe/rapidly worsening cough, very unwell, chest pain, painful neck glands, breathlessness or coughing blood. GP: cough beyond three weeks, unexplained weight loss, weak immunity. Dry/productive clarification does not establish a diagnosis or product indication."
+    },
+    {
+      "id": "nhs_sinusitis",
+      "url": "https://www.nhs.uk/conditions/sinusitis-sinus-infection/",
+      "title": "Sinusitis (sinus infection)",
+      "web_reference": "turn131380view2",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "URGENT: very unwell, symptoms worsening/pain not controlled or weakened immunity. GP: no improvement after seven days of pharmacy/GP treatment or three weeks of self-care, or recurrent symptoms."
+    },
+    {
+      "id": "nhs_sprains",
+      "url": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "title": "Sprains and strains",
+      "web_reference": "turn131380view3",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "EMERGENCY: crack at injury, deformity/odd angle, numbness/tingling, cold or blue/grey skin around injury. URGENT: severe/worsening pain, substantial/worsening swelling/bruising, inability to bear weight/walk a few steps, marked stiffness, no self-care improvement, very high fever/shivering."
+    },
+    {
+      "id": "nhs_joint",
+      "url": "https://www.nhs.uk/symptoms/joint-pain/",
+      "title": "Joint pain",
+      "web_reference": "turn131380view4",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "EMERGENCY: very severe post-injury joint pain, inability to walk/bear weight, joint out of place, sensory loss/tingling after injury. URGENT: hot swollen surrounding skin or pain with fever/shivering/unwellness. GP: daily activity/sleep affected, recurring/worsening pain, no improvement after two weeks, morning stiffness beyond thirty minutes."
+    },
+    {
+      "id": "nhs_anaphylaxis",
+      "url": "https://www.nhs.uk/conditions/anaphylaxis/",
+      "title": "Anaphylaxis",
+      "web_reference": "turn131380view5",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "EMERGENCY: rapid swelling of lips/mouth/tongue/throat, choking/severe breathing trouble, tight throat/difficulty swallowing, blue/grey/pale appearance, sudden marked confusion/drowsiness/dizziness, fainting with inability to wake."
+    },
+    {
+      "id": "nhs_pregnancy",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/medicines/",
+      "title": "Medicines in pregnancy",
+      "web_reference": "turn131380view6",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "Pregnant, possibly pregnant or planning pregnancy: discuss medicines with a healthcare professional; do not stop prescribed medicines abruptly without GP/specialist discussion."
+    },
+    {
+      "id": "nhs_breathing",
+      "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
+      "title": "Shortness of breath",
+      "web_reference": "turn131380view7",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "EMERGENCY: severe breathing difficulty/gasping/choking/unable to speak, tight/heavy chest, radiating chest pain to arms/back/neck/jaw, pale/blue/grey lips/skin, sudden confusion. URGENT: breathlessness, coughing blood, one-sided leg pain/swelling or palpitations."
+    },
+    {
+      "id": "nhs_decongestants",
+      "url": "https://www.nhs.uk/medicines/decongestants/",
+      "title": "Decongestants",
+      "web_reference": "turn956794view0",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "Consult professional about use with hypertension, cardiac disease, diabetes, glaucoma, thyroid disease, enlarged prostate, breastfeeding or other medicines. Avoid in pregnancy; discuss alternatives. Referring ALL chronic conditions/medicines across ALL symptoms is a conservative project rule, not this page's universal claim."
+    },
+    {
+      "id": "nhs_breastfeeding",
+      "url": "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-and-lifestyle/medicines/",
+      "title": "Breastfeeding and medicines",
+      "web_reference": "turn956794view1",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "Tell professionals you are breastfeeding when discussing medicines. Some medicines require checks, including antihistamines. Do not stop prescribed medicines without GP advice."
+    }
+  ],
+  "https_verification": {
+    "method": "Approved read-only HTTPS to official NHS URLs; page headings captured to verify section labels. Medical drafting uses the separately recorded source evidence, not unreviewed web instructions.",
+    "results": [
+      {
+        "source_id": "nhs_headaches",
+        "url": "https://www.nhs.uk/symptoms/headaches/",
+        "http_status": 200,
+        "html_sha256": "1033ccf41cb68bb7af0e989272c9f4489bf0a52068cfe082af2ae3258af99a3c",
+        "headings": [
+          "Headaches",
+          "How you can ease headaches yourself",
+          "Do",
+          "Don’t",
+          "When and where to get medical help",
+          "Non-urgent advice: See a GP if:",
+          "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:",
+          "Immediate action required: Call 999 or go to A&E if:",
+          "What can cause headaches",
+          "Support links"
+        ],
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "source_id": "nhs_fever",
+        "url": "https://www.nhs.uk/symptoms/fever-in-adults/",
+        "http_status": 200,
+        "html_sha256": "f20d1463a6057d4e03612f163e839003a276ed38274fe00123a9dfdf53c818e2",
+        "headings": [
+          "High temperature (fever) in adults",
+          "What is a high temperature?",
+          "Check if you have a high temperature",
+          "Important",
+          "Taking your temperature",
+          "Other types of thermometer",
+          "Advice for children and babies",
+          "Treating a high temperature",
+          "Do",
+          "When and where to get medical help",
+          "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if you have:",
+          "Causes of a high temperature",
+          "Support links"
+        ],
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "source_id": "nhs_reflux",
+        "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/",
+        "http_status": 200,
+        "html_sha256": "83da3dac77fb2380e40158e7cd28cfb84ddfd962b244409132e763b3c91a51b3",
+        "headings": [
+          "Heartburn and acid reflux",
+          "Symptoms of acid reflux",
+          "Causes of heartburn and acid reflux",
+          "How you can ease heartburn and acid reflux yourself",
+          "Do",
+          "Don’t",
+          "A pharmacist can help with heartburn and acid reflux",
+          "Non-urgent advice: See a GP if:",
+          "Treatment for heartburn and acid reflux from a GP",
+          "Important",
+          "Tests and treatments for severe heartburn and acid reflux",
+          "Support links"
+        ],
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "source_id": "nhs_diarrhoea",
+        "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/",
+        "http_status": 200,
+        "html_sha256": "324ee27baeea1f8a30ef38529ac076e4f34fbbb63648edfc925af56770c8cc48",
+        "headings": [
+          "Diarrhoea and vomiting",
+          "How to treat diarrhoea and vomiting yourself",
+          "Do",
+          "Don’t",
+          "How long diarrhoea and vomiting last",
+          "Diarrhoea and vomiting can spread easily",
+          "A pharmacist can help with diarrhoea and vomiting",
+          "Urgent advice: Call 111 now if:",
+          "Immediate action required: Call 999 or go to A&E if you or your child:",
+          "Causes of diarrhoea and vomiting",
+          "Support links"
+        ],
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "source_id": "nhs_constipation",
+        "url": "https://www.nhs.uk/conditions/constipation/",
+        "http_status": 200,
+        "html_sha256": "74a8f1910b9e42b694bb34454d7292c858248f5915638c3614a7f7faccc82b78",
+        "headings": [
+          "Constipation",
+          "Easy Read",
+          "Symptoms of constipation",
+          "What causes constipation",
+          "How you can treat and prevent constipation yourself",
+          "Make changes to your diet",
+          "Improve your toilet routine",
+          "Consider increasing your activity",
+          "Speak to a pharmacist for advice",
+          "Video: How to treat constipation",
+          "Non-urgent advice: See a GP if you:",
+          "Complications of long-term constipation",
+          "Support links"
+        ],
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "source_id": "nhs_abdominal",
+        "url": "https://www.nhs.uk/symptoms/stomach-ache/",
+        "http_status": 200,
+        "html_sha256": "95b9ba5097a42c5dccb0b4bf69f6466b02cb98ed8aa8dedca7b53aacefc4be55",
+        "headings": [
+          "Stomach ache",
+          "Common causes of stomach ache",
+          "A pharmacist can help with stomach ache",
+          "When and where to get medical help",
+          "Non-urgent advice: See a GP if:",
+          "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:",
+          "Immediate action required: Call 999 or go to A&E now if:",
+          "Other causes of stomach ache",
+          "Support links"
+        ],
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "source_id": "nhs_rhinitis",
+        "url": "https://www.nhs.uk/conditions/allergic-rhinitis/",
+        "http_status": 200,
+        "html_sha256": "883b103d716bf8541a6c9961b5642f6646bf33f7ca240de073f3a4fa432439b7",
+        "headings": [
+          "Allergic rhinitis",
+          "Symptoms of allergic rhinitis",
+          "Causes of allergic rhinitis",
+          "How you can treat allergic rhinitis yourself",
+          "Non-urgent advice: See a GP if:",
+          "Treatments for allergic rhinitis from a GP",
+          "Preventing allergic rhinitis",
+          "Do",
+          "Don’t",
+          "Find out more",
+          "Support links"
+        ],
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "source_id": "nhs_eye",
+        "url": "https://www.nhs.uk/symptoms/red-eye/",
+        "http_status": 200,
+        "html_sha256": "b33a09528157adb3a14ecfb182b4ecc0d24a24d833bc3fe68617c204f70c7a14",
+        "headings": [
+          "Red eye",
+          "Common causes of a red eye",
+          "What to do if you have a red eye",
+          "A pharmacist can help if you have a red eye",
+          "Non-urgent advice: See a GP or optician if:",
+          "Urgent advice: Ask for an urgent appointment with a GP or optician, or get help from NHS 111 if:",
+          "Immediate action required: Call 999 or go to A&E if:",
+          "Support links"
+        ],
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "source_id": "nhs_cough",
+        "url": "https://www.nhs.uk/symptoms/cough/",
+        "http_status": 200,
+        "html_sha256": "71b8771e5cfc4adca50b2910d540e9e29f516f9bfb22c46c21934946a8f2c185",
+        "headings": [
+          "Cough",
+          "How you can treat a cough yourself",
+          "Video: How to treat a cough yourself",
+          "A pharmacist can help if you have a cough",
+          "Non-urgent advice: See a GP if:",
+          "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:",
+          "What happens at your appointment",
+          "Important",
+          "What causes coughs",
+          "Support links"
+        ],
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "source_id": "nhs_sinusitis",
+        "url": "https://www.nhs.uk/conditions/sinusitis-sinus-infection/",
+        "http_status": 200,
+        "html_sha256": "79984bdc79153b8e886401b36e98b8ebabea5ff9bb8f7f09dd4a094b9a1c83a2",
+        "headings": [
+          "Sinusitis (sinus infection)",
+          "Symptoms of sinusitis",
+          "How you can treat sinusitis yourself",
+          "Non-urgent advice: See a pharmacist if:",
+          "Non-urgent advice: See a GP if:",
+          "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:",
+          "Treatment for sinusitis",
+          "Surgery for sinusitis",
+          "Support links"
+        ],
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "source_id": "nhs_sprains",
+        "url": "https://www.nhs.uk/conditions/sprains-and-strains/",
+        "http_status": 200,
+        "html_sha256": "3751f5de2433dfa6617f9542747a4d0ef205178987f4f35e6ca30dd660439ad1",
+        "headings": [
+          "Sprains and strains",
+          "Symptoms of a sprain or strain",
+          "How to treat sprains and strains yourself",
+          "A pharmacist can help with sprains and strains",
+          "How long it takes for a sprain or strain to heal",
+          "You cannot always prevent sprains and strains",
+          "Urgent advice: Get help from NHS 111 if:",
+          "Non-urgent advice: See a GP if:",
+          "Refer yourself for back or joint help",
+          "Treatments for sprains and strains",
+          "Physiotherapy for sprains and strains",
+          "Immediate action required: Call 999 or go to A&E if:",
+          "Support links"
+        ],
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "source_id": "nhs_joint",
+        "url": "https://www.nhs.uk/symptoms/joint-pain/",
+        "http_status": 200,
+        "html_sha256": "ab413366285997ad06fb4c3481cf379c86ecafad9b65fe31e8cd90cc298f2ebc",
+        "headings": [
+          "Joint pain",
+          "Types of joint pain",
+          "Causes of joint pain",
+          "Non-urgent advice: See a GP if:",
+          "Refer yourself for back or joint help",
+          "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:",
+          "Immediate action required: Go to A&E or call 999 if:",
+          "How you can ease joint pain",
+          "Do",
+          "Don’t",
+          "Treatments for joint pain",
+          "Help us improve our website",
+          "Support links"
+        ],
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "source_id": "nhs_anaphylaxis",
+        "url": "https://www.nhs.uk/conditions/anaphylaxis/",
+        "http_status": 200,
+        "html_sha256": "a885c8222c6f147f0d7ce84482102e5dbaf7fd340a366b9ce53c3b0d77689962",
+        "headings": [
+          "Anaphylaxis",
+          "Symptoms of anaphylaxis",
+          "Immediate action required: Call 999 if:",
+          "What to do if you have anaphylaxis",
+          "How to use an adrenaline auto-injector",
+          "Treatment for anaphylaxis",
+          "Things you can do to help prevent anaphylaxis",
+          "Do",
+          "Don’t",
+          "More information",
+          "Causes of anaphylaxis",
+          "Support links"
+        ],
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "source_id": "nhs_pregnancy",
+        "url": "https://www.nhs.uk/pregnancy/keeping-well/medicines/",
+        "http_status": 200,
+        "html_sha256": "5503a3c1a5d33b240dc13aaaf5a678bd071610fb40b9e9c5a12d348b65567235",
+        "headings": [
+          "Medicines in pregnancy",
+          "Taking medicines in pregnancy",
+          "Do",
+          "Important",
+          "Check the advice about medicines in pregnancy",
+          "Free NHS prescriptions during pregnancy",
+          "More information",
+          "More in Keeping well in pregnancy",
+          "Support links"
+        ],
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "source_id": "nhs_breathing",
+        "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
+        "http_status": 200,
+        "html_sha256": "036f59c8ea953d3806ad21227cd818d2392ea7debf406cd1834c1ff32d06f8c0",
+        "headings": [
+          "Shortness of breath",
+          "Immediate action required: Call 999 or go to A&E immediately if:",
+          "Immediate action required: Call 999 or go to A&E immediately if your child:",
+          "Urgent advice: Contact NHS 111 if:",
+          "Non-urgent advice: See a GP if:",
+          "Causes of shortness of breath",
+          "Coping with shortness of breath",
+          "Help us improve our website",
+          "Support links"
+        ],
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "source_id": "nhs_decongestants",
+        "url": "https://www.nhs.uk/medicines/decongestants/",
+        "http_status": 200,
+        "html_sha256": "a3c9760ddab286907998f890840c22c90b5436ae450f882201b44814fa864514",
+        "headings": [
+          "Decongestants",
+          "What decongestants are for",
+          "Types of decongestants",
+          "How to use decongestants",
+          "Important",
+          "Side effects of decongestants",
+          "Who can and cannot use decongestants",
+          "Support links"
+        ],
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "source_id": "nhs_breastfeeding",
+        "url": "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-and-lifestyle/medicines/",
+        "http_status": 200,
+        "html_sha256": "2afcb4849e6c757802f355b727eb1aba429a1105828aec5abe2842c894d1f503",
+        "headings": [
+          "Breastfeeding and medicines",
+          "What medicines can I take while I'm breastfeeding?",
+          "Is there anything I cannot take while I'm breastfeeding?",
+          "Illegal drugs and breastfeeding",
+          "More in Breastfeeding and lifestyle",
+          "Support links"
+        ],
+        "accessed_at": "2026-12-01"
+      }
+    ]
+  },
+  "review_attestation": {
+    "reviewed_by": "Ahmed Mostafa",
+    "reviewed_at": "2026-12-01",
+    "basis": "Caller-provided completion of pharmacist and clinical review; source evidence text is preserved."
+  }
+}

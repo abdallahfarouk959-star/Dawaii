@@ -100,9 +100,20 @@ class Matcher:
         search_ar = has_ar or not has_en
         search_en = has_en or not has_ar
 
+        exact_name_ids = {
+            self._ids[i]
+            for i, (en, ar) in enumerate(zip(self._en, self._ar, strict=True))
+            if (search_en and en == nq) or (search_ar and ar == nq)
+        }
+        brand_only = " " not in nq and (
+            (search_en and nq in self._en_brands)
+            or (search_ar and nq in self._ar_brands)
+        )
         best: dict[int, MatchItem] = {}
 
         def offer(drug_id: int, score: float, matched_on: str) -> None:
+            if brand_only and drug_id not in exact_name_ids:
+                score = min(score, CONFIDENT - 1.0)
             cur = best.get(drug_id)
             if cur is None or score > cur.score:
                 best[drug_id] = MatchItem(drug_id, score, matched_on)
@@ -151,13 +162,13 @@ class Matcher:
                         first, self._en_brand_keys, scorer=fuzz.ratio, limit=5, score_cutoff=SUGGEST
                     ):
                         for drug_id in self._en_brands[self._en_brand_keys[idx]][: limit * 2]:
-                            offer(drug_id, float(score), "name_en")
+                            offer(drug_id, min(float(score), CONFIDENT - 1.0), "name_en")
                 if search_ar:
                     for _b, score, idx in process.extract(
                         first, self._ar_brand_keys, scorer=fuzz.ratio, limit=5, score_cutoff=SUGGEST
                     ):
                         for drug_id in self._ar_brands[self._ar_brand_keys[idx]][: limit * 2]:
-                            offer(drug_id, float(score), "name_ar")
+                            offer(drug_id, min(float(score), CONFIDENT - 1.0), "name_ar")
 
             if search_en:
                 for _key, score, idx in process.extract(
@@ -169,6 +180,7 @@ class Matcher:
         ranked = sorted(
             best.values(),
             key=lambda m: (
+                m.drug_id not in exact_name_ids,
                 -m.score,
                 m.matched_on == "active_ingredient",
                 self._quality_rank.get(m.drug_id, (False, False, False)),

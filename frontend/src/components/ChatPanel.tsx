@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -14,11 +14,19 @@ import {
 } from "lucide-react";
 import { DrugCard } from "./DrugCard.tsx";
 import { MAX_CHAT_MESSAGE_LENGTH, useChat } from "../context/ChatContext.tsx";
+import type { HealthProfile } from "../types/api.ts";
 
 const EXAMPLE_PROMPTS = [
   "سعر كونكور 5",
   "بديل باراسيتامول 500",
   "عندي صداع",
+];
+
+const PROFILE_QUESTIONS: { field: keyof HealthProfile; label: string }[] = [
+  { field: "adult_confirmed", label: "هل عمرك ثمانية عشر عامًا أو أكثر؟" },
+  { field: "allergies", label: "هل لديك حساسية معروفة من دواء أو مكوّن؟" },
+  { field: "chronic_conditions", label: "هل لديك أمراض مزمنة؟" },
+  { field: "regular_medicines", label: "هل تتناول أدوية بصورة مستمرة؟" },
 ];
 
 interface ChatPanelProps {
@@ -40,9 +48,22 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
     submitMessage,
     handleOptionSelect,
     handleNewChat,
+    healthProfileDraft,
+    confirmedHealthProfile,
+    hasSavedHealthProfile,
+    healthProfileNotice,
+    setHealthProfileField,
+    confirmHealthProfile,
+    clearHealthProfile,
+    activeQuestionMessageId,
   } = useChat();
 
   const bottomRef = useRef<HTMLDivElement | null>(null);
+  const [saveProfileForLater, setSaveProfileForLater] = useState(false);
+
+  useEffect(() => {
+    if (messages.length === 0) setSaveProfileForLater(false);
+  }, [messages.length]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({
@@ -80,6 +101,89 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
           compact ? "px-1 py-2" : "py-2"
         }`}
       >
+        {(messages.length === 0 || hasSavedHealthProfile || confirmedHealthProfile || healthProfileNotice) && (
+          <section aria-label="الملف الصحي الاختياري" className="rounded-2xl border border-sage bg-card p-4 text-pine">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-bold">ملف صحي اختياري</h3>
+              {confirmedHealthProfile && (
+                <span className="text-xs">مؤكد لهذه المحادثة</span>
+              )}
+            </div>
+            {messages.length === 0 ? (
+              <>
+                <p className="mt-2 text-xs leading-6">
+                  {hasSavedHealthProfile
+                    ? "يوجد ملف محفوظ على هذا المتصفح. راجع الإجابات وأكدها قبل استخدامه في هذه المحادثة، أو امسحه."
+                    : "يمكنك تأكيد إجابات مختصرة لهذه المحادثة، أو إرسال سؤالك دون ملف صحي."}
+                  {" "}عند التأكيد تُرسل الإجابات لخادم دوائي مع رسائلك، ولا تُرسل إلى مزوّد صياغة الردود.
+                  لا تُحفظ الرسائل أو إجابات الفرز في المتصفح.
+                  {" "}هذا الملف للشخص الذي يسأل عن نفسه فقط؛ لو السؤال لشخص آخر ابدأ دون استخدام الملف.
+                </p>
+                <fieldset disabled={loading} className="mt-3 space-y-3">
+                  <legend className="sr-only">الإجابات الصحية الاختيارية</legend>
+                  {PROFILE_QUESTIONS.map(({ field, label }) => (
+                    <label key={field} className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span>{label}</span>
+                      <select
+                        value={healthProfileDraft[field]}
+                        onChange={(event) =>
+                          setHealthProfileField(field, event.target.value as HealthProfile[typeof field])
+                        }
+                        className="rounded-lg border border-sage bg-base px-3 py-2 text-pine"
+                      >
+                        <option value="unknown">غير معروف / أفضل عدم الإجابة</option>
+                        <option value="yes">نعم</option>
+                        <option value="no">لا</option>
+                      </select>
+                    </label>
+                  ))}
+                  <label className="flex items-start gap-2 text-xs leading-6">
+                    <input
+                      type="checkbox"
+                      checked={saveProfileForLater}
+                      onChange={(event) => setSaveProfileForLater(event.target.checked)}
+                      className="mt-1.5"
+                    />
+                    <span>
+                      أوافق على حفظ هذه الإجابات على هذا المتصفح لمدة ثلاثين يومًا. سأعيد تأكيدها في كل محادثة،
+                      ويمكنني مسحها. لا تختَر الحفظ على جهاز مشترك.
+                    </span>
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => confirmHealthProfile(saveProfileForLater)}
+                    className="rounded-lg bg-pine px-3 py-2 text-xs font-bold text-base disabled:opacity-50"
+                  >
+                    تأكيد الملف لهذه المحادثة
+                  </button>
+                </fieldset>
+              </>
+            ) : (
+              <p className="mt-2 text-xs leading-6">
+                {confirmedHealthProfile
+                  ? "تُرسل الإجابات المؤكدة مع الرسائل لهذه المحادثة فقط. لتعديلها ابدأ محادثة جديدة."
+                  : "الملف المحفوظ غير مستخدم في هذه المحادثة؛ يلزم تأكيده عند بدء محادثة جديدة."}
+              </p>
+            )}
+            {(hasSavedHealthProfile || confirmedHealthProfile) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSaveProfileForLater(false);
+                  clearHealthProfile();
+                }}
+                className="mt-3 text-xs font-bold underline underline-offset-2 disabled:opacity-50"
+              >
+                مسح الملف المحفوظ وإيقاف استخدامه
+              </button>
+            )}
+            {healthProfileNotice && (
+              <p role="status" aria-live="polite" className="mt-2 text-xs leading-6">
+                {healthProfileNotice}
+              </p>
+            )}
+          </section>
+        )}
         {messages.length === 0 && !loading && (
           <div className="rounded-2xl border border-sage bg-card p-5 sm:p-6">
             <div className="flex items-center gap-2.5 text-pine">
@@ -105,7 +209,7 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
           </div>
         )}
 
-        {messages.map((msg, index) => {
+        {messages.map((msg) => {
           if (msg.role === "user") {
             return (
               <motion.div
@@ -140,9 +244,8 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
               !isCrisis &&
               res.intent !== "SYMPTOM_GUIDE");
 
-          const isLatestMessage = index === messages.length - 1;
           const questionAnswered =
-            msg.answeredQuestionId === res.next_question?.id || !isLatestMessage;
+            msg.answeredQuestionId === res.next_question?.id || msg.id !== activeQuestionMessageId;
 
           return (
             <motion.div
@@ -314,6 +417,19 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
                       onClick={() => navigateToDrug(drug.id)}
                     />
                   ))}
+                </div>
+              )}
+
+              {res.sources?.length > 0 && (
+                <div className="rounded-lg border border-sage px-3 py-2 text-xs leading-6 text-pine">
+                  <p className="font-bold">مصادر المعلومات</p>
+                  <ul className="list-inside list-disc">
+                    {res.sources.map((source, index) => (
+                      <li key={source.name + source.reviewed_at + index}>
+                        {source.name} — المراجع: {source.reviewed_by}؛ تاريخ المراجعة: {source.reviewed_at}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
 

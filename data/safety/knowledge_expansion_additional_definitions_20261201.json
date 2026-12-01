@@ -1,0 +1,203 @@
+{
+  "prepared_on": "2026-12-01",
+  "status": "DRAFT_RESEARCH_ONLY",
+  "review_completed": false,
+  "scope": "NAME_ONLY_INFORMATION",
+  "source_limitations": [
+    "NHS references are ingredient, medicine-class or formulation-specific as explicitly marked; none establishes Egyptian OTC eligibility.",
+    "BNF monographs were access-blocked; no unseen BNF content is attributed here. No ingredient-specific EDA leaflet was verified.",
+    "The Common side effects heading is structural. Text explicitly flags where the cited reference does not establish common frequency.",
+    "These are research drafts, not pharmacist attestations or symptom-treatment recommendations."
+  ],
+  "sources": {
+    "menthol_topical": {
+      "name": "NHS North East London: Emollient Guidelines, menthol-containing emollients",
+      "url": "https://primarycare.northeastlondon.icb.nhs.uk/wp-content/uploads/2025/01/NEL-Emollient-Guidelines-v1.1-DEC-2024.pdf",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse, menthol formulation section"
+    },
+    "glycerin_rectal": {
+      "name": "University Hospitals Plymouth NHS: Suppositories how to use them",
+      "url": "https://www.plymouthhospitals.nhs.uk/display-pil/pil-suppositories-how-to-use-them--6294/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse, glycerin subsection"
+    },
+    "salicylicacid_topical": {
+      "name": "Welsh Medicines Information Centre NHS: Warts and Verrucas",
+      "url": "https://www.wmic.wales.nhs.uk/wp-content/uploads/2026/11/Warts-and-Verrucas-v2-Nov-26.pdf",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "dimethicone_lice": {
+      "name": "Welsh Medicines Information Centre NHS: Head lice, dimeticone safety",
+      "url": "https://www.wmic.wales.nhs.uk/wp-content/uploads/2016/07/Head-Lice-Final.pdf",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse, formulation-specific dimeticone safety section; historical reference requiring current pharmacist review"
+    },
+    "lidocaine_topical": {
+      "name": "Guys and St Thomas NHS: Lidocaine in Lutrol gel for pain relief",
+      "url": "https://www.guysandstthomas.nhs.uk/health-information/lidocaine-lutrol-gel-pain-relief",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse, specialist formulation only"
+    },
+    "etoricoxib_nsaids": {
+      "name": "NHS: Non-steroidal anti-inflammatory drugs",
+      "url": "https://www.nhs.uk/medicines/nsaids/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse, explicitly lists etoricoxib"
+    },
+    "ampicillin_penicillins": {
+      "name": "Doncaster and Bassetlaw Teaching Hospitals NHS: Penicillin allergy de-labelling pre-test information",
+      "url": "https://www.dbth.nhs.uk/penicillin-allergy-de-labelling-program-pre-test-information/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse, explicitly lists ampicillin"
+    },
+    "urea_topical": {
+      "name": "NHS North East London: Emollient Guidelines, urea-containing emollients",
+      "url": "https://primarycare.northeastlondon.icb.nhs.uk/wp-content/uploads/2025/01/NEL-Emollient-Guidelines-v1.1-DEC-2024.pdf",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse, urea formulation section"
+    },
+    "gentamicin_systemic": {
+      "name": "North Tees and Hartlepool NHS: Gentamicin",
+      "url": "https://www.nth.nhs.uk/resources/gentamicin/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse, systemic administration only"
+    },
+    "neomycin_oral": {
+      "name": "Cambridge University Hospitals NHS: Use of neomycin prior to bowel surgery",
+      "url": "https://www.cuh.nhs.uk/patient-information/use-of-neomycin-prior-to-bowel-surgery/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse, oral bowel-surgery indication only"
+    },
+    "olmesartan_arbs": {
+      "name": "South Tees Hospitals NHS: Commonly used heart medicines",
+      "url": "https://www.southtees.nhs.uk/resources/commonly-used-heart-medicines/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse, ARB section explicitly lists olmesartan"
+    }
+  },
+  "cards": [
+    {
+      "ingredient_key": "menthol",
+      "display_name_ar": "منثول",
+      "source_id": "menthol_topical",
+      "uses": "يدخل في مستحضرات جلدية مخصصة لتلطيف الحكة بإحساس مبرد؛ هذا الوصف يخص الكريم الجلدي فقط ولا يشمل المستحضرات الأخرى.",
+      "side_effects": "قد يسبب إحساسًا شديدًا بالبرودة؛ المرجع لا يصنف معدل حدوثه كأثر شائع.",
+      "ask_first": "اسأل الصيدلي عن سبب الحكة وعن ملاءمة تركيبة الكريم قبل استعماله على مناطق واسعة.",
+      "evidence_scope": "FORMULATION_SPECIFIC_TOPICAL_EMOLLIENT",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "glycerin",
+      "display_name_ar": "جليسرين",
+      "source_id": "glycerin_rectal",
+      "uses": "المستحضر الشرجي من الجليسرين يلين البراز ويحفز إفراغ الأمعاء في حالات يحددها المختص؛ لا ينطبق هذا الوصف على مستحضرات الجلد.",
+      "side_effects": "قد يحدث تهيج أو حرقان موضعي أو ألم بالبطن أو براز لين؛ يصف المرجع هذه الآثار بأنها غير شائعة.",
+      "ask_first": "اطلب من المختص تأكيد أن المستحضر مخصص للاستعمال الشرجي وأنه مناسب لسبب المشكلة.",
+      "evidence_scope": "FORMULATION_SPECIFIC_RECTAL",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "salicylicacid",
+      "display_name_ar": "حمض الساليسيليك",
+      "source_id": "salicylicacid_topical",
+      "uses": "تستخدم مستحضرات جلدية محددة منه لتليين الطبقة الخارجية من الثآليل وعين السمكة؛ الوصف لا يشمل أي مستحضر آخر للمادة.",
+      "side_effects": "قد يحدث تهيج أو احمرار أو حكة بالجلد؛ لا يحدد المرجع تواتر هذه الآثار.",
+      "ask_first": "اسأل الصيدلي عن موضع الاستعمال وتركيبة المنتج؛ لا تعمم استعماله على الوجه أو مناطق واسعة من الجلد.",
+      "evidence_scope": "FORMULATION_SPECIFIC_TOPICAL_WARTS",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "dimethicone",
+      "display_name_ar": "دايميثيكون",
+      "source_id": "dimethicone_lice",
+      "uses": "المستحضر الموضعي المخصص لقمل الرأس يعمل بتغليف القمل وتعطيل وظائفه؛ هذه المعلومة تخص تركيبة القمل ولا تشمل مستحضرات التجميل أو أي استعمال آخر.",
+      "side_effects": "قد يسبب تهيجًا موضعيًا؛ لا يعتمد هذا الملخص تصنيفًا لتواتر الأثر.",
+      "ask_first": "اطلب من الصيدلي تأكيد نوع المستحضر ووجود قمل حي قبل اختيار علاج مناسب.",
+      "evidence_scope": "FORMULATION_SPECIFIC_TOPICAL_HEAD_LICE",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "lidocaine",
+      "display_name_ar": "ليدوكايين",
+      "source_id": "lidocaine_topical",
+      "uses": "مخدر موضعي؛ يصف المرجع جلًا جلديًا خاصًا يحضره المستشفى لتخفيف ألم مناطق الجلد الملتهبة، ولا يثبت ملاءمة أي منتج آخر للمادة.",
+      "side_effects": "قد يحدث تهيج أو احمرار أو حكة أو جفاف بموضع الاستعمال؛ يصف المرجع هذه الآثار بأنها نادرة لهذه التركيبة.",
+      "ask_first": "يختار الطبيب هذه التركيبة الخاصة؛ أخبر المختص بأي حساسية سابقة لليدوكايين أو لمكونات المستحضر.",
+      "evidence_scope": "FORMULATION_SPECIFIC_SPECIALIST_TOPICAL_GEL",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "etoricoxib",
+      "display_name_ar": "إيتوريكوكسيب",
+      "source_id": "etoricoxib_nsaids",
+      "uses": "ينتمي إلى مضادات الالتهاب غير الستيرويدية التي يصفها الطبيب لتخفيف الألم والالتهاب؛ المعلومات هنا عامة عن العائلة الدوائية.",
+      "side_effects": "تذكر معلومات العائلة الدوائية عسر الهضم وألم المعدة والغثيان والدوخة؛ يلزم تأكيد تواترها الخاص بالمادة من نشرة المنتج.",
+      "ask_first": "لو عندك قرحة بالمعدة أو مشكلة بالقلب أو الكلى أو الكبد، راجع الطبيب قبل استعماله.",
+      "evidence_scope": "MEDICINE_CLASS_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "ampicillin",
+      "display_name_ar": "أمبيسيلين",
+      "source_id": "ampicillin_penicillins",
+      "uses": "مضاد حيوي من عائلة البنسلين لعلاج عدوى يحددها الطبيب؛ المرجع يقدم معلومات عامة عن العائلة ولا يحدد منتجًا أو طريق استعمال.",
+      "side_effects": "قد تسبب أدوية عائلة البنسلين غثيانًا أو إسهالًا أو انزعاجًا بالمعدة؛ يحتاج تواتر الأعراض الخاص بالأمبيسيلين إلى مراجعة نشرته.",
+      "ask_first": "لو سبق تشخيص حساسية من البنسلين فاذكر نوع الأعراض للطبيب، ولا تختبر الدواء بنفسك.",
+      "evidence_scope": "MEDICINE_CLASS_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "urea",
+      "display_name_ar": "يوريا",
+      "source_id": "urea_topical",
+      "uses": "تدخل في مستحضرات جلدية للمساعدة على ترطيب وتليين الجلد الجاف المتقشر؛ هذه المعلومة تخص المستحضر الجلدي فقط.",
+      "side_effects": "قد تسبب لسعًا أو تهيجًا بالجلد؛ لا يحدد المرجع معدل حدوثه.",
+      "ask_first": "لو سبب المستحضر لسعًا أو تحسسًا، اطلب من الصيدلي مراجعة التركيبة المناسبة لحالة الجلد.",
+      "evidence_scope": "FORMULATION_SPECIFIC_TOPICAL_EMOLLIENT",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "gentamicin",
+      "display_name_ar": "جنتاميسين",
+      "source_id": "gentamicin_systemic",
+      "uses": "مضاد حيوي لعلاج بعض العدوى البكتيرية الخطيرة؛ يخص المرجع الإعطاء الوريدي أو العضلي بإشراف الفريق العلاجي، وليس مستحضرات العين أو الجلد.",
+      "side_effects": "من المخاطر المهمة تأثيره على وظائف الكلى أو السمع أو التوازن؛ ليست هذه قائمة آثار شائعة، وقد لا يزول بعض الضرر بالسمع.",
+      "ask_first": "أخبر الفريق العلاجي بأي مشكلة بالكلى أو السمع أو التوازن أو الوهن العضلي، وأبلغهم فورًا عن طنين أو دوخة جديدة.",
+      "evidence_scope": "ROUTE_SPECIFIC_SYSTEMIC_HOSPITAL_USE",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "neomycin",
+      "display_name_ar": "نيومايسين",
+      "source_id": "neomycin_oral",
+      "uses": "قد يصف الطبيب المستحضر الفموي منه قبل جراحة الأمعاء لتقليل خطر العدوى بعد الجراحة؛ لا ينطبق الوصف على مستحضرات الأذن أو الجلد.",
+      "side_effects": "قد يحدث غثيان أو قيء أو إسهال؛ وتأثيره على الكلى أو السمع نادر جدًا وفق المرجع، ولا يصف هذه القائمة بأنها آثار شائعة.",
+      "ask_first": "لو عندك انسداد بالأمعاء أو وهن عضلي أو حساسية سابقة من هذه العائلة الدوائية، أخبر الفريق الجراحي.",
+      "evidence_scope": "FORMULATION_SPECIFIC_ORAL_BOWEL_SURGERY",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "olmesartan",
+      "display_name_ar": "أولميسارتان",
+      "source_id": "olmesartan_arbs",
+      "uses": "ينتمي إلى حاصرات مستقبلات الأنجيوتنسين التي تساعد على توسيع الأوعية وخفض ضغط الدم بوصفة الطبيب؛ هذه معلومات عامة عن العائلة.",
+      "side_effects": "قد تسبب هذه العائلة الدوائية دوخة أو إحساسًا بخفة الرأس؛ يلزم مراجعة النشرة لتحديد الآثار الخاصة بالمادة وتواترها.",
+      "ask_first": "ناقش مع الطبيب متابعة وظائف الكلى ومستوى البوتاسيوم وأي دوخة مستمرة أثناء العلاج.",
+      "evidence_scope": "MEDICINE_CLASS_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": true
+    }
+  ],
+  "holds": {
+    "hydrochlorothiazide": "Ingredient-specific patient reference covering uses and adverse effects not verified; class-only inference from other thiazides avoided.",
+    "sodiumchloride": "Catalog key spans nutritional salt and ophthalmic, nasal and parenteral products; route/formulation and product source require clinical resolution.",
+    "glucosedextrose": "Unresolved composite key and formulation/route; oral and parenteral products cannot share assumed instructions or safety.",
+    "clavulanicacid": "Usually a combination ingredient; do not assign amoxicillin or co-amoxiclav clinical effects to standalone clavulanic acid.",
+    "potassiumchloride": "Oral and intravenous formulations have materially different risks; ingredient-level card withheld pending route-specific clinical review.",
+    "boron": "No suitable verified ingredient-specific NHS/BNF/EDA clinical reference for the required card sections; a product listing is insufficient evidence.",
+    "diclofenacpotassium": "Potassium identity confirmed in NHS product sources, but no salt-specific patient reference covering all card sections verified; do not silently copy diclofenac sodium card.",
+    "calciumchloride": "Specialist parenteral medicine requiring product and route review; not equivalent to calcium gluconate or nutritional calcium.",
+    "cefotaxime": "BNF monograph access blocked; available NHS allergy/antimicrobial guidelines do not provide all required ingredient-specific patient card sections."
+  }
+}

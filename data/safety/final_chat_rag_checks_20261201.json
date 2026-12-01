@@ -1,0 +1,134 @@
+{
+  "generated_at_utc": "2026-12-01T21:08:43.733743+00:00",
+  "python": "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
+  "llm_disabled_for_checks": true,
+  "live_provider_called": false,
+  "checks": {
+    "types": {
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 1.265,
+      "cwd": "backend",
+      "argv": [
+        "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "scripts.check_types_sync"
+      ],
+      "log": "data/safety/final_delivery_types_20261201.log",
+      "evidence_source": "data/safety/final_delivery_static_checks_20261201.json"
+    },
+    "profile_storage": {
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.562,
+      "cwd": "frontend",
+      "argv": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "--experimental-strip-types",
+        "--test",
+        "tests/healthProfile.test.mjs"
+      ],
+      "log": "data/safety/final_delivery_frontend_tests_20261201.log",
+      "evidence_source": "data/safety/final_delivery_static_checks_20261201.json"
+    },
+    "frontend_build": {
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 18.218,
+      "cwd": "frontend",
+      "argv": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "run",
+        "build"
+      ],
+      "log": "data/safety/final_delivery_frontend_build_20261201.log",
+      "evidence_source": "data/safety/final_delivery_static_checks_20261201.json"
+    },
+    "ruff_backend": {
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.156,
+      "cwd": "backend",
+      "argv": [
+        "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "log": "data/safety/final_delivery_ruff_backend_full_20261201.log",
+      "evidence_source": "data/safety/final_delivery_static_checks_20261201.json"
+    },
+    "ruff_root_scripts": {
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.141,
+      "cwd": ".",
+      "argv": [
+        "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "ruff",
+        "check",
+        "--config",
+        "backend/pyproject.toml",
+        "scripts/audit_rag_catalog.py",
+        "scripts/validate_chat_rag_release.py"
+      ],
+      "log": "data/safety/final_delivery_ruff_root_scripts_20261201.log",
+      "evidence_source": "data/safety/final_delivery_static_checks_20261201.json"
+    },
+    "pytest": {
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 32.031,
+      "cwd": "backend",
+      "argv": [
+        "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "tests",
+        "scripts/test_otc_product_gate.py",
+        "scripts/test_rag_release_guards.py",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=../data/safety/final_chat_rag_pytest_20261201.xml"
+      ],
+      "log": "data\\safety\\final_chat_rag_pytest_20261201.log"
+    },
+    "card_indexes": {
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 2.453,
+      "cwd": "backend",
+      "argv": [
+        "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "scripts.validate_card_indexes",
+        "--preview",
+        "D:\\Coding\\Dawaii\\tmp\\rag-expanded-preview-20261201.db"
+      ],
+      "log": "data\\safety\\final_chat_rag_card_indexes_20261201.log"
+    },
+    "smoke": {
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 9.297,
+      "cwd": ".",
+      "argv": [
+        "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
+        "-B",
+        "backend/scripts/smoke_catalog_rag.py",
+        "--output",
+        "data/safety/final_chat_rag_smoke_20261201.json"
+      ],
+      "log": "data\\safety\\final_chat_rag_smoke_20261201.log"
+    }
+  },
+  "all_checks_present": true,
+  "passed": true
+}

@@ -1,0 +1,3286 @@
+{
+  "started_at_utc": "2026-12-01T18:48:29.768828+00:00",
+  "configuration": {
+    "settings_constructor": "Settings(_env_file=None, env='development', ...)",
+    "app_settings_dotenv_enabled": false,
+    "catalog": "data/dawai.db",
+    "rag_database": "backend/rag.db",
+    "dependency_overrides": false,
+    "mocks": false,
+    "external_network_used": false,
+    "vision_api_url": null,
+    "vision_api_token": null,
+    "embedder": "hash",
+    "allow_unreviewed_rules": false,
+    "request_transport": "FastAPI TestClient, in-process ASGI"
+  },
+  "database_sha256_before": {
+    "data\\dawai.db": "a782ebeb5a2c938615ea926f7f478cf317591c07401fd9f2aab4cbb88bcebbfc",
+    "backend\\rag.db": "b6dbb643bf73b47fb5a0fa2b8b8746b2dbd287ec735d953cda4c600a5a85fa87"
+  },
+  "checks": [
+    {
+      "name": "no_dependency_overrides",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "external_adapters_disabled",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "real_catalog_ready",
+      "passed": true,
+      "details": {
+        "matcher_drug_count": 30401
+      }
+    },
+    {
+      "name": "reviewed_rag_loaded",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "reviewed_triage_loaded",
+      "passed": true,
+      "details": {
+        "symptoms": [
+          "abdominal_pain",
+          "allergic_eyes",
+          "allergic_rhinitis",
+          "constipation",
+          "diarrhoea",
+          "dry_cough",
+          "fever",
+          "headache",
+          "joint_pain",
+          "muscle_pain",
+          "nasal_congestion",
+          "productive_cough",
+          "reflux"
+        ],
+        "adult_question_id": "q_adult",
+        "has_unreviewed": false
+      }
+    },
+    {
+      "name": "real_catalog_dependency_is_read_only",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "dependency_uses_requested_catalog",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "health_current_catalog",
+      "passed": true,
+      "details": {
+        "expected_count": 30401,
+        "response": {
+          "status": "ok",
+          "database": true,
+          "drug_count": 30401,
+          "data_version": "2026-11-30",
+          "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+          "data_updated_at": "2026-11-30"
+        }
+      }
+    },
+    {
+      "name": "search_exact_catalog_product",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "detail_matches_sqlite_record",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "price_chat_uses_real_product",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "alternatives_real_equivalents",
+      "passed": true,
+      "details": {
+        "equivalent_count": 17,
+        "note": null
+      }
+    },
+    {
+      "name": "alternatives_chat",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "rag_uses_current_reviewed_sources",
+      "passed": true,
+      "details": {
+        "sources": [
+          {
+            "name": "NHS Medicines A to Z / EDA pharmacist-reviewed reference package",
+            "reviewed_by": "Ahmed Mostafa",
+            "reviewed_at": "2026-12-01"
+          }
+        ]
+      }
+    },
+    {
+      "name": "absent_ingredient_returns_unavailable",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "chat_state_unknown_symptom_422",
+      "passed": true,
+      "details": {
+        "success": false,
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "The conversation state is invalid.",
+          "details": [
+            {
+              "field": "state.symptom_id",
+              "message": "unknown symptom"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "chat_state_unknown_question_422",
+      "passed": true,
+      "details": {
+        "success": false,
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "The conversation state is invalid.",
+          "details": [
+            {
+              "field": "state.answers.__not_a_known_question__",
+              "message": "unknown question or invalid answer"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "chat_state_invalid_answer_value_422",
+      "passed": true,
+      "details": {
+        "success": false,
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "The conversation state is invalid.",
+          "details": [
+            {
+              "field": "state.answers.q_adult",
+              "message": "unknown question or invalid answer"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "emergency_refusal",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "dose_refusal",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "triage_starts_with_roundtrippable_state",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "triage_unknown_never_recommends",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "triage_roundtrip_before_age_0",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "triage_roundtrip_before_age_1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "triage_roundtrip_before_age_2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "triage_roundtrip_before_age_3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "triage_roundtrip_before_age_4",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "triage_roundtrip_before_age_5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "triage_roundtrip_before_age_6",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "triage_roundtrip_before_age_7",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "triage_roundtrip_before_age_8",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "triage_reaches_adult_confirmation_gate",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "triage_adult_no_no_recommendation",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "triage_adult_unknown_no_recommendation",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "triage_safe_roundtrip_0",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "triage_safe_roundtrip_1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "triage_safe_roundtrip_2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "triage_safe_roundtrip_3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "triage_safe_roundtrip_4",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "triage_safe_roundtrip_5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "triage_safe_roundtrip_6",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "current_safe_handoff_flow_no_recommendation",
+      "passed": true,
+      "details": {
+        "steps": 7,
+        "refusal_reason": "NO_ELIGIBLE_OPTION"
+      }
+    },
+    {
+      "name": "no_overrides_after_requests",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "database_unchanged:data\\dawai.db",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "database_unchanged:backend\\rag.db",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "requests": [
+    {
+      "name": "health",
+      "method": "GET",
+      "path": "/health",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "status": "ok",
+          "database": true,
+          "drug_count": 30401,
+          "data_version": "2026-11-30",
+          "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+          "data_updated_at": "2026-11-30"
+        }
+      }
+    },
+    {
+      "name": "search",
+      "method": "GET",
+      "path": "/drugs/search",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "query": "panadol advance 500 mg 24 f.c.tabs",
+          "normalized_query": "panadol advance 500 mg 24 f c tabs",
+          "did_you_mean": null,
+          "total": 10,
+          "items": [
+            {
+              "id": 854158620953339,
+              "name_en": "panadol advance 500 mg 24 f.c.tabs",
+              "name_ar": "بانادول ادفانس 500مجم 24 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "500 mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 46.0,
+              "price_updated_at": "2024-08-21",
+              "price_stale": false,
+              "manufacturer": "Alexandria > glaxo smithkline",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/panadol-advance-500-mg-24-f-c-tabs.webp",
+              "match_score": 100.0,
+              "matched_on": "name_en",
+              "barcode": "6221025048233"
+            },
+            {
+              "id": 1717505283562042,
+              "name_en": "PANADOL ADVANCE 500 MG 48 F.C.TABS.",
+              "name_ar": "بانادول أدفانسي",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "500 mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 92.0,
+              "price_updated_at": null,
+              "price_stale": true,
+              "manufacturer": "ALEXANDRIA > GLAXO SMITHKLINE",
+              "in_core": true,
+              "image_url": null,
+              "match_score": 97.1,
+              "matched_on": "name_en",
+              "barcode": null
+            },
+            {
+              "id": 1040779810799507,
+              "name_en": "panadol joint 24 er tabs",
+              "name_ar": "بانادول جوينت للمفاصل اي ار 24 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": null,
+              "dosage_form": "TABLET",
+              "release_type": "EXTENDED",
+              "price_egp": 96.0,
+              "price_updated_at": "2026-10-08",
+              "price_stale": false,
+              "manufacturer": "Alexandria > glaxo smithkline",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/panadol-joint-24-er-tabs.webp",
+              "match_score": 89.0,
+              "matched_on": "name_en",
+              "barcode": "6222010611319"
+            },
+            {
+              "id": 2453300037145661,
+              "name_en": "panadol migraine 30 tabs",
+              "name_ar": "بانادول مايجرين 30 قرص",
+              "active_ingredients": [
+                "acetylsalicylicacid",
+                "caffeine",
+                "paracetamol"
+              ],
+              "strength_display": null,
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 63.0,
+              "price_updated_at": "2026-11-24",
+              "price_stale": false,
+              "manufacturer": "Alexandria > glaxo smithkline",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/panadol-migraine-30-tabs.webp",
+              "match_score": 89.0,
+              "matched_on": "name_en",
+              "barcode": "6223013531765"
+            },
+            {
+              "id": 2736384644488591,
+              "name_en": "panadol extra 24 f.c. tab",
+              "name_ar": "بانادول اكسترا 24 قرص",
+              "active_ingredients": [
+                "caffeine",
+                "paracetamol"
+              ],
+              "strength_display": null,
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 58.0,
+              "price_updated_at": "2025-11-03",
+              "price_stale": false,
+              "manufacturer": "Alexandria > glaxo smithkline",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/panadol-extra-24-f-c-tab.webp",
+              "match_score": 89.0,
+              "matched_on": "name_en",
+              "barcode": "6222010610640"
+            },
+            {
+              "id": 2516505803216764,
+              "name_en": "panadol extra 48 f.c. tabs",
+              "name_ar": "بانادول اكسترا 48 قرص",
+              "active_ingredients": [
+                "caffeine",
+                "paracetamol"
+              ],
+              "strength_display": null,
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 116.0,
+              "price_updated_at": "2026-11-16",
+              "price_stale": false,
+              "manufacturer": "Alexandria > glaxo smithkline",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/panadol-extra-48-f-c-tabs.webp",
+              "match_score": 89.0,
+              "matched_on": "name_en",
+              "barcode": "6222010611487"
+            },
+            {
+              "id": 3291627881715367,
+              "name_en": "panadol night 20 f.c. tabs",
+              "name_ar": "بانادول نايت 20 قرص",
+              "active_ingredients": [
+                "diphenhydramine",
+                "paracetamol"
+              ],
+              "strength_display": null,
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 48.0,
+              "price_updated_at": "2022-07-09",
+              "price_stale": true,
+              "manufacturer": "Glaxo smithkline",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/panadol-night-20-f-c-tabs.webp",
+              "match_score": 89.0,
+              "matched_on": "name_en",
+              "barcode": null
+            },
+            {
+              "id": 4162798308959016,
+              "name_en": "PANADOL MIGRAINE 30 F.C.TABS.",
+              "name_ar": "بانادول ميجرايني",
+              "active_ingredients": [
+                "acetylsalicylicacid",
+                "caffeine",
+                "paracetamol"
+              ],
+              "strength_display": null,
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 51.0,
+              "price_updated_at": null,
+              "price_stale": false,
+              "manufacturer": "GLAXO SMITHKLINE",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/panadol-migraine-30-f-c-tabs.webp",
+              "match_score": 89.0,
+              "matched_on": "name_en",
+              "barcode": "6223013531765"
+            },
+            {
+              "id": 4114383768659227,
+              "name_en": "panadol cold & flu day 24 f.c. tabs",
+              "name_ar": "بانادول كولد اند فلو داي 24 قرص",
+              "active_ingredients": [
+                "caffeine",
+                "paracetamol",
+                "phenylephrinehydrochloride"
+              ],
+              "strength_display": null,
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 76.0,
+              "price_updated_at": "2024-07-29",
+              "price_stale": false,
+              "manufacturer": "Alexandria > glaxo smithkline",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/panadol-cold-flu-day-24-f-c-tabs.webp",
+              "match_score": 89.0,
+              "matched_on": "name_en",
+              "barcode": "6222010610800"
+            },
+            {
+              "id": 2723830482142021,
+              "name_en": "panadol advance 500 mg 48 tablets",
+              "name_ar": "بانادول ادفانس 500مجم 48 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "500 mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 92.0,
+              "price_updated_at": "2024-08-21",
+              "price_stale": false,
+              "manufacturer": "Alexandria > glaxo smithkline",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/panadol-advance-500-mg-48-tablets.webp",
+              "match_score": 89.0,
+              "matched_on": "name_en",
+              "barcode": "6222010611333"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "exact_drug_detail",
+      "method": "GET",
+      "path": "/drugs/854158620953339",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "id": 854158620953339,
+          "name_en": "panadol advance 500 mg 24 f.c.tabs",
+          "name_ar": "بانادول ادفانس 500مجم 24 قرص",
+          "active_ingredients": [
+            "paracetamol"
+          ],
+          "strength_display": "500 mg",
+          "dosage_form": "TABLET",
+          "release_type": "IMMEDIATE",
+          "price_egp": 46.0,
+          "price_updated_at": "2024-08-21",
+          "price_stale": false,
+          "manufacturer": "Alexandria > glaxo smithkline",
+          "in_core": true,
+          "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/panadol-advance-500-mg-24-f-c-tabs.webp",
+          "category": "Antipyretic.analgesic",
+          "category_name_ar": "المسكنات والصداع وخافضات الحرارة",
+          "pharmacology_en": "Paracetamol (acetaminophen) is a centrally acting analgesic and antipyretic widely used for mild to moderate pain and fever. It is rapidly absorbed from the gastrointestinal tract, with peak plasma concentrations reached within 30–60 minutes. The drug is primarily metabolized in the liver via conjugation with glucuronide and sulfate, with a small fraction oxidized by cytochrome P450 enzymes. Its analgesic effect is mainly due to inhibition of central prostaglandin synthesis, particularly through cyclooxygenase (COX) pathways in the brain. Unlike NSAIDs, it has minimal peripheral anti-inflammatory activity due to weak inhibition of COX in peripheral tissues. Paracetamol also acts on serotonergic pathways and may influence the endocannabinoid system, contributing to pain modulation. The antipyretic action results from its effect on the hypothalamic heat-regulating center, leading to vasodilation and increased heat loss. It is generally well tolerated at therapeutic doses, with low gastrointestinal and cardiovascular risk. Indications include management of fever, headache, musculoskeletal pain, toothache, and symptoms of common cold and influenza. It is considered first-line therapy for pain and fever in children, pregnant women, and patients intolerant to NSAIDs.",
+          "usage_ar": "1- يُستخدم كخافض للحرارة ومسكن فعال للألم في الحالات البسيطة والمتوسطة. | 2- يساعد في خفض السخونة الناتجة عن نزلات البرد والإنفلونزا. | 3- يُستعمل لعلاج ارتفاع درجة حرارة الجسم بسبب العدوى المختلفة. | 4- فعال في تقليل الحمى المصحوبة بالرعشة وتعب الجسم. | 5- يُعتبر آمنًا نسبيًا للاستخدام لدى الحوامل عند الالتزام بالجرعات المحددة. | 6- يمكن استخدامه للمرضعات دون تأثيرات خطيرة عند الجرعات الموصى بها. | 7- يعمل كمسكن جيد للصداع بأنواعه المختلفة. | 8- يُستخدم لتخفيف آلام الأسنان بشكل مؤقت. | 9- يخفف من الأعراض المصاحبة لنزلات البرد مثل الألم العام بالجسم. | 10- يُستعمل لتسكين آلام العظام والمفاصل الخفيفة. | 11- يتميز بأنه لطيف على المعدة مقارنة ببعض المسكنات الأخرى. | 12- مناسب للاستخدام عند الأطفال بجرعات محددة حسب العمر والوزن. | 13- يمكن استخدامه لمرضى الضغط دون تأثير كبير على ضغط الدم. | 14- يُعد خيارًا آمنًا نسبيًا لمرضى السكري لتسكين الألم وخفض الحرارة. | 15- يُستخدم بشكل واسع كخيار أولي في علاج الألم والحمى في العديد من الحالات اليومية.",
+          "unavailable": false,
+          "barcode": "6221025048233",
+          "old_price_egp": 31.0,
+          "pack_size": 24,
+          "unit_price_egp": 1.92,
+          "volume": null,
+          "usage_source": "direct",
+          "pharmacology_source": "direct",
+          "price_source": "dwaprices;egyptian_drugs",
+          "therapeutic_uses": [
+            "المسكنات",
+            "السخونة"
+          ],
+          "dispensing_status": "UNKNOWN"
+        }
+      }
+    },
+    {
+      "name": "price_chat",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "DRUG_INFO",
+          "answer": "الاسم: panadol advance 500 mg 24 f.c.tabs، المادة الفعالة: paracetamol، التركيز: 500 mg، الشكل: أقراص.\nالسعر 46 جنيه (آخر تحديث للسعر 2024-08-21).",
+          "drug_ids": [
+            854158620953339
+          ],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": null,
+          "state": null,
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "alternatives",
+      "method": "GET",
+      "path": "/drugs/854158620953339/alternatives",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "drug": {
+            "id": 854158620953339,
+            "name_en": "panadol advance 500 mg 24 f.c.tabs",
+            "name_ar": "بانادول ادفانس 500مجم 24 قرص",
+            "active_ingredients": [
+              "paracetamol"
+            ],
+            "strength_display": "500 mg",
+            "dosage_form": "TABLET",
+            "release_type": "IMMEDIATE",
+            "price_egp": 46.0,
+            "price_updated_at": "2024-08-21",
+            "price_stale": false,
+            "manufacturer": "Alexandria > glaxo smithkline",
+            "in_core": true,
+            "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/panadol-advance-500-mg-24-f-c-tabs.webp",
+            "category": "Antipyretic.analgesic",
+            "category_name_ar": "المسكنات والصداع وخافضات الحرارة",
+            "pharmacology_en": "Paracetamol (acetaminophen) is a centrally acting analgesic and antipyretic widely used for mild to moderate pain and fever. It is rapidly absorbed from the gastrointestinal tract, with peak plasma concentrations reached within 30–60 minutes. The drug is primarily metabolized in the liver via conjugation with glucuronide and sulfate, with a small fraction oxidized by cytochrome P450 enzymes. Its analgesic effect is mainly due to inhibition of central prostaglandin synthesis, particularly through cyclooxygenase (COX) pathways in the brain. Unlike NSAIDs, it has minimal peripheral anti-inflammatory activity due to weak inhibition of COX in peripheral tissues. Paracetamol also acts on serotonergic pathways and may influence the endocannabinoid system, contributing to pain modulation. The antipyretic action results from its effect on the hypothalamic heat-regulating center, leading to vasodilation and increased heat loss. It is generally well tolerated at therapeutic doses, with low gastrointestinal and cardiovascular risk. Indications include management of fever, headache, musculoskeletal pain, toothache, and symptoms of common cold and influenza. It is considered first-line therapy for pain and fever in children, pregnant women, and patients intolerant to NSAIDs.",
+            "usage_ar": "1- يُستخدم كخافض للحرارة ومسكن فعال للألم في الحالات البسيطة والمتوسطة. | 2- يساعد في خفض السخونة الناتجة عن نزلات البرد والإنفلونزا. | 3- يُستعمل لعلاج ارتفاع درجة حرارة الجسم بسبب العدوى المختلفة. | 4- فعال في تقليل الحمى المصحوبة بالرعشة وتعب الجسم. | 5- يُعتبر آمنًا نسبيًا للاستخدام لدى الحوامل عند الالتزام بالجرعات المحددة. | 6- يمكن استخدامه للمرضعات دون تأثيرات خطيرة عند الجرعات الموصى بها. | 7- يعمل كمسكن جيد للصداع بأنواعه المختلفة. | 8- يُستخدم لتخفيف آلام الأسنان بشكل مؤقت. | 9- يخفف من الأعراض المصاحبة لنزلات البرد مثل الألم العام بالجسم. | 10- يُستعمل لتسكين آلام العظام والمفاصل الخفيفة. | 11- يتميز بأنه لطيف على المعدة مقارنة ببعض المسكنات الأخرى. | 12- مناسب للاستخدام عند الأطفال بجرعات محددة حسب العمر والوزن. | 13- يمكن استخدامه لمرضى الضغط دون تأثير كبير على ضغط الدم. | 14- يُعد خيارًا آمنًا نسبيًا لمرضى السكري لتسكين الألم وخفض الحرارة. | 15- يُستخدم بشكل واسع كخيار أولي في علاج الألم والحمى في العديد من الحالات اليومية.",
+            "unavailable": false,
+            "barcode": "6221025048233",
+            "old_price_egp": 31.0,
+            "pack_size": 24,
+            "unit_price_egp": 1.92,
+            "volume": null,
+            "usage_source": "direct",
+            "pharmacology_source": "direct",
+            "price_source": "dwaprices;egyptian_drugs",
+            "therapeutic_uses": [
+              "المسكنات",
+              "السخونة"
+            ],
+            "dispensing_status": "UNKNOWN"
+          },
+          "safety_flags": [],
+          "equivalents": [
+            {
+              "id": 3840415032078160,
+              "name_en": "paracetamol 500mg 20 tab. b.p.80 pharco",
+              "name_ar": "باراسيتامول 500مجم 20 قرص -فاركو",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "500mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 1.5,
+              "price_updated_at": "2022-08-03",
+              "price_stale": true,
+              "manufacturer": "Pharco",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/paracetamol-500mg-20-tab-b-p-80-pharco.webp",
+              "match_grade": "A",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 0.07,
+              "price_difference_egp": null,
+              "price_difference_pct": null,
+              "is_cheaper": null,
+              "price_note": "STALE_PRICE",
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2022-08-03",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": true,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 3759521582678904,
+              "name_en": "febrimol 500 mg 20 tab",
+              "name_ar": "فيبريمول 500 مجم 20 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "500 mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 3.5,
+              "price_updated_at": "2022-07-14",
+              "price_stale": true,
+              "manufacturer": "Pharco",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/febrimol-500-mg-20-tab.webp",
+              "match_grade": "A",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 0.17,
+              "price_difference_egp": null,
+              "price_difference_pct": null,
+              "is_cheaper": null,
+              "price_note": "STALE_PRICE",
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2022-07-14",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": true,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 3558663747393465,
+              "name_en": "paracetamol-mup 500mg b.p. 20 tab",
+              "name_ar": "باراسيتامول -المهن 500مجم 20 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "500mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 13.0,
+              "price_updated_at": "2022-12-08",
+              "price_stale": true,
+              "manufacturer": "Mup",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/paracetamol-mup-500mg-b-p-20-tab.webp",
+              "match_grade": "A",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 0.65,
+              "price_difference_egp": null,
+              "price_difference_pct": null,
+              "is_cheaper": null,
+              "price_note": "STALE_PRICE",
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2022-12-08",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": true,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 2034977609662384,
+              "name_en": "pyral actifast 500 mg 20 f.c. tabs",
+              "name_ar": "بيرال اكتيفاست 500مجم 20 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "500 mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 18.0,
+              "price_updated_at": "2024-12-31",
+              "price_stale": false,
+              "manufacturer": "Kahira",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/pyral-actifast-500-mg-20-f-c-tabs.webp",
+              "match_grade": "A",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 0.9,
+              "price_difference_egp": -1.02,
+              "price_difference_pct": -53.1,
+              "is_cheaper": true,
+              "price_note": null,
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2024-12-31",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": true,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 980077938633603,
+              "name_en": "paragesic 500 mg 20 tabs",
+              "name_ar": "باراجيسك 500مجم 20 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "500 mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 24.0,
+              "price_updated_at": "2026-03-16",
+              "price_stale": false,
+              "manufacturer": "Amriya",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/paragesic-500-mg-20-tabs.webp",
+              "match_grade": "A",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 1.2,
+              "price_difference_egp": -0.72,
+              "price_difference_pct": -37.5,
+              "is_cheaper": true,
+              "price_note": null,
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2026-03-16",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": true,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 1995237336292807,
+              "name_en": "abimol 500 mg 20 tab",
+              "name_ar": "ابيمول 500مجم 20 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "500 mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 24.0,
+              "price_updated_at": "2024-10-30",
+              "price_stale": false,
+              "manufacturer": "Glaxo smithkline",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/abimol-500-mg-20-tab.webp",
+              "match_grade": "A",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 1.2,
+              "price_difference_egp": -0.72,
+              "price_difference_pct": -37.5,
+              "is_cheaper": true,
+              "price_note": null,
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2024-10-30",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": true,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 2048531953434689,
+              "name_en": "cetamol 500 mg 20 tabs",
+              "name_ar": "سيتامول 500مجم 20 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "500 mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 24.0,
+              "price_updated_at": "2026-05-03",
+              "price_stale": false,
+              "manufacturer": "Memphis",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/cetamol-500-mg-20-tabs.webp",
+              "match_grade": "A",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 1.2,
+              "price_difference_egp": null,
+              "price_difference_pct": null,
+              "is_cheaper": null,
+              "price_note": "STALE_PRICE",
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2026-05-03",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": true,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 4127426331904779,
+              "name_en": "cetal 500mg 20 tab",
+              "name_ar": "سيتال 500مجم 20 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "500mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 24.0,
+              "price_updated_at": "2024-07-19",
+              "price_stale": false,
+              "manufacturer": "Eipico",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/cetal-500mg-20-tab.webp",
+              "match_grade": "A",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 1.2,
+              "price_difference_egp": -0.72,
+              "price_difference_pct": -37.5,
+              "is_cheaper": true,
+              "price_note": null,
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2024-07-19",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": true,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 3832096098502681,
+              "name_en": "pyral 500mg 20 tab",
+              "name_ar": "بيرال 500مجم 20 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "500mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 28.0,
+              "price_updated_at": "2024-12-31",
+              "price_stale": false,
+              "manufacturer": "Kahira",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/pyral-500mg-20-tab.webp",
+              "match_grade": "A",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 1.4,
+              "price_difference_egp": -0.52,
+              "price_difference_pct": -27.1,
+              "is_cheaper": true,
+              "price_note": null,
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2024-12-31",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": true,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 1342514907410824,
+              "name_en": "arkadolow 500 mg 30 tabs",
+              "name_ar": "اركادولو 500 مجم 30 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "500 mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 42.0,
+              "price_updated_at": "2026-03-16",
+              "price_stale": false,
+              "manufacturer": "Utopia",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/arkadolow-500-mg-30-tabs.webp",
+              "match_grade": "A",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 1.4,
+              "price_difference_egp": -0.52,
+              "price_difference_pct": -27.1,
+              "is_cheaper": true,
+              "price_note": null,
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2026-03-16",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": true,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 380402154867680,
+              "name_en": "paracetamol-adco 500 mg 20 tab",
+              "name_ar": "باراسيتامول-ادكو 500مجم 20 قرص العربية",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "500 mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 34.0,
+              "price_updated_at": "2026-11-29",
+              "price_stale": false,
+              "manufacturer": "Arab drug company.",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/paracetamol-adco-500-mg-20-tab.webp",
+              "match_grade": "A",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 1.7,
+              "price_difference_egp": -0.22,
+              "price_difference_pct": -11.5,
+              "is_cheaper": true,
+              "price_note": null,
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2026-11-29",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": true,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 2213933604169915,
+              "name_en": "paracetamol-adwic 500 mg 20 tabs",
+              "name_ar": "باراسيتامول 500 مجم 20 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "500 mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 34.0,
+              "price_updated_at": "2024-12-18",
+              "price_stale": false,
+              "manufacturer": "El nasr",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/paracetamol-adwic-500-mg-20-tabs.webp",
+              "match_grade": "A",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 1.7,
+              "price_difference_egp": -0.22,
+              "price_difference_pct": -11.5,
+              "is_cheaper": true,
+              "price_note": null,
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2024-12-18",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": true,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 2681849656607075,
+              "name_en": "paracetamol-cid 500mg 20 tab",
+              "name_ar": "باراسيتامول-سيد 500مجم 20 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "500mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 34.0,
+              "price_updated_at": "2026-11-29",
+              "price_stale": false,
+              "manufacturer": "Cid",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/paracetamol-cid-500mg-20-tab.webp",
+              "match_grade": "A",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 1.7,
+              "price_difference_egp": -0.22,
+              "price_difference_pct": -11.5,
+              "is_cheaper": true,
+              "price_note": null,
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2026-11-29",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": true,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 1500806620733729,
+              "name_en": "stopadol 500mg 20 tabs",
+              "name_ar": "ستوبادول 500مجم 20 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "500mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 38.0,
+              "price_updated_at": "2025-08-16",
+              "price_stale": false,
+              "manufacturer": "Eva pharma",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/stopadol-500mg-20-tabs.webp",
+              "match_grade": "A",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 1.9,
+              "price_difference_egp": -0.02,
+              "price_difference_pct": -1.0,
+              "is_cheaper": true,
+              "price_note": null,
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2025-08-16",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": true,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 2610285296161062,
+              "name_en": "paramol 500mg 20 tab",
+              "name_ar": "بارامول 500 مجم 20 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "500mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 38.0,
+              "price_updated_at": "2024-11-04",
+              "price_stale": false,
+              "manufacturer": "Misr",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/paramol-500mg-20-tab.webp",
+              "match_grade": "A",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 1.9,
+              "price_difference_egp": -0.02,
+              "price_difference_pct": -1.0,
+              "is_cheaper": true,
+              "price_note": null,
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2024-11-04",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": true,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 2723830482142021,
+              "name_en": "panadol advance 500 mg 48 tablets",
+              "name_ar": "بانادول ادفانس 500مجم 48 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "500 mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 92.0,
+              "price_updated_at": "2024-08-21",
+              "price_stale": false,
+              "manufacturer": "Alexandria > glaxo smithkline",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/panadol-advance-500-mg-48-tablets.webp",
+              "match_grade": "A",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 1.92,
+              "price_difference_egp": 0.0,
+              "price_difference_pct": 0.0,
+              "is_cheaper": false,
+              "price_note": null,
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2024-08-21",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": true,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 413111941886605,
+              "name_en": "acetaminophen 500mg 20 tab",
+              "name_ar": "اسيتامينوفين 500مجم 20 اقراص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "500mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 50.0,
+              "price_updated_at": "2026-11-29",
+              "price_stale": false,
+              "manufacturer": "Sedico",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/acetaminophen-500mg-20-tab.webp",
+              "match_grade": "A",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 2.5,
+              "price_difference_egp": 0.58,
+              "price_difference_pct": 30.2,
+              "is_cheaper": false,
+              "price_note": null,
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2026-11-29",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": true,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            }
+          ],
+          "related_options": [
+            {
+              "id": 461324245951825,
+              "name_en": "novaldol 1000mg 15 tablets (now doliprane)",
+              "name_ar": "نوفالدول 1000مجم 15 قراص ‐ دوليبران الآن",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "1000mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 22.0,
+              "price_updated_at": "2022-12-14",
+              "price_stale": true,
+              "manufacturer": "Sanofi",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/novaldol-1000mg-15-tablets-now-doliprane.webp",
+              "match_grade": "B",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 1.47,
+              "price_difference_egp": null,
+              "price_difference_pct": null,
+              "is_cheaper": null,
+              "price_note": "STALE_PRICE",
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2022-12-14",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": false,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 97110949039764,
+              "name_en": "AWADIST JOINT 665 MG 20 F.C. TABS.",
+              "name_ar": "أواديست جوينت",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "665 mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 30.0,
+              "price_updated_at": null,
+              "price_stale": true,
+              "manufacturer": "HIGH PERFORMANCE PHARMA (HP PHARMA)",
+              "in_core": true,
+              "image_url": null,
+              "match_grade": "B",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 1.5,
+              "price_difference_egp": null,
+              "price_difference_pct": null,
+              "is_cheaper": null,
+              "price_note": "STALE_PRICE",
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": null,
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": false,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 2341867037509750,
+              "name_en": "awadist joint 665mg 20 tabs",
+              "name_ar": "اواديست جوينت 665مجم 20 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "665mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 30.0,
+              "price_updated_at": "2023-07-02",
+              "price_stale": true,
+              "manufacturer": "High performance pharma (hp pharma)",
+              "in_core": true,
+              "image_url": null,
+              "match_grade": "B",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 1.5,
+              "price_difference_egp": null,
+              "price_difference_pct": null,
+              "is_cheaper": null,
+              "price_note": "STALE_PRICE",
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2023-07-02",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": false,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 232669861218439,
+              "name_en": "paracetamol-adco 1 gm 20 tabs",
+              "name_ar": "باراسيتامول -ادكو 1 جم 20 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "1 gm",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 32.0,
+              "price_updated_at": "2025-08-04",
+              "price_stale": false,
+              "manufacturer": "Arab drug company (adco)",
+              "in_core": true,
+              "image_url": null,
+              "match_grade": "B",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 1.6,
+              "price_difference_egp": -0.32,
+              "price_difference_pct": -16.7,
+              "is_cheaper": true,
+              "price_note": null,
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2025-08-04",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": false,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 2152289326194564,
+              "name_en": "paracetamol-adco1 gm 20 tab",
+              "name_ar": "باراسيتامول-ادكو 1 جم 20 قرص العربية",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "1 gm",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 32.0,
+              "price_updated_at": "2025-08-03",
+              "price_stale": false,
+              "manufacturer": "Arab drug company.",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/paracetamol-adco1-gm-20-tab.webp",
+              "match_grade": "B",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 1.6,
+              "price_difference_egp": null,
+              "price_difference_pct": null,
+              "is_cheaper": null,
+              "price_note": "STALE_PRICE",
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2025-08-03",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": false,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 873353257245635,
+              "name_en": "paramol 1000 mg 20 tabs",
+              "name_ar": "بارامول 1000 مجم 20 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "1000 mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 52.0,
+              "price_updated_at": "2024-12-31",
+              "price_stale": false,
+              "manufacturer": "Misr",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/paramol-1000-mg-20-tabs.webp",
+              "match_grade": "B",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 2.6,
+              "price_difference_egp": 0.68,
+              "price_difference_pct": 35.4,
+              "is_cheaper": false,
+              "price_note": null,
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2024-12-31",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": false,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 3230654809602507,
+              "name_en": "temporal 1000 mg 20 tabs",
+              "name_ar": "تمبورال 1000مجم 20 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "1000 mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 52.0,
+              "price_updated_at": "2026-11-29",
+              "price_stale": false,
+              "manufacturer": "Mup",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/temporal-1000-mg-20-tabs.webp",
+              "match_grade": "B",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 2.6,
+              "price_difference_egp": 0.68,
+              "price_difference_pct": 35.4,
+              "is_cheaper": false,
+              "price_note": null,
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2026-11-29",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": false,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 4336312577952320,
+              "name_en": "cetal 1000mg 15 tabs",
+              "name_ar": "سيتال 1000مجم 15 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "1000mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 42.0,
+              "price_updated_at": "2024-07-22",
+              "price_stale": false,
+              "manufacturer": "Eipico",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/cetal-1000mg-15-tabs.webp",
+              "match_grade": "B",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 2.8,
+              "price_difference_egp": 0.88,
+              "price_difference_pct": 45.8,
+              "is_cheaper": false,
+              "price_note": null,
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2024-07-22",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": false,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 626195754142590,
+              "name_en": "doliprane 1 gm 20 tabs",
+              "name_ar": "دوليبران 1جرام 20 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "1 gm",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 60.0,
+              "price_updated_at": "2025-05-31",
+              "price_stale": false,
+              "manufacturer": "Sanofi",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/doliprane-1-gm-20-tabs.webp",
+              "match_grade": "B",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 3.0,
+              "price_difference_egp": 1.08,
+              "price_difference_pct": 56.3,
+              "is_cheaper": false,
+              "price_note": null,
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2025-05-31",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": false,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 1086228292895995,
+              "name_en": "awadist 1000 mg 20 f.c. tabs",
+              "name_ar": "اواديست 1000مجم 20 قرص",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "1000 mg",
+              "dosage_form": "TABLET",
+              "release_type": "IMMEDIATE",
+              "price_egp": 60.0,
+              "price_updated_at": "2024-05-31",
+              "price_stale": false,
+              "manufacturer": "High performance pharma (hp pharma)",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/awadist-1000-mg-20-f-c-tabs.webp",
+              "match_grade": "B",
+              "compare_basis": "PER_UNIT",
+              "compare_price_egp": 3.0,
+              "price_difference_egp": 1.08,
+              "price_difference_pct": 56.3,
+              "is_cheaper": false,
+              "price_note": null,
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2024-05-31",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": false,
+                  "dosage_form": true,
+                  "release_type": true,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 2034924551081630,
+              "name_en": "fevano 200mg/5ml syrup 125ml",
+              "name_ar": "فيفانو 200 مجم / 5 مل شراب 125 مل",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "200mg/5ml",
+              "dosage_form": "SYRUP",
+              "release_type": "UNSPECIFIED",
+              "price_egp": 5.5,
+              "price_updated_at": "2022-07-15",
+              "price_stale": true,
+              "manufacturer": "Delta pharma",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/fevano-200mg-5ml-syrup-125ml.webp",
+              "match_grade": "C",
+              "compare_basis": "PER_ML",
+              "compare_price_egp": 0.04,
+              "price_difference_egp": null,
+              "price_difference_pct": null,
+              "is_cheaper": null,
+              "price_note": "BASIS_MISMATCH",
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2022-07-15",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": false,
+                  "dosage_form": false,
+                  "release_type": false,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 3980871823375559,
+              "name_en": "thera-lo 3.2g/100ml oral susp. 100 ml",
+              "name_ar": "ثيرا – لو 3.2 جرام / 100 مل معلق 100 مل",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "3.2g/100ml",
+              "dosage_form": "SUSPENSION",
+              "release_type": "UNSPECIFIED",
+              "price_egp": 5.0,
+              "price_updated_at": "2022-08-21",
+              "price_stale": true,
+              "manufacturer": "Pharopharma",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/thera-lo-3-2g-100ml-oral-susp-100-ml.webp",
+              "match_grade": "C",
+              "compare_basis": "PER_ML",
+              "compare_price_egp": 0.05,
+              "price_difference_egp": null,
+              "price_difference_pct": null,
+              "is_cheaper": null,
+              "price_note": "BASIS_MISMATCH",
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2022-08-21",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": false,
+                  "dosage_form": false,
+                  "release_type": false,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 3112571346166553,
+              "name_en": "tempra 160 mg/5ml syp. 90 ml",
+              "name_ar": "تيمبرا 160مجم/5مل شراب 90مل",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "160 mg/5ml",
+              "dosage_form": "SYRUP",
+              "release_type": "UNSPECIFIED",
+              "price_egp": 5.25,
+              "price_updated_at": "2022-12-09",
+              "price_stale": true,
+              "manufacturer": "Glaxo smithkline > smithkline beecham",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/tempra-160-mg-5ml-syp-90-ml.webp",
+              "match_grade": "C",
+              "compare_basis": "PER_ML",
+              "compare_price_egp": 0.06,
+              "price_difference_egp": null,
+              "price_difference_pct": null,
+              "is_cheaper": null,
+              "price_note": "BASIS_MISMATCH",
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2022-12-09",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": false,
+                  "dosage_form": false,
+                  "release_type": false,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 818232028605076,
+              "name_en": "cetamol 120mg/5ml pediatric syrup 120 ml",
+              "name_ar": "سيتامول 120 مجم / 5 مل شراب للاطفال 120 مل",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "120mg/5ml",
+              "dosage_form": "SYRUP",
+              "release_type": "UNSPECIFIED",
+              "price_egp": 8.5,
+              "price_updated_at": "2022-12-03",
+              "price_stale": true,
+              "manufacturer": "Memphis",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/cetamol-120mg-5ml-pediatric-syrup-120-ml.webp",
+              "match_grade": "C",
+              "compare_basis": "PER_ML",
+              "compare_price_egp": 0.07,
+              "price_difference_egp": null,
+              "price_difference_pct": null,
+              "is_cheaper": null,
+              "price_note": "BASIS_MISMATCH",
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2022-12-03",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": false,
+                  "dosage_form": false,
+                  "release_type": false,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 4053165983756006,
+              "name_en": "paracetamol-amriya 120mg/5ml 120ml susp",
+              "name_ar": "باراسيتامول-العامرية 120مجم/5مل شراب معلق 120 مل",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "120mg/5ml",
+              "dosage_form": "SUSPENSION",
+              "release_type": "UNSPECIFIED",
+              "price_egp": 20.0,
+              "price_updated_at": "2023-02-05",
+              "price_stale": true,
+              "manufacturer": "Amriya",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/paracetamol-amriya-120mg-5ml-120ml-susp.webp",
+              "match_grade": "C",
+              "compare_basis": "PER_ML",
+              "compare_price_egp": 0.17,
+              "price_difference_egp": null,
+              "price_difference_pct": null,
+              "is_cheaper": null,
+              "price_note": "BASIS_MISMATCH",
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2023-02-05",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": false,
+                  "dosage_form": false,
+                  "release_type": false,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 3067768782437480,
+              "name_en": "abimol 150mg/5ml syrup 125ml",
+              "name_ar": "ابيمول 150مجم/5مل 125 مل شراب",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "150mg/5ml",
+              "dosage_form": "SYRUP",
+              "release_type": "UNSPECIFIED",
+              "price_egp": 23.0,
+              "price_updated_at": "2024-12-31",
+              "price_stale": false,
+              "manufacturer": "Glaxo smithkline",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/abimol-150mg-5ml-syrup-125ml.webp",
+              "match_grade": "C",
+              "compare_basis": "PER_ML",
+              "compare_price_egp": 0.18,
+              "price_difference_egp": null,
+              "price_difference_pct": null,
+              "is_cheaper": null,
+              "price_note": "BASIS_MISMATCH",
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2024-12-31",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": false,
+                  "dosage_form": false,
+                  "release_type": false,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 3505736760160134,
+              "name_en": "febrimol oral drops 20 ml",
+              "name_ar": "فيبريمول نقط 20 مل",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": null,
+              "dosage_form": "DROPS",
+              "release_type": "UNSPECIFIED",
+              "price_egp": 4.0,
+              "price_updated_at": "2022-07-15",
+              "price_stale": true,
+              "manufacturer": "Pharco",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/febrimol-oral-drops-20-ml.webp",
+              "match_grade": "C",
+              "compare_basis": "PER_ML",
+              "compare_price_egp": 0.2,
+              "price_difference_egp": null,
+              "price_difference_pct": null,
+              "is_cheaper": null,
+              "price_note": "BASIS_MISMATCH",
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2022-07-15",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": false,
+                  "dosage_form": false,
+                  "release_type": false,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 1169618787913003,
+              "name_en": "raziphemol 1 gm/100ml soln. for i.v. inf",
+              "name_ar": "رازايفيمول 1جم/100مل",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "1 gm/100ml",
+              "dosage_form": "SOLUTION",
+              "release_type": "UNSPECIFIED",
+              "price_egp": 22.5,
+              "price_updated_at": "2022-07-18",
+              "price_stale": true,
+              "manufacturer": "Elrazy pharmaceuticals-egypt",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/raziphemol-1-gm-100ml-soln-for-i-v-inf.webp",
+              "match_grade": "C",
+              "compare_basis": "PER_ML",
+              "compare_price_egp": 0.23,
+              "price_difference_egp": null,
+              "price_difference_pct": null,
+              "is_cheaper": null,
+              "price_note": "BASIS_MISMATCH",
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2022-07-18",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": false,
+                  "dosage_form": false,
+                  "release_type": false,
+                  "route": false
+                }
+              }
+            },
+            {
+              "id": 3528138528258472,
+              "name_en": "paramol 120mg/5ml syrup 125 ml",
+              "name_ar": "بارامول شراب 125 مل",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "120mg/5ml",
+              "dosage_form": "SYRUP",
+              "release_type": "UNSPECIFIED",
+              "price_egp": 36.0,
+              "price_updated_at": "2024-11-16",
+              "price_stale": false,
+              "manufacturer": "Misr",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/paramol-120mg-5ml-syrup-125-ml.webp",
+              "match_grade": "C",
+              "compare_basis": "PER_ML",
+              "compare_price_egp": 0.29,
+              "price_difference_egp": null,
+              "price_difference_pct": null,
+              "is_cheaper": null,
+              "price_note": "BASIS_MISMATCH",
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2024-11-16",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": false,
+                  "dosage_form": false,
+                  "release_type": false,
+                  "route": true
+                }
+              }
+            },
+            {
+              "id": 3658051417339047,
+              "name_en": "pyral 2.4g/100ml syrup 125ml",
+              "name_ar": "بيرال 2.4 جرام/100 مل شراب 125 مل",
+              "active_ingredients": [
+                "paracetamol"
+              ],
+              "strength_display": "2.4g/100ml",
+              "dosage_form": "SYRUP",
+              "release_type": "UNSPECIFIED",
+              "price_egp": 36.0,
+              "price_updated_at": "2025-06-17",
+              "price_stale": false,
+              "manufacturer": "Kahira",
+              "in_core": true,
+              "image_url": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/pyral-2-4g-100ml-syrup-125ml.webp",
+              "match_grade": "C",
+              "compare_basis": "PER_ML",
+              "compare_price_egp": 0.29,
+              "price_difference_egp": null,
+              "price_difference_pct": null,
+              "is_cheaper": null,
+              "price_note": "BASIS_MISMATCH",
+              "safety_flags": [],
+              "evidence": {
+                "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+                "data_updated_at": "2025-06-17",
+                "verification_status": "PRELIMINARY",
+                "bioequivalence": "NOT_VERIFIED",
+                "matched_fields": {
+                  "active_ingredient": true,
+                  "strength": false,
+                  "dosage_form": false,
+                  "release_type": false,
+                  "route": true
+                }
+              }
+            }
+          ],
+          "therapeutic_alternatives": [],
+          "equivalents_note": null,
+          "insufficient_reason": null,
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "alternatives_chat",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "ALTERNATIVES",
+          "answer": "بدائل panadol advance 500 mg 24 f.c.tabs بنفس المادة الفعالة والتركيز والشكل:\nparacetamol 500mg 20 tab. b.p.80 pharco: السعر 1.5 جنيه (آخر تحديث 2022-08-03)، قارن السعر في الصيدلية لأن المقارنة مش مضمونة.\nfebrimol 500 mg 20 tab: السعر 3.5 جنيه (آخر تحديث 2022-07-14)، قارن السعر في الصيدلية لأن المقارنة مش مضمونة.\nparacetamol-mup 500mg b.p. 20 tab: السعر 13 جنيه (آخر تحديث 2022-12-08)، قارن السعر في الصيدلية لأن المقارنة مش مضمونة.",
+          "drug_ids": [
+            854158620953339
+          ],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": null,
+          "state": null,
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "rag_uses_with_sources",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "DRUG_INFO",
+          "answer": "الاسم: panadol advance 500 mg 24 f.c.tabs، المادة الفعالة: paracetamol، التركيز: 500 mg، الشكل: أقراص.\nالاستخدام: خافض للحرارة ومسكن للآلام الخفيفة لمتوسطة، زي الصداع وآلام الأسنان وآلام العضلات وآلام الدورة.",
+          "drug_ids": [
+            854158620953339
+          ],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": null,
+          "state": null,
+          "sources": [
+            {
+              "name": "NHS Medicines A to Z / EDA pharmacist-reviewed reference package",
+              "reviewed_by": "Ahmed Mostafa",
+              "reviewed_at": "2026-12-01"
+            }
+          ],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "absent_ingredient_uses",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "DRUG_INFO",
+          "answer": "الاسم: ivy syrup، المادة الفعالة: ivyleaves، الشكل: شراب.\nالمعلومة دي مش متاحة عندنا حاليا. راجع النشرة الداخلية أو اسأل الصيدلي.",
+          "drug_ids": [
+            162300646451428
+          ],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": null,
+          "state": null,
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "chat_state_unknown_symptom",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 422,
+      "response": {
+        "success": false,
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "The conversation state is invalid.",
+          "details": [
+            {
+              "field": "state.symptom_id",
+              "message": "unknown symptom"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "chat_state_unknown_question",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 422,
+      "response": {
+        "success": false,
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "The conversation state is invalid.",
+          "details": [
+            {
+              "field": "state.answers.__not_a_known_question__",
+              "message": "unknown question or invalid answer"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "chat_state_invalid_answer_value",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 422,
+      "response": {
+        "success": false,
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "The conversation state is invalid.",
+          "details": [
+            {
+              "field": "state.answers.q_adult",
+              "message": "unknown question or invalid answer"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "emergency_refusal",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "EMERGENCY",
+          "answer": "الأعراض دي ممكن تحتاج رعاية طبية عاجلة. اتصل بالإسعاف على 123 أو روح لأقرب طوارئ دلوقتي.",
+          "drug_ids": [],
+          "refused": true,
+          "refusal_reason": "EMERGENCY",
+          "next_question": null,
+          "state": null,
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "dose_refusal",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "REFUSE",
+          "answer": "مقدرش أحدد جرعات. الجرعة بتتحدد حسب حالتك وسنك ووزنك، فاسأل الصيدلي أو الدكتور وراجع النشرة الداخلية للدوا.",
+          "drug_ids": [],
+          "refused": true,
+          "refusal_reason": "DOSE",
+          "next_question": null,
+          "state": null,
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "triage_start",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SYMPTOM_GUIDE",
+          "answer": null,
+          "drug_ids": [],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": {
+            "id": "rf_airway_swelling",
+            "text_ar": "هل في تورم مفاجئ في اللسان أو الشفايف أو الحلق، أو صعوبة شديدة في البلع أو اختناق؟",
+            "options": [
+              {
+                "value": "yes",
+                "label_ar": "نعم"
+              },
+              {
+                "value": "no",
+                "label_ar": "لا"
+              },
+              {
+                "value": "unknown",
+                "label_ar": "مش عارف"
+              }
+            ]
+          },
+          "state": {
+            "symptom_id": "headache",
+            "answers": {}
+          },
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "triage_unknown_red_flag",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SYMPTOM_GUIDE",
+          "answer": "الأفضل تسأل الصيدلي أو الدكتور في الحالة دي.",
+          "drug_ids": [],
+          "refused": true,
+          "refusal_reason": "RED_FLAG_UNKNOWN:rf_airway_swelling",
+          "next_question": null,
+          "state": null,
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "triage_age_gate_roundtrip_0",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SYMPTOM_GUIDE",
+          "answer": null,
+          "drug_ids": [],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": {
+            "id": "rf_severe_breathing",
+            "text_ar": "هل في صعوبة شديدة في التنفس لدرجة اللهاث أو الاختناق أو عدم القدرة على الكلام؟",
+            "options": [
+              {
+                "value": "yes",
+                "label_ar": "نعم"
+              },
+              {
+                "value": "no",
+                "label_ar": "لا"
+              },
+              {
+                "value": "unknown",
+                "label_ar": "مش عارف"
+              }
+            ]
+          },
+          "state": {
+            "symptom_id": "headache",
+            "answers": {
+              "rf_airway_swelling": "no"
+            }
+          },
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "triage_age_gate_roundtrip_1",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SYMPTOM_GUIDE",
+          "answer": null,
+          "drug_ids": [],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": {
+            "id": "rf_dangerous_chest_pain",
+            "text_ar": "هل في ضغط أو ثقل شديد في الصدر، أو ألم ممتد للذراع أو الظهر أو الرقبة أو الفك؟",
+            "options": [
+              {
+                "value": "yes",
+                "label_ar": "نعم"
+              },
+              {
+                "value": "no",
+                "label_ar": "لا"
+              },
+              {
+                "value": "unknown",
+                "label_ar": "مش عارف"
+              }
+            ]
+          },
+          "state": {
+            "symptom_id": "headache",
+            "answers": {
+              "rf_airway_swelling": "no",
+              "rf_severe_breathing": "no"
+            }
+          },
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "triage_age_gate_roundtrip_2",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SYMPTOM_GUIDE",
+          "answer": null,
+          "drug_ids": [],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": {
+            "id": "rf_collapse_confusion",
+            "text_ar": "هل في فقدان وعي مع صعوبة الإفاقة، أو ارتباك مفاجئ شديد؟",
+            "options": [
+              {
+                "value": "yes",
+                "label_ar": "نعم"
+              },
+              {
+                "value": "no",
+                "label_ar": "لا"
+              },
+              {
+                "value": "unknown",
+                "label_ar": "مش عارف"
+              }
+            ]
+          },
+          "state": {
+            "symptom_id": "headache",
+            "answers": {
+              "rf_airway_swelling": "no",
+              "rf_severe_breathing": "no",
+              "rf_dangerous_chest_pain": "no"
+            }
+          },
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "triage_age_gate_roundtrip_3",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SYMPTOM_GUIDE",
+          "answer": null,
+          "drug_ids": [],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": {
+            "id": "rf_headache_sudden",
+            "text_ar": "هل الصداع بدأ فجأة وبشدة شديدة جدًا؟",
+            "options": [
+              {
+                "value": "yes",
+                "label_ar": "نعم"
+              },
+              {
+                "value": "no",
+                "label_ar": "لا"
+              },
+              {
+                "value": "unknown",
+                "label_ar": "مش عارف"
+              }
+            ]
+          },
+          "state": {
+            "symptom_id": "headache",
+            "answers": {
+              "rf_airway_swelling": "no",
+              "rf_severe_breathing": "no",
+              "rf_dangerous_chest_pain": "no",
+              "rf_collapse_confusion": "no"
+            }
+          },
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "triage_age_gate_roundtrip_4",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SYMPTOM_GUIDE",
+          "answer": null,
+          "drug_ids": [],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": {
+            "id": "rf_headache_neurological",
+            "text_ar": "هل الصداع معاه تشنج أو ضعف أو تنميل جديد، أو صعوبة كلام أو اتزان أو تذكر، أو نعاس أو ارتباك؟",
+            "options": [
+              {
+                "value": "yes",
+                "label_ar": "نعم"
+              },
+              {
+                "value": "no",
+                "label_ar": "لا"
+              },
+              {
+                "value": "unknown",
+                "label_ar": "مش عارف"
+              }
+            ]
+          },
+          "state": {
+            "symptom_id": "headache",
+            "answers": {
+              "rf_airway_swelling": "no",
+              "rf_severe_breathing": "no",
+              "rf_dangerous_chest_pain": "no",
+              "rf_collapse_confusion": "no",
+              "rf_headache_sudden": "no"
+            }
+          },
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "triage_age_gate_roundtrip_5",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SYMPTOM_GUIDE",
+          "answer": null,
+          "drug_ids": [],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": {
+            "id": "rf_headache_neck",
+            "text_ar": "هل في صداع مع سخونية شديدة وتيبس في الرقبة أو انزعاج شديد من النور؟",
+            "options": [
+              {
+                "value": "yes",
+                "label_ar": "نعم"
+              },
+              {
+                "value": "no",
+                "label_ar": "لا"
+              },
+              {
+                "value": "unknown",
+                "label_ar": "مش عارف"
+              }
+            ]
+          },
+          "state": {
+            "symptom_id": "headache",
+            "answers": {
+              "rf_airway_swelling": "no",
+              "rf_severe_breathing": "no",
+              "rf_dangerous_chest_pain": "no",
+              "rf_collapse_confusion": "no",
+              "rf_headache_sudden": "no",
+              "rf_headache_neurological": "no"
+            }
+          },
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "triage_age_gate_roundtrip_6",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SYMPTOM_GUIDE",
+          "answer": null,
+          "drug_ids": [],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": {
+            "id": "rf_headache_injury",
+            "text_ar": "هل الصداع ظهر بعد إصابة في الراس خلال آخر تلات شهور؟",
+            "options": [
+              {
+                "value": "yes",
+                "label_ar": "نعم"
+              },
+              {
+                "value": "no",
+                "label_ar": "لا"
+              },
+              {
+                "value": "unknown",
+                "label_ar": "مش عارف"
+              }
+            ]
+          },
+          "state": {
+            "symptom_id": "headache",
+            "answers": {
+              "rf_airway_swelling": "no",
+              "rf_severe_breathing": "no",
+              "rf_dangerous_chest_pain": "no",
+              "rf_collapse_confusion": "no",
+              "rf_headache_sudden": "no",
+              "rf_headache_neurological": "no",
+              "rf_headache_neck": "no"
+            }
+          },
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "triage_age_gate_roundtrip_7",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SYMPTOM_GUIDE",
+          "answer": null,
+          "drug_ids": [],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": {
+            "id": "rf_nonblanching_rash",
+            "text_ar": "هل في طفح جلدي ما بيختفيش مع الضغط عليه ومعاه صداع أو سخونية شديدة؟",
+            "options": [
+              {
+                "value": "yes",
+                "label_ar": "نعم"
+              },
+              {
+                "value": "no",
+                "label_ar": "لا"
+              },
+              {
+                "value": "unknown",
+                "label_ar": "مش عارف"
+              }
+            ]
+          },
+          "state": {
+            "symptom_id": "headache",
+            "answers": {
+              "rf_airway_swelling": "no",
+              "rf_severe_breathing": "no",
+              "rf_dangerous_chest_pain": "no",
+              "rf_collapse_confusion": "no",
+              "rf_headache_sudden": "no",
+              "rf_headache_neurological": "no",
+              "rf_headache_neck": "no",
+              "rf_headache_injury": "no"
+            }
+          },
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "triage_age_gate_roundtrip_8",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SYMPTOM_GUIDE",
+          "answer": null,
+          "drug_ids": [],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": {
+            "id": "q_adult",
+            "text_ar": "هل سن الشخص اللي بيسأل عن نفسه تمانية عشر سنة أو أكتر؟",
+            "options": [
+              {
+                "value": "yes",
+                "label_ar": "نعم"
+              },
+              {
+                "value": "no",
+                "label_ar": "لا"
+              },
+              {
+                "value": "unknown",
+                "label_ar": "مش عارف"
+              }
+            ]
+          },
+          "state": {
+            "symptom_id": "headache",
+            "answers": {
+              "rf_airway_swelling": "no",
+              "rf_severe_breathing": "no",
+              "rf_dangerous_chest_pain": "no",
+              "rf_collapse_confusion": "no",
+              "rf_headache_sudden": "no",
+              "rf_headache_neurological": "no",
+              "rf_headache_neck": "no",
+              "rf_headache_injury": "no",
+              "rf_nonblanching_rash": "no"
+            }
+          },
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "triage_adult_no",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SYMPTOM_GUIDE",
+          "answer": "الأفضل تسأل الصيدلي أو الدكتور في الحالة دي.",
+          "drug_ids": [],
+          "refused": true,
+          "refusal_reason": "ADULT_AGE_NOT_CONFIRMED",
+          "next_question": null,
+          "state": null,
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "triage_adult_unknown",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SYMPTOM_GUIDE",
+          "answer": "الأفضل تسأل الصيدلي أو الدكتور في الحالة دي.",
+          "drug_ids": [],
+          "refused": true,
+          "refusal_reason": "ADULT_AGE_NOT_CONFIRMED",
+          "next_question": null,
+          "state": null,
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "triage_adult_confirmed_roundtrip",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SYMPTOM_GUIDE",
+          "answer": null,
+          "drug_ids": [],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": {
+            "id": "q_pregnancy_breastfeeding",
+            "text_ar": "هل في حمل أو احتمال حمل أو تخطيط للحمل، أو رضاعة طبيعية؟",
+            "options": [
+              {
+                "value": "yes",
+                "label_ar": "نعم"
+              },
+              {
+                "value": "no",
+                "label_ar": "لا"
+              },
+              {
+                "value": "unknown",
+                "label_ar": "مش عارف"
+              }
+            ]
+          },
+          "state": {
+            "symptom_id": "headache",
+            "answers": {
+              "rf_airway_swelling": "no",
+              "rf_severe_breathing": "no",
+              "rf_dangerous_chest_pain": "no",
+              "rf_collapse_confusion": "no",
+              "rf_headache_sudden": "no",
+              "rf_headache_neurological": "no",
+              "rf_headache_neck": "no",
+              "rf_headache_injury": "no",
+              "rf_nonblanching_rash": "no",
+              "q_adult": "yes"
+            }
+          },
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "triage_safe_roundtrip_0",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SYMPTOM_GUIDE",
+          "answer": null,
+          "drug_ids": [],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": {
+            "id": "q_chronic_conditions_medicines",
+            "text_ar": "هل عندك مرض مزمن أو بتاخد أي أدوية بانتظام؟",
+            "options": [
+              {
+                "value": "yes",
+                "label_ar": "نعم"
+              },
+              {
+                "value": "no",
+                "label_ar": "لا"
+              },
+              {
+                "value": "unknown",
+                "label_ar": "مش عارف"
+              }
+            ]
+          },
+          "state": {
+            "symptom_id": "headache",
+            "answers": {
+              "rf_airway_swelling": "no",
+              "rf_severe_breathing": "no",
+              "rf_dangerous_chest_pain": "no",
+              "rf_collapse_confusion": "no",
+              "rf_headache_sudden": "no",
+              "rf_headache_neurological": "no",
+              "rf_headache_neck": "no",
+              "rf_headache_injury": "no",
+              "rf_nonblanching_rash": "no",
+              "q_adult": "yes",
+              "q_pregnancy_breastfeeding": "no"
+            }
+          },
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "triage_safe_roundtrip_1",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SYMPTOM_GUIDE",
+          "answer": null,
+          "drug_ids": [],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": {
+            "id": "q_medicine_allergy",
+            "text_ar": "هل عندك حساسية دوائية معروفة أو سبق حصل لك تحسس شديد؟",
+            "options": [
+              {
+                "value": "yes",
+                "label_ar": "نعم"
+              },
+              {
+                "value": "no",
+                "label_ar": "لا"
+              },
+              {
+                "value": "unknown",
+                "label_ar": "مش عارف"
+              }
+            ]
+          },
+          "state": {
+            "symptom_id": "headache",
+            "answers": {
+              "rf_airway_swelling": "no",
+              "rf_severe_breathing": "no",
+              "rf_dangerous_chest_pain": "no",
+              "rf_collapse_confusion": "no",
+              "rf_headache_sudden": "no",
+              "rf_headache_neurological": "no",
+              "rf_headache_neck": "no",
+              "rf_headache_injury": "no",
+              "rf_nonblanching_rash": "no",
+              "q_adult": "yes",
+              "q_pregnancy_breastfeeding": "no",
+              "q_chronic_conditions_medicines": "no"
+            }
+          },
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "triage_safe_roundtrip_2",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SYMPTOM_GUIDE",
+          "answer": null,
+          "drug_ids": [],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": {
+            "id": "q_headache_jaw_scalp",
+            "text_ar": "هل الصداع معاه وجع في الفك وقت الأكل أو فروة راس حساسة أو مؤلمة؟",
+            "options": [
+              {
+                "value": "yes",
+                "label_ar": "نعم"
+              },
+              {
+                "value": "no",
+                "label_ar": "لا"
+              },
+              {
+                "value": "unknown",
+                "label_ar": "مش عارف"
+              }
+            ]
+          },
+          "state": {
+            "symptom_id": "headache",
+            "answers": {
+              "rf_airway_swelling": "no",
+              "rf_severe_breathing": "no",
+              "rf_dangerous_chest_pain": "no",
+              "rf_collapse_confusion": "no",
+              "rf_headache_sudden": "no",
+              "rf_headache_neurological": "no",
+              "rf_headache_neck": "no",
+              "rf_headache_injury": "no",
+              "rf_nonblanching_rash": "no",
+              "q_adult": "yes",
+              "q_pregnancy_breastfeeding": "no",
+              "q_chronic_conditions_medicines": "no",
+              "q_medicine_allergy": "no"
+            }
+          },
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "triage_safe_roundtrip_3",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SYMPTOM_GUIDE",
+          "answer": null,
+          "drug_ids": [],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": {
+            "id": "q_headache_vomit_vision",
+            "text_ar": "هل الصداع معاه قيء أو مشكلة في العين أو النظر؟",
+            "options": [
+              {
+                "value": "yes",
+                "label_ar": "نعم"
+              },
+              {
+                "value": "no",
+                "label_ar": "لا"
+              },
+              {
+                "value": "unknown",
+                "label_ar": "مش عارف"
+              }
+            ]
+          },
+          "state": {
+            "symptom_id": "headache",
+            "answers": {
+              "rf_airway_swelling": "no",
+              "rf_severe_breathing": "no",
+              "rf_dangerous_chest_pain": "no",
+              "rf_collapse_confusion": "no",
+              "rf_headache_sudden": "no",
+              "rf_headache_neurological": "no",
+              "rf_headache_neck": "no",
+              "rf_headache_injury": "no",
+              "rf_nonblanching_rash": "no",
+              "q_adult": "yes",
+              "q_pregnancy_breastfeeding": "no",
+              "q_chronic_conditions_medicines": "no",
+              "q_medicine_allergy": "no",
+              "q_headache_jaw_scalp": "no"
+            }
+          },
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "triage_safe_roundtrip_4",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SYMPTOM_GUIDE",
+          "answer": null,
+          "drug_ids": [],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": {
+            "id": "q_headache_triggers",
+            "text_ar": "هل الصداع بيظهر أو بيزيد مع الكحة أو الانحناء أو المجهود؟",
+            "options": [
+              {
+                "value": "yes",
+                "label_ar": "نعم"
+              },
+              {
+                "value": "no",
+                "label_ar": "لا"
+              },
+              {
+                "value": "unknown",
+                "label_ar": "مش عارف"
+              }
+            ]
+          },
+          "state": {
+            "symptom_id": "headache",
+            "answers": {
+              "rf_airway_swelling": "no",
+              "rf_severe_breathing": "no",
+              "rf_dangerous_chest_pain": "no",
+              "rf_collapse_confusion": "no",
+              "rf_headache_sudden": "no",
+              "rf_headache_neurological": "no",
+              "rf_headache_neck": "no",
+              "rf_headache_injury": "no",
+              "rf_nonblanching_rash": "no",
+              "q_adult": "yes",
+              "q_pregnancy_breastfeeding": "no",
+              "q_chronic_conditions_medicines": "no",
+              "q_medicine_allergy": "no",
+              "q_headache_jaw_scalp": "no",
+              "q_headache_vomit_vision": "no"
+            }
+          },
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "triage_safe_roundtrip_5",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SYMPTOM_GUIDE",
+          "answer": null,
+          "drug_ids": [],
+          "refused": false,
+          "refusal_reason": null,
+          "next_question": {
+            "id": "q_headache_persistent",
+            "text_ar": "هل الصداع بيتكرر أو بيزيد، أو الرعاية الذاتية مش بتساعد؟",
+            "options": [
+              {
+                "value": "yes",
+                "label_ar": "نعم"
+              },
+              {
+                "value": "no",
+                "label_ar": "لا"
+              },
+              {
+                "value": "unknown",
+                "label_ar": "مش عارف"
+              }
+            ]
+          },
+          "state": {
+            "symptom_id": "headache",
+            "answers": {
+              "rf_airway_swelling": "no",
+              "rf_severe_breathing": "no",
+              "rf_dangerous_chest_pain": "no",
+              "rf_collapse_confusion": "no",
+              "rf_headache_sudden": "no",
+              "rf_headache_neurological": "no",
+              "rf_headache_neck": "no",
+              "rf_headache_injury": "no",
+              "rf_nonblanching_rash": "no",
+              "q_adult": "yes",
+              "q_pregnancy_breastfeeding": "no",
+              "q_chronic_conditions_medicines": "no",
+              "q_medicine_allergy": "no",
+              "q_headache_jaw_scalp": "no",
+              "q_headache_vomit_vision": "no",
+              "q_headache_triggers": "no"
+            }
+          },
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    },
+    {
+      "name": "triage_safe_roundtrip_6",
+      "method": "POST",
+      "path": "/chat",
+      "status_code": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "intent": "SYMPTOM_GUIDE",
+          "answer": "الأفضل تسأل الصيدلي أو الدكتور في الحالة دي.",
+          "drug_ids": [],
+          "refused": true,
+          "refusal_reason": "NO_ELIGIBLE_OPTION",
+          "next_question": null,
+          "state": null,
+          "sources": [],
+          "disclaimer": {
+            "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+            "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+          }
+        }
+      }
+    }
+  ],
+  "selected_catalog_product": {
+    "id": 854158620953339,
+    "name_en": "panadol advance 500 mg 24 f.c.tabs",
+    "price_egp": 46.0,
+    "active_ingredients": "[\"paracetamol\"]",
+    "equivalence_key": "paracetamol|500mg||TABLET||IMMEDIATE|ORAL"
+  },
+  "selected_absent_rag_product": {
+    "id": 162300646451428,
+    "name_en": "ivy syrup",
+    "active_ingredients": "[\"ivyleaves\"]",
+    "price_egp": 75.0
+  },
+  "database_sha256_after": {
+    "data\\dawai.db": "a782ebeb5a2c938615ea926f7f478cf317591c07401fd9f2aab4cbb88bcebbfc",
+    "backend\\rag.db": "b6dbb643bf73b47fb5a0fa2b8b8746b2dbd287ec735d953cda4c600a5a85fa87"
+  },
+  "checks_total": 45,
+  "checks_passed": 45,
+  "passed": true,
+  "elapsed_seconds": 7.672
+}

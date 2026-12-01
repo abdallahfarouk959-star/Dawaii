@@ -58,23 +58,39 @@ def parse_card(path: Path, allow_unreviewed: bool = False) -> tuple[list[Chunk],
     m = _FRONT.match(path.read_text(encoding="utf-8-sig"))
     if not m:
         return [], [f"{path.name}: missing front matter"], False
-    meta = yaml.safe_load(m.group(1)) or {}
+    try:
+        meta = yaml.safe_load(m.group(1)) or {}
+    except yaml.YAMLError:
+        return [], [f"{path.name}: invalid YAML front matter"], False
+    if not isinstance(meta, dict):
+        return [], [f"{path.name}: front matter must be a mapping"], False
     key = str(meta.get("active_ingredient_key") or "").strip()
     reviewed_by = str(meta.get("reviewed_by") or "").strip()
     reviewed_at = str(meta.get("reviewed_at") or "").strip()
     sources = meta.get("sources") or []
+    statuses = {str(meta.get(k) or "").strip().upper() for k in ("status", "review_status")}
+    statuses.discard("")
+    reviewed = bool(reviewed_by and reviewed_at) and statuses <= {"REVIEWED", "PHARMACIST_REVIEWED"}
     errors: list[str] = []
     if not key:
         errors.append(f"{path.name}: active_ingredient_key is empty")
-    if not any(isinstance(s, dict) and s.get("name") for s in sources):
+    if not isinstance(sources, list) or not sources or not all(
+        isinstance(s, dict) and str(s.get("name") or "").strip() for s in sources
+    ):
         errors.append(f"{path.name}: at least one source with a name is required")
-    if not (reviewed_by and reviewed_at) and not allow_unreviewed:
+    if statuses - {"DRAFT", "REVIEWED", "PHARMACIST_REVIEWED"}:
+        errors.append(f"{path.name}: unknown review status")
+    if not reviewed and not allow_unreviewed:
         return [], errors, True
     if errors:
         return [], errors, False
 
     chunks: list[Chunk] = []
-    sections = re.split(r"^##\s+(.+?)\s*$", m.group(2), flags=re.M)
+    body_text = m.group(2)
+    if lint_text(body_text):
+        errors.append(f"{path.name}: dose-like or restricted text in card body")
+    sections = re.split(r"^##\s+(.+?)\s*$", body_text, flags=re.M)
+    seen_sections: set[str] = set()
     # sections = [preamble, heading1, body1, heading2, body2, ...]
     for heading, body in zip(sections[1::2], sections[2::2], strict=True):
         sid = canonical_section(heading)
@@ -83,6 +99,10 @@ def parse_card(path: Path, allow_unreviewed: bool = False) -> tuple[list[Chunk],
                 if is_forbidden_heading(heading) else "unknown heading"
             errors.append(f"{path.name}: section '{heading}' is {why}")
             continue
+        if sid in seen_sections:
+            errors.append(f"{path.name}: duplicate section '{heading}'")
+            continue
+        seen_sections.add(sid)
         for i, para in enumerate(_split_paragraphs(body)):
             bad = lint_text(para)
             if bad:
@@ -91,7 +111,8 @@ def parse_card(path: Path, allow_unreviewed: bool = False) -> tuple[list[Chunk],
             chunks.append(Chunk(
                 id=f"{key}:{sid}:{i}", ingredient_key=key, section=sid, text=para,
                 search_text=normalize(para), source_name=str(sources[0]["name"]),
-                reviewed_by=reviewed_by or "UNREVIEWED", reviewed_at=reviewed_at or "",
+                reviewed_by=reviewed_by if reviewed else "UNREVIEWED",
+                reviewed_at=reviewed_at if reviewed else "",
             ))
     if errors:  # one violation invalidates the whole card: never index a partly-bad card
         return [], errors, False
@@ -102,7 +123,7 @@ def load_cards(cards_dir: str | Path, allow_unreviewed: bool = False) -> CardLoa
     result = CardLoad()
     base = Path(cards_dir)
     for path in sorted(base.glob("*.md")) if base.exists() else []:
-        if path.name.startswith("_"):
+        if path.name.startswith("_") or path.name.lower() == "readme.md":
             continue
         chunks, errors, skipped = parse_card(path, allow_unreviewed)
         result.chunks += chunks

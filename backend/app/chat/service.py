@@ -13,10 +13,14 @@ from ..schemas import ChatRequest, ChatResponse, ChatState, NextQuestion, Questi
 from . import messages
 from .composer import build_answer
 from .guardrails import Gate, check_input
-from .intents import Intent, classify, drug_query
-from .tools import alternatives_facts, drug_facts, products_for_ingredient
+from .intents import Intent, classify
+from .language import colloquial_drug_query
+from .llm import grounded_answer
+from .profile import effective_gate_answers
+from .tools import alternatives_facts, drug_facts, price_text
 from .triage.fsm import VALID_ANSWERS, next_step
 from .triage.kb import TriageKB
+from .triage.products import approved_products
 from .verifier import Fact
 
 OPTIONS = [
@@ -48,7 +52,7 @@ def handle_chat(
 
     if intent == Intent.SYMPTOM_GUIDE:
         return _symptom(db, kb, req, state, symptom, settings)
-    return _drug(db, matcher, req, intent, retriever)
+    return _drug(db, matcher, req, intent, retriever, settings)
 
 
 def _validate_state(kb: TriageKB, state: ChatState) -> None:
@@ -77,7 +81,7 @@ def _symptom(db, kb: TriageKB, req: ChatRequest, state, symptom, settings: Setti
             answer=f"{messages.SYMPTOM_UNKNOWN} الأعراض المتاحة حاليا: {names}.",
         )
     answers = dict(state.answers) if state else {}
-    step = next_step(kb, symptom_id, answers)
+    step = next_step(kb, symptom_id, effective_gate_answers(kb, answers, req.health_profile))
     new_state = ChatState(symptom_id=symptom_id, answers=answers)
 
     if step.kind == "QUESTION" and step.question is not None:
@@ -89,26 +93,37 @@ def _symptom(db, kb: TriageKB, req: ChatRequest, state, symptom, settings: Setti
     if step.kind == "EMERGENCY":
         return _refusal("EMERGENCY", "RED_FLAG", messages.emergency(settings.emergency_number))
     if step.kind == "HANDOFF":
-        return _refusal("SYMPTOM_GUIDE", step.reason or "HANDOFF", messages.HANDOFF)
+        text = f"{step.handoff_message} {messages.HANDOFF}" if step.handoff_message else messages.HANDOFF
+        return _refusal("SYMPTOM_GUIDE", step.reason or "HANDOFF", text)
     if step.kind == "RESULT":
-        facts = [Fact("eligible", "اختيارات متاحة بدون روشتة للعرض ده (مواد فعالة): "
-                                  + "، ".join(step.eligible) + ".")]
+        if not step.adult_confirmed:
+            return _refusal("SYMPTOM_GUIDE", "ADULT_AGE_NOT_CONFIRMED", messages.HANDOFF)
+        products = approved_products(
+            db, step.eligible, adult_confirmed=step.adult_confirmed,
+            symptom_id=symptom_id, context=step.product_contexts,
+        )
+        if not products:
+            return _refusal("SYMPTOM_GUIDE", "NO_APPROVED_PRODUCT_FOR_THIS_CONTEXT", messages.HANDOFF)
+        facts = [Fact("eligible", "منتجات متاحة بدون روشتة اجتازت التحقق للعرض ده:")]
+        facts.extend(Fact(f"otc{i}", f"{product.name_en}: {price_text(product)}.")
+                     for i, product in enumerate(products))
         if step.excluded:
             facts.append(Fact("excluded", "اتشال من الاقتراحات: " + "، ".join(
                 f"{ing} ({reason})" for ing, reason in step.excluded) + "."))
         facts.append(Fact("handoff", "اسأل الصيدلي قبل ما تاخد أي دوا، وراجع النشرة الداخلية."))
-        ids = [d.id for ing in step.eligible for d in products_for_ingredient(db, ing)]
+        ids = [product.id for product in products]
         return ChatResponse(intent="SYMPTOM_GUIDE", answer=build_answer(facts),
                             drug_ids=ids, state=new_state)
     return _refusal("SYMPTOM_GUIDE", "SYMPTOM_UNAVAILABLE", messages.SYMPTOM_UNAVAILABLE)
 
 
 def _drug(db: Session, matcher: Matcher, req: ChatRequest, intent: Intent,
-          retriever: HybridRetriever | None) -> ChatResponse:
-    result = matcher.search(drug_query(req.message), limit=5)
+          retriever: HybridRetriever | None, settings: Settings) -> ChatResponse:
+    result = matcher.search(colloquial_drug_query(req.message), limit=5)
     if not result.items:
         return ChatResponse(intent=Intent.SEARCH.value, answer=messages.DRUG_NOT_FOUND)
-    if not result.confident:
+    tied_best = len(result.items) > 1 and result.items[1].score == result.items[0].score
+    if not result.confident or tied_best:
         top = db.get(Drug, result.items[0].drug_id)
         return ChatResponse(
             intent=Intent.SEARCH.value,
@@ -120,8 +135,9 @@ def _drug(db: Session, matcher: Matcher, req: ChatRequest, intent: Intent,
         return ChatResponse(intent=Intent.SEARCH.value, answer=messages.DRUG_NOT_FOUND)
     if intent == Intent.ALTERNATIVES:
         facts = alternatives_facts(drug, find_alternatives(db, drug))
-        return ChatResponse(intent=intent.value, answer=build_answer(facts), drug_ids=[drug.id])
-    facts = drug_facts(db, drug)
+        return ChatResponse(intent=intent.value, answer=grounded_answer(facts, settings), drug_ids=[drug.id])
+    # Catalog usage text has no knowledge-card review provenance.
+    facts = [f for f in drug_facts(db, drug) if f.id != "usage"]
     sources = []
     section = detect_section(req.message)
     if section is not None:
@@ -132,11 +148,9 @@ def _drug(db: Session, matcher: Matcher, req: ChatRequest, intent: Intent,
         if rag.found:
             facts += rag.facts
             sources = rag.sources
-        elif section == "uses":
-            facts += [f for f in drug_facts(db, drug) if f.id == "usage"]
         else:
             facts.append(Fact("rag_na", NOT_AVAILABLE))
     if not drug.in_core:
         facts.append(Fact("partial", "بيانات المنتج ده ناقصة، فمش بنقترح له بدائل."))
-    return ChatResponse(intent=Intent.DRUG_INFO.value, answer=build_answer(facts),
+    return ChatResponse(intent=Intent.DRUG_INFO.value, answer=grounded_answer(facts, settings),
                         drug_ids=[drug.id], sources=sources)

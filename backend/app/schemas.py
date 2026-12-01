@@ -448,11 +448,23 @@ class ChatState(BaseModel):
     answers: dict[str, str] = {}
 
 
+class HealthProfile(BaseModel):
+    """Optional self-reported facts; never an authorization or a clinical decision."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    adult_confirmed: Literal["yes", "no", "unknown"] = "unknown"
+    allergies: Literal["yes", "no", "unknown"] = "unknown"
+    chronic_conditions: Literal["yes", "no", "unknown"] = "unknown"
+    regular_medicines: Literal["yes", "no", "unknown"] = "unknown"
+
+
 class ChatRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
     message: str = Field(min_length=1, max_length=500)
     state: ChatState | None = None
+    health_profile: HealthProfile | None = None
 
 
 class QuestionOption(BaseModel):
