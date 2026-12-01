@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Upload, X } from "lucide-react";
 
-const MAX_SIZE = 10 * 1024 * 1024; // 10 MiB
-const ACCEPTED = ["image/jpeg", "image/png"];
+const MAX_SIZE = 8 * 1024 * 1024;
+const ACCEPTED = ["image/jpeg", "image/png", "image/webp"];
 
 interface RxUploaderProps {
   onFileSelected: (file: File) => void;
@@ -25,7 +25,6 @@ export function RxUploader({
   const inputRef = useRef<HTMLInputElement>(null);
   const prevUrlRef = useRef<string | null>(null);
 
-  // Revoke previous preview URL
   const revokePreview = useCallback(() => {
     if (prevUrlRef.current) {
       URL.revokeObjectURL(prevUrlRef.current);
@@ -33,20 +32,23 @@ export function RxUploader({
     }
   }, []);
 
-  // Cleanup on unmount
   useEffect(() => () => revokePreview(), [revokePreview]);
 
   const validate = (f: File): string | null => {
     if (!ACCEPTED.includes(f.type)) {
-      return "يُرجى اختيار صورة بصيغة JPEG أو PNG فقط.";
+      return "يُرجى اختيار صورة ثابتة بصيغة JPEG أو PNG أو WebP فقط.";
     }
-    if (f.size > MAX_SIZE) {
-      return "حجم الصورة يتجاوز الحد الأقصى (١٠ ميجابايت).";
+    if (f.size >= MAX_SIZE) {
+      return "حجم الصورة كبير جدًا. يُرجى اختيار صورة أصغر من ٨ ميجابايت.";
+    }
+    if (f.size === 0) {
+      return "ملف الصورة فارغ. يُرجى اختيار صورة أخرى.";
     }
     return null;
   };
 
   const handleFile = (f: File) => {
+    if (disabled || uploading) return;
     const err = validate(f);
     if (err) {
       setValidationError(err);
@@ -54,7 +56,6 @@ export function RxUploader({
     }
     setValidationError(null);
 
-    // Revoke old, create new
     revokePreview();
     const url = URL.createObjectURL(f);
     prevUrlRef.current = url;
@@ -66,7 +67,6 @@ export function RxUploader({
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     if (f) handleFile(f);
-    // Reset input so re-selecting same file still triggers
     e.target.value = "";
   };
 
@@ -79,29 +79,26 @@ export function RxUploader({
   };
 
   return (
-    <div className="rounded-2xl border border-sage/50 bg-card p-5 sm:p-6">
-      {/* Privacy notice */}
+    <div className="rounded-2xl border border-sage/50 bg-card p-5 sm:p-6" dir="rtl">
       <div className="mb-5 rounded-xl border border-sage/50 bg-base p-4">
         <p className="text-xs leading-5 text-forest/85">
           الصور مؤقتة ولا يتم تخزينها. تُعالج الصورة لاستخراج النص فقط ثم تُحذف فورًا.
         </p>
       </div>
 
-      {/* File picker area */}
       {file === null ? (
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          disabled={disabled}
+          disabled={disabled || uploading}
           className="flex w-full flex-col items-center gap-3 rounded-xl border-2 border-dashed border-sage/50 bg-base p-8 text-forest/85 transition-colors hover:border-forest hover:text-forest disabled:opacity-50"
         >
           <Upload className="h-8 w-8" aria-hidden="true" />
           <span className="text-sm font-bold">اختر صورة الروشتة</span>
-          <span className="text-xs text-forest/75">JPEG أو PNG · حد أقصى ١٠ ميجابايت</span>
+          <span className="text-xs text-forest/75">JPEG أو PNG أو WebP · أقل من ٨ ميجابايت</span>
         </button>
       ) : (
         <div className="space-y-4">
-          {/* Preview */}
           {previewUrl && (
             <div className="relative overflow-hidden rounded-xl border border-sage/50">
               <img
@@ -112,7 +109,6 @@ export function RxUploader({
             </div>
           )}
 
-          {/* File info */}
           <div className="flex items-center justify-between gap-3 text-xs text-forest/85">
             <span className="truncate font-english" dir="ltr">
               {file.name}
@@ -122,7 +118,6 @@ export function RxUploader({
             </span>
           </div>
 
-          {/* Controls */}
           <div className="flex flex-wrap gap-2">
             {uploading ? (
               <button
@@ -137,7 +132,7 @@ export function RxUploader({
                 <button
                   type="button"
                   onClick={() => inputRef.current?.click()}
-                  disabled={disabled}
+                  disabled={disabled || uploading}
                   className="rounded-lg border border-sage/50 px-4 py-2 text-xs text-forest/90 transition-colors hover:border-forest hover:text-forest"
                 >
                   اختيار صورة أخرى
@@ -156,17 +151,16 @@ export function RxUploader({
         </div>
       )}
 
-      {/* Hidden file input */}
       <input
         ref={inputRef}
         type="file"
-        accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+        disabled={disabled || uploading}
         onChange={handleInputChange}
         className="hidden"
         aria-hidden="true"
       />
 
-      {/* Validation error */}
       {validationError && (
         <p className="mt-3 text-xs text-forest/95" role="alert">
           {validationError}

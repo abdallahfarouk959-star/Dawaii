@@ -11,7 +11,7 @@ import type {
   ErrorEnvelope,
   NearbyPharmaciesResponse,
   PharmacyArea,
-  ScanResultData,
+  RxExtractResponse,
   SearchFilters,
   SearchItem,
   SearchResponse,
@@ -219,33 +219,10 @@ async function demoSearch(query: string, signal?: AbortSignal): Promise<SearchIt
   }
 }
 
-async function mockScanRx(signal?: AbortSignal): Promise<ScanResultData> {
-  const names = ["Paracetamol 500", "Metformin 500", "Amlodipine 5"];
-  const lines = await Promise.all(names.map(async (name) => {
-    const candidates = await demoSearch(name, signal);
-    const matched = candidates[0];
-    return {
-      raw_text: name,
-      confidence: 0.85,
-      ambiguous: true,
-      matched_product_id: matched?.id ?? null,
-      matched_name_ar: matched?.name_ar ?? null,
-      matched_name_en: matched?.name_en ?? null,
-      candidates,
-      suggested_action: matched ? "navigate" as const : "search" as const,
-    };
-  }));
-  return { lines, image_hash: crypto.randomUUID() };
-}
-
-export function scanPrescription(file: File, signal?: AbortSignal): Promise<ScanResultData> {
+export function extractPrescription(imageFile: File, signal?: AbortSignal): Promise<RxExtractResponse> {
   const body = new FormData();
-  body.append("image", file);
-  return withDemoFallback(
-    () => fetchApi<ScanResultData>("/rx/extract", signal, { method: "POST", body }),
-    () => mockScanRx(signal),
-    signal,
-  );
+  body.append("image", imageFile);
+  return fetchApi<RxExtractResponse>("/rx/extract", signal, { method: "POST", body }, 120_000);
 }
 
 const DEMO_DISCLAIMER: Disclaimer = {
