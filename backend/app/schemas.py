@@ -281,9 +281,16 @@ class DrugDetail(DrugSummary):
     volume: str | None = None
     usage_source: str | None = None
     pharmacology_source: str | None = None
-    price_source: str | None = None
+    pack_size_display: str | None = None
+    price_status_ar: str | None = None
     therapeutic_uses: list[str] = []
     dispensing_status: str | None = None
+    overview_ar: str | None = None
+    ingredients_ar: str | None = None
+    dosage_ar: str | None = None
+    side_effects_ar: str | None = None
+    contraindications_ar: str | None = None
+    warnings_ar: str | None = None
 
 
 class InteractionItem(BaseModel):

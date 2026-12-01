@@ -232,6 +232,55 @@ _ARABIC_INSTRUCTION_KEYWORDS = frozenset(
 )
 
 
+_FORM_FROM_RAW_RE = re.compile(
+    r"\b(tablets?|tabs?|capsules?|caps?|syrup|syr|suspension|susp|cream|ointment|oint|gel|"
+    r"drops?|spray|ampoules?|amps?|vials?|injection|inj|sachets?|suppositor(?:y|ies)|supp|"
+    r"lotion|solution|sol|powder|inhaler|patch)\b",
+    re.I,
+)
+
+_FORM_TOKEN_MAP: dict[str, str] = {
+    "tab": "TABLET",
+    "tabs": "TABLET",
+    "tablet": "TABLET",
+    "tablets": "TABLET",
+    "cap": "CAPSULE",
+    "caps": "CAPSULE",
+    "capsule": "CAPSULE",
+    "capsules": "CAPSULE",
+    "syr": "SYRUP",
+    "syrup": "SYRUP",
+    "susp": "SUSPENSION",
+    "suspension": "SUSPENSION",
+    "cream": "CREAM",
+    "oint": "OINTMENT",
+    "ointment": "OINTMENT",
+    "gel": "GEL",
+    "drop": "DROPS",
+    "drops": "DROPS",
+    "spray": "SPRAY",
+    "amp": "INJECTION",
+    "amps": "INJECTION",
+    "ampoule": "INJECTION",
+    "ampoules": "INJECTION",
+    "vial": "INJECTION",
+    "vials": "INJECTION",
+    "inj": "INJECTION",
+    "injection": "INJECTION",
+    "sachet": "SACHET",
+    "sachets": "SACHET",
+    "supp": "SUPPOSITORY",
+    "suppository": "SUPPOSITORY",
+    "suppositories": "SUPPOSITORY",
+    "lotion": "LOTION",
+    "sol": "SOLUTION",
+    "solution": "SOLUTION",
+    "powder": "POWDER",
+    "inhaler": "INHALER",
+    "patch": "PATCH",
+}
+
+
 class _WorkerItem(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
@@ -243,7 +292,7 @@ class _WorkerItem(BaseModel):
     form: str | None = None
     form_guess: str | None = None
     instructions: str | None = None
-    confidence: float = Field(default=0.0, ge=0.0, le=1.0)
+    confidence: float = Field(default=0.0, ge=0.0, le=100.0)
     type: str = "drug"
     item_type: str | None = None
     status: str | None = None
@@ -251,6 +300,8 @@ class _WorkerItem(BaseModel):
 
     @model_validator(mode="after")
     def _validate_has_text_or_unreadable(self) -> _WorkerItem:
+        if self.confidence > 1.0:
+            self.confidence = round(self.confidence / 100.0, 4)
         has_text = any(
             isinstance(val, str) and val.strip()
             for val in (self.raw_text, self.name, self.name_guess)
@@ -264,18 +315,26 @@ class _WorkerItem(BaseModel):
 class _WorkerResponse(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
-    ok: bool = True
+    ok: bool | None = None
+    success: bool | None = None
+    retake_warning: bool = False
     error_code: str | None = None
     message_ar: str | None = None
     message: str | None = None
     items: list[_WorkerItem] | None = None
+    drugs: list[_WorkerItem] | None = None
     lab_tests: list[str] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
+    safety_warnings: list[str] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _validate_items_present_when_ok(self) -> _WorkerResponse:
+        if self.ok is None:
+            self.ok = bool(self.success) if self.success is not None else True
+        if self.items is None and self.drugs is not None:
+            self.items = self.drugs
         if self.ok and self.items is None:
-            raise ValueError("Worker response with ok=true must include 'items'.")
+            raise ValueError("Worker response with ok=true must include 'items' or 'drugs'.")
         return self
 
 
@@ -453,10 +512,12 @@ def _parse_worker_result(parsed: _WorkerResponse) -> VisionExtractionResult:
             seen_labs.add(lab.lower())
             result.lab_tests.append(lab)
 
-    for raw_warn in parsed.warnings:
+    for raw_warn in (*parsed.warnings, *parsed.safety_warnings):
         warn = _sanitize_text(raw_warn, max_len=300)
         if warn and warn not in result.worker_warnings:
             result.worker_warnings.append(warn)
+    if parsed.retake_warning and DEFAULT_LOW_QUALITY_AR not in result.worker_warnings:
+        result.worker_warnings.append(DEFAULT_LOW_QUALITY_AR)
 
     for item in parsed.items or []:
         kind = (item.item_type or item.type or "drug").strip().lower()
@@ -465,6 +526,14 @@ def _parse_worker_result(parsed: _WorkerResponse) -> VisionExtractionResult:
         strength = _sanitize_text(item.strength or item.strength_guess, max_len=80) or None
         form = _sanitize_text(item.form or item.form_guess, max_len=60) or None
         instructions = _sanitize_text(item.instructions, max_len=200) or None
+        if strength is None and raw_text:
+            m_str = _DOSAGE_EXPR_RE.search(raw_text) or _PERCENT_EXPR_RE.search(raw_text)
+            if m_str:
+                strength = _sanitize_text(m_str.group(0), max_len=80) or None
+        if form is None and raw_text:
+            m_frm = _FORM_FROM_RAW_RE.search(raw_text)
+            if m_frm:
+                form = _FORM_TOKEN_MAP.get(m_frm.group(1).lower())
 
         if kind in INSTRUCTION_TYPES:
             continue
@@ -519,7 +588,13 @@ async def extract_from_image(raw_bytes: bytes, settings: Settings) -> VisionExtr
     if not settings.vision_api_url:
         raise AppError(503, CODE_VISION_UNAVAILABLE, VISION_UNAVAILABLE_MSG)
 
-    endpoint = f"{settings.vision_api_url.rstrip('/')}/extract"
+    base_url = settings.vision_api_url.rstrip("/")
+    is_analyze_rx = base_url.lower().endswith("/analyze-rx")
+    if is_analyze_rx or base_url.lower().endswith("/extract"):
+        endpoint = base_url
+    else:
+        endpoint = f"{base_url}/extract"
+    file_field = "file" if is_analyze_rx else "image"
     headers = {"X-Vision-Token": settings.vision_api_token} if settings.vision_api_token else {}
     timeout = httpx.Timeout(settings.vision_timeout_seconds)
 
@@ -529,7 +604,7 @@ async def extract_from_image(raw_bytes: bytes, settings: Settings) -> VisionExtr
             try:
                 response = await client.post(
                     endpoint,
-                    files={"image": ("rx.jpg", clean_bytes, "image/jpeg")},
+                    files={file_field: ("rx.jpg", clean_bytes, "image/jpeg")},
                     headers=headers,
                 )
                 payload = response.json()

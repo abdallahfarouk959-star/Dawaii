@@ -107,7 +107,7 @@ def _expand_salt_variants(key: str) -> set[str]:
 
 def _drug_ingredient_keys(drug: Drug) -> set[str]:
     raw_keys = {k for k in (drug.active_ingredients or []) if k}
-    if drug.active_ingredient_key:
+    if drug.active_ingredient_key and drug.active_ingredient_key.isascii():
         raw_keys.add(drug.active_ingredient_key)
     expanded: set[str] = set()
     for key in raw_keys:

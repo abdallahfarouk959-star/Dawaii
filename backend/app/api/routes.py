@@ -202,7 +202,7 @@ def search(
                 ),
                 match_score=round(score, 1),
                 matched_on=matched_on,
-                barcode=drug.barcode,
+                barcode=drug.barcode if (drug.barcode and drug.barcode.isdigit()) else None,
             )
         )
         if len(items) >= limit:

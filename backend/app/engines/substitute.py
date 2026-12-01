@@ -45,6 +45,21 @@ class AlternativesResult:
     reason: str | None = None
 
 
+VALID_COMPARE_BASES = frozenset({"PER_UNIT", "PER_ML", "PER_G"})
+
+
+def _is_real_key(val: str | None) -> bool:
+    return bool(val and val.isascii())
+
+
+def _is_real_equiv_key(val: str | None) -> bool:
+    return bool(val and val.isascii() and "|" in val)
+
+
+def _clean_basis(val: str | None) -> str | None:
+    return val if val in VALID_COMPARE_BASES else None
+
+
 def _sort_key(d: Drug) -> tuple:
     cp = d.compare_price_egp
     return (d.price_missing or d.price_egp is None, cp is None, cp or 0.0, d.price_egp or 0.0)
@@ -59,7 +74,9 @@ def _price_compare(base: Drug, cand: Drug) -> tuple[float | None, float | None, 
         or cand.price_missing
     ):
         return None, None, None, "PRICE_MISSING"
-    if base.compare_basis != cand.compare_basis:
+    base_basis = _clean_basis(base.compare_basis)
+    cand_basis = _clean_basis(cand.compare_basis)
+    if base_basis is None or cand_basis is None or base_basis != cand_basis:
         return None, None, None, "BASIS_MISMATCH"
     if base.price_stale or cand.price_stale or not (base.savings_allowed and cand.savings_allowed):
         return None, None, None, "STALE_PRICE"
@@ -70,8 +87,14 @@ def _price_compare(base: Drug, cand: Drug) -> tuple[float | None, float | None, 
 
 def _matched_fields(base: Drug, cand: Drug) -> dict[str, bool]:
     return {
-        "active_ingredient": base.active_ingredient_key == cand.active_ingredient_key,
-        "strength": base.strength_key is not None and base.strength_key == cand.strength_key,
+        "active_ingredient": (
+            _is_real_key(base.active_ingredient_key)
+            and base.active_ingredient_key == cand.active_ingredient_key
+        ),
+        "strength": (
+            _is_real_key(base.strength_key)
+            and base.strength_key == cand.strength_key
+        ),
         "dosage_form": base.dosage_form == cand.dosage_form,
         "release_type": base.release_type == cand.release_type,
         "route": base.route == cand.route,
@@ -96,7 +119,7 @@ def _item(
             allowed_image_hosts=allowed_image_hosts,
         ),
         match_grade=grade,
-        compare_basis=cand.compare_basis,
+        compare_basis=_clean_basis(cand.compare_basis),
         compare_price_egp=cand.compare_price_egp,
         price_difference_egp=diff,
         price_difference_pct=pct,
@@ -123,7 +146,7 @@ def find_alternatives(
     allowed_image_hosts: Iterable[str] = (),
 ) -> AlternativesResult:
     res = AlternativesResult()
-    if not drug.equivalence_key:
+    if not _is_real_equiv_key(drug.equivalence_key):
         res.note = "INSUFFICIENT_DATA"
         res.reason = REASONS.get(drug.equivalence_status or "", "NOT_GRADEABLE")
         return res
@@ -139,7 +162,7 @@ def find_alternatives(
 
     b_top: list[Drug] = []
     c_top: list[Drug] = []
-    if drug.active_ingredient_key:
+    if _is_real_key(drug.active_ingredient_key):
         same_ing = db.scalars(
             select(Drug).where(
                 Drug.active_ingredient_key == drug.active_ingredient_key,
@@ -154,7 +177,11 @@ def find_alternatives(
             same_form = r.dosage_form == drug.dosage_form
             same_release = r.release_type == drug.release_type
             if same_form and same_release:
-                if r.strength_key and drug.strength_key and r.strength_key != drug.strength_key:
+                if (
+                    _is_real_key(r.strength_key)
+                    and _is_real_key(drug.strength_key)
+                    and r.strength_key != drug.strength_key
+                ):
                     b_rows.append(r)
             else:
                 c_rows.append(r)
@@ -162,16 +189,20 @@ def find_alternatives(
         c_top = sorted(c_rows, key=_sort_key)[: CAPS["C"]]
 
     d_top: list[Drug] = []
-    if drug.category:
-        d_rows = db.scalars(
-            select(Drug).where(
-                Drug.category == drug.category,
-                Drug.active_ingredient_key.is_not(None),
-                Drug.active_ingredient_key != drug.active_ingredient_key,
-                Drug.product_type == "MEDICINE",
-                *base_filter,
-            )
-        ).all()
+    if drug.category and drug.category.strip() not in ("غير مصنف", "Unclassified", "Excluded / System"):
+        d_rows = [
+            r
+            for r in db.scalars(
+                select(Drug).where(
+                    Drug.category == drug.category,
+                    Drug.active_ingredient_key.is_not(None),
+                    Drug.active_ingredient_key != drug.active_ingredient_key,
+                    Drug.product_type == "MEDICINE",
+                    *base_filter,
+                )
+            ).all()
+            if _is_real_key(r.active_ingredient_key)
+        ]
         d_top = sorted(d_rows, key=_sort_key)[: CAPS["D"]]
 
     all_cands = a_rows + b_top + c_top + d_top

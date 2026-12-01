@@ -63,7 +63,7 @@ class Matcher:
             ar_first = ar_val.split(" ")[0]
             if len(ar_first) >= 3:
                 self._ar_brands.setdefault(ar_first, []).append(drug_id)
-            if ingredient_key:
+            if ingredient_key and ingredient_key.isascii():
                 key = normalize(ingredient_key.replace("+", " "), strip_definite_article=False)
                 self._ingredients.setdefault(key, []).append(drug_id)
         self._ingredient_keys = list(self._ingredients)

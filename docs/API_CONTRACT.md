@@ -828,7 +828,7 @@ health data to area search.
 
 Look up a drug directly by its EAN-13 / GTIN-14 barcode or full **GS1 DataMatrix / QR** string printed on Egyptian medicine boxes (automatically extracts the 13-digit GTIN from `(01)` + GTIN-14 payloads). Returns `Envelope[DrugDetail]` (`200 OK`), `404 DRUG_NOT_FOUND` if not indexed, or `422 VALIDATION_ERROR` for malformed inputs.
 
-`DrugDetail` (returned by `/drugs/{id}`, `/drugs/by-barcode/{barcode}`, and `/drugs/{id}/alternatives`) also includes optional Schema v2 metadata fields: `barcode`, `old_price_egp`, `pack_size`, `unit_price_egp`, `volume`, `usage_source`, `pharmacology_source`, `price_source`, `therapeutic_uses`, and `dispensing_status` (`CONTROLLED`, `HOSPITAL_ONLY`, `RX`, `OTC`, or `null`).
+`DrugDetail` (returned by `/drugs/{id}`, `/drugs/by-barcode/{barcode}`, and `/drugs/{id}/alternatives`) also includes optional Schema v2 metadata fields: `barcode`, `old_price_egp`, `pack_size`, `pack_size_display`, `unit_price_egp`, `volume`, `usage_source`, `pharmacology_source`, `price_status_ar`, `therapeutic_uses`, `dispensing_status` (`CONTROLLED`, `HOSPITAL_ONLY`, `RX`, `OTC`, or `null`), and Arabic leaflet sections (`overview_ar`, `ingredients_ar`, `dosage_ar`, `side_effects_ar`, `contraindications_ar`, `warnings_ar`).
 
 ### 3.4.4 `GET /api/v1/interactions/check`
 

@@ -58,15 +58,24 @@ def regenerate_rag_jsonl(db_path: Path, out_jsonl: Path, write_gz: bool = True) 
             for r in conn.execute("SELECT * FROM drugs_normalized ORDER BY in_core DESC, id ASC"):
                 ings = json.loads(r["active_ingredients"] or "[]")
                 tuses = json.loads(r["therapeutic_uses"] or "[]")
-                price_txt = (
-                    f"{r['price_egp']} ج.م"
-                    if r["price_egp"] is not None
-                    else "غير متوفر"
-                )
-                if r["old_price_egp"]:
-                    price_txt += f" (السعر السابق: {r['old_price_egp']} ج.م)"
-                if r["price_updated_at"]:
-                    price_txt += f" | آخر تحديث: {r['price_updated_at']}"
+                raw_price = r["price_egp"]
+                price_num = float(raw_price) if isinstance(raw_price, (int, float)) else None
+                raw_old = r["old_price_egp"]
+                old_num = float(raw_old) if isinstance(raw_old, (int, float)) else None
+                raw_upd = r["price_updated_at"]
+                upd_iso = raw_upd if (isinstance(raw_upd, str) and len(raw_upd) == 10 and raw_upd[:4].isdigit()) else None
+                raw_bc = r["barcode"]
+                bc_real = raw_bc if (isinstance(raw_bc, str) and raw_bc.isdigit()) else None
+                raw_img = r["image_url"]
+                img_real = raw_img if (isinstance(raw_img, str) and raw_img.startswith("https://")) else None
+                raw_ak = r["active_ingredient_key"]
+                ak_real = raw_ak if (isinstance(raw_ak, str) and raw_ak.isascii()) else None
+
+                price_txt = f"{price_num} ج.م" if price_num is not None else str(raw_price or "غير متوفر")
+                if old_num is not None:
+                    price_txt += f" (السعر السابق: {old_num} ج.م)"
+                if upd_iso:
+                    price_txt += f" | آخر تحديث: {upd_iso}"
 
                 parts = [
                     f"الدواء: {r['name_ar'] or r['name_en']} | Trade Name: {r['name_en']} (ID: {r['id']})",
@@ -74,14 +83,26 @@ def regenerate_rag_jsonl(db_path: Path, out_jsonl: Path, write_gz: bool = True) 
                     f"التصنيف: {r['category'] or 'غير محدد'} | الشكل الصيدلي: {r['dosage_form'] or 'غير محدد'} | الشركة: {r['manufacturer'] or 'غير محددة'}",
                     f"السعر الحالي: {price_txt}",
                 ]
-                if r["barcode"]:
-                    parts.append(f"الباركود: {r['barcode']}")
+                if bc_real:
+                    parts.append(f"الباركود: {bc_real}")
                 if r["dispensing_status"]:
                     parts.append(f"حالة الصرف: {r['dispensing_status']}")
                 if tuses:
                     parts.append(f"تصنيفات الاستعمال: {'، '.join(tuses)}")
+                if r["overview_ar"]:
+                    parts.append(f"نبذة عن الدواء: {r['overview_ar']}")
+                if r["ingredients_ar"]:
+                    parts.append(f"المكونات: {r['ingredients_ar']}")
                 if r["usage_ar"]:
                     parts.append(f"دواعي الاستعمال ({r['usage_source'] or 'direct'}): {r['usage_ar']}")
+                if r["dosage_ar"]:
+                    parts.append(f"الجرعة وطريقة الاستخدام: {r['dosage_ar']}")
+                if r["side_effects_ar"]:
+                    parts.append(f"الأعراض الجانبية المحتملة: {r['side_effects_ar']}")
+                if r["contraindications_ar"]:
+                    parts.append(f"موانع الاستعمال: {r['contraindications_ar']}")
+                if r["warnings_ar"]:
+                    parts.append(f"التحذيرات والاحتياطات: {r['warnings_ar']}")
                 if r["pharmacology_en"]:
                     parts.append(f"Pharmacology ({r['pharmacology_source'] or 'direct'}): {r['pharmacology_en']}")
 
@@ -101,7 +122,7 @@ def regenerate_rag_jsonl(db_path: Path, out_jsonl: Path, write_gz: bool = True) 
                         "product_id": r["product_id"],
                         "name_ar": r["name_ar"],
                         "name_en": r["name_en"],
-                        "active_ingredient_key": r["active_ingredient_key"],
+                        "active_ingredient_key": ak_real,
                         "ingredients": ings,
                         "strength_display": r["strength_display"],
                         "dosage_form": r["dosage_form"],
@@ -109,16 +130,16 @@ def regenerate_rag_jsonl(db_path: Path, out_jsonl: Path, write_gz: bool = True) 
                         "route": r["route"],
                         "category": r["category"],
                         "manufacturer": r["manufacturer"],
-                        "price_egp": r["price_egp"],
-                        "old_price_egp": r["old_price_egp"],
-                        "price_updated_at": r["price_updated_at"],
+                        "price_egp": price_num,
+                        "old_price_egp": old_num,
+                        "price_updated_at": upd_iso,
                         "price_stale": bool(r["price_stale"]),
-                        "price_source": r["price_source"],
-                        "barcode": r["barcode"],
+                        "price_status_ar": r["price_status_ar"],
+                        "barcode": bc_real,
                         "dispensing_status": r["dispensing_status"],
                         "safety_flag_types": matched_flag_types,
                         "in_core": bool(r["in_core"]),
-                        "image_url": r["image_url"],
+                        "image_url": img_real,
                         "therapeutic_uses": tuses,
                         "usage_source": r["usage_source"],
                         "pharmacology_source": r["pharmacology_source"],

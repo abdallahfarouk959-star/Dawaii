@@ -1,1 +1,97 @@
 ﻿action,product_id,name_en,name_ar,active_ingredient_key,strength_display,dosage_form,route,release_type,price_egp,price_updated_at,manufacturer,category,product_type,usage_ar,pharmacology_en,barcode,pack_size,volume,image_url,unavailable_marker,notes
+UPSERT,030dbe73dfa5e45f,,,,,,,,,,,,,,,,60,,,,Freshly synced from exact dwaprices med_id=7335
+UPSERT,09fc237d7ce1624e,,,,100 units,,,,,,,,,,,,,,,,Freshly synced from exact dwaprices med_id=15453
+UPSERT,0b3d1456ceaa490b,,,,,,,,,,,,,,,,6,,,,Freshly synced from exact dwaprices med_id=30548
+UPSERT,11fcdcd7994384c5,,,,,,,,,,,,,,,,10,,,,Freshly synced from exact dwaprices med_id=2415
+UPSERT,13f18f14dc593ec5,,,,1 miu,,,,,,,,,,,,,,,,Freshly synced from exact dwaprices med_id=955
+UPSERT,178a25d9bce96e05,,,,,,,,,,,,,,,,5,,,,Freshly synced from exact dwaprices med_id=27734
+UPSERT,181ccdba3df77e22,,,cyclosporine,,,,,,,,Ophthalmic,MEDICINE,,,,,,,,Restasis 0.05% cyclosporine ophthalmic emulsion
+UPSERT,1dc49817e61d97b9,,,,,,,,,,,,,,,,20,,,,Freshly synced from exact dwaprices med_id=5284
+UPSERT,1dd9da351802a0d0,,,thalidomide,,,,,,,,Immunomodulator,MEDICINE,,,,,,,,Thalix 100mg thalidomide medicine
+UPSERT,1fb522c94916e7a8,,,,500 unit,,,,,,,,,,,,,,,,Freshly synced from exact dwaprices med_id=3933
+UPSERT,26dcca41ec940f97,,,,,,,,,,,,,,,,2,,,,Freshly synced from exact dwaprices med_id=29105
+UPSERT,297aa6e56c96279b,,,,,,,,,,,,,,,,30,,,,Freshly synced from exact dwaprices med_id=6668
+UPSERT,2ab3b25aea3bb8df,,,,,,,,,,,,,,,,6,,,,Freshly synced from exact dwaprices med_id=30547
+UPSERT,2bfc0f0290c04cef,,,,,,,,,,,,,,,,20,,,,Freshly synced from exact dwaprices med_id=1636
+UPSERT,2c802b65e6438a42,,,mecobalamin,500 mcg,,,,,,,Vitamin B12,MEDICINE,,,,,,,,Methyl cobal 500mcg ampoule
+UPSERT,3a2103bf391533db,,,,2 billion cfu / 7.5ml,,,,,,,,,,,,,,,,Freshly synced from exact dwaprices med_id=5619
+UPSERT,3cc47712b16eff9a,,,,,,,,,,,,,,,,8,,,,Freshly synced from exact dwaprices med_id=16704
+UPSERT,3ccbcd2bc2a60c94,,,,,,,,,,,,,,,,5,,,,Freshly synced from exact dwaprices med_id=191
+UPSERT,3e70f91c52e4d408,,,,,,,,,,,,,,,,12,,,,Freshly synced from exact dwaprices med_id=8426
+UPSERT,3ee8572342bb9f80,,,,,,,,,,,,,,,,4,,,,Freshly synced from exact dwaprices med_id=17179
+UPSERT,4143847c14a0717d,,,,12000 alu,,,,,,,,,,,,,,,,Freshly synced from exact dwaprices med_id=6916
+UPSERT,4a65a7a5665ce318,,,,,,,,,,,,,,,,20,,,,Freshly synced from exact dwaprices med_id=30610
+UPSERT,54d79f3cb9755870,,,,,,,,,,,,,,,,6,,,,Freshly synced from exact dwaprices med_id=20430
+UPSERT,5d1a978714f4b799,,,,,,,,,,,Skin & Hair Care,COSMETIC,,,,,,,,Genove lip balm 15ml cosmetic
+UPSERT,5e341d0ede997e10,,,,,,,,,,,,,,,,3,,,,Freshly synced from exact dwaprices med_id=32028
+UPSERT,5e8101988e57785a,,,ferriccarboxymaltose,,,,,,,Vifor Pharma,Antianemic,MEDICINE,,,,,,,,Ferinject 500mg/10ml IV iron medicine by Vifor Pharma
+UPSERT,6646cecc58ce4711,,,,,,,,,,,,,,,,10,,,,Freshly synced from exact dwaprices med_id=27733
+UPSERT,6db869002abaa7ff,,,,50 ml,,,,,,,,,,,,,,,,Freshly synced from exact dwaprices med_id=5544
+UPSERT,70d9b6854ea5153b,,,,,,,,,,,,,,,,4,,,,Freshly synced from exact dwaprices med_id=20832
+UPSERT,72aab9158d100f79,,,,,,,,,,,,,,,,50,,,,Freshly synced from exact dwaprices med_id=28184
+UPSERT,72b450134f37c494,,,,,,,,,,,Skin & Hair Care,COSMETIC,,,,,,,,Elevess dermal filler syringe
+UPSERT,7542bb0a1b55fd12,,,,,,,,,,,,,,,,300,,,,Freshly synced from exact dwaprices med_id=9
+UPSERT,7740faf3c81f9b9a,,,,,,,,,,,,,,,,20,,,,Freshly synced from exact dwaprices med_id=6283
+UPSERT,786476054d367962,,,,,,,,,,,,,,,761742084603,,,,,Freshly synced from exact dwaprices med_id=7682
+UPSERT,7a8be6dc2b85082f,,,,400 unit,,,,,,,,,,,,,,,,Freshly synced from exact dwaprices med_id=30302
+UPSERT,7d3d485c28154c95,,,,,,,,,,,,,,,,20,,,,Freshly synced from exact dwaprices med_id=4475
+UPSERT,80cc7897aed45343,,,,,,,,,,,,,,,,2,,,,Freshly synced from exact dwaprices med_id=30754
+UPSERT,8398965727e6905f,,,tirzepatide,,,,,,,,Anti-obesity,MEDICINE,,,,,,,,Zepbound 12.5mg/0.5ml Eli Lilly tirzepatide medicine
+UPSERT,8bb59460e1e48bf7,,,,,,,,,,,,,,,,4,,,,Freshly synced from exact dwaprices med_id=9074
+UPSERT,90740e6bd5d7225e,,,,,,,,,,,,,,,,6,,,,Freshly synced from exact dwaprices med_id=30546
+UPSERT,92f9c1c8532e280a,,,,,,,,,,,,,,,,4,,,,Freshly synced from exact dwaprices med_id=26322
+UPSERT,97b0a212963979c7,,,,40 ml,,,,,,,,,,,,,,,,Freshly synced from exact dwaprices med_id=22596
+UPSERT,99c5bea7adc4cea5,,,,,,,,,,,,,,,,6,,,,Freshly synced from exact dwaprices med_id=30550
+UPSERT,9c3fcf0deb77ed93,,,,,,,,,,,,,,,,10,,,,Freshly synced from exact dwaprices med_id=24359
+UPSERT,a29e31b0c5840603,,,,,,,,,,,,,,,,60,,,,Freshly synced from exact dwaprices med_id=4168
+UPSERT,a2cc21e142c4b6f5,,,,,,,,,,,,,,,,7,,,,Freshly synced from exact dwaprices med_id=25827
+UPSERT,aa3dccd8b3e7a3a6,,,,,,,,,,,,,,,,5,,,,Freshly synced from exact dwaprices med_id=22427
+UPSERT,ac2078c896122edd,,,hydroxocobalamin,,,,,,,,Vitamin B12,MEDICINE,,,,,,,,Hycomin B12 hydroxocobalamin ampoules
+UPSERT,ae2221c29e9b776b,,,,,,,,,,,,,,,,2,,,,Freshly synced from exact dwaprices med_id=29291
+UPSERT,b2418acdc9de3895,,,phenazopyridine,,,,,,,,Urinary tract analgesic,MEDICINE,,,,,,,,Uricalm phenazopyridine urinary analgesic
+UPSERT,b3b2e676e9365b01,,,thalidomide,,,,,,,,Immunomodulator,MEDICINE,,,,,,,,Thalix 50mg thalidomide medicine
+UPSERT,b4ff16b3fab42391,,,,700 mg,,,,,,,,,,,,,,,,Freshly synced from exact dwaprices med_id=4841
+UPSERT,b7d9a3d7da71f2eb,,,,,,,,,,,,,,,,2,,,,Freshly synced from exact dwaprices med_id=22388
+UPSERT,bb0a6d6e87cc3055,,,,,,,,,,,,,,,,60,,,,Freshly synced from exact dwaprices med_id=6581
+UPSERT,bfc6c343aacb499e,,,,,,,,,,,,,,,,30,,,,Freshly synced from exact dwaprices med_id=5159
+UPSERT,bfe50102c8a950dd,,,ofatumumab,,,,,,,Novartis,Multiple sclerosis,MEDICINE,,,,,,,,Kesimpta 20mg/0.4ml SC pen by Novartis
+UPSERT,c4c0b049208ed5a5,,,,,,,,850,2026-11-04,,,,,,,,,,,Verified live 2026 price from egyptdwa:8879 (nimotop 30mg 30 tab)
+UPSERT,c4e1dc96840bcf79,,,,,,,,,,,,,,,,30,,,,Freshly synced from exact dwaprices med_id=3833
+UPSERT,cbd175f66f527926,,,,,,,,,,,,,,,,3,,,,Freshly synced from exact dwaprices med_id=30549
+UPSERT,cf236ee518c0263e,,,,,,,,,,,,,,,,60,,,,Freshly synced from exact dwaprices med_id=4479
+UPSERT,e51fee409e871a7e,,,citicoline,500mg/5ml,,,,,,Amoun,Cerebral circulatory enhancer,,,,,,,,,Freshly synced from exact dwaprices med_id=6192
+UPSERT,e742af762fcb92dd,,,,,,,,,,,,,,,,10,,,,Freshly synced from exact dwaprices med_id=24236
+UPSERT,e9271cfa7f74792a,,,,,,,,,,,,,,,,30,,,,Freshly synced from exact dwaprices med_id=26573
+UPSERT,eeeff45d019d14cf,,,,,,,,635,2026-11-11,,,,,,,,,,,Verified live 2026 price from egyptdwa:8644 (neo mercazole 5mg 100 tab)
+UPSERT,f0a4574330d49cf0,,,,,,,,,,,,,,,,5,,,,Freshly synced from exact dwaprices med_id=7305
+UPSERT,f55a046072ea1456,,,,,,,,,,,,,,,,3,,,,Freshly synced from exact dwaprices med_id=29548
+UPSERT,fb10268b9c01199c,,,anidulafungin,100 mg,,,,,,Eva pharma,Antifungals.echinocandins,,,,,,30 ml,,,Freshly synced from exact dwaprices med_id=7321
+UPSERT,fd5322d0b44b4845,,,,,,,,,,,,,,,,60,,,,Freshly synced from exact dwaprices med_id=10899
+UPSERT,e9b0f9dcb0e05e63,,,,160 mg / 15 mg / 1 mg per 5 ml,,,,,,,,,,,,,,,,Verified Hikma Egypt 123 syrup (paracetamol 160mg + pseudoephedrine 15mg + chlorpheniramine 1mg / 5ml)
+UPSERT,eec119cea4557ac5,,,,160 mg / 15 mg / 1 mg per 5 ml,,,,,,,,,,,,,,,,Verified Hikma Egypt 123 suspension (160/15/1 mg per 5ml)
+UPSERT,a9143ba46cbafdd9,,,,500 mg / 30 mg / 2 mg,,,,,,,,,,,,,,,,Verified Hikma Egypt 123 tablets (paracetamol 500mg + pseudoephedrine 30mg + chlorpheniramine 2mg)
+UPSERT,5ffdbac6a12f56f2,,,,160 mg / 15 mg / 1 mg / 4.5 mg per 5 ml,,,,,,,,,,,,,,,,Verified Sigma Egypt Congestal syrup (paracetamol 160 + pseudoephedrine 15 + chlorpheniramine 1 + dextromethorphan 4.5 mg / 5ml)
+UPSERT,c0fd99d936e130cb,,,,650 mg / 60 mg / 4 mg,,,,,,,,,,,,,,,,Verified Sigma Egypt Congestal tablets (paracetamol 650 + pseudoephedrine 60 + chlorpheniramine 4 mg)
+UPSERT,365f5e8eeec77c03,,,,500 mg / 30 mg / 2 mg,,,,,,,,,,,,,,,,Verified Comtrex Acute Head Cold tablets (paracetamol 500 + pseudoephedrine 30 + brompheniramine 2 mg)
+UPSERT,5c62ecb365979cee,,,,500 mg / 30 mg / 2 mg,,,,,,,,,,,,,,,,Verified EIPICO Cetal Cold & Flu caplets (paracetamol 500 + pseudoephedrine 30 + chlorpheniramine 2 mg)
+UPSERT,a27252f113587100,,,,500 mg / 5 mg / 2 mg,,,,,,,,,,,,,,,,Verified Flurest N tablets (paracetamol 500 + phenylephrine 5 + chlorpheniramine 2 mg)
+UPSERT,0806b34de0de3426,,,,75 mg,,,,,,,,,,,,,,,,Verified Diclac 75 ID prolonged-release diclofenac sodium 75mg
+UPSERT,29022ce440b2e359,,,,75 mg,,,,,,,,,,,,,,,,Verified Diclac 75 ID prolonged-release diclofenac sodium 75mg
+UPSERT,3ff78ac340c7c3d9,,,,75 mg,,,,,,,,,,,,,,,,Verified Diclac 75 ID prolonged-release diclofenac sodium 75mg
+UPSERT,54247805d021c2b4,,,,150 mg,,,,,,,,,,,,,,,,Verified Diclac 150 ID prolonged-release diclofenac sodium 150mg
+UPSERT,8ebaf33718c33642,,,,200 mg,,,,,,,,,,,,,,,,Verified Mazemal 200 CR carbamazepine 200mg
+UPSERT,e780b88fc06fb143,,,,400 mg,,,,,,,,,,,,,,,,Verified Mazemal 400 CR carbamazepine 400mg
+UPSERT,3661ad3c34365515,,,,500 mg,,,,,,,,,,,,,,,,Verified Hemoxamine 500 tranexamic acid 500mg
+UPSERT,3dd11227d9fb2cff,,,,500 mg,,,,,,,,,,,,,,,,Verified Biovanic 500 levofloxacin 500mg
+UPSERT,61f64bac2c5c824e,,,,400 mcg,,,,,,,,,,,,,,,,Verified Budecort 400 DP budesonide 400mcg
+UPSERT,019bc8572f82f899,,,,750 mg,,,,,,,,,,,,,,,,Verified Lactase 750 oral drops
+UPSERT,67c17dd3c7b522fa,,,,1000 IU / 750 IU,,,,,,,,,,,,,,,,Verified Immunate 1000 IU FVIII / 750 IU VWF
+UPSERT,ce5f7efa64151fb9,,,,1000 IU / 750 IU,,,,,,,,,,,,,,,,Verified Immunate 1000 IU FVIII / 750 IU VWF
+UPSERT,73e7a9a5f05da51a,,,,500 IU / 375 IU,,,,,,,,,,,,,,,,Verified Immunate 500 IU FVIII / 375 IU VWF
+UPSERT,893d6894648a1a9f,,,,500 IU / 375 IU,,,,,,,,,,,,,,,,Verified Immunate 500 IU FVIII / 375 IU VWF
+UPSERT,7f7a43c8f6f79c45,,,,250 IU / 190 IU,,,,,,,,,,,,,,,,Verified Immunate 250 IU FVIII / 190 IU VWF
+UPSERT,a8b39df627571835,,,,250 IU / 190 IU,,,,,,,,,,,,,,,,Verified Immunate 250 IU FVIII / 190 IU VWF
+UPSERT,4588e0154c1c854b,,,,300 mg,,,,,,,,,,,,,,,,Verified Tadavocado 300mg avocado/soybean unsaponifiables
+UPSERT,085c8a0f2b841bcf,,,,800 mg / 160 mg,,,,,,,,,,,,,,,,Verified Sutaprim D.S. (double strength co-trimoxazole 800/160mg)
+UPSERT,2ff65c102912499d,,,,800 mg / 160 mg,,,,,,,,,,,,,,,,Verified Septrin D.S. (double strength co-trimoxazole 800/160mg)
+UPSERT,ba64bd707dccdb3c,,,,800 mg / 160 mg,,,,,,,,,,,,,,,,Verified Septrin D.S. (double strength co-trimoxazole 800/160mg)
