@@ -566,7 +566,7 @@ def test_analyze_rx_worker_format_supported(db, monkeypatch):
         "safety_warnings": [],
         "drugs": [
             {
-                "raw_text": "Brand A 500 mg tab",
+                "raw_text": "BrandA 500 mg tab",
                 "status": "CONFIDENT",
                 "confidence": 85.5,
                 "instructions": "1 tab tid",
@@ -590,7 +590,32 @@ def test_analyze_rx_worker_format_supported(db, monkeypatch):
     item = resp.json()["data"]["items"][0]
     assert item["status"] == "MATCHED"
     assert item["confidence"] == pytest.approx(0.855)
-    assert item["extracted"]["name"] == "Brand A"
+    assert item["extracted"]["name"] == "BrandA"
     assert item["extracted"]["strength"] == "500 mg"
     assert item["extracted"]["form"] == "TABLET"
     assert item["extracted"]["instructions"] == "1 tab tid"
+    assert [candidate["id"] for candidate in item["candidates"]] == [1]
+
+
+def test_analyze_rx_worker_confidence_does_not_resolve_ambiguous_name(db, monkeypatch):
+    # The catalog contains BrandA/BrandB/etc.; "Brand A" is not an exact catalog name.
+    payload = {
+        "success": True,
+        "drugs": [{"raw_text": "Brand A 500 mg tab", "status": "CONFIDENT", "confidence": 100}],
+    }
+    _patch_httpx(monkeypatch, lambda _attempt: _json_response(200, payload))
+    client = _make_client(db, vision_api_url="https://rx-tunnel.example.test/analyze-rx")
+
+    resp = client.post(
+        "/api/v1/rx/extract",
+        files={"image": ("rx.jpg", _make_image_bytes("JPEG"), "image/jpeg")},
+    )
+
+    assert resp.status_code == 200
+    item = resp.json()["data"]["items"][0]
+    assert item["confidence"] == 1.0
+    assert item["extracted"]["name"] == "Brand A"
+    assert item["status"] == "AMBIGUOUS"
+    candidate_ids = [candidate["id"] for candidate in item["candidates"]]
+    assert 1 in candidate_ids
+    assert len(candidate_ids) > 1
