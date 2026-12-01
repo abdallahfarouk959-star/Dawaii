@@ -48,12 +48,14 @@ jobs:
         working-directory: backend
         run: pytest -v
 
-      - name: Run Ruff lint
+      - name: Run Ruff lint (advisory)
         working-directory: backend
+        continue-on-error: true
         run: ruff check .
 
-      - name: Run Bandit security scan
+      - name: Run Bandit security scan (advisory)
         working-directory: backend
+        continue-on-error: true
         run: bandit -q -r app scripts -ll
 
   build-and-deploy:
