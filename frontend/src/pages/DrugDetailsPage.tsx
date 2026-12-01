@@ -141,7 +141,13 @@ export default function DrugDetailsPage() {
         <div className="rounded-2xl border border-sage/50 bg-card">
           <div className="flex flex-wrap items-start justify-between gap-4 p-5 sm:p-6">
             <div className="flex min-w-0 flex-1 items-start gap-4">
-              <DrugImageSlot imageUrl={product.image_url} alt={product.name_ar ?? product.name_en} size="showcase" />
+              <DrugImageSlot
+                imageUrl={product.image_url}
+                alt={product.name_ar ?? product.name_en}
+                priceEgp={product.price_egp}
+                barcode={product.barcode}
+                size="showcase"
+              />
               <div className="min-w-0 flex-1">
                 <h1 className="text-xl font-bold text-pine sm:text-2xl" dir="auto">{product.name_ar ?? product.name_en}</h1>
                 {product.name_ar !== null && (

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 type CursorMode = "default" | "interactive" | "drag" | "text";
 
@@ -92,10 +93,10 @@ export function CapsuleCursor() {
 
   if (!enabled) return null;
 
-  return (
+  return createPortal(
     <div
       ref={wrapperRef}
-      className="capsule-cursor"
+      className="capsule-cursor pointer-events-none z-[9999]"
       data-mode={mode}
       aria-hidden="true"
       style={{ transform: "translate3d(-100px, -100px, 0)", opacity: 0 }}
@@ -131,6 +132,7 @@ export function CapsuleCursor() {
           <path d="M7 2 3 7l4 5M15 2l4 5-4 5" stroke="#344E41" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       )}
-    </div>
+    </div>,
+    document.body,
   );
 }
