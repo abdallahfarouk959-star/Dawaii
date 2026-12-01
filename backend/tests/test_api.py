@@ -27,7 +27,7 @@ def test_drug_detail_and_404(client):
     assert client.get("/api/v1/drugs/1").json()["data"]["name_en"] == "BrandA 500"
     r = client.get("/api/v1/drugs/9999")
     assert r.status_code == 404 and r.json() == {
-        "success": False, "error": {"code": "NOT_FOUND", "message": "Drug not found.", "details": []}}
+        "success": False, "error": {"code": "DRUG_NOT_FOUND", "message": "Drug not found.", "details": []}}
 
 
 def test_alternatives_contract(client):
@@ -38,9 +38,10 @@ def test_alternatives_contract(client):
     assert bad["equivalents_note"] == "INSUFFICIENT_DATA" and bad["insufficient_reason"]
 
 
-def test_rx_is_reserved(client):
+def test_rx_rejects_invalid_image_with_envelope(client):
     r = client.post("/api/v1/rx/extract", files={"image": ("x.png", b"123", "image/png")})
-    assert r.status_code == 501 and r.json()["error"]["code"] == "NOT_IMPLEMENTED"
+    assert r.status_code == 415 and r.json()["error"]["code"] == "UNSUPPORTED_MEDIA_TYPE"
+    assert "meta" not in r.json()
 
 
 def test_unexpected_errors_do_not_leak(client, db, monkeypatch):

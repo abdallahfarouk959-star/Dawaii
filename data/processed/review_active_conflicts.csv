@@ -1,0 +1,738 @@
+﻿product_id,name_en,name_ar,active_ingredient_key,category,price_egp,manufacturer,needs_review
+e0bd0ddf74f3e5ba,limitless prenatal max 30 tabs,ليميتلس برينيتال ماكس 30 قرص,vitamina650mcgvitaminc60mgvitamind3400iu10mcgvitamine30iu19mgthiamine17mgriboflavin2mgniacin20mgvitaminb625mgfolicacid800mcgvitaminb128mcgbiotin300mcgpantothen,Multivitamin,210.0,Eva pharma,True
+c7f094e48f45252f,massocare nova 100 ml spray,ماسوكير نوفا سبراي 100 مل,camphor+capsicum+mentolcrystal,Massage spray,99.0,Cura nova therapeutics,True
+fddc6eda9c830acd,heliova 30 tablets,هيليوفا 30 قرص,betainechloridecalciumpepsinpapuanbromelain,Multi vitamin,185.0,Astra zed pharmaceutical,True
+2c7bbf0078c13918,top agar 10 sachets,توب اجار 10 اكياس,agar,Jaundice,58.0,Top care pharma,True
+6c8420707b0a2432,bswift 1000 mcg 30 sublingual disp. tabs,بيسويفت 1000مكجم 30 قرص تحت اللسان,mecobalamin,Vitamin b12,120.0,Al esraa pharmaceutical optima,True
+b541d282af7781af,bradozen 0.5mg 20 lozenges,برادوزين اقراص استحلاب للزور 20 قرص,domiphenbromide,Sore throat,34.0,Medizen,True
+1abfb32c5af65998,manew 30 tabs,مانيو 30 قرص,calcium+vitaminc+vitamind+vitamink,Multivitamins,150.0,Health for life,True
+cfc6b68d95c11965,aliamare nasal spray 100ml,اليامير بخاخ انف 100 مل,hyaluronicacidsodiumsalt+seawater,Nasal decongestant,235.0,Ibsa farmaceutici >,True
+253dedd19bf680d9,jomato 20 tabs,جوماتو 20 قرص,lactoferrin+selenium+vitaminc+zinc,Dietary supplement,120.0,Aspire,True
+0512f4cdfc95b066,moranesium 10 tablets,مورانيزيوم 10 اقراص,magnesiumbisglycenate,Magnesium,120.0,Safe life,True
+9e0d1f0b04e10110,sweetal stevia powdered sugar 250 gm,سويتال ستيفيا سكر باودر 250 جم,sorbitol+sucralose,Sweetener,170.0,Biopharm egypt > hygint pharmaceuticals-egypt,True
+75300d0afca1af81,neulipovim 20 capsule,نيوليبوفيم 20 كبسولة,alphalipomaacid+benfotiamine+folicacid+vitaminbcomplex+vitaminc,Multivitamin,300.0,Medicolena,True
+4485c1558ffc6010,vitamin d3 & k2 30 tabs,فيتامين د3 و ك2 - 30 قرص,cholecalciferol,Vitamin d3+vitamin k2,270.0,Elia pharma,True
+758e4bce2b3b7588,peripheba slt 30 tab,بيرفيبا اس ال تي 30 قرص,folicacid400microgram+methylcobalamine1000microgram+pyridoxine,Multivitamin,118.5,Biotreats pharmaceuticals,True
+be568a97cb2d89da,bendovaxeed plus 180/10 mg 30 tabs,بندوفاكسيد بلس 180/10 مجم 30 قرص,bempedoicacidmicronized180mgezetimibemicronized10mg,Atihyperlipidemic,477.0,Xeedia pharmaceuticals,True
+5dd94ecbbd260faf,diclopro sr 75 mg 20 tabs,ديكلو برو اس ار 75 مجم 20 قرص,diclofenacsodium,Analgesic,58.0,Xeedia pharmaceuticals,True
+082fc5ac3ac2412d,rosuvaling 10 mg 28 tablets,روزوفالينج 10مجم 28 قرص,rosuvastatin,Antihyperlipidemia,100.0,Utopia pharma,True
+cc1d66d3d204e484,vitosel syrup 120 ml,فيتوسيل شراب 120 مل,colostrum+ferrusfumerate+lactoferrin+vitamins,Iron supplement,150.0,Med care > drug pharma egypt,True
+a2418fca83ace456,amophage 500mg 30 tab,اموفاج 500 مجم 30 قرص,metformin,Anti-diabetic.sensitizers.biguanide,10.5,Amoun,True
+66b5070a3e6dad02,chromova 30 caps,كروموفا 30 كبسولة,chromium50mcg+methylfolate50mcg+myoinositol500mg,Multivitamin and meniral,285.0,Brave pharma,True
+6442ff6c22437740,dr oxygen immunity plus 120 ml syrup,دكتور اكسجين اميونيتي بلس شراب 120 مل,echinacea243mg+elderberry100mg+propolis235mg+vitaminc100mg+zincgluconate,Support immunity,120.0,Utopia pharma,True
+c2e8ca0a44c13208,dr oxygen immunity kids 120 ml syrup,دكتور اكسجين اميونيتي كيدز شراب 120 مل,lhistidine+vitaminc40mg+zincgluconate20mg,Support immunity,75.0,Utopia pharma,True
+fc1ce227c62ae6ad,torotus 20 tablets,توروتوس 20 قرص,folicacid+iron+lactoferrin+vitaminc+zinc,Dietary supplement,95.0,Aspire,True
+5c347073d52afd16,atlantogest 10 tabs,اتلانتوجيست 10 اقراص,lipase20mgamylase20mgpapain70mgbromelain80mgapplepectin60mgapplecidervinegar,Digestive enzymes,100.0,Atlantis pharma,True
+70255540a42b690c,atlantochark 10 capsules,اتلانتوشارك 10 كبسولات,alphagalactosidase50galuactivatedcharcoal225mggingerextract,Dietary supplement ( charcoal ),100.0,Atlantis pharma,True
+b01298699250c4fb,atlantozyme 10 enteric coated tablets,اتلانتوزيم 10 اقراص,bromaline180mgtrypsin82mgchymotrypsin+rutoside,Dietary supplement ( proteolytic enzymes ),100.0,Atlantis pharma,True
+4905de23cae0553c,anagen hair lotion spray 120 ml,اناجين لوسيون سبراي 120 مل,biotin+birchex+castoroil+cetiolhe+isopropylalcohol+lavenderoil+oliveoil+rosemaryoil+thymolex,Hair care,119.95,Egyptian company for cosmetics > pearla pharm co.,True
+399feccaa81d961b,egycoxib 90 mg 20 film coated tablets,ايجيكوكسيب 90 مجم 20 قرص,etoricoxib,Nsaid.selective cox-2 inhibitors,108.0,Egyphar,True
+632b4f8ea8af4fae,anexate 0.5mg/5ml 5 i.v. amps,انيكسات 0.5مجم/5مل 5 امبولات وريد,flumazenil100mcgml,Antidote.benzodiazepine overdoses.gaba modulators,2045.0,EGYPTIAN PHARMACEUTICAL TRADING COMPANY,True
+cb43be0bfe13f688,angiopress comp 50/25mg 30tab,انجيوبريس كومب 30 قرص,captoprilhydrochlorothiazide,Anti-hypertensive - combined ace with diuretic,20.4,Pharopharma,True
+39786c11dcde578e,mintocarbon 30 capsules,منتوكاربون 30 كبسولة,activatedcharcoal+anise+peppermint,Antiflatulant,180.0,Oralines,True
+26bc1c284badb9e7,caroca 30 tablets,كاروكا 30 قرص,calcium+cholecalciferol+magnesium,Calcium,165.0,Rk pharma,True
+66b038426d9d8d46,rota ma 30 sachets,روتا ام ايه 30 كيس,bumetanide+citicoline+cytidinemonophosphate+gaba+glutamate+uridinemonophosphate,Multivitamin food supplement,600.0,Cortexin,True
+f930a730bfb5fcd4,dalivo 4000 iu 30 tabs,داليفو 4000 وحدة دولية 30 قرص,cholecalciferol,Vitamin d3,150.0,Lumina pharma,True
+738bbe8dbce8a0fb,antiflu 20 cap,انتي فلو 20 كبسولة,caffeine+chlorpheniramine+ibuprofen+phenylpropanolamine,Cold & flu drugs,38.0,Adwia,True
+75bf93b92c1ac548,servi light 30 caps,سيرفي لايت 30 كبسولة,greencoffee,Weight loss,330.0,Servilife pharma,True
+af849cc20a6d0919,subbels 120 ml syrup,سابلس شراب 120 مل,cholinebitartrate,Food supplement multivitamin,400.0,Pure life,True
+3bfab263bbe6ce80,apigent-p eye/ear oint. 5 gm,ابيجينت-بي 5 ج مرهم عين,gentamicin,Aminoglycoside antibiotic,8.0,Amoun,True
+aef08780404dc09e,aqua-cure syrup 120 ml,اكوا كيور شراب 120 مل,sodiumbicarbonatterpenelessdilseedo,Git disturbances,7.0,Pharma cure pharmaceuicals,True
+24461a73ba437954,argi one syrup 250 ml,ارجي ون شراب 250 مل,larginineiodinevitamindcazinc,Multivitamins for linear growth,250.0,Care and cure pharma,True
+f8db43e69107ed1f,lenocirte nasal spray 200 ml,لينوسيرت سبراي للانف 200 مل,seawatereucalyptusoilhyaluronicacidqurstine,Nasal decongestant spray,199.0,Care and cure pharma,True
+4be587d768e92c42,selex omega 15 sachets,سيليكس اوميجا 15 كيس,lactoferrin+selenium+vitaminc+vitamine+zinc,Antioxidant.multivitamins.anemia.immunity,179.0,Merva pharma,True
+b17cb4a0856cce44,arixtra 7.5mg/0.6ml 10 s.c prefilled syringes,اريكسترا 7.5مجم /0.6 مل 10 سرنجات معبأة للحقن تحت الجلد,fondaparinuxsodiom,Anticoagulant,2559.0,Glaxo smithkline > phoenix-egypt,True
+09165aa6405154f9,estralab 2 mg 28 tabs,استرالاب 2 مجم 28 قرص,estradiolhemihydrate,Hormone replacement therapy,59.0,Druglab pharmaceuticals,True
+36cb7672d1d2d757,gioia hilltop panthenol 50gm cream,جيويا هيلتوب بانثينول كريم 50 جم,panthenol,Moisturiser skin emollient,45.0,Hilltop for medical supplies,True
+933dc7d486480878,bendovaxeed 180 mg 30 tab,بندوفاكسيد 180 مجم 30 قرص,bempedoicacidmicronized180mg,Atihyperlipidemic,432.0,Xeedia pharmaceuticals,True
+eb1547ae1b6510b3,immuniphar plus 20 tabs,اميونيفار بلس 20 قرص,1176mcgvitamina+15iuvitamine+2000iuvitamind3+2mgcopperbisglycinate+900mgvitaminc+zincbisglycinate,Antioxidant & immunity support multivitamin,120.0,Egyphar,True
+fdc62a9f5c679b7f,avalon diaper cream 100 ml,افالون كريم للحفاض 100 مل,zincoxidepanthenolcetrimideemulginb2castoroiloliveoilcetostearylalcoholparaffinoilglyc,Soothing topical,120.0,Medica pharma,True
+3da700dee5e6d438,azo cream 30 gm,ازو كريم 30 جرام,salicylicacid+sulphur,SKIN CARE,45.0,Panax pharma,True
+554bdf46bbdba6a0,baby guard topical cream 20 gm,بيبي جارد 20 جرام كريم,benzalkoniumchloridecetrimide,DIAPER RASH,3.8,Amriya,True
+aa098a8bb7df8eb2,melatothean 30 tab,ميلاتوثين 30 قرص,ltheanine+melatonin,Hypnotic,105.0,HOPKINS PHARMACEUTICAL,True
+042ac35449941268,euresense 10 sachets,يوروسينس 10 اكياس,chondrotinsulphate+collagen+glucosaminesulphate+hyaluronicacid+ms,Support joint health and flexability,288.0,Eureka pharma llc,True
+d2cd5d39ae6cadaa,gamastiene 10 sachets,جاماستايين 10 اكياس,acetylcectaiene+thyme+vitaminc,Multivitamin,95.0,Gama pharm,True
+6830982f12c19b9e,methyl folate 400 mcg (nhs) 20 tabs,ميثيل فوليت 400مكجم 20 قرص,lmethylfolate,Active form of folic,120.0,Nour health services (nhs),True
+4f2fe928182ad814,copadelay 60 mg 6 tabs,كوباديلاي 60 مجم 6 اقراص,dapoxetine,Premature ejaculation control,106.0,Copad pharma,True
+eee4f20fd24f796b,chewmeup mr gummy vita immune 60 gummy,شيومي اب مستر جامي فيتا اميون 60 قطعة مضغ,vitamincasascorbicacid,Multivitamin,360.0,Nork specialized pharma,True
+d64d448c0fdd0353,bee tonic 20cap,بي تونيك 20كبسولة,beepollenroyaljellypropolis,Multivitamins,54.0,Arab caps > master med pharma,True
+2d7a63f77873bca9,omega 3 30 capsules,اوميجا 3 - 30 كبسولة,omega3,Vitamin,195.0,Safe med,True
+586172ee099f0d6c,berirab p 1500i.u./10ml i.m inj,بيريراب بي 150 وحدة دولية امبول,rabisesimmuneglobulin,IMMUNOGLOBULIN,1750.0,Csl behering-gmbh -germany > 2s pharma group,True
+db0ccf561cd87d10,agarokash 10 sachets,اجاروكاش 10 اكياس,agar,Jaundice,58.0,Mega pharma,True
+59533bc7082063c1,betagan 0.5% eye drops 5 ml,بيتاجان قطرة 5عين مل,levobunololhydrochloride05,Antiglaucoma,21.6,Allergan > soficopharm,True
+c451adf0918197cc,betamethasone valerate 0.1% cream 15 gm,بيتاميثازون فاليرات 15 جم كريم,betamethasonevalerate01,GLUCOCORTICOID,4.0,Pharopharma,True
+c800c3d9086076c3,betamethasone valerate 0.1 % oint. 15 gm,بيتاميثازون فاليرات 15جرام مرهم,betamethasonevalerate,GLUCOCORTICOID,4.0,Pharopharma,True
+6dd2d810fda63f51,bional 30 cap,بيونال 30 كبسولة,lecithinpowder+milkthistleastragalusrootextract+selenium+vitaminc+zinc,Liver support supplement,192.0,Arab caps>multicare,True
+b38aeee4896b7403,oxilozyme 10 tablets,اوكسيلوزايم 10 اقراص,coq10+lcarnitine,Antioxidabt,165.0,Safe life,True
+a45757e9163d9d30,melatovant 1 mg melatonin / 5 drops 10 ml oral drops,ميلاتوفانت 1مجم ميلاتونين 10 مل نقط فم,melatonin,Melatonin,120.0,Avantgarde pharma,True
+bfca4d0239f1ed01,melaakne soap 100 gm,ميلاكني صابونة 100 جم,almondoil+aloeveraextract+dpanthenol+glycerin+honey+salicylicacid05+sulfur5+wheatgerm,Anti-acne,60.0,Melano pharma,True
+09f23297b6883380,cogicin 1000mcg 30 tabs,كوجيسين 1000مكجم 30 قرص,methylfolate,FOLIC ACID DERIVATIVE,95.0,Kemit pharma,True
+38c88dc5f9b83e4f,borgasone plus oint. 30 gm,بورجازون بلس مرهم 30 جرام,mometasonefuroate,Anti-inflammatory.glucocorticoid,36.0,Borg,True
+1f3a53eb8ac2e12d,centella moist 50 gm cream,سنتيلا مويست كريم 50 جم,centella+ceramide+panthenol+vitacream+vite,Cream,200.0,Sun shine pharmaceuticals,True
+d213c228a38c8220,bronking syrup 120 ml,برون كينج شراب 120 مل,guavaleaves+thymeextract+tiliaflowers,Cough syrup,35.0,Pharma net,True
+c91b41c4e5ed1ea0,mounjelly iron & vitamin c 60 gummies,مونجيلي حديد فيتامين سي 60 قطعة,12mgvitaminc+25mgiron,Vitamins and minerals,250.0,Mountain health,True
+368ad7beaf600537,medaheme 30 caps,مداهيم 30 كبسولة,iron,Multivitamin,297.0,Promax pharmaceuticals,True
+316cebe6cbf92d1e,caelyx 20mg/10ml conc. vial for inf. i.v,كاليكس كونسنتريت 20مجم/10مل فيال,liposomaldoxorubicinn,Antineoplastic,13308.0,Janssen cilag > soficopharm,True
+9dfe518bb092037c,globi rich 120ml syrup,جلوبي ريتش 120 مل شراب,iron,Iron,75.0,GENOVEN PHARMA,True
+73308243a89c5d8d,calci-plus 30 f.c. tabs,كالسي-بلس مكمل غذائي 30 قرص مغلف,calciumcarbonate,Calcium supplement,75.0,Debiky> golden queen company,True
+139775f3ccf4efdf,hepta carbamide body wash 300 ml,هيبتا كارباميد غسول للجسم 300 مل,carbamide,SKIN CARE.MOISTURIZING,245.0,Hepta,True
+6b370d02f9a9b5f8,calcid b12 syrup 120 ml,كالسيد ب12 120 مل شراب,calciumvitaminb12vitamind,Calcium supplement,13.5,Sigma,True
+6f1ee837143ec140,hautheilo 30gm cream,هاوثيلو 30 جم كريم,allantoin+onionextractalliumcepa+tocopherol+zincoxide,Burns and scars cream,633.0,Elezas pharma,True
+65901e4560cd8de3,calcium & vit.d3 20 eff. tabs,كالسيوم وفيتامين دال3 20 قرص فوار,calcium+vitamind,Calcium and vitamin d,85.0,Maddox pharma,True
+335931257b5783af,delganerv 30 caps,ديلجانيرف 30 كبسولة,b1+b12+b2+b6+d3+folicacid,HARD GELATIN CAPSULES,195.0,Health way,True
+e5cf02a849432293,biolevox ha 4.8 ml 120 mg intra articular injection,بيوليفوكس اتش ايه 4.8 مل حقن بداخل المفصل,hyaluronicacid,PREFILLED INJECTION,8000.0,Surgi tech,True
+812d1462f56ff2ca,calmalgine 10 tab,كالماجين 10 اقراص,chlorpheniramineparacetamol,Cold drugs,3.7,Misr,True
+29af6e73bca24684,calteba 90 tabs,كالتيبا 90 قرص,ginkgo+meclofexonate+omega3+piracetam+vitaminb,Multivitamin,350.0,Medcare>lifecare,True
+521dd70b6950c6b7,anasyllium 14 sachets,انا سيليوم 14 كيس,anasyllium14sachets390psylliumhusk+pineappleflavor+sucralose+vitaminc,Dietary supplement,390.0,Jouva pharma,True
+2e69cfd780b5dd4f,capsisal gel 30gm,كابسيسال جيل 30 جم,capsaicinmethylsalicylate,Analgesic,10.0,Hi-pharm,True
+2013653837297384,emocreta 50g cream,ايموكريتا كريم 50 جم,allantoin+chamomile+coconutoil+collagenoil+jojobaoil+lidocaine+liquoriceextract+panthenol+sesamumindicum+teatreeoil+vitamine+zincoxide,Varicose cream,135.0,Harmony care,True
+180eea8c51855572,chewmeup mr gummy multi vitamins+zinc&iron 60 gummies,شيومي اب مستر جامي مالتي فيتامينز زنك وحديد 60 قطعة,multivitamin,Multivitamins,340.0,Nork pharma,True
+c7e44e19a6c27181,grodesire syrup 120 ml,جروديزاير شراب 120 مل,aniseextract+fennelfruitextract+peppermintextract+vitaminb1+vitaminb2+vitaminb3+vitaminb6,Appetizer.multivitamin,85.0,Steady pharma,True
+e6e90b0ecc7b9c8e,carnicolin 250ml oral suspension,كارنيكولين معلق 250 مل,citicoline500mg+coenzymeq1010mg+lcarnitine500mg,Supports brain health & cognitive functions,450.0,Hoechst pharmaceutical industries,True
+80b169a81d19b76c,carnivita advance men 30 sachets,كارنيفيتا ادفانس للرجال 30 كيس,lcarnitine+vitaminb+vitaminc,Multivitamin,430.0,Eva pharma,True
+585fd0a9ed564118,lifeiroglob 30 caps,لايف ايروجلوب 30 كبسولة,b12+b6+cu+folate+i+ironbisglycinate+lysine+zinc,Haematinic and multivitamin,120.0,Copad egypt > life pharma international,True
+c966664506ffb492,dale dal 4000 iu 30 cap,ديل دال 4000 وحدة دولية 30 كبسولة,vitamindcholecalciferolvitamind,Vitamin d,180.0,Savi pharma,True
+8b08ce21d6c5d07d,pharmabetic plus 50/1000 mg 30 f.c.tab,فارمابيتك بلس 50/1000مجم 30 قرص,sitagliptin,Anti-diabetic.secretagogues.dpp-4 inhibitors,157.5,Adwia,True
+3ee6bcf4466c68f6,cefoperazone 500 mg vial for i.m./i.v,سيفوبرازون 0.5 جم1فيال,cefoperazone05g,Antibiotic.cephalosporin.third-generation,12.75,Rameda > sigma,True
+0f75c939996f9ade,centrum with lutein 100 tabs,سنتروم مع اللوتين 100 قرص,multivitamins,Multivitamins,710.0,Pfizer,True
+9a0db31f343be25a,centrum with lutein 30 tabs,سنتروم مع اللوتين 30 قرص,multivitamins,Multivitamins,265.0,Pfizer,True
+b8407d0b9c007a68,semglee 100 units/ ml 3ml 5 pre filled pens,سيمجلي 100 وحدة / مل 3 مل 5 أقلام مملوءة مسبقًا,insulinglargine100unitsml,Anti diabetic - insulin analogue,972.0,One pharma medics,True
+8faef5ae32ca899b,chromitron 30 caps,كروميترون 30 كبسولة,chromium,Weight loss,150.0,Future pharmaceutical industries (fpi) > nerhadou international co.,True
+891c2b87a7420df5,cidophage 1000mg 20 f.c. tabs,سيدوفاج 1000مجم 20 قرص,metformin,Anti-diabetic.sensitizers.biguanide,51.0,Cid,True
+06cd3999285f6b6e,cidophage 500mg 10 tab,سيدوفاج 500مجم 10 اقراص,metformin,Anti-diabetic.sensitizers.biguanide,11.0,Cid,True
+52a8261ec371becd,cidophage 850mg 30 f.c. tabs,سيدوفاج 850مجم 30 قرص,metformin,Antidiabetic sensitizers biguanide,48.0,Cid,True
+8718d86e6717caf2,cidophage 850mg 60 f.c. tabs,سيدوفاج 850مجم 60 قرص,metformin,Anti-diabetic.sensitizers.biguanide,96.0,Cid,True
+9eb513354cd3987c,hala scope 30 ml gel,هالا سكوب جل 30 مل,betasitosterol,Wound & burn healing,80.0,Pharma dose,True
+355b6aec6e5b6866,jo-ease 60 gm massage gel,جو-إيز 60 جم ​​جل التدليك,allantion+cajaputoil+camphoroil+carbomer+citricacid+coconutoil+colveoil+eucalyptusoil+glycerin+mentholcrystals+panthenol+peg40hydrogenatedcastoroil+peppermintoil+phenoxyethanol+polysorbate80+potassiumsorbate+thymeoil+vitamine+water,Massage gel,75.0,Msk pharma,True
+adb3bdd6c15763b4,inno action 30 tablets,اينو اكشن 30 قرص,cholecalciferol+chondroitin+collagen+copper+folicacid+gingerrootextract+glucosamine+manganesechondroprotevtive+selenium+vitaminb12+vitaminc+vitamine+zinc,Chondroprotevtive,250.0,Advance pharma,True
+94693b19250db493,cleocin cream 50 gm,كليوسين كريم 50 جم,aloevera+calendula+centella+chlorhexidine+horsechestn+paraffinoil+propolis+sorbitol+teatreeoil,Healing topical,98.0,Kato prestige cosetics>devartlab pharma,True
+b5be49595b142f98,astrantia joint support 120 tablets,استرانتيا جوينت 120 قرص,chondroitinsodium+glucosaminehcl+hyaluronateacid+hydrolizedcollagentype2+msm,Dietary supplements,1350.0,Astrantia usa,True
+0939c9060e8e47bb,ivy syrup,ايفي شراب للكحة,ivyleaves,Anti-cough.anti-tussive.expectorant,75.0,Organix > generica pharma,True
+fdae2873a5626ab5,utp jerorin 120 ml syrup,يو تي بي جيرورين شراب 120 مل,beetrootextract+cholecalciferol+coenzyme10+flexseedextract+folicacid+greenteaextract+iron+lcarnitin+lysi+maltextract+pantothenicacid+siberiangensingextract+vitaminb1+vitaminb2+vitaminb3+vitaminb6+vitaminc+zinc,Multivitamin,84.5,Utp,True
+161a1e002839df56,vistava 30 tabs,فيستافا 30 قرص,biotin+calcium+chromium+copper+folicacid+iodine+lutin+lycopene+magmesium+manganese+molybdenium+pantathenicacid+phosphorus+selenium+v+vitamina+vitaminb1+vitaminc+vitamind+vitamine+vitamink+zeaxanthin+zinc,Multivitamins minerals antioxidants,177.0,Dorado,True
+46026e7baeb7168e,forcelat 30 caps,فورسيلات 30 كبسولة,l5methyltetrahydrofolate,Active folic acid,105.0,Safwa pharm,True
+bcd90275af8d1576,advo collagen 7 sachets,ادفو كولاجين 7 اكياس,gelatinhydrolysatecollagenfortifiedwithzincandvitaminc,Dietary supplement for healthy joints and strong bones,90.0,Catalent pharma,True
+df187c90c567b5d8,coldact 16 caps,كولداكت 16 كبسولة,caffeine+chlorpheniramine+paracetamol+phenylpropanolamine,Cold & flu drugs,6.0,Memphis,True
+15b190901504866f,coldex-2 18 f.c.tab,كولدكس - 2,paracetamolchlorpheneraminephenylephri,Cold drugs,8.0,Eva pharma,True
+1ff1b813ad134c3f,brandogar 15 ml oral drops,براندوجار 15 كل نقط بالفم,agar,Jaundice,95.0,Bio brand,True
+4c670e0fa782dcb6,coprimasept 400/80 mg 20 tab,كوبريماسبت 20قرص,trimethoprimsulphamethoxazole,Antibiotic,8.0,Pharcopharma,True
+5ee72bd7c3045443,scorch 40mg 30 caps,سكورش 40مجم 30 كبسولة,esomeprazole,Peptic ulcer.proton pump inhibitor,189.0,Hero pharm,True
+5e783fb66bd5639a,marox adult 20 capsules,ماروكس للكبار 20 كبسولة,d32000iu+omega31000mg,Multivitamin,165.0,Emc,True
+07bcf7042c9acc13,jointguard plus 30 caps,جوينتجارد بلس 30 كبسولة,boswelliaserrataextract50mg+glucosaminesulfate750mg,Chondro protective for osteoarthritis management,430.0,Liptis usa,True
+136675827cfa4a2e,exospast 100 mg 30 tabs,اكسوسباست 100 مجم 30 قرص,eperisonehcl,Central muscle relaxant,73.5,Borg pharmaceutical industry,True
+9cc700763b2de6e8,exospast 50 mg 30 tabs,اكسوسباست 50 مجم 30 قرص,eperisonehcl,Central muscle relaxant,45.0,Borg pharmaceutical industry,True
+6d6e7d470822af33,thivaherb syrup 120 ml,ثيفاهيرب شراب 120 مل,ivy+licorice+thyme,Anti cough,60.0,Spirit pharm,True
+e07264429d0ec8ae,zarroprazole 40/1100 mg 28 caps,زاروبرازول 40/1100 مجم 28 كبسولة,omeprazole40mgsodiumbicarbonate1100mg,Proton pump inhibitors,190.0,Globe international pharmaceutical,True
+45bb17f13d7de486,carelozen 24 lozenges,كيرلوزين 24 معينات,extract+menthol+vitamin+zinc,Dietary supplement,108.0,Eagle care,True
+fb64130e49371c5a,bioforce cream 40 gm,بيوفورس كريم 40 جرام,aloeveraextract+beeswax+betasitosterol+dimethicone+honey+hyalourinicacid+panthenol+seasameoil,Healing topical,150.0,Egyptian co. for cosmetics,True
+4c56c0dc0a613916,depo-medrol 40mg/ml vial,ديبو-ميدرول 40مجم 1 فيال,methylprednisolone,Glucocorticoid,8.5,Eipico > pfizer,True
+f13ad31ef6a93d5b,garcinal g 30 tablets,جارسينال جي 30 قرص,calcium280mggarciniacambogiafruitextract1600mgnlt50hydroxycitricacidgreencoffeebeanextract200mg,Dietary supplement,250.0,ORGANIX > TULKA PHARM GROUP,True
+3d7b042771831d7c,dermopan lotion 200 ml,درموبان لوشن 120 مل,znochamomile,Skin care,48.0,Hicare paradise pharma,True
+67af57d98d0e780f,downbetes trio 10/5/1000 mg 20 extended release tablets,داونبيتس تريو 10/5/1000 مجم 20 قرص,empagliflozin+linagliptin+metformin,Antidiabetic,326.0,Utopia pharma,True
+1cd4b3a0a017c504,argecta 1000mg 30 tabs,ارجيكتا 1000مجم 30 قرص,folate11133mcg+larginine1000mg+vitaminb12+vitaminb6333mg,Amino acid,200.0,Octabiotic,True
+20177e9abfc2ceb2,diclopro k 30 sachets,ديكلوبرو كيه 30 كيس,diclofenacsodium,Nsaid.acetic acid derivatives,150.0,Xeedia pharmaceuticals,True
+ed373bc48c4ed6f5,digest eze 20 caps,دايجست ايز 20 كبسولة,aniseflavour+bromelain+chamomile+gingerroot+papain+peppermintleaves,Git disturbances,94.0,Western pharmaceuticals industries > international medical guide,True
+c972a8a1adb5efea,digestin 20 tablets,ديجستين 20 قرص,papain+sanzyne3500,Digestive enzymes,42.0,Pharco,True
+26c941b01464c423,vera care advance 60 ml gel,فيرا كير ادفانس جل 60 مل,lactroproxidaseenzyme+macrogols+sodiumalgenate,Deep wound management,265.0,Avento pharmaceutical,True
+df55a741a741d7b0,disflatyl 40 mg 30 chew. tabs,ديسفلاتيل 40 مجم 30 قرص مضغ للانتفاخ,dimethicone+silicondioxide,Antiflatulent,54.0,Misr > valeant pharmaceutucals,True
+bf5615daad5517d5,swalena 50 mg moisturizing emulgel,سوالينا جل مرطب للبشرة 50 جم,aloevera+alphaarbutin+anthemisnobilisflowerextract+glycyrrhizaglabra+kojicacid+lacticacid+leptospermumpetersoniioil+panthenol+salicylicacid+tranexamicacid,For acne and whitining agent,199.0,Swa pharma,True
+da41499e7d17f567,chicks vit for kids syrup 250 ml,تشيكس فيت للاطفال شراب 250 مل,iron+vitamina+vitaminc+vitamind,Multivitamin,180.0,Globe,True
+006d78d2b65d6b49,caldin c 30 tabs,كالدين سي 30 قرص,clacium+mg+vitaminc+vitamind+zinc,Dietary supplement,135.0,Alesraa,True
+c8659f976946b8d3,memocito plus 30 capsules,ميموسيتو بلس 30 كبسولة,citicoline+ginkobiloba+lcarnitine+omega3+selenium+vitamind+vitamine+zinc,Brain stimulants,685.0,Pharo for supplements,True
+7a86c750a08bc743,heligrow 30 f.c.tabs,هيليجرو 30 قرص,biotin+folicacid+vitaminb+vitaminc+zinc,Multivitamins,150.0,Helian,True
+826fcdf120a4aef8,theraginko 240 mg 20 caps,ثيراجنكو 240مجم 20 كبسولة,ginkobiloba,Blood circulation inhancer,220.0,Therapy inc. international,True
+28d273716737fe24,rotamag bisglycinate 30 h.g. caps,روتاماج بيس جليسينات 30 كبسولة,magnesium,Magnesium,270.0,Rotabiogen,True
+3daebd657caca943,pharmabetic plus 50/500 mg 30 f.c.tab,فارمابيتك بلس 50/500مجم 30 قرص,sitagliptin,Anti-diabetic.secretagogues.dpp-4 inhibitors,157.5,Adwia,True
+6030b2582186d064,ecosap 30 caps,ايكوساب 20 كبسولة,omega3fishoil,Omega 3,54.0,Sigma > ibn sina,True
+110693b1f13f1b35,egyfast cream 75 gm,ايجي فاست كريم 75 جرام,massagecream,Massage cream,36.0,Leader cosmetics > scientific center,True
+e9eccf4a2bfd3587,elecortin plus cream 15 gm,اليكورتين بلس كريم 15 جرام,miconazole+mometason,Anti-inflammatory.glucocorticoid.,41.0,Sigma,True
+e50d3e0d4dd50643,elica-m cream 30 gram,اليكا ام كريم 30 جرام,miconazole+mometasone,Antifungal with glucocorticoid,52.0,Jamjoom pharmaceuticals-k.s.a > multipharma,True
+51f6e67620a94c87,afromed 30 caps,افروميد 30 كبسولة,ginkgo+ginseng+macarootextraxt+tribulus+zinc,Multivitamin,240.0,Organix > biomed,True
+cf5e9832f928a882,cholinobel 275 mg hard gelatin capsules,كولينوبل 275مجم كبسولات,choline,Dietary supplement,180.0,Nobel pharmaceutical industries,True
+532fb46eaf01043a,mi kids shampoo 90ml,ماي كيدز شامبو 90 مل,biotinalmondoilcoconutoilpanthenolaloeveraglycerin,Shampoo for babies from 6 monthes -free sulphate,100.0,SAFE LIFE,True
+a8f4d1214db2c13a,zonelock 14 capsules,زونلوك 14 كبسولة,esomeprazole,Peptic ulcer - proton pump inhibitor (ppi),176.0,Glasby egypt,True
+235b5343403f40d1,grantosberry 100 mg 20 caps,جرانتوسبري 100مجم 20 كبسولة,greencoffeebeanextract+raspberry,Dietary supplement,150.0,Grand egypt pharma,True
+668a8ce2b9cfc12c,mirramorcare hair lotion 120 ml,ميراموركير 120 لوشن 120 مل,alphaarbutin+hyaluronicacid+salicylicacid+vitamine,Skin care,180.0,Repair pharma,True
+3016b06fc48a6135,sleepcan 30 tabs,سليبكان 30 قرص,melatonin+vitaminb6,Sleep aid,120.0,Incandesce,True
+2439e9156bbc70b3,epicophylline 2.5g/100ml syrup 125 ml,ابيكوفيللين شراب 125 مل,acefyllinepiperazine+phenobarbital,Bronchial asthma,22.0,Eipico,True
+7f2df8eb6d570d49,epimag 12 eff. gr. in sachets,ابيماج فوار 12 كيس,magnsiumcitrate,Hyper-oxaluria,36.0,Eipico,True
+1974a5c5c9f8cc32,erastapex trio 5/20/12.5mg 30 f.c. tab,ايراستابكس تريو 5/20/12.5مجم 30 قرص,amlodipine+hydrochlorothiazide+olmesratan,Antihypertensive,114.0,Multi-apex,True
+2ec18e4dad9c5e5e,eucal gel 50 gm,يوكال جل 50 جم,cassiaangustifolia+centaureu+colchicum+eucalyptusglobulus+gaultheriaprocumbens+salviaofficinalis,Massage,75.0,El-dawlia co. > el-sisi international co.,True
+6cde361526a05270,nephromed kids 14 sachets,نيفروميد كيدز 14 كيس,lhistidine+lisoleucine+lleucine+llysine+lmethionine+lphenylalanine+lthreonin+ltryptophan+ltyrosine+lvaline,Kidney failure,325.0,Biomed pharmaceuticals,True
+ed5a7633f478ddc3,propvant syrup 120 ml,بروبفانت شراب 120 مل,a+b1+b6+biotin+d3+efolicacid+niacin+royaljellypropolis25mgvitaminsc,Multivitamins,200.0,Avantgarde pharma,True
+bf836d5a06cf3bba,e-ze-p 2mg 10 s.g. caps,ايزي-بي 2مجم 10 كبسولات,terazocin,Alpha1 blocker,7.25,European egyptian pharm. ind.,True
+6445b447fe76065c,dollseric 30 cap,دولسيرك 30 كبسولة,macarootextract,MULTIVITAMIN,165.0,Dolls pharma,True
+e502e3124151b44e,mentalocitin 20 capsule,منتالوسيتين 20 كبسولة,citicoline,Cerebral circulatory enhancer,190.0,Healthy med pharam,True
+51e0b5b1365c174d,ascocitrin c 20 tablet,اسكوسيترين سي 20 قرص,hesperidin+rutin+vitaminc,Flavonoids,112.0,Ibm pharama,True
+522202ea2dd9a1b0,farcovit b12 30 caps,فاركوفيت ب12 30 كبسولة,cynaradryextract+inositol+oroticacid+phospholipids+saffloweroil+vitamins,Liver support supplements. fatty liver,45.0,Pharco,True
+f7e606bbfafecb22,lifesmooth 30 tabs,لايف سموث 30 قرص,omega3+vitaminb+zinc,Multivitamin,79.0,Emco med > elghazy,True
+a38e7098fdb5d296,incera 20 capsule,انسيرا 20 كبسولة,5methyltetrahydrofolate+methylcobalamin1000mcg+vitaminb625mg,Vit b complex,94.0,Bio drugs pharmaceutical industry,True
+52d81be305dbcc90,ferose-f 30 chewable tab,فيروز اف 30 قرص للمضغ,iron,Anemia.iron supplement combined with folic acid,42.0,Eimc,True
+b3105eced18e8737,ferro sanol duodenal 30 cap,فروسانول ديودينال 30 كبسولة,ferrousglycinesulphatecomplex,Anemia.iron supplement,54.0,Mina pharm,True
+252c37e479bdde8f,ferrocal 14 caps,فيروكال 14 كبسولة,calciumcarbonate+cholecalciferol+folicacid+iron+vitaminc+zinc,Calcium with iron supplement,18.0,Egyphar,True
+e9925c8a91889370,ferrofol vit-z 30 cap,فيروفول فيت- زد 30كبسولة,ferroussulphate+folicacid,Anemia.iron supplement combined with folic acid,37.5,Eipico,True
+5316dd92c1173272,stumpex antiseptic spray 60 ml,ستومبكس بخاخ مطهر 60 مل,ethylalcohol,Antiseptic,39.0,Health well,True
+e796e8980556d9ea,mosho-vit 20 caps,موشو-فيت 20 كبسولة,fishoil+vitamind,Mutivitamins,180.0,Company,True
+48c5575844c4c922,novajo plus 30 tabs,نوفاجو بلس 30 قرص,cafructoborate+cholecalciferol+chondroitin+glucosamine+methylsulphonylmethane+nahyaluronate,Anti-rheumatic.osteoarthritis.anabolic agents,330.0,Curannova pharmaceutical,True
+1f54cbbf5c35fbd9,marivo massage gel 50 gm,ماريفو مساج جل 50 جم,camphor+eucalyptus+lidocaine+menthol+methylglucosamine,Massage gel,65.0,Active pharma,True
+b01b51728cf51bb9,celepront 100 ml syrup,سيليبرونت شراب 100 مل,ivyleafextract,Cough sedative mucolytic,55.0,Celenova pharmaceutical,True
+20b6a895cb6f910c,antodine 20mg/2ml 6 i.m./i.v. amps,انتودين 20 مللي 2 مل 6 أمبولات عضليًا وريديًا.,pepticulcerantihistamineh2antagonist,Famotidine,78.0,Amoun,True
+8871f830b1070e8e,polymart cool gel 50 gm,بوليمارت كول جل 50 جم,copolymers+hyalouronicacid+panthenol+teatreeoil,Skin care.healing,250.0,Pharma mart,True
+74f9fa1fe6bcb46b,mr. bear omega syrup 400 ml,مستر.بير اوميجا شراب 400 مل,multivitamins,Multivitamins,1600.0,Aug pharma,True
+d17fae830711ead0,inofolic combi hp 30 s.g. caps,اينوفوليك كومبي اتش بي 30 كبسولة,alphalactalbumin+dchiroinositol+folicacid+myoinositol,Dietary supplement,420.0,Lo.li. pharma > marcyrl,True
+e69d0b7778c4e522,lovitrod oral drops 30 ml,لوفيترود نقط فم 30 مل,cholecalciferol+probiotics,Vitamin d,150.0,Safe life pharma,True
+ffdc125b76404eb2,limitless pea plus 20 f.c. tabs,ليميتلس بي اي ايه بلس 20 قرص,palmitoylethanolamide,Neuropathic pain,210.0,Eva pharma,True
+64f5f277411f1256,bonadaton 20 tab,بوناداتون 20 قرص,calcium+cholecalciferol+magnesium+vitamink2,Calcium supplement,120.0,Vertvia pharma,True
+1210ad4764ad8db6,fuelkd 120ml syrup,فيولكد شراب 120 مل,biotin+choline+folicacidasdfe+insoitol+vitaminb1+vitaminb12+vitaminb2+vitaminb3+vitaminb5+vitaminb6+vitaminc+vitamine,Multivitamin,200.0,Master pharma,True
+4b9a4d6bb039368e,citozac 500 mg 30 tab,سيتوزاك 500 مجم 30 قرص,citicoline,Cerebral circulatory enhancer,591.0,Medical shine,True
+911b82f13280b6a8,genuphil advance 10 sachets,جينوفيل ادفانس 10 أكياس,chondroitin+glucosamine+methylsulphonylmethane,Antirheumatic.osteoarthritis.anabolic agents,295.0,Eva pharma,True
+f114c87f6841c0aa,glucophage 500 mg 50 f.c.tabs,جلوكوفاج 500مجم 50 قرص,metformin,Anti-diabetic.sensitizers.biguanide,60.0,Mina pharm,True
+bf30bcb51c951c79,glucophage 1000 mg 30 f.c.tabs,جلوكوفاج 1000مجم 30 قرص,metformin,Anti-diabetic.sensitizers.biguanide,54.0,Mina pharm,True
+77ae7c828d3e81d4,glucophage xr 1000 mg 30 tabs,جلوكوفاج اكس ار 1000مجم 30 قرص,metformin,Anti-diabetic.sensitizers.biguanide,150.0,Mina pharm,True
+7d4bb3e359d881d5,glucophage xr 500 mg 30 tabs,جلوكوفاج اكس ار 500مجم 30 قرص,metformin,Anti-diabetic.sensitizers.biguanide,92.0,Mina pharm,True
+21aca5b8c3cbeb62,hepormance 30 f.c.tabs,هيبورمانس 30 قرص,lisolucine+lleucine+lvaline,Liver support formula,270.0,Aristomed pharma,True
+0708d65b5b8b58fd,glutathione enhancer 16 caps,جلوتاثيون انهانسر 16كبسولة,glutathionelcystineacetylcysteine+lmethionine+selenium+vitaminc,Multivitamins,41.0,Marcryl co >ibe pharma,True
+f71f18e87cd94e33,scorch 20 mg 30 caps,سكورش 20مجم 30 كبسولة,esomeprazole,Peptic ulcer.proton pump inhibitor,90.0,Hero pharm,True
+8b8a9a5de047fb48,centravita tri omega 30 caps,سنترافيتا تراي اوميجا 30 كبسولة,omega3,Omega 3,195.0,Copad egypt,True
+6733915cb3670ebf,ivy-garis syrup 120 ml,ايفي جاريس شراب 120 مل,ivyleave+licorice+thyme,Cough syrup,60.0,Mensch care pharmaceutical industries,True
+d0f296e21f849df1,omega (3 - 6 - 9) 30 capsules,اوميجا 3 6 9 - 30 كبسولة,omega,Omega,196.0,Multicare,True
+c1901186b88efc1b,hairtonic 60 caps,هيرتونيك 60 كبسولة,b2+b6+biotin+calciumpantothenate+cysteine+e+keratin+paminobenzoicacid+sacchsromyces+vitaminb1,Hair care,200.0,Eva pharma,True
+93af0f0c7d2b5f85,hyacarenol eye drops 10 ml,هياكارينول قطرة عين 10 مل,dexpanthenol+sodiumhyalourinate,Eye lubricant,56.0,Rameda > sanocare scientific,True
+ebdebd52dff9483b,bronchosira 120 ml syrup,برونكوسبيرا شراب 120 مل,ivy+licorice+thyme,Dietary supplement,55.0,Actisera pharma,True
+9b73e04ea2498cb6,soyamove 300 mg 30 h.g capsule,صوياموف 300 مجم 30 كبسولة,avocadosoyabeanunsaponifisbles300mgratioavocadosoybean,Supplement support natural flexibility of joints,495.0,Hpg group,True
+bfda043ce09ce239,fast freeze omega 3 & magnesium gel 100 gm,فاست فريز اوميجا 3 وماغنسيوم جل 100 جم,almondoil+camphoroil+cloveoil+eucalyptusoil+glycerin+lmenthol+magnesiumchloride+omega3+tocopherol+vitaminb5,Skin massage gel with cooling & relaxation,190.0,Hpg group,True
+3024dcf56689258a,fastmove massage cream 60 gm,فاست موف مساج كريم 60 جم,cetylalcohol+ecualyptusoil+eugeniacaryophyllus+magnesium+menthol+thymol,Massage,120.0,Leap cosmeceuticals,True
+5fce8a984ea78ef6,helertex cream 50 gm,هيلرتكس كريم 50 جم,aleovera+arginine+calendula+oliveleaf+onionhoney+rosehl+teatreeoil+vitamine+zincoxide,Healing topical,78.0,Kempetro for chemical industries>health power pharmaceuticals,True
+3eb8573df34e5209,cyanogen 20 f.c. tabs,سيانوجين 20 قرص,folicvit+vitaminb12,Multivitamin,120.0,Newgene,True
+c8acb9004626217c,hepamarin 140mg 30 caps,هيبامارين 140مجم 30 كبسولة,silymarin,Liver support supplement,150.0,Unipharma,True
+57e921d51e578899,hepanox 20 caps,هيبانوكس 20 كبسولة,glutathion+silymarin+vitaminc+zinc,Liver support supplement,150.0,Master med pharma,True
+44f2aac3575ac6bb,hepaticum 10mg/ml susp. 120ml,هيباتيكم 10مجم/مل معلق 120 مل,silymarin,Liver support supplements,75.0,Mup,True
+6d5790e01afa76f8,hepaticum 140mg 30 capsules,هيباتيكم 140 مجم 30 كبسولة,silymarin,Liver support supplements,165.0,Mup,True
+de78218080df2023,hepta panthenol beta cream 50 gm,هيبتا بانثينول بيتا كريم 50 جم,panthenol+tocopherylacetate,Skin care.moisturizing,165.0,Hepta,True
+eaeccce2f978a6f4,deepo cream 30 gm,ديبو كريم 30 جم,betasitosterol,Healing-topical,75.0,Philopharm,True
+4c6d2715d320f5bf,hipamax 20 capsules,هيباماكس 20 كبسولة,glutathione+selenium+silymarin+vitaminb1+vitaminb12+vitaminb2+vitaminb6+vitaminc+vitamine+zinc,Liver support supplement,96.0,Marcyrl,True
+f72137d6856aea16,malinzyme 30 caps,مالينزايم 30 كبسولة,chymotrypsin+trypsin,F.S,165.0,Asia,True
+5cfe8aced1d6000a,dandi killer lotion,داندي كيلر لوشن,pyrethion+seleniumsulphide+zinc,Anti infective,20.0,Dreams alhaboba > marketova,True
+251874da2db9138d,lactohadid 100 mg 10 sachets,لاكتوحديد 100مجم 10 اكياس,iron+lactoferrin+vitaminc+zinc,Multivitamin,120.0,Pyramid pharma,True
+114db152fa666f9f,mpco lyte 360 ml syrup,مبكو لايت شراب 360 مل,28mgzinc+370mgsodium+440mgchloride+potassium,O r s,68.0,Mpco,True
+c5620a03e466fa8d,ics folico 30 sublingual tab,اي سي اس فوليكو 30 قرص تحت اللسان,folicacid+vitaminb12+vitaminb6,Folicacid with vitamin b complex,115.0,I. c. s pharma,True
+2c054693d7ac1842,immulant n syrup 120 ml,اميولانت ان شراب 120 مل,echinaceadryextract+nigellasativaoil,Immune enhancer,60.0,Mepaco,True
+2593e43ef539194c,perfection eye contour cream 30g,بيرفكشن كريم لمحيط العين 30 جم,andecoslimcaffeine+hydrolyzedcollagen+hydrolyzedelastine+liquorice+vitaminc+vitamine,Skin care.eye contour,150.0,Perfection pharmaceuticals,True
+d5c204b69c99182e,garcinia cro 30 chewable tabs,جارسينيا كرو 30 قرص,chromium+garciniacambogia,Weight loss and management tabs,300.0,Tana pharma,True
+b6349b01e1a60278,insulin h mix 70/30 100 i.u vial,انسولين اتش مكس 70/30 100 وحدة دولية فيال,insulinneutralhuman,Anti-diabetic.insulin analouge,122.0,Sedico,True
+a170e0830f7fb44d,wiferment 10 capsules,ويفرمينت 10 كبسولات,alphagalactosidase+bromelain+fungallactase+fungallipase+fungalprotease+lactobacillusacidophilus+lactobacilluscasei+lactobacillusplantarium+papain,Supports digestive system health,105.0,Hemalife pharmaceuticals,True
+d1e54d5bb58a13f1,intrafer b 30 tablets,انترافير بي 30 قرص,folicacid+histidin+iron+vitaminb12+vitaminc,Anemia.iron supplement combined with folic acid and calcium,150.0,Copad pharma,True
+d8a6680c40a4d7b6,avantofer 30 ml oral drops,افانتوفير نقط فم 30 مل,00004mgcyanocobalamin+008mgfolicacid+40mglascorbicacid+liposomalferricpyrophosphate,Multivitamin,105.0,Avantgarde pharma egypt,True
+58a9f828a5db84c3,gonabe 20 capsules,جونابي 20 كبسولة,alphalipoicacid+b12+b9+benfotiamine+cholecalciferol+vitaminb6,Multivitamin,210.0,Hi-health pharmaceutical,True
+818d984528f3381d,gamreno 20 caps,جامرينو 20 كبسولة,ferrousbisglycinate+folicacidvitaminb12b1b2b3b6copper,Iron supplement,140.0,Vertvia pharma,True
+019198e578799dc3,downbetes trio 25/5/1000 mg 20 extended release tablets,داونبيتس تريو 25/5/1000 مجم 20 قرص,empagliflozin+linagliptin+metformin,Antidiabetic,326.0,Utopia pharma,True
+47ba05613ddfe3bf,linagliflozin 10/5 mg 30 tabs,ليناجليفلوزين 10/5مجم 30 قرص,empagliflozin+linagliptin,Oral _anti diabetic drug,342.0,Xeedia pharma,True
+f6b2f341c969c038,i.z. globin 30 cap,اي زد جلوبين 30 كبسولة,iron,Anemia,75.0,Pharo pharma,True
+01ff30e08f800da9,ennervita rich 30 h.g. caps,انيرفيتا ريتش 30 كبسولة,minerals+multivitamin,Multivitamin,235.0,Global napi pharmaceuticals,True
+19b9babd52f7eab5,deloitte mag 20 tabs,ديلويت ماج 20 قرص,magnesium+vitaminb6,Contributes to normal muscle function and reduction of tiredness and fatigue,180.0,Deloitte pharma,True
+ba31982f8b55871f,lacteol forte 5 billion 12 cap,لاكتيول فورت 5 بليون 12 كبسولة,lactobacillusacidophilus,Antidiarrheal,200.0,Rameda>axcan pharma france,True
+f3f4931dc0483340,l carnitine zinc 30 tabs,ال كارنيتين زنك 30 قرص,lcarnitine+zinc,Multivitamin,185.0,Rovymedx,True
+636f74a5eb5e9c21,capsuneir 20 film coated tablets,كابسونير 20 قرص,boron+calcium+cholecalciferol+copper+magnesium+manganese+selenium+zinc,Calcium supplement,90.0,Magic dose pharma,True
+ec5cc4860c5c4f9b,legalex 70mg 40 tab,ليجالكس 70مجم 40 قرص,silymarin,Liver support supplements,12.0,Alexandria,True
+eaf97a2f167ef349,legalon 140mg 30 caps,ليجالون 140مجم 30 كبسولة,silymarin,Liver support supplements,150.0,Cid > madaus ag,True
+125419f53eb37da6,legalon 70mg 40 tab,ليجالون 70مجم 40 كبسولة,silymarin,Liver support supplements,19.0,Cid > madaus ag,True
+acb63772d7bb3a01,paxonabetic 20 caps,باكسونابتيك 20 كبسولة,10mgvitaminb2+10mgvitaminb6+170mcgvitaminb9+500mcgvitaminb12+50mgvitaminb5+benfotiamine,Multivitamin,128.0,Paxal pharmaceuticals,True
+07fab7d0b8b800e1,canofit 400 mg 20 caps,كانو فيت 400مجم 20 كبسولة,ashwagandhaextract+chitosan+chromium,Dietary supplement,195.0,Grand egypt pharma,True
+9a70878559d3af58,libosense gel 30 gm,ليبوسينس جل 30 جرام,aloevera+apricot+gelbase+ginkobiloba+larginine+panthenol+rosemary,Lubricant,90.0,Hi-care > rovamed pharma,True
+9f5667a62454efe2,moventor advance 20 caps,موفنتور ادفانس 20 كبسولة,ascorbicacidundenaturedtypeiicollagenucii+boswelliaserrataresinextract+eggmembrane+gingerrootextract+hyaluronicacid,Joints and bones supplement,530.0,Copad pharma,True
+6536ce28effeb03d,toogera syrup,توجيرا شراب,a+b1+b2+b5+b6+dha+e+omega3epa+vitaminc+zinc,Supports normal brain function,300.0,Innovec pharmaceutical,True
+7a451b06cbc38f7d,cobathia 20 tabs,كوباثيا 20 قرص,vitaminb1vitaminb2vitaminb3vitaminb5vitaminb6vitaminb7biotinvitaminb9folatevitaminb12,Vitamin b,160.0,Ep pharma,True
+0bc4308931487990,beliposys 20 caps,بيليبوسيس 20 كبسولة,alphalipoicacidbenfotiaminepotentvitaminb1vitaminb2vitaminb6vitaminb9folatevitaminb12vitamind3vitaminc,ALPHA LIPOIC ACID    BENFOTIAMINE( POTENT VIT B1)   VITAMIN B2   VITAMIN B6  VITAMIN B9( FOLATE)   VITAMIN B12(METHYLCOBALAMIN)   VITAMIN D3   VITAMINC,190.0,Ep pharma,True
+9625f9f8cc65b15e,avefox 30 tab,افيفوكس 30 قرص,vb1300mgvb6150mgvb735mcgvb12250mcgfolicacid500mcg,Multi vitamins,150.0,Healing pharma,True
+067055cb92c8f066,livoprotec 140mg 10 sachet,ليفوبروتيك 140 مجم 10 اكياس,silymarin,Liver support supplements,9.0,Pharopharma,True
+b22b316daa75d5c8,theraginko 80 mg 20 caps,ثيراجنكو 80مجم 20 كبسولة,ginkobiloba,Blood circulation inhancer,130.0,Therapy inc. international,True
+5c5bb55063ceb0d6,nebcomb 30 tabs,نيبكومب 30 قرص,tetrahydrofolicacid1000mcg+vitaminb121000mcg+vitaminb175mg+vitaminb6,Multivitamins,186.0,Nebras pharma,True
+0b60d849c84f4d8f,omegahal syr,اوميجاهال شراب,fishoil+folicacid+vitaminc,Omega 3,250.0,Yojeen,True
+9dd0839fd514ad9e,mabelle cream 60gm,مابيل كريم 60 جم,beeswax+casteroil+mineraloil+paraffinoil+sodiumhydroxide+stearicacid+vitamine+wheatgermoil,Moisturizing topical,22.75,Tadawi egypt,True
+f56ccde9c5083c01,cerebronal 45 capsules,سيريبرونال 45 كبسولة,dha+niacin+pantothenicacid+thiamine+vitaminb12,For normal brain function,850.0,Globe international pharmaceuticals,True
+30adb382e03f99aa,aktocal suspension 120 ml,اكتوكال,calciumcitrate+calciumgluconate+calciumlactate+cholecalciferol+magnesiumcarbonate+magnesiumhydroxide+potassiumchloride+tricalciumphosphate+zinccitrate,Calcium supplement,40.0,Generica Pharma,True
+48b291219e749091,mariagon 140mg 30 caps,مارياجون 140مجم 30 كبسولة,silymarin,Liver support supplements,150.0,Alfacure pharmaceuticals,True
+e2876402db3f7586,palminerve plus 400 mg 30 h.g. caps,بالمينيرف بلس 400 مجم 30 كبسولة,b12+b6+pea+vitaminb1,Support nervous system health,210.0,Elixir pharma,True
+84a2189c1d7f8cbd,marvit 14 capsules,مارفيت 14 كبسولة,multivitamins,Multivitamins,19.0,Marcyrl,True
+1e9cf5af8d2800f0,adwipalm tab,ادويبالم اقراص,palmitoylethanolamide,Anti inflammatory and analgesic,240.0,Adwitac pharma,True
+962039860e8cafcf,matrix 20 caps,ماتريكس كالسيوم 20 كبسولة,minerals+vitamins,Calcium supplement,200.0,Delta pharma > devartlab pharma,True
+893a41683bc9bfda,ovuwins 30 tablets,اوفيووينز 30 قرص,myoinositol750mglcarnitine200mgcoenzymeq1050mgvitaminb6125mgliposomalvitamind3400iuvitaminb12250mcgfolate400mcgdef,MULTIVITAMINS,500.0,Elsebaeypharma,True
+d4d6e496188a28b1,inf cartafex 20 tabs,اي ان اف كارتافيكس 20 قرص,chondroitinsulfate400mg+glucosaminesulfate500mg+msm,Multivitamin,280.0,Infnil,True
+602d8da53f3b5b57,somablue syrup,سومابلو شراب,citicoline,Cerebral circulatory enhancer,150.0,Blue line pharma,True
+ff0ef0c53549273c,seratryp enteric coated 20 tablets,سيراتريب 20 قرص,alphachemotrysin+bromelain+rutoside+trypsin,Anti-inflamatory,196.0,Theratica pharma,True
+5247af3ea3b3d29c,appetovar syrup 120 ml,ابيتوفار شراب 120 مل,lysine+niacinamide10mg+vitaminb1215mcg+vitaminb1786mg+vitaminb24124mg+vitaminb6411mg,Appetizer,100.0,Tetracare limited,True
+ca042acc9949979a,genaronic try me 60 caps,جينارونيك تراي مي 60 كبسولة,collagenfish2200mg+hyaluronicacid120mg+vitaminc80mg,Multivitamin,600.0,Try me pharma for pharmaceutical and cosmetic,True
+a33942327f4df32d,tronista 20 tabs,ترونيستا 20 قرص,africanmango+garciniacambodia+greencoffee+raspberryketones,Weight management,260.0,Curemedy pharma,True
+f96593dec483d3b4,tulkal 20 tabs,تولكال 20 قرص,calcium,Support bone health,90.0,Tulka pharm group,True
+d93aeac6505ccd18,ferrocal forte 20 sg caps,فيروكال فورت 20 كبسولة,1000iuvitamind3+10mcgmethylcobalamin+120mgvitaminc+12mgzincbisglycinate+2mgcopperbisglycinate+5mgvitaminb6+676mcgmethylfolate+microencapsulatedliposomaliron,Hematinic supplement,170.0,Egyphar,True
+e0944c6fa13cbd13,minophylline-n 2.5% 5 i.v. amp,مينوفيللين ان 2.5% 5 امبول حقن وريدي,ethylendiamine+theophylline,Bronchodilator,40.0,Alexandria,True
+ede17ff01f4aa8de,webacillus 30 ml oral drops,ويباسيلاس نقط فم 30 مل,bifidobacterium+fructose+lactobacillusreuteri+lactobacillusrhamnosus,Multivitamin,116.0,Biogen,True
+3698a499dd45f67c,miopan plus 100ml susp,ميوبان بلس 100 مل معلق للحموضة,magaldrate,Antacid,15.0,Pharco,True
+3efe9df0398f2e98,centravita l-carnitine man 20 tabs,سنترافيتا ال كارنيتين للرجال 20 قرص,acetyllcarnitinehcl+cyanocobalamin+dlalphatocopherylacetatezincsulphatemonohydrate+folicacid+sodiumselenate+vitaminc,Dietary supplement,250.0,Copad pharma,True
+43067c26756d3369,moov massage cream 40 gm,موف مساج كريم 40 جم,camphor+camphoroil+capsiciumoleoresin+menthol+methylsalicylate,Analgesic.antirheumatic,23.0,Eva pharma,True
+9cce2d3652cacd96,danica roll on 100 ml massage gel,دانيكا رول اون مساج جل 100 مل,camphoroil+eucalyptus+menthol+pomegranateextract+solveoil,Massage gel,180.0,Rk pharma,True
+92aeb5833382a94a,polyfresh advanced eye drops 10 ml,بولي فريش ادفانسد قطرة عين 10 مل,glycerin+sodiumcarboxymethylcellulose,Analgesic anti-inflammatory.eye surgery.tissue lubricant,160.0,Orchidia pharmaceutical industries,True
+00cab59d23934972,myfortic 180mg 120 f.c. tab,ماي فورتك 180مجم 120 قرص,mycophenolatesodium,Immunosuppressants,3263.0,Novartis,True
+b6f0a0e209544b4a,myfortic 360 mg 120 f.c. tab,ماي فورتك 360مجم 120 قرص,mycophenolatesodium,Immunosuppressants,6091.0,Novartis,True
+32eb10ab010c8e77,so-arginine 3000mg 30 tabs,سو ارجينين 300 مجم 30 قرص,larginine,Multivitamin,290.0,So well,True
+602d4cffdeb589c8,nyrotriko 1000 mcg 30 tabs,نيروتريكو 1000مكجم 30 قرص,biotin+folicacid400mcg+vitaminb65mgvitaminb121000mcg,Multivitamin,150.0,So well,True
+1581900d321d61c6,myocool cream 60 gm,ميوكول كريم 60 جرام,cetylalcohol+peppermintoil+petroliumjelly+propylparaben+siliconoil+stearicaci+wintergreenoil,Massage,95.0,Leader cosmetics > purex health care,True
+513a33a14ec1fa2b,vitalokin forte 30 caps,فيتالوكين فورت 30 كبسولة,citicolinesodium+ltyrosine,Cerebral circulatory inhancer,555.0,Vitalo,True
+8b5e9e605f8ece55,vitalokin 30 caps,فيتالوكين 30 كبسولة,citicoline,Cerebral circulatory enhancer,525.0,Vitalo,True
+a2fca9dedfe19912,genuphil woman 10 sachets,جينوفيل وومان 10 اكياس,chondroitin+glucosamine+methylsulphonylmethane,Antirheumatic.osteoarthritis.anabolic agents,295.0,Eva pharma,True
+d9f78e50bd0e1cb5,meropenem-api 1 gm i.v. vial,ميروبينيم ايه بي اي 1 جم فيال,meropenemtrihydrate,Carbapenem antibiotic,360.0,Arax pharmaceutical industries-api,True
+862ecc7457cb7e4f,citiginkol 120 ml syrup,سيتيجينكول شراب 120 مل,dha+epa+fishoil+omega3,Multivitamin,220.0,Ultra pharma,True
+ad900e4999371f32,pantotrazolin 40 mg 14 delayed release tablets,بانتوترازولين 40 مجم 14 قرص,pantoprazole,Proton pump inhibitors,90.0,Art pharma for pharmaceutical industries,True
+c6695b992cfe2097,pantotrazolin 20 mg 14 delayed release tablets,بانتوترازولين 20مجم 14 قرص,pantoprazole,Proton pump inhibitors,46.0,Art pharma for pharmaceutical industries,True
+dc30130288c20ffc,osteotweet 4000 iu 30 sublingual tab b-tweet,اوستيو تويت 4000 وحدة دولية 30 قرص تحت اللسان بي تويت,cholecalciferol,Dietary supplement,145.0,Biotweet pharmaceuticals,True
+41ed653032f96cd2,provojoy 30 capsules,بروفوجوي 30 كبسولة,ashwagandha+demiana+greentea+tribulusextracttribulusterrestrismaca,Multivitamin,280.0,Diamond labs,True
+d2e824a398187579,ducandes 60 mg 28 capsules,دوكانديس 60 مجم 28 كبسولة,duloxetine,Psychiatric.antidepressants,280.0,Incandesce,True
+65c784731b3425c5,ducandes 30 mg 28 capsules,دوكانديس 30 مجم 28 كبسولة,duloxetine,Psychiatric.antidepressants,218.0,Incandesce,True
+283e7884192cba64,keratohyl 30 capsules,كيراتوهيل 30 كبسولة,biotin+hyaluronicacid+keartin,MULTIVITAMIN,315.0,Atlas pharma,True
+1c3bd50330267857,peatramore 600 mg 30 tab,بيترامور 600 مجم 30 قرص,palmitoylethanolamidepea,Neuropathic pain,252.0,Incandesce,True
+f37b183e4d86ae7d,etroclak 60 mg 30 tablets,اتروكلاك 60 مجم 30 قرص,etroclak,Nsaids.selective cox-2 inhibitors,225.0,Incandesce,True
+244d3676b073f217,etroclak 90 mg 30 tablets,اتروكلاك 90 مجم 30 قرص,etroclak,Nsaids . selective cox-2 inhibitors,238.5,Incandesce,True
+4bb8cf114952dded,charcomint 20 capsules,شاركومينت 20 كبسولة,activatedcharcoalcoconutshell+peppermintextract,ACTIVATED CHARCOAL COCONUT SHELL 150 MG + PEPPERMINT EXTRACT 10 MG,110.0,Fortis,True
+2301a6275b6b248f,impocand 20 mg 4 tab,امبوكاند 20 مجم 4 اقراص,tadalafil,Tonic for men,216.0,Incandesce,True
+4fd72da5b3337667,hero pro oral drops 7.5ml,هيرو برو نقط للفم 7.5 مل,bifidobacteriumbreve+lactobacillusrhamnosus,Probiotic,195.0,Company,True
+75c858e55a911a68,turmeblend 14 capsules,تورميبليند 14 كبسولة,blackpepper+turmeric,Joints support,350.0,Vmed,True
+730d57a43e964b6b,mytonex 30 tabs,مايتونكس 30 قرص,magnesium+menaquinone7+vitamind,Dietary supplement,300.0,Integra,True
+7296f9461b588cde,awadist cold & flu day 20 f.c. tabs,اواديست كولد & فلو داي 20 قرص,paracetamol+pseudoephedrine+triprolidine,Cold products,38.0,High performance pharma (hp pharma),True
+5467f2b080e11aa5,nystaform topical oint. 20 gm,نستافورم مرهم 20 جم,clioquinol+hydrocortisone+nystatin,Antiphlogistic,32.0,Eipico,True
+b4fe1b95e06e8e40,ocuguard lx 30 capsules,اوكيوجارد ال اكس 30 كبسولة,copper+lutein+vitaminc+vitamine+zexanthin+zinc,Eye supplements,160.0,Safe pharma > orchidia pharmaceutical industries,True
+db4ebcf86e2f8659,omegafit 1000 mg 14 sachets,اوميجافيت 1000مجم 14 كيس,omega3fishoil,Omega 3,165.0,Dulex lab > nutra med international,True
+c158b269ac9fb72c,alphavim 300 - 20 caps,الفافيم 300مجم 20 كبسولة,alphalipoicacid+b12+b6+bacopaextract+folicacid+ginkobiloba,Diabetic neuropathy.antioxidant,160.0,Copad pharma,True
+61d1b18205fa3745,inad-c zinc 12 sachets,ايناد سي زنك 12 كيس,vitaminc+zincgluconate,DIETARY SUPPLEMENT,48.0,Inad pharma,True
+a344fdc4de6e9d7c,otocort ear drops 10 ml,اوتوكورت نقط للاذن 10 مل,clioquinol+flumethasone,Antifungal and antibacterial,26.0,Hi-pharm,True
+f1802d4190064deb,kaveda oral drops 30ml,كافيدا نقط بالفم 30 مل,iron+vitamins,Multivitamins,85.0,Organix,True
+6d29fc06cda55f40,topro 10 sachets,توبرو 10 اكياس,chicoryinulin+lactobacillus+zinc,Dietary supplement,140.0,Safe life,True
+e0c30eb3075633cd,pentaflu syrup 100 ml,بنتافلو شراب 100 مل,dextromethorphanhydrobromide+doxylaminesuccinate+paracetamol,Cold drugs,34.0,Rameda > penta pharma-egypt,True
+b7798d4c5461e448,pentasa 1gm/100ml 7 enemas,بنتازا 1جم/100مل 7 حقنة شرجية,mesalazine,Ulcerative colitis,248.5,Ferring pharmaceuticals > multipharma,True
+7c7fdced9d5b3c53,ringer lactate (compound sodium lactate) (otsuka) i.v. inf. 500 ml,رينجر لاكتات (مركب صوديوم لاكتات) اوتوسوكا محلول وريدي 500 مل,calciumchloride+potassiumchloride+sodiumacetate+sodiumchloride,Ringer,16.0,Otsuka,True
+ff1461c3ebfca7c6,rosa clean skin wash soln. 250 ml,روزا كلين سكين ووش 250 مل,thyme,Skin wash,69.0,Leader cosmetics >nova pharm,True
+fc3fc5d32a207753,ossofortin original d2 (10.000 i.u.) 30 tabs,اوسوفورتين اوريجينال دي2 10.000 وحدة دولية 30 قرص,ergocalciferol,Vitamin d,84.0,Eva pharma,True
+efc1452d9a22ad74,royal chamomile 12 filter bags,رويال كاموميل 12 كيس فلتر,anise,Drinks,12.0,Ottoman (royal herbs),True
+d2c8971d81d7550c,gaviscon double action susp 150 ml,جافيسكون دابل اكشن معلق 150 مل,potassiumbicarbonate+sodiumalginate,Antacid,144.0,Reckitt benckiser healthcare > united partners company,True
+61b084d35351df1e,rutin c 24cap,روتين سي 24 كبسولة,rutinvitaminc,Vasoprotector,10.0,Pharco,True
+d56f6fd912a390bd,nel d3 drops 30 ml,نيل د3 نقط فم 30 مل,cholecalciferolvitamind3,Vitamin d3,60.0,Tadawena,True
+90b073c2e1c3bc4f,sansovit plus syrup 100 ml,سانسوفيت بلس شرب 100 مل,b1+b12+b2+b5+b6+b9+c+copper+d3+e+iron+selenium+vitaminsa+zinv,Vitamins,100.0,Marcyrl co. > aug pharma,True
+4ef32d0d9c1e3216,sate cream 50 gm,سيت كريم 50 جم,aloevera+beepropolis+calendulaextract+casein+chamomile+salicylicacid+teatreaoil+vitamina+vitamine,Moisturizing topicals,70.0,Hi-care > pixel pharmaceutical company,True
+9a81b482a5175c44,sildenamax 100mg 24 tablet,سيلديناماكس 100مجم 24 قرص,sildenafil,Tonic for men,258.0,Egpi > heropharm,True
+f7eaabb220b2212e,selenium daily vit 30 tabs,سيلنيوم ديلي فيت 30 قرص,selenium+vitamina+vitaminc+vitamine,Multivitamins,155.0,Zoser pharma,True
+32ce9d75e9f79b39,senna-lax 30 tab,سنالاكس 30 قرص,sennoside,Laxative,48.0,El nile.,True
+2a3b0f4ff701ff62,sanso potassium 200 mg 28 tabs,سانسو بوتاسيوم 200 مجم 28 قرص,potassium,Potassium,120.0,Aug pharma,True
+752f6305ec858520,sham 300mg 24 cap,شام 300مجم 24 كبسولة,salicylhydroxyamicacid,Urolithiac,18.0,Elnasr,True
+b1b1aa7d97ab6cd2,blincorest plus 125/500mg 30 chew. tabs,بلنكورست بلس 125/500مجم 30 قرص مضغ,simethicone,Antiflatulent,99.0,P & c labs,True
+a249fe7ee0f384ac,spasmopyralgin-m 10 tabs,سبازموبيرالجين ام 10 اقراص,camylofin+dipyrone,Antispasmodic,21.0,Kahira,True
+eb0235aa59e2cf67,klenken cream 100 gm,كلينكن كريم 100 جم,aloevera+beeswax+lanolon+tocopherol+zincoxide,Diaper rash,98.0,Ubm,True
+5353c4149e824c8d,streptoquin 20 tabs,ستربتوكين 20 قرص,clioquinol+homatropinemethylbromide+phthalylsulfathiazole+streptomycin,Antidiarrheal.antispasmodic,46.0,Mup,True
+a66cee5ac5fa4d51,vitastress 20 f.c.tabs,فيتاسترس 20 قرص,b1+b12+b6+c+copper+folicacid+nicotinamide+pantothenicacid+vitaminse+zinc,Multivitamins,64.0,Mup > pfizer,True
+9224bcc925498a30,supravit 28 caps,سوبرافيت 28 كبسولة,minerals+vitamins,Multivitamins,18.0,Glaxo smithkline,True
+29faa79eabdb674e,saja-vit iron syrup 120 ml,ساجا فيت بالحديد شراب 120 مل,iron,Anemia,45.0,Saja,True
+77687a89cd63c05c,teklo 30 tabs,تكلو 30 قرص,amiloride+atenolol+chlorothalidone,Antihypertensive,81.0,Alfacure pharmaceuticals,True
+fb86b8de828fe3e9,teracin 2mg 10 caps,تيراسين 2مجم 10 كبسولات,terazocin,Alpha1 blocker,9.5,Technopharm,True
+b24cd5e6b068c9eb,fertitonex 30 caps,فرتيتونكس 30 كبسولة,cholecalciferol+coq10enzyme+folicacid+larginine+lcarnitine+selenium+vitaminb12+vitaminb6+vitaminc+vitamine+zinc,Antioxidant,360.0,Copad egypt > integra pharm,True
+f041a033353a68cc,tetanus antitoxin (a.t.s) 1500 i.u. 1amp,تيتانوس مصل انتي توكسين 1500 وحدة دولية 1 امبول,tetenusvaccine,Anti tetanus serum,95.0,Sinochem ningbo imp.-china > international trading office,True
+17d91e843ce3ea5f,tendozyme 20 f.c.tabs,تيندوزايم 20 قرص,bromelain+papain+rutin+serrapeptase+trypsin,Anti-inflammatory.anti-edematous,170.0,Advocure,True
+64e7e806a97f4479,tineacure 1% top. cream 20 gm,تينياكيور كريم 20 جرام,tioconazole,Antifungal,28.0,Kahira,True
+f9554a2a93dade85,top hair lotion plus 120 ml,توب هير لوشن بلس 120 مل,arganoil+biotin+caffeine+castoroil+garlicoil+ginseng+jojobaoil+oliveoil+panthenol+vitamine+wheatgermoil,Hair care,300.0,Egyptian co. for cosmetics > infinity pharm,True
+8dd199682a5863fb,maronal 30 tab,مارونال 30 قرص,calcium,Calcium,110.0,Company,True
+43d5cc437a4f0ee2,pharotita syrup 120 ml,فاروتيتا شراب 120 مل,ashwagnda+biotin+broclyextract+camomileextract+folicacid+gaba+magnesium+mintleaves+selenium+stjohnwort+vitamind+vitamine+zinc,Nootropics,220.0,Pharo for supplements,True
+d3422f8aa5c8d0cb,lusty joint 30 tabs,لاستي جوينت 30 قرص,collagen+glucosamine+hyaluronicacid+sms,Joints,330.0,Pharma cure,True
+07c4ad54f9c043f2,uro-vaxom 60mg 10 caps,يورو-فاكسوم 60مجم 10 كبسولات,urovaxomlyophilysate,Uti infections,78.0,Mina pharm,True
+e5e26027b67df1da,utoral 500mg/10ml vial for i.v. inf,يوتورال 500مجم/10مل فيال للتنقيط الوريدي,flurouracil,Antineoplastic,98.0,Hikma specialized pharmaceuticals,True
+c6f52fe6f21e0c07,jointguard ultra 30 caps,جوينتجارد الترا 30 كبسولة,boswelliaserrataextract50mg+micronizedalphadglucosaminesulfate750mg+ucii20mg,Chondro-protective,650.0,Liptis usa,True
+954feec7d5802956,venotec 100 mg 30 caps,فينوتك 20 كبسولة,pinbarkextract,Veinatonic,54.0,Debeiky > pharma green,True
+ab46eca6083244ae,vigam liquid 5 % 2.5gm/50ml (100ml) vial,فيجام 100 مل 1 فيال,humannormalimmunoglobulin,IMMUNOGLOBULIN,2200.0,Bpl bio products lab. u.k. > bio care pharma group-egypt,True
+591949e717c47fd7,vigam liquid 5 % 2.5gm/50ml (50ml) vial,فيجام سائل 5% 2.5مجم/50مل (50مل) فيال,humannormalimmunoglobulin,IMMUNOGLOBULIN,1130.0,Bpl bio products lab. u.k. > bio care pharma group-egypt,True
+c71cc01e245aa9fd,vinosin cream 50 gm,فينوسين كريم 50 جم,chamomileextract+chlorhexidineacetate+dpanthenol+gtnglyceryltrinitrate+tannicacid+vitaminc,Haemorrhoids,130.0,El-helou perfumes & cosmetics > healthy care egypt pharma,True
+03b836d0154e231f,vioderm 3% cream 20 gm,فيودرم 3% كريم 20 جرام,clioquinol,Anti-fungal,5.0,Kahira,True
+d0dd71ea0275d4a7,vita plus zinc 20 cap,فيتا بلس زنك 20 كبسولة,vitamincemagnesiumzinc,Multivitamin,12.0,Cid,True
+26da538b09366704,dento task 60 ml spray,دنتو تاسك سبراي للفم 60 مل,naturalingredients,Mouth spray,60.0,Sky pharma,True
+ddce0dfa3379b641,voltaren 1% emulgel 100 gm,فولتارين 1% ايملجل 100 جم,diclofenacsodium,Massage.analgesic,101.0,Novartis > glaxo smithkline,True
+395ff4f6f265a3c5,voluven 6% sol. for i.v.inf. 500 ml,فوليوفين محلول 6% /500 مل,hydroxyethyl,Plasma expander,193.0,Fresenius kabi,True
+01dd1fd451b1bc08,melanor 10 sachet,ميلانور 10 اكياس,b12+b6+omega31gm+vitaminb1,Multivitamin,90.0,Med care > lasante,True
+e76e920b0972f103,graceful glow 150 ml face cleanser,جريسفول جلو 150 مل منظف للوجه,bddfgdbfg+dbfgbdfgb+dfdfgb+dfgbdfgbdg+sddrbv,Face cleanser,159.0,PHYTO,True
+fa02bde1384b7460,gapalise 300 mg 30 tables,جالابلايز 300 مجم 30 قرص,gabapentin,Anti-epileptic. gaba analogs,102.0,Atm pharmaceuticals,True
+bdfe194bf0c85171,zinc olive baby cream 75 gm,زنك اوليف بيبي كريم 75 جرام,zincoxide,Moisturizing topical,95.0,Panax pharma,True
+e4ad047b1290e383,inopalm 600 mg 20 f.c tab,اينوبالم 600 مجم 20 قرص,palmitoylethanolamideultramicronized,Neuroprotective analgesic and central and peripheral pain relief. -anti inflammatory. -antioxidant -pain modulation,225.0,Sakr pharmaceutical,True
+92a2e303539652d1,orthomeric powder 10 sachets,اورثومريك باودر 10 اكياس,collagen7000mg+glucosamine500mg+msm100mg+turmeric250mg,Pain relief for people with osteoarthritis.,329.0,Doctor pharma,True
+9ac563e15b5b04bf,delecar gel 50 gm,ديليكار جل 50 جم,scarfadecomplex,Scar therapy,590.0,Cira pharma,True
+92e6d3a376f35d9d,limitless c-zinc plus 20 f.c. tabs,ليميتلس سي-زنك بلس 20 قرص,cholecalciferol+echineacea+elderberry+magnesium+vitaminc+zinc,Vitamin c.multivitamins,114.0,Eva pharma,True
+13f1039fe707fd54,limitless turmeric 500 mg 60 caps,ليميتلس تيرمريك 500مجم 60 كبسولة,piperine+turmericextract,Joints arthritis,550.0,Eva pharma,True
+cf9709e07380ee91,primadar hair 30 caps,بريمادار 30 كبسولة,biotin+lcystine+milletextract+vitaminb5,Dietary supplement.support hair health,500.0,Excellence Pharm,True
+76f49b096415290b,mixora 20 caps,ميكسورا 20 كبسولة,mg+se+vitaminb+vitaminc+vitamind+vitamine+zinc,Multivitamin,120.0,Safe life,True
+357926742c216d10,incan-b comb 30 f.c.tabs,انكان-بي كومب 30 قرص,benfotiamine+methylcobalamin+vitaminb6,Multivitamins. b complex,129.0,Incandesce pharmaceuticals,True
+f34bb51dc3e8a85c,ageal anti-aging rich cream 50 ml,اجيل كريم مغذي مضاد لعلامات الشيخوخة 50 مل,caffeine+hydroxytyrosol+sheabutter,Anti-aging,524.0,Egyptian company for cosmetics > hayah lab.,True
+812bddfb91690bdb,restage gel 100 gm,ريستاج جل 100 جم,camphoroil+cloveoil+mentholcrystal+paraffinoil+peppermintoil+vitamine,Analgesic and inti-inflamatory,135.0,Italian co. for cosemetics > savi pharma,True
+d3fb6e8d11931635,limitless omega-3 2000 mg (per serv.) 30 caps,ليميتلس اوميجا-3 2000مجم 30 كبسولة,omega3,OMEGA 3,250.0,Eva pharma,True
+128cb42985b9cef9,trypsalin plus 20 tabs,تربسالين بلس 20 قرص,bromelain+rutoside+trypsin,Anti-inflammatory,230.0,Copad egypt > hexa gent drug,True
+7965b3e869322c76,bemethrasol 0.12% topical foam spray 100 ml,بيمثراسول فوم سبراي 100 مل,betamethasonevalerate,GLUCOCORTICOID,49.0,Ait,True
+3b266bf64abc68d3,davasc 20 capsule,دافاسك 20 كبسولة,phenolicacid+pinebarkextract+procyanidin,PINE BARK EXTRACT 100 MG :PROCYANIDIN 95%   PHENOLIC ACID 5%,180.0,Middle east pharmaceuticals,True
+7ef337f2d3bbde8f,koenvy 120ml syrup,كونفي شراب 120 مل,ivyleafextract+licoricerootextract+thymeleafextract,Antitussive.mucolytic,55.0,Utp,True
+974834ca4c7f427b,phrenamisol 50 mg 30 tabs,فريناميسول 50 مجم 30 قرص,amisulpride,Antipsychotics,90.0,Royal link pharma,True
+6ab8deeb93fffd60,iro prime 30 capsules,ايرو برايم 30 كبسولة,calciumsalt+ferrousbisglycinate+folateasl5methyltetrahydrofolte+methylcobalamin+pyridoxal5phosphate+vitaminc,Hematinic,150.0,Healthy supplement company,True
+65f86e4335b8e305,ziadev d3 10.000 30 tab,زياديف د3 10.000 وحدة 30 قرص,cholecalciferol,Vitamin d,120.0,Hawy pharma group (h. p. g),True
+c3012c100892cbbb,vitamin d kids 200iu 15 ml drops,فيتامين دي كيدز 200 وحدة دولية 15 مل نقط,cholecalciferol,Vitamin d,35.0,Orgenia pharma,True
+d03e299c79c7ac36,antodine 10mg 10 chewable tab,انتودين 10مجم 10 اقراص مضغ,famotidine,Peptic ulcer.anti-histamine.h2 antagonist,10.5,Amoun,True
+ea18840a0ce74906,aqua plus syrup 100 ml,اكوا بلس شراب 100 مل,carawayoil+chamomileextract+dilloil+fenneloil+sodiumbicarbonate,Git disturbances,60.0,Egpi,True
+52bedb2b37ae27e4,polymart topical gel 50 gm,بوليمارت جل 50 جم,copolymers+hyalouronicacid+panthenol+teatreeoil,Skin care.healing,175.0,Pharma mart,True
+104038409b817090,nerfactory 30 caps,نيرفاكتوري 30 كبسولة,benfotiamine+cyanocobalamin+pyridoxine,VITAMIN B,200.0,Al esraa pharmaceutical optima,True
+6ac4999cb1eeae33,methytral nano spray 100 ml,ميثيترال نانو سبراي 100 مل,honeysodiumhyaluronatenanozincoxidevibrioalginolyticusfermentfiltratecalendulaofficinailsfloweroilcalendulaoilpanaxginsengextractginsengextractpanthenolascorbicacidvitaminctocopherolvitaminecamelliasinensisleafextractgreentealeafextractchamomillarecutitaextractchamomileextract,Skin care,395.0,Majestic biopharma,True
+c74fc07dcde4d99b,jointguard 30 caps,جوينتجارد 30 كبسولة,ginkobilobaleafextract+glucosamine,Antirheumatic.osteoarthritis.anabolic agents,220.0,Liptis usa,True
+7616edd164078e4a,becozyme i.m./i.v. 12 amp,بيكوزيم حقن عضل/وريد 12 امبول,vitaminbcomplex,Vitamin b,120.0,Bayer consumer care seitzerland > bayer healthcare,True
+b24950c0c9018f91,boston ivy herb syrup 100 ml,بوسطن ايفي هيرب شراب 100 مل,ivyextract,Cough products,55.0,Boston pharmaceuticals,True
+8efb5cebcb3e5bd9,bendafolin 10mg/ml soln. for i.m./i.v. inj. or inf,بندافولين 10 مجم / مل للحقن العضل/الوريد,calciumfolinate+folinicacid+leucovorincalcium,Folic acid supplement,270.0,Wasserburger arzneimittel work > pharmakon pharmaceuticals,True
+c84ce05d0516dba9,bendafolin 50mg soln. for i.m./i.v. inj. or inf,بندافولين 50 مجم / مل,calciumfolinate+folinicacid+leucovorincalcium,Folic acid supplement,37.5,Wasserburger arzneimittel work > pharmakon pharmaceuticals,True
+edb7a6f061b435c5,gubimel 5mg 30 tabs,جوبيمل 5مجم 30 قرص,melatonin,Supplement,249.0,Slim gate,True
+6503371393464fe7,biocare cream 60 gm,بيوكير كريم 60 جم,dpanthenol+nigellasativa,Moisturizing cream,60.0,Biopharm egypt > saja pharmaceuticals,True
+003741315cdda5ad,rutin seba-c 20 tabs,روتين سيبا سي 20 قرص,citrusbioflavonoids+rutin+vitaminc,Anti-oxidant,95.0,Elsebaeypharma,True
+7e0d4b462217e520,borgasone trio cream 15 gm,بورجازون تريو كريم 15 جم,mometasonefuroate,Anti-inflammatory.glucocorticoid.,30.5,Borg,True
+aa12d4cd49e3f4aa,bonefit probiotic oral drops 10 ml,بونفيت بروبيوتك نقط فم 10 مل,cholecalciferol,Vitamin d,180.0,Rotabiogen,True
+cb12d5b97f755136,bronchicum ivy syrup 100 ml,برونشيكم ايفي شراب 100 مل,primularootfluidextract+thymefluidextract,Cough drugs,98.0,Sanofi aventis > a.nattermann & cie gmbh-germany,True
+21be522cdce3484f,calci prex 30 tabs,كالسي بريكس 30 قرص,calciumcarbonate,Calcium supplement,120.0,Elite pharma,True
+32c0f788c22665fa,limitless sleep aid dual 30 tabs,ليميتلس سليب ايد ديوال 30 قرص,ashwagandha+camelliaflower+chamomile+melatonin,Sleep aid,265.0,Eva pharma,True
+0cea62bbf8a6736d,carbamide -memphis 10% cream 30 gm,كارباميد كريم 30 جرام,carbamide,Moisturizing topicals,45.0,Memphis,True
+1416a84d559040c4,care by care plus cream 100 gm,كير باي كير بلس كريم 100 جم,babong+oliveoil+paraffinoil+teatreeoil+thyme+tretinoin+vitamine+wheatgermoil,Soothing topical,150.0,El-helou perfumes & cosmetics > macro group pharmaceuticals,True
+0a95b4c62a937ba5,carnivita advance women 30 sachets,كارنيفيتا ادفانس للسيدات 30 كيس,lcarnitineltartrate+zinc,Antioxidant,375.0,Eva pharma,True
+051d5bab207ea957,zadoglobin 20 caps,زادوجلوبين 20 كبسولة,b12+b6+folicacid+iron+vitaminc,Multivitamins,135.0,Safe life,True
+02e56c98519d46eb,cavloline whitenin cream 60 gm,كافلولين كريم تفتيح 60 جم,bearberry+caffeine+clavier+collagen+hyaluronicacid+kojicacid+liquorice+retinol+vitaminb3,Whitening cream moisturizing cream,250.0,Egyptian co. for cosmetics > meroza pharma,True
+f104d457538c76c8,ivy nistem 120 ml syrup,ايفي نيستيم شراب 120 مل,ivyleaf+licorice+thyme+vitaminc,Anti cough.mucolytec.anti-histaminic,55.0,Active pharma,True
+6106b12bc6ed9849,cevandra plus syrup 100 ml,سيفاندرا بلس شراب 120 مل,dextromethorphanhydrobromide+doxylaminesuccinate+paracetamol,Cold drugs,27.0,Mash premiere,True
+69942f4ba15a25bc,ch alpha plus 10 sachets,سي اتش الفا بلس 10 اكياس,gelatincollagenhydrolysate+rosehipextract+selenium+vitaminc,Antirheumatic.osteoarthritis.anabolic agents,395.0,Gelita health > biotech pharma ltd.,True
+c06f7ec6e5b2dd1d,choco monster powder 10 sachets,شوكو مونستر بودرة 10 اكياس,bovinecolostrum+skimmedmilk+vitaminb1+vitaminb2+wheyprotein,Dietary supplement,200.0,Lemaco egypt,True
+32ab44f28824cf51,cidophage 1000mg 30 f.c. tabs,سيدوفاج 1000مجم 30 قرص,metformin,Anti-diabetic.sensitizers.biguanide,51.0,Cid,True
+002acd7ebe5525e7,inno move 10 sachets,اينو موف 10 اكياس,boswelliaserrata+chondroitin+collagen+glucosaminesulphate+hyaluronicacid+msm+vitaminc+vitamine,Chondroprotective,200.0,Advance pharma,True
+a23e3923307dc357,arginine+ citrulline 1000 mg 60 tab(enar),ارجينين + سيترولين 1000 مجم 60 قرص,larginine+lcitrulline,Amino acid,330.0,Enar pharma,True
+f833f350ad252547,l.c plus oral drops 10 ml,ال سي بلس نقط فم 10 مل,cholecalciferol+lactobacillus,Vitamin d3+digestive,180.0,Abdeen pharma,True
+87a04831ed50d693,codeleve syrup 120 ml,كوديليف شراب120 مل,aniseoil+equleptusoil+liquoricerootextract+marshmallowrootextract,Cough drugs,16.5,Biopharm egypt > saja pharmaceuticals,True
+17142fde760fd2da,captobact 600 gm 10 f.c. tabs,كابتوباكت 600مجم 10 اقراص,linozolid,Antibiotic,231.0,Copad pharma,True
+f971cb3c6d8b4c75,conaz c 20 f.c. tab,كوناز سي 20 قرص,norfloxacin+tinidazole,Antibiotic quinolone with antiprotozoal,111.0,Pharopharma > wockhardt,True
+cbbb010440fdc63e,cordo - c spray 60 ml,كوردو - سي سبراي 60 مل,alcohol70+glycerin+potassiumaluminiumsulfatedodecahyd+propyleneglycol+salicylicacid+vitamina,Antiseptic,90.0,Macro group pharmaceuticals,True
+e54c5079fc37846b,cubizolid 200 mg 6 f.c. tab,كوبيزوليد 200 مجم 6 اقراص,tedizolid,Antibiotic.oxazolidinone,321.0,Sabaa > zeta pharm,True
+4a977230d48093d5,cushion 10 sachets,كاشون 10 اكياس,boswelliaserrata+collagenhydrolysate,Multivitamins,285.0,Copad egypt,True
+a5b805122b8453b7,immunizzare kids syrup 120 ml,اميونيزار كيدز شراب 120 مل,epicor+vitaminc+vitamind+zinc,Immunity booster,380.0,Rx healthcare,True
+90d54b9ee39c911c,cytodrox 500mg 100 caps,سيتودروكس 500مجم 100 كبسولة,hydroxyurea,Antineoplastic,588.0,Cipla ltd. - india > star international company,True
+e140a608a1ed45b6,dentinox 21mg/2.5ml infant colic drops 100 ml,دنتينوكس 21مجم/2.5مل نقط للمغص للاطفال 100 مل,antifoamm,Antiflatulent,113.0,Interpharma,True
+c2a7cca6e816173f,defonta 100 i.u./drop oral drops 10 ml,ديفونتا 100 وحدة دولية / نقطة نقط للفم 10 مل,vitamind3cholecalciferol,Vitamin d,60.0,Wellness pharma,True
+ee5865d053b0c872,des up gel 60 gm,ديس اب جل 60 مل,gelbase+ginger+ginkobiloba+larginine+oakbarkextract+panthenol,Lubricant,165.0,Hi-care > roventis pharma,True
+01e7b6c8637d62aa,vaxemia 20 tabs,فاكسميا 20 قرص,680mcgfolate+b62mg+methylcobalamin,Multivitamin,125.0,Solvax pharma,True
+cbb6d8b068b45257,diclonerve 30 caps,ديكلونيرف 30 كبسولة,diclofenacsodium+vitaminb1+vitaminb12+vitaminb6,Nsaid combined with vitamin b,21.0,Adwia,True
+104b2028b343f2ec,diolax 7.5mg 20*10 tab,ديولاكس 7.5مجم 20*10 قرص,sennoside,Laxative,36.0,Hikma pharma,True
+66ee6263e31bc392,gandaquinone 20 capsules,جانداكينون 20 كبسولة,coenzymeq10100mg,Antioxidant,218.0,Nutramed,True
+b20c2ee92a445b91,bioxelence hematinic 30 tabs,بيو اكسيلانس هيماتينيك 30 قرص,bioactiveiron28mgferrousbisglycinate,Iron supplement,175.0,Innovaroo ceutical,True
+bf3b0f1e2456d565,easyron 30 tablets,ايزيرون 30 قرص,betacarotene+copper+naturaliron+vitaminbcomplex+vitaminc+vitamind3+zinc,Multivitamins,140.0,Organic pharma > shefaa egypt pharma,True
+5e617a6a8367191d,sly amylase 60 ml syrup,سلي اميليز شراب 60 مل,alphaamylase1093mg+cholecalciferol+lactase333mg,Antiinflammatory anti-edemtous,115.0,Elsaid saliy pharma,True
+80d7fa00c6c97c0e,egy-tron 10 sachets,ايجي ترون 20 كيس,lactoferrin,Iron supplement,130.0,Medcare > vortex pharmaceuticals,True
+e6b0fbccc6af5917,elega skin lotion 120 ml,اليجا لوشن للجلد 120 مل,glycerin+glycolicacid+kojicacid+licorice+mulberry+panthenol+royaljelly+titaniumdioxide+zincoxid,Whitening topical,235.0,Hi-care > roventis pharma,True
+57553ba4cb5ad0e2,camixer syrup 120 ml,كاميكسر شراب 120 مل,calcium+mg+vitamind+zinc,Dietary supplement,120.0,Tri star,True
+4277e771e7906d9b,azotec max gel 100 gm,ازوتك ماكس جل 100 جم,10hydroxystearicacid+allantoin+arctiumlapparootextract+butyrospermumparkiibuttersheabutter+camphoraoil+carbomer+eucalyptusglobulusleafeucalyptus+eugeniacaryophyllusflowerextractclove+glycerylstearate+laurocapram+magnesiumsulfate+menthol+panaxginsengrootextract+perseagratissimaoilavocadooil+phenoxyethanol+tocopherolvitamine+triethanolamine,Massage cream,250.0,Koncieve,True
+e70465f1f9617e60,enera collagen 10 sachets,اينيرا كولاجين 10 اكياس,ca+collagen+mg+vitaminc,Multivitamins,300.0,Medicare > parkville,True
+8565d5684a7b66e6,carla extra 30 tabs,كارلا اكسترا 30 قرص,calcium+cholecalciferol+magnesum+zinc,Calcium,125.0,Pharmazad>renovo,True
+87526b30ebbe7520,dexamethasone-inad 8mg/2ml 3amp,ديكساميثازون ايناد 8مجم/2مل 3 امبولات,dexamethasonephosphate,GLUCOCORTICOID,36.0,Inad pharma,True
+9030b5bfd7dfd5f7,epizolone-depot 40mg/ml 1 ml i.m. vial,ابيزولون-ديبوت 40مجم/مل 1 مل فيال,methylprednisolone,Glucocorticoid,39.0,Eipico,True
+6e8eff1057759d13,azotec mix massage spray 200 ml,ازوتك مكس مساج سبراي 200 مل,10hydroxystearicacid+allantoin+arctiumlapparootextract+butyrospermumparkiibuttersheabutter+camphoraoil+carbomer+eucalyptusglobulusleafeucalyptus+eugeniacaryophyllusflowerextractclove+glycerylstearate+laurocapram+magnesiumsulfate+menthol+panaxginsengrootextract+perseagratissimaoilavocadooil+phenoxyethanol+tocopherolvitamine+triethanolamine,Massage spray,350.0,Koncieve,True
+f187c973f2f49044,esomium 40mg 14 s.r. capsules,ايزوميوم 40مجم 14 كبسولة اس ار,esomeprazole,Peptic ulcer.proton pump inhibitor,202.0,Grand pharma > mega pharma group,True
+ea54a59c4317bb3e,essentiale 300mg 30 caps,اسنشيال 300 مجم 30 كبسولة,nicotinamide+phospholipids+vitaminb1+vitaminb12+vitaminb2+vitaminb6+vitamine,Liver support supplements,195.0,Amriya > sanofi aventis,True
+4bb205cf71fe3fbf,exact 150mg 30 caps,اكساكست 150 مجم 30 كبسولة,silymarin,Liver support supplements,18.0,Napco,True
+8652dba069a20991,extra cream 50 gm,اكسترا كريم 30 جم,chamomileextract+cloveextract+glycerin+glyceryltrinitrate+grapeseedoil+panthenol+wheatgermoil,Haemorrhoids,85.0,El-helou perfumes & cosmetics > master pharma,True
+2db1a66ea1bd514e,e-ze-p 1mg 10 s.g. caps,ايزي-بي 1 مجم 10 كبسولات,terazocin,Alpha1 blocker,5.5,European egyptian pharm. ind.,True
+ef1a5d5b7773e922,e-ze-p 5mg 10 s.g. cap,ايزي-بي 5 مجم 10 كبسولات,terazocin,Alpha1 blocker,10.5,European egyptian pharm. ind.,True
+88280af471b1e455,aliva 30 tablets,اليفا 30 قرص,calcium+magnesium,Multivitamin,175.0,Swivel med,True
+4492a70230b7f8a4,f-corten 4mg/ml 3 amps,اف كورتين 4 مجم / مل 3 امبول,dexamethasone,Glucocorticoid,12.0,Memphis,True
+0ce03820ad1a0c4e,feramix fe 20 tab,فيرامكس حديد 20 قرص,copper+ferrousfumerate+folicacid+magnesium+vitaminc+zinc,Anemia.iron supplement combined with folic acid,140.0,Drug pharma egypt,True
+755dc3d95fb00a19,feromoro 20 sachets,فيرومورو 20 كيس,ferrousfumarate+folicacid+lactoferrin+selenium+vitaminb126+vitamine+zinc,Iron supplement,95.0,Medcare > bro medical,True
+51989901335cb702,ferro mab syrup 120 ml,فيرو ماب شراب 120 مل,folicacid150mcg+iron20mg+lactoferin+vitaminb11mg+vitaminb125mcg+vitaminb21mg+vitaminb31mg+vitaminc50mg+zinc75mg,Dietary supplement,49.5,Medlin pharmacautical industiries > loutas pharm,True
+b832d5305d4e3706,limitless allzyme max 20 e.c. tab,ليميتلس اولزايم ماكس 20 قرص,bromelain+chemotrypsin+trypsin,Anti-inflammatory,155.0,Eva pharma,True
+2491097b9ea9dd09,fortibone 10 sachets,فورتيبون 10 اكياس,bioactivecollagenpeptides+calciumlactate+vitamind3cholecalciferol,Calcium with vitamin d supplemnt,420.0,Gelita health > biotech pharma ltd.,True
+0b7baee3d53cae3f,resorayzen 200 ml electrolyte solution,ريسورايزن محلول الكتروليتي 200 مل,chloride+potasium+sodium+zinc,Oral ors,75.0,Medrayzen pharma,True
+7a33e86260e1d418,free nose nasal spray 30 ml (0-6 years),فري نوز بخاخ للاطفال 30 مل,purifiedwater+seawater,Nasal decongestant,75.0,Pharmalink s.l. > aug pharma,True
+7a0fa0cf0fb1e42b,free nose nasal spray 30 ml (6+ years),فري نوز بخاخ للاطفال 30 مل (+6 سنوات),purifiedwater+seawater,Nasal decongestant,75.0,Pharmalink s.l. > aug pharma,True
+4a2a034f4effce2d,gabion forte 20 tabs,جابيون فورت 20 قرص,clioquinol+nicotinamide+phthalylsulphathiazole+vitaminb1+vitaminb2,Antidiarrheal,5.0,Kahira,True
+82db1c2ee66fad83,genica moist cream 100 gm,جينيكا مويست كريم 100 جرام,aloevera+caprictriglyceride+coconutoil+glycerin+oliveoil+panthenolcaprylic+sheabutter,Moisturizing topical,165.0,> bio geneca pharmaceuticals,True
+8b496602b2d7ff10,genuphil woman 30 sachets,جينوفيل وومان 30 كيس,chondroitin+glucosamine+methylsulphonylmethane,Antirheumatic.osteoarthritis.anabolic agents,785.0,Eva pharma,True
+e2ed36929e140746,tremogrant 30 tabs,تريموجرانت 30 قرص,greencoffeeextract+lcarnitine,Dietary supplement,195.0,Grand egypt pharma,True
+be3f15e2dd5a18df,guaflex-n syrup 120 ml,جوافلكس-ان شراب 120 مل,fenneloil+guavaleaves+tiliaflower,Cough drugs,55.0,Mepaco,True
+483b36d661f0cfce,haemactin 20 caps,هيماكتين 20 كبسولة,ferrousfumarateiron+folicacid+vitaminb12,Anemia.iron supplement combined with folic acid,36.0,Delta grand pharma > napha,True
+8857aee09044dfd7,hemoclin rectal gel tube 37 gm,هيموكلين جل شرجي انبوبة 37 جرام,aloeveraextract+galactoarbinan+glucoronicacid,Haemorrhoids,375.0,Youmedical b.v. > al ansar for marketing,True
+3e977b369be81f27,ginkoravia 80mg 20capsules,جينكورافيا 80مجم 20 كبسولة,dietarysupplement,Dietary supplement,110.0,Nutravia,True
+b1475a121c627202,herbal bronch n syrup 120 ml,هيربال برونش إن شراب 120 مل,tincturegrindelia+tinctureprimularoot+tincturethyme+tincturetilia+tincutrepimpinella,Cough drugs,75.0,Hochster pharmaceutical industries,True
+d5fa5b6477ce1359,herbolin 10 sachets,هيربولين 10 اكياس,chamomileextract+fennelseedextract+fenugreekseedextract+staraniseseedextract,Lactagogue,99.0,Nerhadou international co.,True
+0e1cc6784f6695c6,hi-forte cream 50 gm,هاي فورت كريم 50 جم,beeswax+camphor+eucalyptol+methylparaben+peppermintoil,Analgesic,59.95,Egyptian company for cosmetics > pearla pharm co.,True
+9328501bf90cad4e,homo 10 sachets,هومو 10 أكياس,selenium+vitaminc+zinc,IRON SUPPLEMENT,75.0,Rameda,True
+4815cf7bc0f8a7b4,honeyta 10 sachet,هونيتا 10 اكياس,selenium+vitaminc+vitamind+zinc,Multi vitamins,150.0,Pharma zad > dawa egypt pharm,True
+f6ef867ef8a81fc7,hydroxyurea-medac 500mg 100caps. ss,هيدروكسي يوريا-ميداك 500مجم 100 كبسولة,hydroxyurea,Antineoplastic,2250.0,Medac > egyptian pharmaceutical trading company,True
+ffba96c11c1c4abe,hyosenil 20mg/ml 6 amp,هايوسينيل 20مجم/مل 6 امبولات,hyoscinnbutylbromide,Antispasmodic,57.0,El nile.,True
+b4051af543b5373a,indamide 1.5mg 10 s.r.tab,انداميد 1.5 مجم 10 أقراص,indapamidethiaziderelated,Diuretic,3.0,Alexandria,True
+5e247499c6cf9159,ironoglor 30 caps,ايرونوجلور 30 كبسولة,ferrousbisglycinatechelate+folicacid+vitaminb12+vitaminc,Iron supplement,39.75,Hochster pharmaceutical industries,True
+006c7bb0c8c39c77,jackodan gel 60 gm,جاكودان جل 60 جرام,e+glycolicacid+lavenderoil+panthenol+retinol+rosemaryex+salicylicacid+sulphur+teatreeex+vitaminc,Anti-acne,99.0,Egyptian company for cosmetics > kmt pharma,True
+4a0e0f30c78a7074,jeltamix plus 10 sachets,جيلتامكس بلس 10 اكياس,gelatincollagenhydrolysate+pineappleflavor+sucralose+vitaminc,Antirheumatic.osteoarthritis.anabolic agents,120.0,Debeiky > therapy inc. international,True
+b7c74ecf96bcec64,joca forte 30 tab,جوكا فورت 30 قرص,gensig+mixflavonoid+oyallgelly+proanthsyanodine+propolis+selenium+vitamina+vitaminc+vitamind+vite+zinc,Supplement,85.0,Pharma zad > dawa egypt pharma,True
+10a01740d455b4a8,joint care plus 30 f.c. tabs,جوينت كير بلس 30 قرص,citrusbioflavonoids+copper+curcumin+glucosamine+vitaminc+zinc,Anti-rheumatic.osteoarthritis.anabolic agents,280.0,Aug pharma,True
+0b03104418d42f96,inopalm 300 mg 20 f.c tab,اينوبالم 300 مجم 20 قرص,palmitoylethanolamideultramicronized,Neuroprotective analgesic and central and peripheral pain relief. -anti inflammatory. -antioxidant -pain modulation,140.0,Sakr pharmaceutical,True
+f84da92a6b436ec3,kadermin mousse spray 125 ml,كاديرمين موس رذاذ 125 مل,chlorhexidine+panthenol+silicondioxide+silverions+sodiumhyalouronate,Healing topical,160.0,Pavia farmaceutical s.r.l > julphar,True
+b82f7f340097bef4,kadermin powder spray 125 ml,كاديرمين باودر سبراي بخاخ 125 مل,chlorhexidine+kaolin+silicondioxide+silverions+sodiumhyalouronate,Healing topical,495.0,Pavia farmaceutical s.r.l > julphar,True
+024b685c37a060f7,kalobin oral drops 20 ml,كالوبين نقط فم مقوي للمناعة 20 مل,rootsextractofpelargoniumsidoides,Immune enhancer,102.0,Marcyrl co. > dr. willmar schwabe gmbh & co. kg,True
+352a0023cd2baa69,blincorest co 2/125mg 30 chew. tabs,بلنكورست كو 2/125مجم 30 قرص مضغ,simethicone,Antiflatulent,96.0,P & c labs,True
+b037485a53f8b77c,ivy falcon syrup 120 ml,ايفي فالكون شراب 120 مل,ivyextract,Cough products,60.0,Falcon group,True
+b7c5bdc573028de8,kimpton shampoo 150 ml,كيمبتون شامبو 150 مل,aloevera+biotin+citricacid+citruslemon+emuoil+jojobaoil+keratin+mentholcrystalsrosemarycaffeine+oliveoil+panthenol+piroctoneolamine+salicylicacid+sawpalmetto+seleniumsulfide+teatree+thyme+zincpyrthione,Anti-dandruff hair tonic relieve itching anti fizz,239.0,Egyptian co. for cosmetics > meroza pharma,True
+cdea77ae71cd2117,lanvis 40 mg 25 tab,لانفيس 40 مجم 25 قرص,thioguanine,Antineoplastic,157.25,Phoenix group,True
+0c5fd39d08cc8d85,ortho sky 30 capsules,اورثو سكاي 30 كبسولة,avocado+soybean,Multivitamin,225.0,Sky pharma,True
+313c68df4f676ad9,libosense gel spray 60 ml,ليبوسينس جل سبراي 60 مل,aloevera+apricot+gelbase+ginkobiloba+larginine+panthenol+rosemary,Lubricant,120.0,Hi-care > rovamed pharma,True
+95bd85552b857092,livamarin 140mg 5 sachets,ليفامارين 140مجم 5 اكياس,silymarin,Liver support supplements,6.0,Amriya > european egyptian pharm. ind.,True
+20fdb0f9ae244edd,locarten vioform cream 10 gm,لوكارتين فيوفورم كريم 10 جم,clioquinol+flumethasone,Antifungal and antibacterial,6.15,Chemipharm,True
+eba7f3641a6add60,logipact hair cream 150 gm,لوجيباكت كريم للشعر 150جم,aloevera+arganoil+grapeseedoil+liquoriceext+panthenol+sheabutter+vitamine+wheatprotein,Hair care,230.0,Cosmopack > impact,True
+7ce9fe318dc438de,lomustine-medac 40mg 20 caps. ss,لوموستين-ميداك 40مجم 20 كبسولة,lomustine,Antineoplastic,8550.0,Medac > egyptian pharmaceutical trading company,True
+284892150e3fe1a7,m.p.a 40mg/ml vial,ام بي ايه 40مجم/مل فيال,methylprednisolone,Glucocorticoid,8.5,Amoun,True
+c078cd14aaace5ed,macro carbamide 10% cream 50 gm,ماكرو كارباميد 10%كريم 50 جم,carbamide,Moisturizing topical,75.0,Macro group pharmaceuticals,True
+05dc9deaef9a72da,nutri omega 3 - 1200 mg 30 caps,نوتري اوميجا 3 -120مجم 30 كبسولة,omega3,Omega 3,135.0,Macro group pharmaceuticals,True
+f6c993afca9e2dc9,euro ivy 120 ml syrup,يورو ايفي 120 شراب,ivyleafextract+liquoricerootextract+thymeleafextract,Expectorant couph calming dry couph,49.0,Euro pharmaceutical,True
+3b9db1133ce9e612,marimer isotonic nasal spray 100ml,ماريمير ايزوتونيك بخاخ للانف لعلاج الجيوب الانفية 100مل,naturaldilutedandisotonicseawatersterile,Nasal decongestant,385.0,Laboratoires gilbert - france > united bionat,True
+a59c7c45bdeaab7b,marimer unidoses nasal drops 12*5ml,ماريمير قطرة للانف 12مل,naturaldilutedandisotonicseawatersterile,Nasal decongestant,48.0,Laboratoires gilbert - france > united bionat,True
+a99ed0c03285d819,marinosil 200 mg 30 caps,مارينوسيل 200مجم 30 كبسولة,silymarin,Liver support supplements,49.5,International drug agency (idi) > biocapital pharma,True
+cf7635add1844d3b,matrix 30 caps,ماتريكس 30 كبسولة,minerals+vitamins,Calcium supplement,140.0,Delta pharma > devartlab pharma,True
+906a07a999c8cdf7,maxi-mum 10 sachets,ماكسي مام 10 اكياس,anise+chamomile+fennel+feonugreek,Lactagauge,29.0,Pharma zad > dawaa,True
+2eac87517fe2c981,medium 15 sachets,ميديام 15 كيس,naturalpineappleextbromelain+pineappleflavor+psylliumhuskseedspowder+sucralose+vitaminc,Weight loss,150.0,Pharma zad > bionil,True
+378103fc9b17bc5a,mepasil 160 mg 20 tabs,ميباسيل 160مجم 20 قرص,silymarin,Liver support supplements,60.0,Mepaco,True
+2750bfd795e1dba2,mepasil 80% susp. 120 ml,ميباسيل 80% معلق 120 مل,silymarin,Liver support supplements,10.0,Mepaco,True
+769ebec6c8be5143,methyl folate (orchidia) 30 caps,ميثيل فوليت اوركيديا 30 كبسولة,lmethylfolate+vitaminb12,Folic acid derivative+vit. b12,150.0,Orchidia pharmaceutical industries,True
+4d2dceec8fb1f420,methylprednisolone mylan 500mg 10 vials,ميثيل بريدينيزولون ميلان 500مجم 10 فيال,methylprednisolone,Glucocorticoid,1225.0,Mylan s.a.s-france > ramco,True
+a085ec1ae2205201,mr. bear plus syrup 160 ml,مستر. بير بلس شراب زجاجة 160 مل,b1+b6+c+d+e+iron+niacin+pantothenicacid+vitaminsa,Multivitamins,145.0,Aug pharma,True
+39738ffe5e4ffd5e,mr. bear plus syrup 400 ml,مستر.بير بلس شراب 400 مل,multivitamins,Multivitamins,200.0,Aug pharma,True
+107db54b9df5e19b,muvista massage gel 50 sachet,موفيستا جل مساج 50 كيس,camphorcrystals3+mentholcrystals5,Massage,250.0,Chemica > nova pharma,True
+cbf8a9c9bc43e385,myocool cream 100 gm,ميوكول كريم 100 جرام,cetylalcohol+peppermintoil+petroliumjelly+propylparaben+siliconoil+stearicaci+wintergreenoil,Massage,135.0,Leader cosmetics > purex health care,True
+0c164f877d3a638d,levopride 25 mg 30 tabs,ليفوبرايد 25مجم 30 قرص,levosulpiride,Antipsychotics,84.0,Penta pharma,True
+c32c2fdb549eae75,qps glimpse 50 gm day cream spf 15,كيو بي اس جليمبس كريم نهاري معامل حماية 15+ 50 جم,centellaasiatica+ceramidescomplex+hyaluronicacid,Face cream,530.0,Qps for agencies,True
+88d56c72fa98d3b3,new stracyl 20 sachets,نيو ستراسيل 20 كيس,carboxymethylcellulose+glucosedextrose+orangeflavour+psylliumhuskspowder+sucralose,Weight loss,44.95,Nutrixia > trustmar pharma,True
+5e9e15bc8a0162be,cilozinc 30 caps,سيلوزينك,zinccitrate14mgvitaminc500mgferrousfumarate5618mgcupricsulphatepentahydrate137mg,MULTIVITAMINS,144.0,Multicare,True
+583fc689a1799c54,noflu syrup 100ml,نوفلو شراب 100 مل,chlorpheniramine+paracetamol+phenylpropanolamine,Cold drugs,17.0,Kahira,True
+19036a3545c30163,janomer 20 tabs,جانومير 20 قرص,folicacid+iron+lactoferrin+vitaminc+zinc,Dietary supplement,110.0,Aspire,True
+9a0fc0efe172529c,novo seal 30 caps,نوفو سيل 30 كبسولة,chitosan+chromium+greentea,Weight loss,195.0,Medcare > novotec pharma,True
+51d4bc04bf70d02e,easyrest 50 gm gel,ايزيريست جل 50 جم,turmericlongaleafextractmentholcalciumsulfateeucalyptusoilamygdalusplumoilmagnesiumsulfatethymeplantextractphenoxyethanolcinnamonextracttrigonellaseedextractgrapelinoleicacidomega6linolenicacidomega3menthapiperitao,Massage gel,65.0,Karmed pharm,True
+381c5d58718c6058,nrg 10 original solution 12 bottles 60 ml,ان ار جي 10 محلول اوريجينال 12 زجاجة 60 مل,arginine+caffeine+lcarnitine+taurine+vitaminb,Multivitamins,300.0,Eva pharma,True
+5190b9bc20fffdec,nutriflax 15 sachets,نتريفلاكس 15 اكياس,chocolateflavor+omega3+vitaminc+vitamine,Supplementary,110.0,Savimix > nutri,True
+1927c7b9c8946c3a,oceanz 1000 mg 10 sachets,اوشنز 1000 مجم 10 اكياس,omega3fishoil1000mg+selenium+vitaminc+wheyproteinconc+zinc,Omega 3,75.0,Pharmazad > la porte pharma,True
+a87575a10f0f6dff,oceanz 500 mg 10 sachets,اوشنز 500 مجم 10 اكياس,omega3fishoil500mg+selenium+vitaminc+wheyproteinconc+zinc,Omega 3,40.0,Pharmazad > la porte pharma,True
+4d590d3908e1ae1e,irospect syrup 120 ml,ايروسبيكت شراب 120 مل,bcomplex+cholecalciferol+chromium+copper+iron+magnesium+manganese+selenium+vitamina+vitaminb1+vitaminb12+vitaminb2+vitaminb3+vitaminb5+vitaminb6+vitaminb7+vitaminb9+vitaminc+vitamine+zinc,Iron supplement,85.0,Pharma zad > safe life,True
+b834b2ce43694c10,omega-3 - 1000 mg 100 softgels (now),اوميجا-3 زيت السمك 1000مجم 100 كبسولة - مستورد,esteromegafishoil,Omega 3,1300.0,Puritans pride,True
+c14ed036331f2b6e,omegafit 500 mg 14 sachets,اوميجافيت 500مجم 14 اكياس,omega3fishoil,Omega 3,115.0,Dulex lab > nutra med international,True
+7459fbe07bd1c80d,ominox 10 sachets,اومينوكس 10 اكياس,bcomplex+cholecalciferol+lactoferrin+lcarnatin+omega3+selenium+vitamina+vitaminc+vitamine+zinc,Food supplement,75.0,Pharma zad > dawa egypt pharma,True
+e9642a76f56d0d64,optaminess 150 f.c. tabs,اوبتامينس 150 قرص,lhistidine+lisoleucine+lleucine+llysine+lmethionine+lphenylalanine+lthreonin+ltryptophan+ltyrosine+lvaline,Kidney failure,990.0,Rameda,True
+ec8d1c99454af0c0,optivisc 90mg / 3ml prefilled syringe,اوبتيفيسك 90مجم/3مل سرنجة للحقن بالمفصل,sodiumhyaluronate,Analgesic anti-inflammatory.tissue lubricant,6600.0,Ivy sports medicine > international pionneers,True
+3bc92ea55a5e987d,orga c&c 10 sachets,اورجا سي اند سي 10 اكياس,calciumcitrate1250mg+collagenpeptidesmarinesource9gm+vitaminc,Anti-rheumatic.osteoarthritis.anabolic agents,160.0,Pharmazad > mg pharma,True
+a16239f3034deabc,orovex delicate mouth wash 250 ml,اوروفيكس ديليكيت غسول فم 250 مل,chlorhexidine+glycerin+menthol+sodiummonofluorophosphate+sodiumsaccharine+thymol,Oral care,100.0,Macro group pharmaceuticals,True
+77bd08697f408668,orovex-h mouth wash 150 ml,اوروفيكس-اتش غسول فم 250 مل,chlorhexidine+glycerin+menthol+sodiummonofluorophosphate+sodiumsaccharine+thymol,Oral care,175.0,Macro group pharmaceuticals,True
+1e2225a974c2d39d,immuoncostra 20 tabs,اميونوكوسترا 20 قرص,betacarotene+cholecalciferol+chromium+citrusbioflavonoids+copper+folicacidasdfe+iron+lcarnitine+lcysteine+lodine+magnesium+manganese+pantothenicacid+selenium+vitamina+vitaminb1+vitaminb12+vitaminb2+vitaminb3+vitaminb6+vitaminc+vitamine+vitamink+zinc,Multivitamin,380.0,Master pharma,True
+ee65272446e0a271,oxytetracid 250 mg 16 caps,اوكسيتيتراسيد 250مجم 16 كبسول,oxytetracycline+polymyxin,Antibiotic,11.0,Cid,True
+21440b9fcc6991cc,omegy syrup 60 ml,اوميجي شراب 60 مل,omega3fishoil,Omega 3,97.0,Vitality international pharma,True
+1a47fd0c5bfb6591,peri-lactate (c) in glucose 4.25 % (2000ml),بيري لاكتيت في جلوكوز 4.25% 2000مل,glucose+sodiumchloride,Normal saline,9.25,Otsuka,True
+947671e2c4c9a072,peritoneal dialysis sol. with glucose 1.36 % w/v,غسيل بريتوني مع جلوكوز 1.36% محلول,glucose+sodiumchloride,Normal saline,7.5,Baxter > hikma pharma,True
+99738fbab8905d4a,peritoneal dialysis sol. with glucose 3.86 % w/v,غسيل بريتوني مع جلوكوز 3.86% محلول,glucose+sodiumchloride,Normal saline,7.5,Baxter > hikma pharma,True
+a57797533606facd,peritoneal dialysis sol. with glucose 2.27 % w/w,بيريتونيل دياليسيس محلول مع جلوكوز 2.27%,glucose+sodiumchloride,Normal saline,7.5,Baxter > hikma pharma,True
+26fddf4b0a0543d2,physiomer baby mist nasal spray 115ml,فيزيومير بخاخ رضع 115 مل,naturalundilutedandisotonicseawater,Nasal decongestant,400.0,Laboratoire de la mer > star international company,True
+c7b893c2e3c07bf6,physiomer eucalyptus nasal spray 135ml,فيزيومير اوكاليبتوس بخاخ للانف 135 مل,essentialoilofeucalyptusglobulus+hypertonicconcentrationofmineralsalts+natu+naturalseawater,Nasal decongestant,350.0,Laboratoire de la mer > star international company,True
+29dc9b34e1aa92f5,physiomer hypertonic nasal spray 135ml,فيزيومير هيبرتونيك سبراي للانف 135 مل,hypertonicconcentrationofmineralsalts+naturalundilutedseawater,Nasal decongestant,350.0,Laboratoire de la mer > star international company,True
+9f1e80a6f3ffc43f,physiomer hypertonic nasal spray 20ml,فيزيومير هايبرتونيك بخاخ للانف 20 مل,hypertonicconcentrationofmineralsalts+naturalundilutedseawater,Nasal decongestant,170.0,Laboratoire de la mer > star international company,True
+1b289441c32a434a,physiomer normal jet nasal spray 135ml,فيزيومير نورمال جيت بخاخ للانف 135 مل,naturalundilutedandisotonicseawater,Nasal decongestant,350.0,Laboratoire de la mer > star international company,True
+a6e04e8bb779427b,physiomer strong jet nasal spray 210ml,فيزيومير سترونج جيت بخاخ للانف 210 مل,naturalundilutedandisotonicseawater,Nasal decongestant,350.0,Laboratoire de la mer > star international company,True
+a8d3753a7d823cd0,picoprep powder for oral soln. 2 sachets,بيكوبريب باودر محلول 2 اكياس,citricacid+magnesiumoxide+sodiumpicosulfate,Laxative,197.0,Ferring pharmaceuticals > multipharma,True
+35dc1a470cbd4c75,plantago 6 sachets 5 gm,بلانتاجو 5مجم 6 اكياس,pineappleflavor+psylliumhusk+sorbitol+sucralose+vitaminc,Git disturbances,25.0,Nutrixia > healthy tec m.z pharma,True
+602a1fb7a6e8b5bd,pneumo 23 (25mcg/0.5ml) vaccine s.c/ i.m inj,نيومو 23 لقاح فاكسين,vaccinepneumococcal,Vaccine,78.0,Sanofi pasteur-france > medico pharma scientific office,True
+e86f7364c27c4672,polymer adult hypertonic 3% nasal spray 100ml,بوليمر بخاخ للانف هايبرتونيك 3% سبراي 100مل,hypertonicseawater+solutionenrichedintraceelementsofcopperandmanganese,Nasal decongestant,330.0,Uk medica limited > glory medical group,True
+ee1be8805ac8238e,polymer baby isotonic 0.9% nasal spray 100ml,بوليمير بيبي ايزوتونيك 0.9% بخاخ انف 100 مل,naturalpurifiedandisotonicseawater,Nasal decongestant,320.0,Uk medica limited > glory medical group,True
+7d8ab4d51e0df168,polymer kids hypertonic 2.3% nasal spray 100ml,بوليمير للاطفال2.3% بخاخ للانف 100مل,hypertonicseawater+solutionenrichedintraceelementsofcopperandmanganese,Nasal decongestant,330.0,Uk medica limited > glory medical group,True
+a2c626c824af20f1,pomirja gel 100gm,بوميرجا جل 100 جم,camphoroil+eucalyptusoil+mentholcrystals+methylsalicylate+vitamine,Massage,229.0,Dreams > doctor pharma,True
+a9178deb8252b975,pomirja gel 50 gm,بوميرجا جل 50 جم,camphoroil+eucalyptusoil+menthol+peppermintoil+vitamine,Massage,119.0,Dreams > doctor pharma,True
+8c969f5f4bf8a1d9,potassium chloride 0.3% & glucose 5% (fipco) i.v. inf. 500 ml (rubber cap),بوتاسيوم كلوريد 0.3% و صوديوم كلوريد 0.9% محلول للحقن الوريدي,potassiumchloride+sodiumchloride,Sterile solution,11.25,El nasr,True
+91b261b8400cabf6,pregnacare 30 f.c. tabs,بريجناكير 30 قرص,minerals+multivitamins,Multivitamins,220.0,Vitabiotics > magic pharma-egypt,True
+55e65c0149725971,prevenar 13 - prefilled syringe for i.m. inj,بريفينار 13 سرنجة معبأة حقن عضل,vaccinepneumococcal,Vaccine,1125.0,Wyeth ayerst-u.s.a. > pfizer,True
+e9f6029ce2c75e02,privigen 2.5gm/25ml vial,بريفيجين 2.5مجم/25مل فيال,immunoglobuling,Immunoglobulin,8620.0,Csl behring ag > 2s pharma group,True
+99fd3f9a19cd878d,privigen 5gm/50ml vial,بريفيجين 5جم/50مل فيال,immunoglobuling,Immunoglobulin,7920.0,Csl behring ag > 2s pharma group,True
+904e5d4ad98d9749,prosta-s 160mg 20 caps,بروستا-اس 160مجم 20 كبسولة,serenoarepenspurifiedextract,Prostate support,24.6,Memphis,True
+96c2ec5fa53b3022,prostasin 2mg 20 tab,بروستاسين 2مجم 20 اقراص,terazocin,Alpha1 blocker,12.0,Pharco,True
+5c57c4b3df9b35cc,prostasin 5mg 20 tab,بروستاسين 5 مجم 20 قرص,terazocin,Alpha1 blocker,24.0,Pharco,True
+e57510e420647006,prothiaden 25mg 20 caps,بروثيادين 25 مجم 20 كبسولة,dothiepin,Tricyclic antidepressant,14.0,Kahira > abbott laboratories,True
+02b95e1a24f1a468,prothiaden 75mg 10 tab,بروثيادين 75 مجم 10 قرص.,dothiepin,Tricyclic antidepressant,18.0,Kahira > abbott laboratories,True
+874e0f963bd20bc1,omega tebt 30 capsules,اوميجا تبت 30 كبسولة,fishoil+vitamine,Multivitamin,150.0,Bme pharma,True
+3bf27c36e3c047ad,rhino-marine pediatric nasal spray 60 ml,رينو-مارين رضع بخاخ للانف 60 مل,naturalpurifiedandisotonicseawater,Nasal decongestant,32.0,Sekem,True
+ee7c92c109a82880,ringer lactate (compound sodium lactate) (el nasr) i.v. inf. 500 ml,رينجر لاكتات (مركب صوديوم لاكتات) النصر محلول وريدي 500 مل,calciumchloride+potassiumchloride+sodiumchloride,Ringer,10.5,El nile.,True
+5ee13fd0b2e7b8bb,ringer acetate (mottahedoon) i.v. inf. 500 ml,رينجر اسيتات المتحدون محلول وريدي 500 مل,calciumchloride+potassiumchloride+sodiumchloride+sodiumlactate,Ringer,25.0,Otsuka ateco pharma,True
+b0a43ce1f73c1b32,ringer lactate (compound sodium lactate) (el nile) i.v. inf. 500 ml,رينجر لاكتات (مركب صوديوم لاكتات ) النيل محلول وريدي 500 مل,calciumchloride+potassiumchloride+sodiumchloride,Ringer,10.5,El nile,True
+79aa3731ebfd2535,ringer lactate (compound sodium lactate) (el nile) i.v. inf. 500 ml (rubber cap),رينجر لاكتات (مركب صوديوم لاكتات) النيل محلول وريدي 500 مل بغطاء مطاطي,calciumchloride+potassiumchloride+sodiumchloride,Ringer,11.25,El nile,True
+28b345f66144286e,nevilob amlo 5/5 mg 30 tab,نيفيلوب املو 5/5مجم 30 قرص,amlodipine+nebivololhydrochloride,Antihypertensive.beta blocker.selective b1,138.0,Marcyrl co.,True
+6927db1a834c6342,robesta 15 sachets,روبيستا 15 كيس,iron+lactoferrin+vitaminbcomplex+zinc,Iron supplement,115.0,Rameda,True
+05eea686e21287b8,clopacirc 75 mg 30 f.c.tabs,كلوباسيرك 75 مجم 30 قرص,clopidogril,Antiplatlet.adp receptor blocker,117.0,Copad pharma,True
+8a9d7f2b5f1723b5,sanso b complex 30 caps,سانسو بي كومبلكس 30 كبسولة,b12+b2+b6+biotin+choline+folicacid+inositol+niacin+pantothenicacid+vitaminb12biotin+vitaminsb1,Multivitamins,120.0,Aug pharma,True
+ce128cf9bdece1b2,sanso collagen fit syrup 315 ml,سانسو كولاجين فيت شراب 315 مل,gelatincollagenhydrolysate+vitaminc,Antirheumatic.osteoarthritis.anabolic agents,400.0,Aug pharma,True
+9f26795cfbbb8266,romamag 30 film coated tablets,روماماج 30 قرص,boron06mg+copper500mcg+elementalcalcium800mg+elementalmagnesium250mg+manganese05mg+selenium55mcg+vitamind3100iu+zinc10mg,Multivitamin,145.0,Sejo pharma,True
+22abeb08f4a7a0ee,glibafloz 5mg 30 tablets,جليبافلوز 5مجم 30 قرص,empagliflozin,Anti-diabetic.secretagogues.sglt2 inhibitors,208.5,Adwia hekma pharma,True
+644bc563e8de8a00,silimar 140mg 30 tabs,سيليمار 140مجم 30 قرص,silymarin,Hepatoprotective,18.0,El-obour,True
+2aa6a534d966b36b,sodium chloride 0.9% & dextrose 5% (el nasr) i.v. inf. 500ml (polypropylene bag),صوديوم كلوريد 0.9% ودكستروز 5% النصر محلول وريدي 500 مل بولي بروبيلين باج,sodiumchloride,Normal saline,14.0,El nasr,True
+c0350290b7a474f1,sodium chloride 0.9% & dextrose 5% (vacsera) i.v. inf. 500 ml,صوديوم كلورايد 0.9% وديكستروز 5% فاكسيرا محلول وريدي 500 مل,sodiumchloride,Normal saline,8.75,Vacsera,True
+f6f1b19fadc74951,sodium chloride 0.9% & glucose 5% (mottahedoon) i.v. inf. 500 ml,صوديوم كلوريد 0.9% وجلوكوز 5% المتحدون محلول وريدي 500 مل,sodiumchloride,Normal saline,34.5,Mottahedoon,True
+9a5fd6529a97c2ac,sodium chloride 0.9% & glucose 5% (mottahedoon) i.v. inf. 500 ml (rubber cap),صوديوم كلوريد0.9% وجلوكوز 5% المتحدون محلول وريدي 500 مل بغطاء مطاطي,sodiumchloride,Normal saline,38.0,Al mottahedoon pharma,True
+1d9cf87e68ae3b51,sofa ananas 15 sachets,صوفا اناناس 15 كيس,pineappleextract+psylliumhuskpowder+sucralose+vitaminc,Weight loss,70.0,Al wefak al soudy > scientific center,True
+62265779f6941cbb,sofical 14 sachets 18 gm,سوفيكال 18 جم 14 كيس,calcium+cholecalciferol+wheyprotein,Calcium supplement plus vitamin d,75.0,Pharma zad > famila medifood,True
+d6545e3dc71f6ded,cortopect advance 20 tabs,كورتوبيكت ادفانس 20 قرص,acetylcysteine+cholecalciferol+quercetin+vitaminc+zinc,Mucolytic,150.0,Biomed,True
+f1913c69d04cd889,phara fero 18 plus - 20 caps,فرافيرو 18 بلس - 20 كبسولة,b12+b2+b3+b5+b6+b7+b8+b9+betacarotene+copper+iron+molybdenum+vitaminc+vitamine+vitaminsb1+zinc,Iron supplement,275.0,Delta pharma > devartlab pharma,True
+3644ff3531ffadf9,sideral active 20 capsules,سيدرال اكتيف 20 كبسولة,cholecalciferol+folicacid+iron+vitaminb12+vitaminb6+vitaminc,Multivitamins,250.0,Al esraa pharmaceutical optima,True
+0fa1ea4686cebd56,sulfax cold spray 200 ml local,سولفاكس كولد سبراي 200 مل محلي,chondroitinsulfate+glucosaminesulfate+msm,Massage,300.0,Egyptian company for cosmetics > parkville pharmaceuticals,True
+48aace2eb72e7f10,super ginko 20 caps,سوبر جنكو 20 كبسولة,ginkobilobaextract,Blood circulation inhancer,70.0,Mepaco,True
+21d6a2f269197842,supermag b6 30 f.c. tablets,سوبرماج بي 6 30 قرص,magnesium+pyridoxine,Magnesium supplements,210.0,Penta pharma-egypt,True
+d334c9c8bf8bb8f1,suplasyn 1-shot 60mg/6ml 1 intra-articular prefilled syringe,سوبلاسين 1 شوت 60مجم/6مل سرنجة معبأة للحقن بالمفصل,sodiumhyaluronate,Analgesic anti-inflammatory.eye surgery.tissue lubricant,7500.0,Mylan > sunny medical,True
+6a09a0329201419a,supolack hair shampoo 200 ml,سابولاك شامبو للشعر 200 مل,cocamidedea+glycerylmonostearate+panthenol+peg7+sls+sodchloride+zincpyrithione,Hair care,245.0,Cosmopack for cosmetics > capital pharma,True
+265be47cf17c11b3,neutra bark 100 mg 20 capsule,نيوترا بارك 100 مجم 20 كبسولة,pinebarkextract,Antioxidant,200.0,Neutra,True
+aa344d2ce428788d,sweela 100 mg 10 sachet,سويلا 100مجم 10 اكياس,colostrum+lactoferrin+vitaminc+vitamine+zn,Supplementar,95.0,Fadymix > nutri,True
+46ba66668155f650,servi light 60 caps,سيرفي لايت 60 كبسولة,greencoffee,Weight loss,460.0,Servilife pharma,True
+46866e92cc64f893,irno plus 30 caps,ايرنو بلس 30 كبسولة,folicacid+lactoferrin+vitaminbcomplex+vitaminc,Iron supplement,150.0,Medcare > merva pharm,True
+9d85289447fe3601,syltag 10 sachets,سيلتاج 10 اكياس,orangeflavor+psylliumhuskpowder+sucralose,Weight loss,50.0,Medcare > explore pharm,True
+b822624c0694712e,syltag 30 sachets,سيلتاج 30 كيس,orangeflavor+psylliumhuskpowder+sucralose,Weight loss,195.0,Medcare > explore pharm,True
+8e7963f4c0ebf0a8,synflorix prefilled syringe for i.m. inj. 0.5 ml,سينفلوريكس سرنجة معبأة حقن عضل 0.5 مل,pneumococcalpolysaccharideconjugatevaccine,Vaccine,692.0,Glaxo smithkline > modern pharma,True
+beb21a48e3bf4fd4,systane hydration eye drops 30 x 0.7 ml sdu,سيستان هيدريشن قطرة عين 30 وحدة جرعة,polyethyleneglycol400+propyleneglycol+sodiumhyalouronate,Eye lubricant,770.0,Novartis > novartis scientific office,True
+8c975e7f0362f24c,diami 10 sachet,ديامي 10 اكياس,probiotics,Immunity booster,189.0,Al hayat pharmaceuticals,True
+3e0e6fdb23922507,peripheba 30 capsule,بيريفيبا 30 كبسولة,folicacid100mcg+vitaminb12methylcobalamine500mcg+vitaminb1benfotiamine150mg+vitaminb210mg+vitaminb550mg+vitaminb610mg,VITAMIN B COMPLEX,150.0,Biotreats pharmaceutical,True
+8b23dc0d27d6c79d,teracin 5mg 10 caps,تيراسين 5مجم 10 كبسول,terazocin,Alpha1 blocker,14.4,Technopharm,True
+d918535ddc315e49,terazin 2mg 20 tab,تيرازين 2مجم 20 اقراص,terazocin,Alpha1 blocker,16.0,Pharopharma,True
+191ffcc525f00d87,terazin 5mg 10 tabs,تيرازين 5مجم 10 اقراص,terazocin,Alpha1 blocker,13.2,Pharopharma,True
+86715f6279d39495,terracortril eye / ear oint. 5 gm,تيراكورتريل مرهم للعين والاذن 5 جم,oxytetracycline+polymyxin,Antibiotic tetracycline,5.0,Pfizer,True
+b023a17488714f34,tomed lactoferrin 200mg multivitamin,توميد لاكتوفيرين 200مجم 10 اكياس,200mcgfolicacid+200mglactoferrin+27mgiron+50mgzn+b12+b6+vitaminb1+vitaminc,Iron supplement,210.0,Swivel nutrient > wellmed,True
+adf15acd734414c3,genuphil advance 30 sachets,جينوفيل ادفانس 30 كيس,chondroitin+glucosamine+methylsulphonylmethane,Antirheumatic.osteoarthritis.anabolic agents,785.0,Eva pharma,True
+15b4fd4ac67a26ef,tribulus terrestris 250 mg 90 caps. (puritans pride),تريبولوس تريستريس 250مجم 90 كبسولة,tribulusterrestris,APHRODISIAC,725.0,Puritans pride,True
+bd26e3bb359bd87c,cervetolka co oral susp. 60ml,سيرفيتولكا كو شراب 60 مل,citicoline,Cerebral circulatory enhancer,150.0,Biomed,True
+a23ce95607bf564b,irohim 30 capsules,ايروهيم 30 كبسولة,iron,Anemia,75.0,Kemit pharma,True
+996a4ddb1b1f1f9a,glibafloz 15mg 30 tablets,جليبافلوز 15مجم 30 قرص,empagliflozin,Anti-diabetic.secretagogues.sglt2 inhibitors,475.5,Adwia hekma pharma,True
+0927422970a6a5d0,hostatrio 30 tablets,هوستاتريو 30 قرص,calciumpantothenate+folicacid+ginkbilobaleavesextract100mg+methylcobalamin+riboflavin+thiaminemononitrate+zincsulphatemonohydrate,"Supports circulation ,nervous system + cognitive function",165.0,Hoechst pharmaceutical industries,True
+aba161a3f55291f2,tussinor syrup 120 ml,توسينور شراب 120مل,fenneloil+guavaleaves+tiliaflower,Anti-cough,35.0,Mash premiere,True
+e341acc91462ba4b,typecatol syrup 120 ml,تيبيكاتول شراب 120مل,dextromethorphanhydrobromide+doxylaminesuccinate+paracetamol,Cold drugs,8.0,Hochster pharmaceutical industries,True
+10955cee6f541376,trio chond 30 tablets,تريوكوند 30 قرص,calciumfructoborate+chondrotinsulfate+glucosamine+hyaluronicacid+msm,ANTI-RHEUMATIC.OSTEOARTHRITIS.ANABOLIC AGENTS,185.0,Steady pharma,True
+f806de1e52d97195,unimer baby 9% nasal solution unitdose 12*5ml,يونيمير للاطفال 9% محلول للانف 12*5مل,naturalpurifiedandisotonicseawater,Nasal decongestant,54.0,Ldpsa > walfarm pharmaceuticals,True
+e6604e1d951496b4,unimer baby 9% nasal solution unitdose 50*5ml,يونيمير للاطفال 9% محلول للانف 50*5مل,naturalpurifiedandisotonicseawater,Nasal decongestant,150.0,Ldpsa > walfarm pharmaceuticals,True
+1a90ccf2f2c2a335,unimer ped. isotonic 9% nasal spray 100ml,يونيمير للاطفال 9% سبراي للانف 100مل,naturalpurifiedandisotonicseawater,Nasal decongestant,80.0,Ldpsa > walfarm pharmaceuticals,True
+6726e09cd8e91f89,valigen 10 sachets 10 gm,فاليجين 10 اكياس 10 جم,gelatincollagenhydrolysate+silicondioxide+vitaminc+vitamine,Antirheumatic.osteoarthritis.anabolic agents,285.0,Alwefak al saudi factory for food ind. > objective pharma,True
+2f4f6a01e1c5764e,vario cream 60 gm,فاريو كريم 50 جم,aloveraextract+beepropalis+clandulaextract+glycerin+jojobaoil+panthenol,Skin care,90.0,Leader cosmetics > nova pharm,True
+938ce2c7ac056c78,vaxigrip tetra 15mcg/0.5ml prefilled syringe,فاكسيجريب تيترا 15مكجم/0.5مل سرنجة معبأة,quadrivalentinactivatedinfluenzaavirushaemagglutininvaccine,Vaccine,322.0,Sanofi pasteur-france > etimex-egypt,True
+30daa62a7f815ff7,vigam-s 5 % w/v (50ml) inj,فيجام اس 5% 50مل للحقن,humannormalimmunoglobulin,IMMUNOGLOBULIN,1130.0,Bpl bio products lab. u.k. > bio care pharma group-egypt,True
+e645e752b15c99c6,vigam-s 5 %w/v (100ml) inj,فيجام اس 5% 100مل,humannormalimmunoglobulin,IMMUNOGLOBULIN,2200.0,Bpl bio products lab. u.k. > bio care pharma group-egypt,True
+f37000ccef630b31,vinax 30 tab,فيناكس 30 قرص,iron+liposomalironwitnfolicacid+vitaminb+vitaminc+vitamincb3612+zinc,Multivitamin,210.0,Pharma zad > octabiotic pharma,True
+9de9504bc1e89e58,gapalise 600 mg extended release 30 tabs,جابالايز 600 مجم 30 قرص ممتد المفعول,gabapentin,Anti-epileptic.gaba analogs,150.0,Atm pharmaceuticals,True
+88e3fdac73267577,viotic ear drops 10 ml,فيوتك نقط للاذن 10مل,clioquinol+flumethasone,Antifungal and antibacterial,23.0,Amoun,True
+166955acbf799e49,vitorols 30 tablets,فيتورولز 30 قرص,boron+magnesium+naturalcalcium+phosphorus+vitaminbcomplex+vitaminc+vitamind3+vitamink2+zinc,Multivitamins,130.0,Organic pharma > shefaa egypt pharma,True
+46198da3ad8bda1b,egy pedical plus syrup 100 ml,ايجي بيديكال بلس شراب 100 مل,calcium+menakionvitamink2+vitaminb12+vitamind,Calcium,90.0,Egyphar,True
+d5c356706c8c4ffe,vocaleive 60 pastilles,فوكاليف 60 اقراص محلاه,thymefluidextract,Sore throat,14.4,Mepaco,True
+b9df0f06716818bd,guevi with omega 3 10 sachet,جويفي مع اوميجا 3 10 اكياس,omega3+vitaminb1+vitaminb12+vitaminb6,Multivitamins,100.0,GUERISON PHARMA,True
+4bf893edaceb3414,vanery gel 100 gm,فانيري جل 100 جرام,peppermentoilcamphoroileugenoloileucalyptusoil,Analgesic.antirheumatic,69.0,Evercure,True
+a7e21d0380db2281,getaherb 120 ml syrup,جيتاهيرب شراب 120 مل,ivyleaves+thyme,Anticogh,55.0,Promax pharmaceuticals,True
+1c147c270d8359a2,aleavia ear drops 15 ml,اليفيا نقط اذن 15 مل,almondoil+coconut+garlic+oliveoil+paraffin+teatree,Moisturizing,60.0,El nile > optimasa,True
+f6ab8b8e8187dc85,andogonium syrup 100 ml,اندوجونيوم شراب 100 مل,pelargonium,Cold products,33.0,Copad egypt > andalous pharma,True
+cbfa51f0aa775567,atlatex cream 50 gm,اتلاتكس كريم 50 جم,eculeptusoilmentholoilcinnamonoilcamphoroilclovoil,Anti-inflammatory cream,95.0,Ecc > atlas pharmaceutical,True
+f1664e7d5ef5e17d,biorun massage spray 100 ml,بيوران مساج سبراي 100 مل,camphoroil+eucalyptusoil+mentholcrystals+methylsalicylate+vitamine,Massage spray,279.0,Dreams > doctor pharma,True
+ec1d95ba6899a2b7,branca 20 tablet,برانكا 20 قرص,calcium+cholecalciferol+mg+vitamink2,Multivitamin,125.0,Brand nutrition > force pharma,True
+9527e598c54f07f3,bronchrooz syrup 120 ml,برونكروز شراب 120 مل,englishivyextract,Anti cough,65.0,Brand nutrition > gomer pharma,True
+7a386b7bebd9f33c,copad 10.000 i.u. 30 caps,كوباد 10000 وحدة دولية 30 كبسولة,vitaminc300mg+vitamind10000iu,Vitamin d,267.0,Copad egypt,True
+db96a8a94680ccc0,coremend cream 50 gm,كوريميند كريم 50 جم,dimeticone+oliveoil+panthenol+royaljelly+teatreeoil+thymeoil+zincoxide,Skin care.healing,120.0,Italian cosmetics co. > core pharm,True
+991012a8585121a8,demolia gel 100 gm,ديموليا جل 100 جم,aloevera+boricacid+chamomile+chlorhexidine+glycerin+jasmine+menthol+propolisextract+teatreeextract+thymeextrat,Intimat feminine washable gel,115.0,Egyption company for cosmetics (ecc) > nouvitapharm,True
+6df41e0a6a4bde40,egyverj cream 30 gm,ايجي فيرج كريم 30 جم,aloevera+collagenelastin+teatree+zincoxide,Skin care.healing,50.0,Kempetro > egycure,True
+e982276c06962be5,erricovan 20 tab,ايريكوفان 20 قرص,b12100microgram+dedorizedgarlic+ferrousbisglycinate320mg60mgelementaliron+vitaminc+zinc,Iron,125.0,Brand nutrition > force pharma,True
+e3876832896f917c,ferrodep syrup 150 ml,فيروديب شراب 150 مل,coppergluconate+folicacid+pidozinc+sunactiveironpyrophosphate+vitaminb12+vitaminb2+vitaminb6+vitaminc+zincpidolate,Iron supplement,250.0,Erbozeta s.p.a > globe international pharmaceuticals,True
+30bd2c6b22355241,forpe 20 tabs,فوربي 20 قرص,boron+calcium+magnesium+manganese+vitamind3800+zincandvitaminc,High concentration of calcium+ magnesium+ manganese+ boron+ vit^c+ zinc* +vit d3 800,85.0,Pharmazad > novogen,True
+a2af1925d3461026,greasy cream 60 gram,جريزي كريم 60 جم,beeswax+cactus+clorhexidin+onion+panthinol,Healing.antiscar.antibacterial,165.0,Al italia > safemed,True
+d0531ad7a3d33a69,guaiscape syrup 100 ml,جايسكاب شراب 100 مل,altheaeradicisextract250mg10ml+guaifenesin100mg+noscapine133mg,Cough syrup,16.0,Rameda > philo pharm pharmaceuticals,True
+91125cd345de29f8,healovita cream 50 gm,هيلوفيتا كريم 50 جم,calendula+ceramide3+coconutoil+collagenmarine+glycerin+honey+hyaluronicacid+linoleicacid+panthenol+seedoil+sheabutter,Skin soothing and emollient cream,130.0,Egyption company for cosmetics (ecc) > nouvitapharm,True
+c81331584be4a1ba,hepta panthenol hair cream 100 gm,هيبتا بانثينول كريم شعر 100 جم,arganoil+caffein+jojobaoil+panthenol+sheabutter+vitamine,Hair care,195.0,Hepta,True
+0f2513b12f44af7c,hessta 50 mg cream,هيستا كريم 50 جم,alphabisabolol+alphapinene+beeswax+betasitosterol+calendulaex+triclosan,Healing and moisturizer cream,80.0,Cosmopack > master pharm,True
+ecaa9ac0f3421818,hoffy max massage gel 60 gm,هوفي ماكس مساج جل 60 جم,camphor+eucalptusextract+menthol,Massage gel,65.0,Smartec pharmaceuticals and cosmetics > hoffen pharma,True
+ce58befb7aa49126,jeno compound 20 caps,جينو مركب 20 كبسولة,alphalipoicacid600+folicacid+vitaminb1+vitaminb12+vitaminb6,Dietary supplements,296.0,Pharmazad > mg pharma,True
+0089d505f72afd35,rinofort nasal spray 20 ml,رينوفورت سبراي للانف 20 مل,camomil+essentialoilsofeukalyptus+glycerol+hpmc+menthol+sodhyaluronate,Soothing & moisturizing spray,130.0,Shine pharma,True
+fe9f3eeb4b1be426,ledeno skryt cream 50 gm,ليندرو كريم 50 جم,glycerinhyaluronicaciddimethiconebhtpanthenolvitaminevitamincaloeveraextractsheabutteralmondoilavocadooiljojobaoilcastoroilpropolisextracthoneylinolenicacidteatreeoilarganoiloliveoil,Emollient cream,52.0,Dreams el-haboba > la vita international cosmetics,True
+c5cf74f485570439,lobello 10 sachets,لوبيلا 10 اكياس,lactofferinandiron,Multivitamins with iron,80.0,Med care > care and cure pharma,True
+0ddc2a603bf20dfc,melanthenol cream 40 gm,ميلانثينول كريم 40 جم,almondoil+ceramide+dpanthenol5+vitamine,Skin care.moisturizing,60.0,Lana > melano pharma,True
+19a8e6e762bf4330,moscow massage cream 100 gm,موسكو كريم مساج 100 جم,camphor+emuoil+glucosamine+menthol+methylsalicylate+omga3+vitaminc,Massage cream,110.0,Hi care > tetra pharm,True
+e377c5378d2fd383,nody nasal spray 30 ml,نودي بخاخ للانف 30 مل,biotin+hyaluronicacid+pathenol+vitamina+vitamine,Moisturizing,140.0,El nile > optimasa,True
+9bf0fb7ed7abac2c,pancreat plus shampoo 250 ml,بانكريات بلس شامبو 250 مل,arganoil+biotin+collagen+keratin,Hair strengthening shampoo,280.0,Ecc > atlas pharmaceutical,True
+8db75a368cdbb3f2,philodine 10% antiseptic solution 125 ml,فيلودين 10% محلول مطهر 125 مل,povidoneiodine10,Antiseptic,20.0,Philo pharm pharmaceuticals > philo pharm,True
+999a127a310517fd,philodine 10% antiseptic solution 200 ml,فيلودين 10% محلول مطهر 200 مل,povidoneiodine10,Antiseptic,28.0,Philo pharm pharmaceuticals > philo pharm,True
+23c7a20ce0dda4d8,p-iron 30 mg 20 tab,بي-ايرون 30مجم 20 قرص,ironfullyreactedaminoacidchelatedminerals+vitaminc,Multivitamin,150.0,Copad egypt > plasma pharm,True
+3d2442f103c6524e,relacomp massage spray 100 ml,ريلاكومب مساج سبراي 100 مل,camphor+emuoil+eucalyptusoil+menthol,Massage gel,140.0,El nile cosmotics > miracle group pharmaceutical,True
+6744eb6a41346224,renofolium 30 tab,رينوفوليم 30 قرص,biotin300mcg+folicacid400mcg+niacin25mg+pantothenicacid10mg+vitaminb12250mcg+vitaminb15mg+vitaminb25mg+vitaminb65mg+vitaminc120mg,B-Complex.bitamin c,125.0,Amcomed > renovo-egypt,True
+e651939bfa3d65df,ringer lactate (compound sodium lactate) (fipco) i.v. inf. 500 ml,رينجر لاكتات (مركب صوديوم لاكتات) فيبكو محلول وريدي 500 مل,calciumchloride+potassiumchloride+sodiumchloride,Ringer,10.5,Allmed middle east,True
+e1232314bab582ae,rodevo 30 pieces,روديفو 30 قرص,b12folicacidvitamincandvitamine+b2+b3+ironzinccoppermolybdenumandvitaminasvitaminb1,Multivitamins,85.0,Med care- elobour > j.c.pharma,True
+05f9c9f6d2e297e6,scarend gel 15 gm,سكاريند جل 15 جم,cyclopentasiloxan+dimethicon+onionbulbextract,Gel,125.0,Smartec > wellness pharma,True
+a1c9c0662840e6cf,skinrama cream 60 gram,سكينراما كريم 60 جرام,arbutin+dimethiconeglycerin+e+glabridin+lascorpicacid+liquoritin+magnisum+niacinamide+teatreeoil+vitamina,Skin lightening cream for spots & dark areas.,85.0,Egyptian company for cosmetics - ecc- > akady pharma,True
+e3f4b55d01a08e51,talito 10 sachets,تاليتو 10 اكياس,folicacid+iron+lactoferrin100mg+vitaminb1+vitaminb12+vitaminb6+vitaminc+zinc,Multivitamin,130.0,Medcare > guerison pharma,True
+ee843304089e4eac,toulifly facial wash 150 ml,توليفلاي غسول للوجه 150 مل,glycolicacid+salicylicacid+seasalt+sulfur+vitaminc,Facial wash,280.0,Ecc > atlas pharmaceutical,True
+91f873d8ac52ea72,lavy 10 sachet,لافي 10 اكياس,colostrum+lactoferrein+selenium+vitamince+zinc,Multivitamin,90.0,Med care > lasante,True
+149b232447308f47,globa 20 tab,جلوبا 20 قرص,acaciagum+alphalipolicacid+folicacid+omega3+selenium+vitaminbcomplex+vitaminc+zinc,Multivitamins,145.0,Med care > auc,True
+a975d2026b27d7d3,dyvo facial cleanser,ديفو غسول منظف للوجه,alphaarbutin+chamomileextractanthemsnobilisflowerextract+glycerin+glycoldistearate+glycolicacid+honey+hyaluronicacid+kojicacid+licoriceextractglveyrrhizaglabrarootextract+panthenol+rose+vitamincascorbicacid+vitamine+wateraqua,Foaming facial cleanser,250.0,Smartec > indy cosmetics egypt,True
+f4a8a2d5fcae3db3,brovitacan joint 30 f.c.tabs,بروفيتاكان جوينت 30 قرص,chondroitinsulfate150mg+copper1mg+ginkgobiloba50mg+glucosaminesulfate750mg+hydrolyzedcollagentypeii100mg+manganese2mg+msm50mg+vitaminc100mg+vitamind3400iu,The ultimate joint care formula,270.0,Copad pharmaceutical industries > egycan pharma - elwtania,True
+de6bea7bf68440aa,methyl folate 600 mcg (ora) 30 caps,ميثيل فوليت 600 مكجم اورا 30 كبسولة,lmethylfolate,Folic acid derivative,150.0,Oralines,True
+ff67405f3f10df70,vercoza gel,فيركوزا جل,antioxidantsvitamina+clayextract+cyclopentasiloxane+glycolicacid+hydrolyzedcornstarch+keratolyticagentssalicylicacid+kojicacid+licoriceextract+sulfur+teatreeoi+vitaminc+vitamine+weatgermoil+whiteningagentstitaniumdioxide+zincoxide,Treatment of acne prone skin with mild keratolytic and whitening effect on acne spots,99.0,Dreams > a2m medical,True
+cd6f87e7d54cce8a,siliseene gel,سيليسين جل,allantoin+antioxidantstocopherol+beepropolis+botanicalsaloever+butylhydroxytoluene+caffeine+collagen+cyclopentasiloxane+dimethicone+elastin+honey+panthenol+retinylpalmitate+sheabutter+siliconsilicondioxide+simethicone+sodiumhyaluronate+zincoxide,Treatment of all types of scars,399.0,Dreams > a2m medical,True
+b4226e4dd23f2e71,iron liposomal syrup 100 ml,ايرون ليبوزومال شراب 100 مل,liposomaliron20mg+methylcobalamin+pyridoxinehydrochloride,Iron supplement,150.0,Smartec > remedium,True
+1a88321f5f2c39ef,redand 14 sachets,ريداند 14 كيس,colostrum+iron+lactoferrin,Dietary supplement,120.0,Premier international pharmaceutical > integra pharm,True
+d236bcc2f57d012c,vitonex 20 caps,فيتونيكس 20 كبسولة,folicacid+iron+vitaminb12+vitaminc,Iron supplement,100.0,Copad egypt > integra pharm,True
+cf62b18bce862da2,parten massage spray,بارتين مساج سبراي,aescin+lidocaine+methlysallcylate,Massage spray,175.0,Ecc > derma planet,True
+14d748b55dc17a3c,moisderm cream,مويسديرم كريم,algaeex+allantoin+aloeveraex+beeswax+capryliccaprictriglyce+chamomileex+chlorhexidine+grapseedoil+gylcrine+helianthusannuusex+hydrogenatedavovcadooil+jojobaoil+lanolin+oliveoil+panthenol+perseagratissimaoil+teatreeoil+vitamine+zincoxide,Skin soothig.emoliant,85.0,Smartec for cosmetic > soul pharma,True
+b85eb5561d9d89a9,mavixa gel 5gm 20 sachets,مافيكسا جل 5جم 20 كيس,aloevera+citricacid+cloveoil+ginger+peppermentoil+spearmentoil,Delay gel,240.0,Ecc > bareq,True
+eb781a27b2f16a2b,sansovit plus syrup 320 ml,سانسوفيت بلس شراب 320 مل,b1+b12+b2+b5+b6+b9+c+copper+d3+e+iron+selenium+vitaminsa+zinv,Multivitamins,210.0,Aug pharma,True
+63ee17e50d25db88,ivy spir syrup 100 ml,ايفي سبير شراب 100 مل,ivy+liquorice+thyum,Multivitamins,65.0,Dawa egypt international > dawa egypt,True
+c0698526f5816e35,colitra plus 30 tab,كوليترا بلس 30 قرص,glucosaminecollagenchondroitinvitamindvitamincb12vitamineginger,Multivitamin,345.0,Dawa egypt international > dawa egypt,True
+3023fd88303d412e,groza 20 tabs,جروزا 20 قرص,bromelain135mg+chymotrypsin400mcg+pancreatin300mg+papain180mg+rutin150mg+trypsin2500mcg,Anti edematous,170.0,Copad > hoffmann,True
+aaa5a0d492fa4e1a,devart melatonin 3 mg 30 tabs,ديفارت ميلاتونين 3مجم 30 قرص,melatonin,Sleep aid,125.0,Devartlab > bioera,True
+e907e8cea18a99d0,sildenamax 100mg 8 tabs,سيلديناماكس 100مجم 8 قرص,sildenafil,Tonic for men,86.0,Egpi > heropharm,True
+ab1516e598b8249a,ezenervac 350 mg 30 tabs,ايزينرفاك 350مجم 30 قرص,alphalipoicacid+b121000mg+benfotiamin300mg,Multivitamin,225.0,Organix industry > medi cure,True
+b5e78ea258cddce7,choletrix-d3 1000 iu oral drops 30ml,كوليتريكس دي3- 1000وحدة دولية نقط بالفم 30 مل,cholecalciferol10mcgeqtovitamind3400iu,Multivitamin,87.0,Copad egypt > ibm pharma,True
+326d0d904e3d4c29,ozlvip lotion 100ml,اوزلفيب لوشن 100 مل,chamomileextract+chlorhexidinedigluconate+glycerine+lanolin+oliveoil+panthenol+titaniumdioxide+zincoxide,Skin emollient and soothing lotion,69.0,Dreams > egy heart,True
+883b7e176c848afa,haireka shampoo 250ml,هيريكا شامبو 250 مل,almondoil+aloevera+biotin+caffeine+jojoba+keratin+lavender+oliveoil+panthenol+rosemary+sawpalmetto+thyme+vitaminc,Hair nourishing shampoo,199.0,Dreams > egy heart,True
+7b432981e1073aad,choletrix-d3 1000 iu 20 chew. tabs,كوليتريكس-د3 1000وحدة دولية 20 قرص للمضغ,cholecalciferol10mcgeqtovitamind3400iu,Multivitamin,70.0,Copad egypt > ibm pharma,True
+9b2824cca0485116,choletrix-d3 400 iu oral drops 10ml,كوليتريكس-د3 400وحدة دولية نقط بالفم 10 مل,cholecalciferol10mcgeqtovitamind3400iu,Multivitamin,55.0,Copad egypt > ibm pharma,True
+551e138861916e0b,calfood d3 film coated 30 tabs,كالفود د3 30 قرص,calcium+cholecalciferol+magnesium+zinc,Multivitamins and minerals,219.0,Copad > doctor pharma,True
+90a941cbc2ee5781,sele ibm 20 caps,سيلي اي بي ام 20 كبسولة,selenium200microgram,Anti oxidant,100.0,ibm pharma,True
+1230cd2d79b7e237,movican 30 f.c.tabs,موفيكان 30 قرص,cholecalciferol+chondroitin+copper+ginkgobilobaext50+glucosamine+hydrolyzedcollagen+manganese+mehtylsulfonylmethanemsm+vitaminc,Anti-rheumatic.osteoarthritis.anabolic agents,327.0,> incandesce,True
+41bb88a5260684bc,hosti rest syrup 120 ml,هوستيرست شراب 120 مل,primularootextract125mg+thymeextract250mg,Muco regulator.expectorant.spasmolytic,55.0,Copad > wealth,True
+20f992180f4df738,rotymo 10 sachets,روتيمو 10 اكياس,folicacid+iron+vitaminb12+vitaminb6+vitaminc+wheyprotein+zinc,Supplement,150.0,Pharma zad > megamed,True
+fb80943018217174,ketoked cream 60 gm,كوتيكيد كريم 60 جرام,calendulaextract+chamomileoil+codliveroil+greenteaextract+panthenol+zincoxide,Soothing cream,55.0,E.c.c > megamed,True
+b3cc80c43eadc527,vodial vaginal gel 120 ml,فوديال جل مهبلي 120 مل,almondoil+aloeveraextract+chamomileextract+chlorhexidine+citricacid+panthenol+rosemaryextract+teatreeoil+thymeextract+triethanolamine,Vaginal gel,55.0,E.c.c > megamed,True
+119c5b9a24ff1158,astracalmito syrup,استراكالميتو شراب,ivyleaf+thyme,Anti cough,57.0,Astratech,True
+7505c0e6884a1e11,atlantikio 30 tabs,اتلانتكيو 30 قرص,boron+calciumcarbonate+cholecalciferol+copper+magnesium+manganese+selenium+zinc,Multivitamin,150.0,Atlantis pharma,True
+3882b15da84aeb8a,atlantovit 30 tabs,اتلانتوفيت 30 قرص,calcium210mg+cupper9mg+iron8mg+magnesium100mg+manganese23mg+niacin16mg+panthothenicacid15mg+potassium80mg+riboflavin13mg+thiamine12mg+vitamina105mcg+vitaminc90mg+vitamine203mg+vitamineb62mg+zinc11mg,Multivitamine,170.0,Atlantis pharma,True
+57037bbe609ac496,boninno syrup 120 ml,بونينو شراب 120 مل,calcium+cholecalciferol+magnesium+vitaminc,Multivitamin,89.0,Innovaka,True
+121f2580989eaa8f,bonsoiree 36 tabs,بونسوار 36 قرص,calcium+cholecalciferol+magnesium+vitaminccalciumsupplement,Calcium supplement,90.0,Falcon group,True
+adfe2114550b22e0,calcicolage 20 tablets,كالسيكولاج 20 قرص,calciumcarbonate+cholecalciferol,Calcium supplements plus vitamin d,95.0,Masa,True
+14d89e6b515cb8d8,charnozam 30 capsules,شارنوزام 30 كبسولة,activatedcharcoalfennelextractcarawayextractaniseextractchamomileextractgingerextract,Antiflatulent,240.0,Hayah,True
+0e95fffe758fe4bc,chromomore 30 caps,كرومومور 30 كبسولة,levosalbutamol,Weight loss,270.0,Master med pharma,True
+a5bef2d9674e20e5,collagemoon 30 f.c. tabs,كولاجيمون 30 قرص,collagen+condroitin+glucosaminehcl500mg+msm,Condroprotective,240.0,Pharma moon,True
+1a373cf4bb504b8b,eucavan massage spray 120ml,ايوكافان مساج سبراى 120 مل,almondoil+camphoroil+cloveoil+eucalyptusoil+glycerine+menthol+pepprmintoil+thyme,Massage spray,139.0,Egy heart,True
+c1f781930663f9b1,foli-jomic 800 mg sublingual tabs,فولي-جوميك 800 مجم اقراص,b121000mcg+b610mg+folate800mcg,Multivitamins,99.0,Jomo pharm group,True
+54f800dfb2b1e8b8,glucoryl plus 2/500 mg 30 f.c. tabs,جلوورلي بلس 2/500مجم 30 قرص,glucosamine,Anti-diabetic.combined secretagogues+sensitizers,31.5,Growth pharma,True
+87e065666d9e0680,hacaci oral susp. 120 ml,هاكاشي معلق 120 مل,calcium+d3+zinc,Calcium deficiency,80.0,Medtronic,True
+cc7c55e5dd61899e,hematobap 20 caps,هيماتوباب 20 كبسولة,ferrousbisglycinate+folicacid+vitaminb12+vitb6+vitc,Hematinic,198.0,Bap pharma for trading and export,True
+e7243d163cf44019,integrado extra hair growth lotion 12 vials x 5 ml,انتجرادو اكسترا هير لوسيون 12 فيال × 5 مل,arganoil+biotin+caffiene+castoroil+emuoil+ginsengextract+glycerin+jojobaoil+kerestore20laurdimoniumhydroxypropylcarnitine+panthenol+polyquaternium67+polyquaternium7+rosemary+sawpalmetto+sophoraangus+vitamine,Hair care,620.0,Orchidia pharmaceutical industries,True
+0ae538f57bf36aef,iroeast 30 caps,ايروايست 30 كبسولة,aminoacidchelateiron28mg+folicacid400mcg+vitaminb128mcg+vitaminc60mg,Iron supplement,135.0,Middle east pharmaceuticals,True
+01d502a9fdea2707,janca-z kids syrup 120ml,جانكا -زد شراب 120 مل,boron+calcium+cholecalciferol+copper+magnesium+manganese+selenium+zinc,Calcium with strawberry flavor,65.0,Janso pharm,True
+66e956f41957ba15,kd intra-articular gel 2.5% 4.8 ml ultra one,كي دي انترا -ارتكيولار جل 2.5% 4.8 مل الترا اون,sodiumhyaluronate,Analgesic anti inflammatory and joint lubricant,9000.0,Jaxter egypt,True
+f42e0b408363fb71,kelatop cream 50 gm,كيلاتوب كريم 50 جم,betasitosterol+boswelliaserrataextract+butyrospermumparkiibutter+greenteaextract+liquoriceextract+nigellasativaseedoil+oryzasativaoil+pomegranateoil+quercetin+ricinuscommunisseedoil+saccharideisomerate+zincoxide,Skin care.healing,95.0,Servilife pharma,True
+1d28d7bae92c831c,led.g 30 tabs,ليد.جي 30 قرص,chondroitinsulfate+collagentypeii+glucosaminesulfate+hyaluronicacid+msm+turmericextract,Supports joints & cartilages health,449.0,Elixir pharma george group,True
+44a38ff0f268b4ff,marago 10 sashets,ماراجو 10 اكياس,chromium+psylliumhuskpowder,Weight control,240.0,Premier international,True
+39a460097cca0217,moryglobin 30 caps,موريجلوبين 30 كبسولة,ferrousbisglycinate,Multivitamins,195.0,Copad > master med pharma,True
+0e137f0c0e0a1bbb,nervizam 30 cap,نيرفيزام 30 كبسولة,alphalipoicacid+benfotiamine+cholecalciferol+folicacid+vitaminb12+vitaminb6,Vitamin b,580.0,Organix > hayah,True
+3380a87fa2a949bb,omigrand 1230 mg 20 caps,اوميجراند 1230 مجم 20 كبسولة,borageseedoil400mg+fishoil400mg+flaxseedoil400mg+vitamine30mg,Multivitamin,105.0,Royal group,True
+f4d47c7520ab8dd2,premier lactoferrin+vitamin c 14 sachets,بريمير لاكتوفيرين +فيتامين سي 14 كيس,lactoferrin100mg+vitaminc40mg,Nutraceutical,150.0,Premier international,True
+b6d375261fbec6c3,rebo 10 sachet,ريبو 10 كيس,betacarotene+bovinecolostrum+carrotpowder+cholecalciferol+echinacea+folicacid+kaolin+lactobacillus+lactoferrinnaturalsource+naturalvitamincliposomal+potat+probiotics+selenium+simethicone+vitaminb12+vitaminbcomplexpremixed+zinc,Ilactoferrin (natural source)+vit b-complex(pre-mixed)+folic acid +vit b12+bovine colostrum+zinc +natural vit.c(liposomal)+vit.d3 +selenium+beta carotene+ echinacea+ probiotics+ kaolin+simethicone+lactobacillus+ carrot powder+ potato powder+ polypeptide heme .,55.0,Shefaa egypt pharma,True
+eb9810682d8f63d4,redand 20 capsules,ريداند 20 كبسولة,copper+folicacid+iron+lactoferrin+vitamin6+vitaminb12+vitaminc,Dietary supplement,250.0,Integra pharm,True
+8409754deb94b451,restart-skin shower gel 200ml,ريستارت -سكين شاور جل 200 مل,aloeveraextract+caprylcapramidopropylbetaine+chamomile+cocoamidopropylbetaine+dimethicone+glycolicacid+laurylglucoside+panthenol+provitaminb5+salicylicacid+soymilk+teatreeoil+tocopherylacetate+triclosan+vitaminc,Shower gel for skin,50.0,Structure company,True
+da4a77e4ad17f34b,ron rose - fe 30 caps,رون روس - حديد 30 كبسولة,bcarotine+cholecalciferol+chromium+copper+folicacid+ironglycinate+magnesium+selenium+vitaminbcomplex+vitaminc+zinc,Multivitamin,210.0,Sano pharma,True
+62fb6a8ace2a6708,rostevo hair cream 100 gram,روستيفو كريم شعر 100 جرام,caffeine+jojobaoil+oliveoil+rosemaryoil+vitamine,Hair care,140.0,Larose,True
+6ff46a53d9fb4c60,rotahelex oral drops 30 ml,روتاهيليكس نقط فم 30 مل,ivyleaves+liquorice+thyme,Cough products,80.0,Egypharma-egypt,True
+6665b45dfb144283,saj relax massage gel 50gm,ساج ريلاكس مساج جل 50 جم,arnica+campher+cloveoil+eucalyptus+menthol,Massage gel,80.0,Pharmo,True
+48a276b49cd8d2a9,seropipe hair dropper 10 ml x 7 vials,سيروبايب هير دروبر 10 مل× 7 فيال,arganoil+biotin+coffeearabicafruitext+kamigene+kamigenk+keratin+vitamine,Hair care,525.0,Parkville,True
+6e472c88672d194f,silico care gel 30 gram,سيليكو كير جل 30 جم,cyclomethicone+cyclopentasiloxane+oliveoil+onionext+vitamine,Anti scar gel,135.0,Doctomed,True
+f033a0406504c89a,soyamed 300mg 30 cap,صوياميد 300مجم 30 كبسولة,avocadooil+soyabeanoil,Joints arthritis,300.0,Dolavet pharma,True
+4874e23fab761b97,stevia castello 30 sachets sweetener,ستيفيا كاستيلو 30 كيس,steviolglycosides+sucralose,Sweetener,100.0,Altona health,True
+06424d974bf96401,tetracongyra eye drops 10 ml,تيتراكونجيرا قطرة للعين 10 مل,clobetasonebutyrate01+tetryzolinehcl005,Antiinflammatory,52.0,Talent pharma,True
+de3d8d7e1eab5cec,tussin syrup 100 ml,توسين شراب 100 مل,diphenhydramine+guaifenesin+theophylline,Cough syrup,9.5,Mash premiere,True
+fb0f7a510960bee3,vacation facial cleansing hydrogel 200ml,فاكيشن منظف وجه هايدروجل 200 مل,allantoin+ceramide+hyaluronicacid,Facial cleansing hydro gel,275.0,Majestic biopharma,True
+216623373e06da7e,vacation sunscreen cream spf50+ 60ml,فاكيشن صنسكرين كريم اس بي اف 50+60 مل,avobenzone+collagen+titaniumdioxide,Sunscreeen cream,240.0,Majestic biopharma,True
+058ac107b6c6b5a8,vardinacare 20 mg 12 tab,فارديناكير 20 مجم 12 قرص,vardenafil,Tonic for men,84.0,Multicare egypt pharmaceutical,True
+04f7f98afa52deab,vitamin d3 drops,فيتامين دي-3 نقط فم,vitamind,Vitamin d,30.0,A n pharma,True
+b5bdf480b50aa271,vitatrictol 20 tablet,فيتاتريكتول 20 قرص,20mg+biotin150mcg+folicacid400mcg+iron+magn+pantothenicacid6mg+vitaminb126mcg+vitaminb610mg+vitamind400iuvitamine25mgvitaminc75mgthiaminvitaminb14mgriboflavinvitaminb23mgniacinvitaminb320mg+vitamink75mcg,Multivitamins& multiminrals& antioxidants,130.0,Pharma zad > biogen,True
+4b9a1e036a97faba,vorfo 30 tabs,فورفو 30 قرص,b2+b3+b5+benfotiamineb1+biotin+cobalaminb12+folicacidb9+pyridoxineb6,Multivitamin,100.0,Shefaa egypt pharma,True

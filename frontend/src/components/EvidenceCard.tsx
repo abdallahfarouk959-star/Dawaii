@@ -1,30 +1,38 @@
-/**
- * Layer & Owner
- *   Layer: Reusable source provenance and evidence presentation.
- *   Owner: Frontend; Data Engineering reviews provenance semantics.
- *
- * Responsibility
- *   Specify inspectable source records, scope/freshness context, and validated
- *   citation links so users can understand where catalog facts originated.
- *
- * Inputs / Outputs & Contract Reference
- *   Inputs: Resolved C03 evidence records, related warning/context text, and
- *   explicit missing-reference state supplied by the owning page.
- *   Outputs: Accessible source details and optional safe citation navigation.
- *   References: ARCHITECTURE.md C03, C08, C09; frontend/src/types/api.ts.
- *
- * Architectural & Layering Rules
- *   MUST distinguish source update time, retrieval time, and snapshot identity;
- *   show unknown dates and unresolved references without inventing authority.
- *   MUST render absent URLs as text, use reviewed link-safety rules, and treat
- *   source labels as untrusted text rather than executable markup.
- *   MUST keep a provenance citation distinct from clinical endorsement.
- *   MUST NOT fetch arbitrary evidence URLs, derive safety from freshness alone,
- *   imply source completeness, or hide missing/conflicting evidence.
- *
- * TODO Checklist
- *   1. Agree on evidence, missing-reference, and warning props.
- *   2. Define source/version/date/license labels and unknown-value wording.
- *   3. Add accessible optional links with safe navigation behavior.
- *   4. Verify stale, conflicting, absent-URL, and malicious-label cases.
- */
+import type { Evidence } from "../types/api.ts";
+
+const FIELD_AR: Record<string, string> = {
+  active_ingredient: "المادة الفعالة",
+  strength: "التركيز",
+  dosage_form: "الشكل الصيدلي",
+  release_type: "نوع الإطلاق",
+  route: "طريقة الاستخدام",
+};
+
+export function EvidenceCard({ evidence }: { evidence: Evidence }) {
+  return (
+    <div className="rounded-xl border border-sage/50 bg-base p-4">
+      <p className="text-xs font-bold text-forest/95" dir="auto">{evidence.data_source}</p>
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs text-forest/80">
+        <span>تحديث البيانات: {evidence.data_updated_at ?? "غير متاح"}</span>
+        <span>
+          {evidence.verification_status === "PHARMACIST_REVIEWED"
+            ? "تمت المراجعة بواسطة صيدلي"
+            : "بيانات أولية"}
+        </span>
+        <span>
+          التكافؤ الحيوي: {evidence.bioequivalence === "NOT_VERIFIED"
+            ? "لم يتم التحقق منه"
+            : evidence.bioequivalence}
+        </span>
+      </div>
+      <dl className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs text-forest/85">
+        {Object.entries(evidence.matched_fields).map(([field, matched]) => (
+          <div key={field} className="flex gap-1">
+            <dt>{FIELD_AR[field] ?? field}:</dt>
+            <dd>{matched ? "مطابق" : "غير مطابق"}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}

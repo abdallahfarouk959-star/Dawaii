@@ -1,0 +1,213 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import {
+  ApiTransportError,
+  getProduct,
+  isDemoMode,
+  sendChatMessage,
+} from "../services/dawaiApi.ts";
+import type {
+  ChatResponse,
+  ChatState,
+  DrugDetail,
+} from "../types/api.ts";
+
+export interface ChatMessage {
+  id: string;
+  role: "user" | "assistant";
+  text?: string;
+  response?: ChatResponse;
+  drugs?: DrugDetail[];
+  answeredQuestionId?: string;
+}
+
+export const MAX_CHAT_MESSAGE_LENGTH = 500;
+
+interface ChatContextValue {
+  messages: ChatMessage[];
+  chatState: ChatState | null;
+  input: string;
+  setInput: (value: string) => void;
+  loading: boolean;
+  error: string | null;
+  demoMode: boolean;
+  isOpen: boolean;
+  setIsOpen: (open: boolean) => void;
+  isExpanded: boolean;
+  setIsExpanded: (expanded: boolean) => void;
+  submitMessage: (rawMessage: string, nextState: ChatState | null) => Promise<void>;
+  handleOptionSelect: (
+    msgId: string,
+    questionId: string,
+    optionValue: string,
+    optionLabel: string,
+    msgState: ChatState | null,
+  ) => void;
+  handleNewChat: () => void;
+}
+
+const ChatContext = createContext<ChatContextValue | null>(null);
+
+export function ChatProvider({ children }: { children: ReactNode }) {
+  // Health/symptom state is kept strictly in memory only — never persisted or logged.
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [chatState, setChatState] = useState<ChatState | null>(null);
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [demoMode, setDemoMode] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const abortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    return () => abortRef.current?.abort();
+  }, []);
+
+  const submitMessage = useCallback(
+    async (rawMessage: string, nextState: ChatState | null) => {
+      const trimmed = rawMessage.trim();
+      if (trimmed.length < 1 || trimmed.length > MAX_CHAT_MESSAGE_LENGTH || loading) {
+        return;
+      }
+
+      abortRef.current?.abort();
+      const controller = new AbortController();
+      abortRef.current = controller;
+
+      const userMsg: ChatMessage = {
+        id: `u-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        role: "user",
+        text: trimmed,
+      };
+
+      setMessages((prev) => [...prev, userMsg]);
+      setInput("");
+      setError(null);
+      setLoading(true);
+
+      try {
+        const res = await sendChatMessage(
+          { message: trimmed, state: nextState },
+          controller.signal,
+        );
+
+        setDemoMode(isDemoMode());
+        setChatState(res.state ?? null);
+
+        const idsToFetch =
+          res.intent === "SEARCH" ? res.drug_ids.slice(0, 3) : res.drug_ids;
+
+        let drugs: DrugDetail[] = [];
+        if (idsToFetch.length > 0) {
+          const settled = await Promise.allSettled(
+            idsToFetch.map((id) => getProduct(id, controller.signal)),
+          );
+          drugs = settled
+            .filter(
+              (r): r is PromiseFulfilledResult<Awaited<ReturnType<typeof getProduct>>> =>
+                r.status === "fulfilled",
+            )
+            .map((r) => r.value);
+        }
+
+        if (controller.signal.aborted) return;
+
+        const assistantMsg: ChatMessage = {
+          id: `a-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          role: "assistant",
+          response: res,
+          drugs,
+        };
+
+        setMessages((prev) => [...prev, assistantMsg]);
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        const msg =
+          err instanceof ApiTransportError
+            ? err.message
+            : "حصل خطأ. حاول تاني.";
+        setError(msg);
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    },
+    [loading],
+  );
+
+  const handleOptionSelect = useCallback(
+    (
+      msgId: string,
+      questionId: string,
+      optionValue: string,
+      optionLabel: string,
+      msgState: ChatState | null,
+    ) => {
+      const baseState = msgState ?? chatState ?? { symptom_id: null, answers: {} };
+      const updatedState: ChatState = {
+        symptom_id: baseState.symptom_id,
+        answers: {
+          ...baseState.answers,
+          [questionId]: optionValue,
+        },
+      };
+
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === msgId ? { ...m, answeredQuestionId: questionId } : m,
+        ),
+      );
+
+      submitMessage(optionLabel, updatedState);
+    },
+    [chatState, submitMessage],
+  );
+
+  const handleNewChat = useCallback(() => {
+    abortRef.current?.abort();
+    setLoading(false);
+    setMessages([]);
+    setChatState(null);
+    setError(null);
+    setInput("");
+  }, []);
+
+  return (
+    <ChatContext.Provider
+      value={{
+        messages,
+        chatState,
+        input,
+        setInput,
+        loading,
+        error,
+        demoMode,
+        isOpen,
+        setIsOpen,
+        isExpanded,
+        setIsExpanded,
+        submitMessage,
+        handleOptionSelect,
+        handleNewChat,
+      }}
+    >
+      {children}
+    </ChatContext.Provider>
+  );
+}
+
+export function useChat() {
+  const ctx = useContext(ChatContext);
+  if (!ctx) {
+    throw new Error("useChat must be used within a ChatProvider");
+  }
+  return ctx;
+}

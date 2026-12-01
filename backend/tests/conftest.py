@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -7,12 +7,11 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from app.chat.triage.kb import load_kb
 from app.database import Base, get_db
 from app.engines.matcher import Matcher
 from app.engines.text_norm import normalize
 from app.main import create_app
-from app.models import DatasetMeta, Drug, SafetyFlag
+from app.models import SCHEMA_VERSION, DatasetMeta, Drug, SafetyFlag
 
 FIXTURES = Path(__file__).parent / "fixtures" / "triage"
 CARDS = Path(__file__).parent / "fixtures" / "cards"
@@ -68,8 +67,11 @@ def seed(db) -> None:
                       match_release_type="EXTENDED", match_dosage_form="TABLET",
                       severity="CAUTION", message_ar="لا تسحق", message_en="Do not crush",
                       source="test", verification_status="PRELIMINARY"))
-    db.add(DatasetMeta(id=1, data_source="test-data", data_updated_at=date(2026, 6, 1),
-                       loaded_at=__import__("datetime").datetime(2026, 11, 1), row_count=12,
+    db.add(DatasetMeta(id=1, schema_version=SCHEMA_VERSION, data_source="test-data",
+                       data_updated_at=date(2026, 6, 1),
+                       loaded_at=datetime(2026, 11, 1, tzinfo=timezone.utc), row_count=12,
+                       core_count=11, excluded_count=1, flags_count=1,
+                       source_sha256="0" * 64, source_files="dawai_core.csv",
                        version="test"))
     db.commit()
 
@@ -87,6 +89,8 @@ def db():
 
 @pytest.fixture()
 def kb():
+    from app.chat.triage.kb import load_kb
+
     return load_kb(FIXTURES, FIXTURES / "otc_ingredients.csv")
 
 
@@ -108,8 +112,8 @@ def retriever():
 @pytest.fixture()
 def client(db, kb, retriever):
     app = create_app()
-    app.state.retriever = retriever
     app.dependency_overrides[get_db] = lambda: db
     app.state.matcher = Matcher.from_session(db)
     app.state.triage_kb = kb
+    app.state.retriever = retriever
     return TestClient(app, raise_server_exceptions=False)

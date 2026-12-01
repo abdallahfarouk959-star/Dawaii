@@ -1,202 +1,126 @@
-# شرح بيانات الأدوية المصرية (DwaPrices) وطريقة استخدامها في الموديل والـ RAG
+# دليل قاعدة بيانات «دوائي» الموحّدة (`data/dawai.db`) وملف الـ RAG
 
-هذا الدليل مخصّص لفريق الـ **AI / RAG** وفريق الـ **Backend** لفهم البيانات الجاهزة على برانش `dev` والتعامل معها فورًا بدون أي خطوات معقدة.
+هذا الدليل مخصّص لجميع فرق المشروع (**Backend / Frontend / AI & RAG / Data**) للعمل من **مصدر واحد موحّد (`Single Source of Truth`)** بدون أي تضارب أو قواعد بيانات قديمة.
 
-- **المصدر:** `dwaprices.com` (تاريخ السحب: `2026-11-28`)
-- **الحجم الإجمالي للداتا الحقيقية:** **`27,819` دواء مصري** (بعد تنظيف وتصفية `6,181` سجلًا فارغًا/محجوزًا، بنسبة أخطاء سحب `0%`).
+> **تنبيه مهم:** تم إيقاف وأرشفة قاعدة `dwaprices.db` القديمة بعد دمج 100% من بياناتها مع أسعار 2026 وصور Cloudflare R2 وقواعد الأمان والتداخلات داخل **قاعدة البيانات الموحّدة الوحيدة `data/dawai.db`**.
 
-> **تنبيه سلامة طبية:** البيانات للبحث والمعلومات ومقارنة الأسعار وعرض البدائل والمثائل الاسترشادية فقط، ولا تُعد تشخيصًا أو وصفة طبية. يجب ربطها لاحقًا بقواعد `data/raw/nti_substances.csv` و`data/raw/ismp_do_not_crush.csv` المعتمدة من فريق Clinical Safety.
+- **إجمالي السجلات:** **`30,401` دواء ومنتج مصري** (`25,995` أساسي Core + `4,406` مستبعد)
+- **صور Cloudflare R2 (`WebP`):** **`26,661` صورة** (`87.7%` من الكل — `89.7%` من الأدوية)
+- **الباركود + دعم GS1 DataMatrix (QR العلب):** **`11,350` باركود**
+- **قواعد الأمان السريرية (`PRELIMINARY`):** **`189` قاعدة** (`40` NTI + `77` Do-Not-Crush + `37` جدول/مستشفيات هيئة الدواء + `35` تحذير حمل)
+- **التداخلات الدوائية (`PRELIMINARY`):** **`60` تداخلًا دوائيًا خطيرًا/ممنوعًا** (`CONTRAINDICATED` / `MAJOR`)
+
+> **تنبيه سلامة طبية:** البيانات للبحث والمعلومات ومقارنة الأسعار وعرض البدائل الاسترشادية وفحص التداخلات الأولي فقط، ولا تُعد تشخيصًا أو وصفة طبية. جميع قواعد الأمان والتداخلات تحمل حالة `PRELIMINARY` حتى مراجعتها واعتمادها من صيدلي.
 
 ---
 
-## 1) كيف تبدأ في 10 ثوانٍ؟
+## 1) كيف تبدأ في ثانيتين؟
 
-لا تحتاج لتثبيت أي مكتبات خارجية لفك الضغط أو الاستعلام من قاعدة البيانات (تعمل بـ Python 3.10+ القياسية فقط):
+لا تحتاج تثبيت أي مكتبات خارجية لفك القاعدة (يعمل بـ Python 3.10+ القياسية فقط):
 
-```bash
-git clone -b dev https://github.com/abdallahfarouk959-star/Dawaii.git
-cd Dawaii
-python scripts/dwaprices/unpack_data.py
+```powershell
+python scripts/dwaprices/unpack_data.py --force
 ```
 
-بعد تشغيل الأمر سيظهر لك داخل مجلد `data/processed/` الملفان الأساسيان جاهزين للعمل:
-1. **`data/processed/dwaprices.db`** (`76 MB`) — قاعدة بيانات SQLite شاملة لكل الجداول والعلاقات وفهرس البحث النصي `FTS5`.
-2. **`data/processed/rag_documents.jsonl`** (`59 MB`) — ملف نصوص جاهز مباشرة للـ Embeddings وبناء الـ Vector Store.
-
-*(ويمكن معاينة عينة من أول 50 دواء مباشرة على GitHub بدون تحميل في `data/samples/rag_sample_50.jsonl`).*
+سيتم فورًا فك الملفين الموحّدين:
+1. **`data/dawai.db`** (`~73 MB`) — قاعدة SQLite الموحّدة (`SCHEMA_VERSION = 2`) للباك اند والـ Tools والـ Chat.
+2. **`data/processed/rag_documents.jsonl`** (`~52 MB`) — وثائق الـ RAG المولّدة مباشرة من `data/dawai.db` (ويمكن معاينة أول 50 وثيقة في `data/samples/rag_sample_50.jsonl`).
 
 ---
 
-## 2) ما الفرق بين الملفين؟ وأيهما نستخدمه في الموديل؟
-
-أفضل معمارية للبيانات الطبية هي **Hybrid RAG (دمج SQL + Vector Search)** وليس Vector Search فقط، لأن البحث الدلالي وحده قد يخلط بين الأسعار أو التركيزات أو الأشكال الصيدلية:
+## 2) ما الفرق بين الملفين في معمارية Hybrid RAG؟
 
 | الملف | متى تستخدمه؟ |
 | :--- | :--- |
-| **`rag_documents.jsonl`** | لبناء الـ **Vector DB / Embeddings** (مثل Chroma أو Qdrant أو FAISS أو pgvector) للإجابة على الأسئلة الدلالية أو بالعامية والأعراض (مثال: *"عايز حاجة لاحتقان الأنف والجيوب الأنفية"* أو *"كريمات لحب الشباب"*). |
-| **`dwaprices.db`** | كـ **Tools / استعلامات دقيقة** للأسئلة التي تحتاج دقة 100%: السعر الحالي، أرخص مثيل بنفس المادة الفعالة، بدائل نفس الشكل الصيدلي، استبعاد مكون معين (مثل أدوية برد بدون سودوإيفيدرين لمرضى الضغط)، والبحث النصي السريع بالعربي والإنجليزي (`FTS5`). |
+| **`data/processed/rag_documents.jsonl`** | لبناء الـ **Vector DB / Embeddings** (مثل Chroma / Qdrant / FAISS / pgvector) للإجابة على الأسئلة الدلالية والأعراض بالعامية والفصحى. |
+| **`data/dawai.db`** | كـ **Deterministic SQL Tools** أو عبر FastAPI (`/api/v1/*`) للأسئلة التي تتطلب دقة 100%: السعر المحدّث 2026، المثائل Grade A (`equivalence_key`)، فحص التداخلات الدوائية (`drug_interactions`)، تحذيرات الأمان (`patient_safety_flags`)، الباركود/GS1، استبعاد مادة فعالة معينة (`drug_ingredients`)، والبحث النصي `FTS5` (`drugs_fts`). |
 
 ---
 
-## 3) شرح الجداول والأعمدة داخل `dwaprices.db`
+## 3) الجداول الموجودة داخل `data/dawai.db` (`SCHEMA_VERSION = 2`)
 
-### أ) جدول `medicines` (الجدول الرئيسي — 27,819 دواء بحالة `status = 'ok'`)
-| العمود | الشرح | نسبة الامتلاء |
-| :--- | :--- | :---: |
-| `id` | رقم الدواء الفريد (نفس رقم `med.php?id=...` على الموقع) | 100% |
-| `arabic_name` / `arabic_name_norm` | الاسم بالعربي + نسخة موحّدة للبحث (`أ/إ/آ→ا`، `ة→ه`، `ى→ي` بدون تشكيل) | 100% |
-| `trade_name` | الاسم التجاري بالإنجليزي (يشمل التركيز والعبوة غالبًا) | 100% |
-| `scientific_name` | المادة الفعالة كما وردت في الموقع | 89.4% |
-| `canonical_active` | **المادة الفعالة الموحّدة** (تم توحيد المرادفات مثل `paracetamol(acetaminophen)` → `paracetamol` وترتيب المكونات أبجديًا للربط الدقيق بين المثائل) — `9,206` تركيبة فريدة | 89.4% |
-| `category` / `category_norm` | التصنيف الدوائي (مثل `Cold products`, `Anti-acne`) — `2,866` تصنيفًا | 95.0% |
-| `dosage_form` | الشكل الصيدلي المستخرج (`tablet`, `capsule`, `syrup`, `cream`, `gel`, `ampoule`, `vial`, `drops`, `sachet`, `spray`, ...) | 92.7% |
-| `company` | الشركة المنتجة — `5,559` شركة | 98.0% |
-| `new_price` / `new_price_num` | السعر الحالي بالجنيه المصري (نص + رقم `REAL` للترتيب والفلترة) | 100% *(فلتر `> 0` لاستبعاد 127 دواء بسعر 0)* |
-| `old_price` / `unit_price` | السعر القديم + سعر الوحدة/الشريط | 100% |
-| `price_updated_at` | تاريخ آخر تحديث للسعر (مهم عرضه في إجابة الموديل) | 91.5% |
-| `units_major` / `units_minor` | عدد الوحدات الكبرى والصغرى في العلبة | 100% |
-| `volume` / `concentration` / `barcode` | الحجم، التركيز، والباركود الدولي (عند توفره) | 38%–61% |
-| `uses` / `uses_enriched` / `uses_source` | دواعي الاستعمال بالعربي: `uses` الأصلي (`30.2%`) و`uses_enriched` بعد إثراء الأدوية الناقصة من مثائل نفس المادة الفعالة (`63.2%` = `17,590` دواء) مع حقل `uses_source` (`direct` أو `inherited`) | 63.2% |
-| `pharmacology` / `pharmacology_enriched` / `pharmacology_source` | الوصف الدوائي بالإنجليزي: الأصلي (`49.3%`) والمُثرى (`71.4%` = `19,851` دواء) | 71.4% |
-| `image_url` / `url` / `similars_url` | رابط صورة الدواء، رابط صفحته، ورابط البدائل على الموقع | 100% |
-
-### ب) جداول العلاقات والبحث السريع
-- **`active_ingredients` (9,238 مكونًا) + `medicine_ingredients`:** جدول مفصول لكل مكون فعّال على حدة — يتيح استعلامات مثل *"أدوية تحتوي على باراسيتامول ولا تحتوي على سودوإيفيدرين"*.
-- **`therapeutic_uses` (72 تصنيفًا) + `medicine_uses` (5,634 رابطًا):** تصنيفات الاستعمالات العربية الشائعة من صفحات `ause.php` (مثل: *البرد، الكحة، حب الشباب، القولون، الضغط، السكر، الفيتامينات...*).
-- **`medicines_fts` (SQLite FTS5):** فهرس بحث نصي كامل (`BM25`) على الأسماء العربية الموحّدة والإنجليزية والمادة الفعالة والتصنيف والشركة ودواعي الاستعمال والفارماكولوجي.
-
-### ج) الـ SQL Views الجاهزة للبدائل والمثائل (تعمل بسطر استعلام واحد)
-1. **`v_similars` (المثائل):** تربط كل دواء بجميع الأدوية التي لها **نفس المادة الفعالة الموحّدة (`canonical_active`)** مع حقل `same_dosage_form` (`1` إذا كان نفس الشكل الصيدلي، `0` غير ذلك) وحقل `price_diff` (فرق السعر).
-2. **`v_alternatives` (البدائل العلاجية):** تربط كل دواء بالأدوية التي في **نفس التصنيف الدوائي** (`category_norm`) لكن **بمادة فعالة مختلفة**.
-3. **`v_use_alternatives` (بدائل نفس الاستعمال):** تربط الأدوية المشتركة في نفس تصنيف `ause.php` العربي.
+| الجدول | عدد الصفوف | الوظيفة |
+| :--- | :---: | :--- |
+| **`drugs_normalized`** | `30,401` | الجدول الرئيسي لكل الأدوية والمنتجات: الأسماء العربية/الإنجليزية الموحّدة، المادة الفعالة، التركيز، الشكل الصيدلي، `release_type`، `route`، `equivalence_key`، السعر 2026 + السعر القديم + `price_updated_at` + `price_stale`، حجم العبوة وسعر الوحدة، الباركود، `dispensing_status` (`CONTROLLED`/`HOSPITAL_ONLY`/`RX`/`OTC`)، `usage_ar`، `pharmacology_en`، `therapeutic_uses`، ورابط صورة R2 `image_url`. |
+| **`drug_ingredients`** | علائقي | جدول `(drug_id, ingredient_key)` مفصول لكل مكون فعال لسرعة الفلترة والاستبعاد (مثل: أدوية برد بدون `pseudoephedrine` أو بدون `caffeine`). |
+| **`drug_therapeutic_uses`** | علائقي | جدول `(drug_id, use_name)` يربط الأدوية بأكثر من 72 تصنيف استعمال عربي شائع. |
+| **`patient_safety_flags`** | `189` | قواعد الأمان الثابتة (`NTI`، `DO_NOT_CRUSH`، `CONTROLLED`، `PREGNANCY_RISK`) بنصوص عربية وإنجليزية معتمدة (لا تُولّد بالذكاء الاصطناعي أبدًا). |
+| **`drug_interactions`** | `60` | أزواج التداخلات الدوائية الخطيرة والممنوعة (`CONTRAINDICATED` / `MAJOR`) بين المواد الفعالة. |
+| **`drugs_fts`** | `30,401` | فهرس SQLite **`FTS5`** (`unicode61`) للبحث النصي السريع بالعربي والإنجليزي ودواعي الاستعمال والفارماكولوجي. |
+| **`dataset_meta`** | `1` | بيانات إصدار القاعدة وتاريخ التحديث والـ SHA-256 لمصادرها. |
 
 ---
 
-## 4) شرح هيكل ملف `rag_documents.jsonl`
+## 4) أمثلة Python جاهزة للفريق (بدون مكتبات خارجية)
 
-كل سطر في الملف عبارة عن JSON مستقل يمثل دواءً واحدًا (Chunk نظيف ومكتمل بدون تقطيع عشوائي):
+### مثال 1: بحث سريع باستخدام `drugs_fts` (FTS5)
+```python
+import sqlite3
 
-```json
-{
-  "id": "med_1",
-  "text": "الدواء: ون تو ثري شراب 120 مل | Trade Name: 1 2 3 (one two three) syrup 120 ml (ID: 1)\nالمادة الفعالة (Active Ingredient): Chlorpheniramine+paracetamol+pseudoephedrine | Canonical: chlorpheniramine+paracetamol+pseudoephedrine\nالتصنيف (Category): Cold products | الشكل الصيدلي (Dosage Form): syrup | الشركة (Company): Hikma pharma\nالسعر الحالي: 40.00 ج.م (سعر الوحدة: 40.00 ج.م | السعر القديم: 32.00 ج.م | آخر تحديث: 2026-10-14)\nتصنيفات الاستعمال الشائعة: البرد\nدواعي الاستعمال: ...\nPharmacology: ...\nأقرب المثائل بنفس المادة الفعالة (18 إجمالي): ...",
-  "metadata": {
-    "med_id": 1,
-    "arabic_name": "ون تو ثري شراب 120 مل",
-    "trade_name": "1 2 3 (one two three) syrup 120 ml",
-    "canonical_active": "chlorpheniramine+paracetamol+pseudoephedrine",
-    "ingredients": ["chlorpheniramine", "paracetamol", "pseudoephedrine"],
-    "category": "Cold products",
-    "dosage_form": "syrup",
-    "company": "Hikma pharma",
-    "price": 40.0,
-    "price_updated_at": "2026-10-14",
-    "ause_categories": ["البرد"],
-    "similars_count": 18,
-    "alternatives_count": 201,
-    "uses_source": "direct",
-    "pharmacology_source": "direct",
-    "url": "https://dwaprices.com/med.php?id=1"
-  }
-}
+conn = sqlite3.connect("file:data/dawai.db?mode=ro", uri=True)
+conn.row_factory = sqlite3.Row
+
+rows = conn.execute(
+    """
+    SELECT d.id, d.name_ar, d.name_en, d.price_egp, d.price_updated_at, d.dispensing_status
+    FROM drugs_fts f
+    JOIN drugs_normalized d ON d.id = f.drug_id
+    WHERE drugs_fts MATCH 'augmentin'
+    ORDER BY d.in_core DESC, bm25(drugs_fts)
+    LIMIT 10
+    """
+).fetchall()
+
+for r in rows:
+    print(dict(r))
+conn.close()
 ```
 
----
+### مثال 2: جلب أرخص المثائل الدقيقة (`Grade A`) لنفس الدواء
+```python
+import sqlite3
 
-## 5) أمثلة Python جاهزة للتيم
+conn = sqlite3.connect("file:data/dawai.db?mode=ro", uri=True)
+conn.row_factory = sqlite3.Row
 
-### مثال 1: تحميل `rag_documents.jsonl` لبناء الـ Embeddings
-*(يُفضّل استخدام نموذج Embeddings يدعم العربي والإنجليزي معًا مثل `BAAI/bge-m3` أو `text-embedding-3-small` أو `gemini-embedding-001`)*:
+target = conn.execute(
+    "SELECT id, name_en, equivalence_key, price_egp FROM drugs_normalized WHERE lower(name_en) LIKE 'concor 5 mg%' AND equivalence_key IS NOT NULL LIMIT 1"
+).fetchone()
 
+alts = conn.execute(
+    """
+    SELECT id, name_en, name_ar, price_egp, compare_price_egp, price_updated_at
+    FROM drugs_normalized
+    WHERE equivalence_key = ? AND id != ? AND in_core = 1 AND unavailable = 0
+    ORDER BY price_missing ASC, compare_price_egp ASC
+    LIMIT 10
+    """,
+    (target["equivalence_key"], target["id"]),
+).fetchall()
+
+for a in alts:
+    print(dict(a))
+conn.close()
+```
+
+### مثال 3: تحميل `rag_documents.jsonl` لبناء الـ Embeddings
 ```python
 import json
 from pathlib import Path
 
-docs = []
 with Path("data/processed/rag_documents.jsonl").open(encoding="utf-8") as f:
-    for line in f:
-        docs.append(json.loads(line))
+    docs = [json.loads(line) for line in f]
 
-print(f"إجمالي الوثائق: {len(docs):,}")
-print(docs[0]["text"])
+print(f"إجمالي الوثائق الموحدة: {len(docs):,}")
+print(docs[0]["metadata"])
 ```
 
-### مثال 2: جلب أرخص المثائل بنفس المادة الفعالة والشكل الصيدلي (Tool للـ LLM)
-```python
-import sqlite3
+---
 
-conn = sqlite3.connect("data/processed/dwaprices.db")
-conn.row_factory = sqlite3.Row
-
-similars = conn.execute(
-    """
-    SELECT similar_med_id, similar_arabic_name, similar_trade_name,
-           similar_company, similar_dosage_form, similar_price, same_dosage_form
-    FROM v_similars
-    WHERE med_id = ? AND similar_price > 0
-    ORDER BY same_dosage_form DESC, similar_price ASC
-    LIMIT 10
-    """,
-    (1,),
-).fetchall()
-
-for row in similars:
-    print(dict(row))
-```
-
-### مثال 3: البحث النصي السريع بـ `FTS5` (بالعربي أو الإنجليزي)
-```python
-import re, sqlite3
-
-def normalize_arabic(text: str) -> str:
-    text = re.sub(r"[\u064B-\u065F\u0670\u0640]", "", text)
-    text = re.sub(r"[أإآٱ]", "ا", text)
-    return text.replace("ة", "ه").replace("ى", "ي").strip()
-
-conn = sqlite3.connect("data/processed/dwaprices.db")
-q = " AND ".join(f'"{w}"' for w in normalize_arabic("احتقان الأنف والجيوب الأنفية").split())
-
-rows = conn.execute(
-    """
-    SELECT m.id, m.arabic_name, m.trade_name, m.new_price, m.canonical_active
-    FROM medicines_fts
-    JOIN medicines m ON m.id = medicines_fts.med_id
-    WHERE medicines_fts MATCH ? AND m.status = 'ok'
-    ORDER BY bm25(medicines_fts) ASC
-    LIMIT 5
-    """,
-    (q,),
-).fetchall()
-
-for r in rows:
-    print(r)
-```
-
-### مثال 4: فلترة بالمكونات (يحتوي على مادة ويستبعد مادة أخرى)
-```python
-import sqlite3
-
-conn = sqlite3.connect("data/processed/dwaprices.db")
-rows = conn.execute(
-    """
-    SELECT m.id, m.arabic_name, m.new_price_num, m.canonical_active
-    FROM medicines m
-    JOIN medicine_ingredients mi ON mi.med_id = m.id
-    JOIN active_ingredients ai ON ai.ingredient_id = mi.ingredient_id
-    WHERE m.status = 'ok'
-      AND ai.name = 'paracetamol'
-      AND m.dosage_form = 'syrup'
-      AND m.new_price_num > 0 AND m.new_price_num <= 50
-      AND m.id NOT IN (
-          SELECT mi2.med_id FROM medicine_ingredients mi2
-          JOIN active_ingredients ai2 ON ai2.ingredient_id = mi2.ingredient_id
-          WHERE ai2.name = 'pseudoephedrine'
-      )
-    ORDER BY m.new_price_num ASC
-    LIMIT 10
-    """
-).fetchall()
-
-for r in rows:
-    print(r)
-```
+## 5) كيف تعدّل البيانات أو تضيف أدوية جديدة؟
+راجع الدليل المختصر في [`data/DATA_MANAGEMENT_GUIDE.md`](../../data/DATA_MANAGEMENT_GUIDE.md):
+1. أضف أو عدّل أو احذف أي دواء فقط داخل `data/processed/manual_overrides.csv` (أو ملفات الأمان في `data/raw/*.csv`).
+2. شغّل أمر إعادة البناء الموحد:
+   ```powershell
+   python scripts/dwaprices/rebuild_dawai_all.py
+   ```

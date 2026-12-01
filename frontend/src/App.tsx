@@ -1,63 +1,58 @@
-import { useEffect, useState } from "react";
-import { api, ApiError } from "./lib/api";
-import type { SearchItem } from "./types/api";
+import { lazy, Suspense, useLayoutEffect } from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { LandingPage } from "./pages/LandingPage.tsx";
+import { CapsuleCursor } from "./components/reactbits/CapsuleCursor";
+import { ChatProvider } from "./context/ChatContext.tsx";
+import { ChatWidget } from "./components/ChatWidget.tsx";
 
-// Placeholder shell: proves the contract end to end. The real UI is built next.
-export default function App() {
-  const [q, setQ] = useState("");
-  const [items, setItems] = useState<SearchItem[]>([]);
-  const [didYouMean, setDidYouMean] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+const SearchPage = lazy(() => import("./pages/SearchPage.tsx"));
+const DrugDetailsPage = lazy(() => import("./pages/DrugDetailsPage.tsx"));
+const CategoriesPage = lazy(() => import("./pages/CategoriesPage.tsx"));
+const NearbyPharmaciesPage = lazy(() => import("./pages/NearbyPharmaciesPage.tsx"));
+const ScanRxPage = lazy(() => import("./pages/ScanRxPage.tsx"));
+const ChatPage = lazy(() => import("./pages/ChatPage.tsx"));
+const AboutPage = lazy(() => import("./pages/AboutPage.tsx"));
 
-  useEffect(() => {
-    if (q.trim().length < 2) {
-      setItems([]);
-      setDidYouMean(null);
-      return;
-    }
-    const ctrl = new AbortController();
-    const t = setTimeout(() => {
-      api
-        .search(q, ctrl.signal)
-        .then((r) => {
-          setItems(r.items);
-          setDidYouMean(r.did_you_mean);
-          setError(null);
-        })
-        .catch((e) => {
-          if ((e as Error).name !== "AbortError") setError(e instanceof ApiError ? e.message : "حصل خطأ");
-        });
-    }, 250);
-    return () => {
-      clearTimeout(t);
-      ctrl.abort();
-    };
-  }, [q]);
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
 
+  useLayoutEffect(() => {
+    if (hash) return;
+
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname, hash]);
+
+  return null;
+}
+
+function PageLoader() {
   return (
-    <main className="mx-auto max-w-2xl p-4">
-      <h1 className="mb-4 text-2xl font-bold">دواء</h1>
-      <input
-        className="w-full rounded border p-3"
-        placeholder="اكتب اسم الدوا بالعربي أو الإنجليزي"
-        value={q}
-        onChange={(e) => setQ(e.target.value)}
-        aria-label="بحث عن دواء"
-      />
-      {didYouMean && <p className="mt-2 text-sm">تقصد: {didYouMean}؟</p>}
-      {error && <p className="mt-2 text-sm text-red-700">{error}</p>}
-      <ul className="mt-4 space-y-2">
-        {items.map((d) => (
-          <li key={d.id} className="rounded border p-3">
-            <div className="font-medium">{d.name_en}</div>
-            <div className="text-sm">
-              {d.price_egp === null ? "السعر غير متاح" : `${d.price_egp} جنيه`}
-              {d.price_stale && d.price_egp !== null ? " (سعر قديم)" : ""}
-            </div>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-8 text-xs">المعلومات للإرشاد فقط. استشر الصيدلي أو الدكتور، وتأكد من السعر في الصيدلية.</p>
-    </main>
+    <div className="flex min-h-[60vh] items-center justify-center bg-base" dir="rtl">
+      <p className="text-sm text-forest/85">جارٍ التحميل…</p>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <ScrollToTop />
+      <ChatProvider>
+        <CapsuleCursor />
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/search" element={<SearchPage />} />
+            <Route path="/categories" element={<CategoriesPage />} />
+            <Route path="/pharmacies" element={<NearbyPharmaciesPage />} />
+            <Route path="/drugs/:drug_id" element={<DrugDetailsPage />} />
+            <Route path="/scan-rx" element={<ScanRxPage />} />
+            <Route path="/chat" element={<ChatPage />} />
+            <Route path="/about" element={<AboutPage />} />
+          </Routes>
+        </Suspense>
+        <ChatWidget />
+      </ChatProvider>
+    </BrowserRouter>
   );
 }

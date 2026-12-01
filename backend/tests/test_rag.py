@@ -201,10 +201,10 @@ def test_startup_guards_for_the_index(tmp_path):
     path = tmp_path / "r.db"
     store = SqliteStore(path)
     store.reset("some-other-embedder", 8)
-    assert build_retriever(Settings(rag_db_path=str(path), rag_embedder="hash")) is None  # mismatch
+    assert build_retriever(Settings(_env_file=None, rag_db_path=str(path), rag_embedder="hash")) is None  # mismatch
     store.reset("hash-1024", 1024)
     store.conn.execute("INSERT OR REPLACE INTO meta VALUES ('has_unreviewed', '1')")
     store.conn.commit()
     with pytest.raises(RuntimeError):
-        build_retriever(Settings(rag_db_path=str(path), rag_embedder="hash", app_env="production"))
-    assert build_retriever(Settings(rag_db_path=str(tmp_path / "missing.db"))) is None
+        build_retriever(Settings(_env_file=None, rag_db_path=str(path), rag_embedder="hash", env="production"))
+    assert build_retriever(Settings(_env_file=None, rag_db_path=str(tmp_path / "missing.db"))) is None

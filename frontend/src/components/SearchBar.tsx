@@ -1,29 +1,118 @@
-/**
- * Layer & Owner
- *   Layer: Reusable catalog query input presentation.
- *   Owner: Frontend.
- *
- * Responsibility
- *   Specify accessible Arabic/Latin query entry, clear and submit actions,
- *   and debounced intent while the page owns actual request state.
- *
- * Inputs / Outputs & Contract Reference
- *   Inputs: Controlled query text, busy/disabled status, validation feedback,
- *   and parent callbacks for edits, query intent, submission, and clearing.
- *   Outputs: Updated input and a trimmed valid query callback; no API response.
- *   References: ARCHITECTURE.md C04, C09; frontend/src/types/api.ts.
- *
- * Architectural & Layering Rules
- *   MUST follow the 120-character query bound and 300 ms debounce policy,
- *   support immediate keyboard submission, and suppress duplicate intent.
- *   MUST preserve entered display text and avoid requests for blank queries.
- *   MUST expose labels and async status accessibly and support mixed scripts.
- *   MUST NOT fetch results, own cancellation, persist queries, normalize
- *   clinical names, guess products, or infer symptoms and diagnoses.
- *
- * TODO Checklist
- *   1. Define controlled props and edit/submit/clear callback semantics.
- *   2. Specify debounce cleanup, explicit-submit behavior, and blank handling.
- *   3. Add accessible validation, busy messaging, and direction handling.
- *   4. Verify keyboard entry, rapid edits, clearing, and duplicate suppression.
- */
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { Search, X } from "lucide-react";
+
+const MAX_LENGTH = 100;
+const DEBOUNCE_MS = 300;
+
+interface SearchBarProps {
+  initialQuery?: string;
+  onSearch: (query: string) => void;
+  onClear?: () => void;
+  statusMessage?: string;
+  disabled?: boolean;
+}
+
+export function SearchBar({
+  initialQuery = "",
+  onSearch,
+  onClear,
+  statusMessage,
+  disabled = false,
+}: SearchBarProps) {
+  const [value, setValue] = useState(initialQuery);
+  const lastEmittedRef = useRef(initialQuery);
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearDebounce = useCallback(() => {
+    if (debounceRef.current !== null) {
+      clearTimeout(debounceRef.current);
+      debounceRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    setValue(initialQuery);
+    lastEmittedRef.current = initialQuery;
+  }, [initialQuery]);
+
+  useEffect(() => clearDebounce, [clearDebounce]);
+
+  const emitDebounced = useCallback(
+    (q: string) => {
+      clearDebounce();
+      debounceRef.current = setTimeout(() => {
+        debounceRef.current = null;
+        const trimmed = q.trim();
+        if (trimmed === lastEmittedRef.current.trim()) return;
+        lastEmittedRef.current = trimmed;
+        if (trimmed.length >= 2) onSearch(trimmed);
+        else if (trimmed.length === 0) onClear?.();
+      }, DEBOUNCE_MS);
+    },
+    [clearDebounce, onSearch, onClear],
+  );
+
+  const handleChange = (text: string) => {
+    if (text.length > MAX_LENGTH) return;
+    setValue(text);
+    emitDebounced(text);
+  };
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    clearDebounce();
+    const trimmed = value.trim();
+    if (trimmed.length < 2) return;
+    lastEmittedRef.current = trimmed;
+    onSearch(trimmed);
+  };
+
+  const handleClear = () => {
+    clearDebounce();
+    setValue("");
+    lastEmittedRef.current = "";
+    onClear?.();
+  };
+
+  const isLtr = /^[\x20-\x7E]/.test(value);
+
+  return (
+    <form onSubmit={handleSubmit} role="search" className="w-full">
+      <div className="flex items-center rounded-xl border border-sage/50 bg-card p-1.5 transition-colors focus-within:border-forest">
+        <Search className="mx-2 h-5 w-5 shrink-0 text-forest/80" aria-hidden="true" />
+        <input
+          value={value}
+          onChange={(e) => handleChange(e.target.value)}
+          dir={isLtr ? "ltr" : "rtl"}
+          inputMode="search"
+          className={`min-w-0 flex-1 px-2 py-2 text-sm text-pine outline-none ${isLtr ? "font-english" : ""}`}
+          placeholder="ابحث بالاسم العربي أو الإنجليزي أو المادة الفعالة أو الباركود"
+          aria-label="البحث عن دواء"
+          maxLength={MAX_LENGTH}
+          autoComplete="off"
+          disabled={disabled}
+        />
+        {value.length > 0 && (
+          <button
+            type="button"
+            onClick={handleClear}
+            className="mx-1 flex h-7 w-7 items-center justify-center rounded-lg text-forest/80 transition-colors hover:text-forest"
+            aria-label="مسح البحث"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        )}
+        <button
+          type="submit"
+          disabled={disabled || value.trim().length < 2}
+          className="rounded-lg bg-pine px-5 py-2.5 text-sm font-bold text-base transition-opacity hover:opacity-90 disabled:opacity-50"
+        >
+          ابحث
+        </button>
+      </div>
+      <p aria-live="polite" className="mt-2 min-h-5 text-xs text-forest/85">
+        {statusMessage ?? ""}
+      </p>
+    </form>
+  );
+}
