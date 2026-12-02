@@ -357,9 +357,15 @@ def test_nominatim_provider_configuration_is_safe(url):
 
 
 def test_superset_radius_cache_hit_and_retry_after_on_503(client, monkeypatch):
-    calls = mock_upstream(monkeypatch, lambda _: httpx.Response(200, json={
-        "elements": [node(1, lat=30.005), node(2, lat=30.02)]
-    }))
+    def handler(request):
+        query = parse_qs(request.content.decode())["data"][0]
+        if "31.0,31.0" in query:
+            return httpx.Response(503)
+        return httpx.Response(200, json={
+            "elements": [node(1, lat=30.005), node(2, lat=30.02)]
+        })
+
+    calls = mock_upstream(monkeypatch, handler)
     wide = client.get("/api/v1/pharmacies/nearby?lat=30&lon=31&radius=3000")
     assert wide.status_code == 200
     assert [item["id"] for item in wide.json()["data"]["items"]] == ["node/1", "node/2"]
@@ -369,7 +375,6 @@ def test_superset_radius_cache_hit_and_retry_after_on_503(client, monkeypatch):
     assert [item["id"] for item in narrow.json()["data"]["items"]] == ["node/1"]
     assert len(calls) == 1
 
-    mock_upstream(monkeypatch, lambda _: httpx.Response(503))
     failed = client.get("/api/v1/pharmacies/nearby?lat=31&lon=31&radius=1000")
     assert failed.status_code == 503
     assert int(failed.headers["retry-after"]) >= 1
