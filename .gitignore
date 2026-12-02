@@ -78,3 +78,9 @@ data/processed/price_anomalies_review.csv
 live_pharmacies_2026.db*
 
 data/raw/eda/
+
+# Local QA screenshots & large raw/backup files
+docs/qa/*/screenshots/
+data/raw/*.csv
+data/safety/*.before-*.db
+
