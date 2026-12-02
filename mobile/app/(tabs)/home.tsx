@@ -27,7 +27,7 @@ import { useAuth } from "../../src/context/AuthContext";
 import { useMedications } from "../../src/context/MedicationsContext";
 import { useTheme } from "../../src/theme/ThemeContext";
 import { FONTS, RADII, SPACING } from "../../src/theme/tokens";
-import { formatTime12hAr, MEAL_AR } from "../../src/utils/drugDisplay";
+import { formatCairoDate, formatTime12hAr, MEAL_AR } from "../../src/utils/drugDisplay";
 
 const POPULAR_SEARCHES = [
   "Panadol",
@@ -46,7 +46,7 @@ export default function HomeScreen() {
   const { medications, doseLogs, logDose } = useMedications();
 
   const nextDose = useMemo(() => {
-    const todayStr = new Date().toISOString().slice(0, 10);
+    const todayStr = formatCairoDate();
     const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
 
     const slots: {

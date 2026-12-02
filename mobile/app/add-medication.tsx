@@ -18,7 +18,7 @@ import type { MealRelation, SearchItem } from "../src/api/types";
 import { useMedications } from "../src/context/MedicationsContext";
 import { useTheme } from "../src/theme/ThemeContext";
 import { FONTS, RADII, SPACING } from "../src/theme/tokens";
-import { formatTime12hAr, MEAL_AR } from "../src/utils/drugDisplay";
+import { formatCairoDate, formatTime12hAr, MEAL_AR } from "../src/utils/drugDisplay";
 
 const FREQUENCY_PRESETS = [
   { count: 1, label: "مرة يومياً", times: ["09:00"] },
@@ -109,12 +109,12 @@ export default function AddMedicationScreen() {
     const freq = FREQUENCY_PRESETS[freqIdx];
     const dur = DURATION_OPTIONS.find((d) => d.key === durationKey) ?? DURATION_OPTIONS[0];
     const start = new Date();
-    const startDate = start.toISOString().slice(0, 10);
+    const startDate = formatCairoDate(start);
     let endDate: string | null = null;
     if (!dur.chronic && dur.days) {
       const end = new Date(start);
       end.setDate(start.getDate() + dur.days);
-      endDate = end.toISOString().slice(0, 10);
+      endDate = formatCairoDate(end);
     }
 
     const res = await addMedication({

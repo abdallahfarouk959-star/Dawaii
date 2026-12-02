@@ -25,7 +25,7 @@ import { useAuth } from "../../src/context/AuthContext";
 import { useMedications } from "../../src/context/MedicationsContext";
 import { useTheme } from "../../src/theme/ThemeContext";
 import { FONTS, RADII, SPACING } from "../../src/theme/tokens";
-import { formatTime12hAr, MEAL_AR } from "../../src/utils/drugDisplay";
+import { formatCairoDate, formatTime12hAr, MEAL_AR } from "../../src/utils/drugDisplay";
 
 const DAY_NAMES_AR = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"];
 
@@ -42,7 +42,7 @@ export default function MyMedicationsScreen() {
       const d = new Date(base);
       d.setDate(base.getDate() + i);
       out.push({
-        dateStr: d.toISOString().slice(0, 10),
+        dateStr: formatCairoDate(d),
         dayNum: d.getDate(),
         label: DAY_NAMES_AR[d.getDay()],
       });
@@ -50,9 +50,7 @@ export default function MyMedicationsScreen() {
     return out;
   }, []);
 
-  const [selectedDate, setSelectedDate] = useState(
-    () => new Date().toISOString().slice(0, 10)
-  );
+  const [selectedDate, setSelectedDate] = useState(() => formatCairoDate());
 
   const catalogDrugIds = useMemo(
     () =>

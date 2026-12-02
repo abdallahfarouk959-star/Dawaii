@@ -74,6 +74,28 @@ export function formatTime12hAr(hhmm: string): string {
   return `${String(h12).padStart(2, "0")}:${m} ${period}`;
 }
 
+/** Format a Date as YYYY-MM-DD in Africa/Cairo timezone for shared Supabase medication_logs sync. */
+export function formatCairoDate(date: Date = new Date()): string {
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Africa/Cairo",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(date);
+    const y = parts.find((p) => p.type === "year")?.value;
+    const m = parts.find((p) => p.type === "month")?.value;
+    const d = parts.find((p) => p.type === "day")?.value;
+    if (y && m && d) return `${y}-${m}-${d}`;
+  } catch {
+    // Fallback to local calendar date if Intl timeZone data is unavailable
+  }
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
 export function friendlyInsufficientReasonAr(reason: string | null | undefined): string {
   if (!reason) {
     return "لسه بنراجع بيانات الدواء ده — اسأل الصيدلي عن البديل المطابق.";

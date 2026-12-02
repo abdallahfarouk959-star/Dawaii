@@ -16,6 +16,7 @@ import {
   scheduleLocalMedicationReminders,
 } from "../services/notifications";
 import { supabase } from "../services/supabase";
+import { formatCairoDate } from "../utils/drugDisplay";
 import { useAuth } from "./AuthContext";
 
 const LOCAL_MEDS_KEY = "dawai_local_medications_v1";
@@ -140,7 +141,7 @@ function mapRowToMedication(row: PatientMedicationRow): UserMedication {
     times_per_day: row.times_per_day ?? times.length,
     dose_times: times,
     meal_relation: meal,
-    start_date: row.start_date ?? new Date().toISOString().slice(0, 10),
+    start_date: row.start_date ?? formatCairoDate(),
     end_date: row.end_date ?? null,
     is_chronic: Boolean(row.is_chronic),
     sync_google_calendar: Boolean(row.calendar_synced),
