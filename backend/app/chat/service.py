@@ -1,12 +1,14 @@
 """Chat orchestration: gate -> router -> deterministic engines -> composer -> verifier."""
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..config import Settings
 from ..engines.matcher import Matcher
 from ..engines.substitute import find_alternatives
+from ..engines.text_norm import normalize
 from ..errors import AppError
-from ..models import Drug
+from ..models import Drug, DrugIngredient
 from ..rag.retriever import HybridRetriever
 from ..rag.service import NOT_AVAILABLE, detect_section, rag_facts
 from ..schemas import ChatRequest, ChatResponse, ChatState, NextQuestion, QuestionOption
@@ -14,7 +16,7 @@ from . import messages
 from .composer import build_answer
 from .guardrails import Gate, check_input
 from .intents import Intent, classify, requests_price
-from .language import colloquial_drug_query
+from .language import canonical_catalog_query, colloquial_drug_query
 from .llm import grounded_answer
 from .prescription_scope import PRESCRIPTION_ONLY_WARNING, prescription_information_only
 from .profile import effective_gate_answers
@@ -29,6 +31,15 @@ OPTIONS = [
     QuestionOption(value="no", label_ar="لا"),
     QuestionOption(value="unknown", label_ar="مش عارف"),
 ]
+
+# These carry structured answers, including the final answer that produces the
+# first result. A completed FSM alone cannot distinguish that turn from a later
+# question; the original message still goes through the input gate first.
+_FLOW_ANSWERS = {normalize(text, strip_definite_article=False) for text in (
+    "نعم", "لا", "مش عارف", "مش متأكد", "yes", "no", "unknown", "continue", "تابع",
+    "تأكيد الإجابات", "قرأت القائمة ولا توجد أي من هذه العلامات",
+    "أكدت العلامات المحددة وعدم وجود الباقي", "مش متأكد من الإجابة عن باقي العلامات",
+)}
 
 
 def _refusal(intent: str, reason: str, text: str) -> ChatResponse:
@@ -49,6 +60,29 @@ def handle_chat(
     in_flow = state is not None and state.symptom_id is not None
 
     symptom = kb.find_symptom(req.message) if kb.available else None
+    if in_flow and kb.available:
+        step = next_step(kb, state.symptom_id, effective_gate_answers(kb, state.answers, req.health_profile))
+        continuation = normalize(req.message, strip_definite_article=False) in _FLOW_ANSWERS
+        if symptom is not None and symptom.id == state.symptom_id:
+            # Older clients submit the original symptom label along with the
+            # final structured answers. Keep that replay on its original FSM;
+            # a new complaint such as "عندي صداع تاني" still starts from zero.
+            labels = (symptom.name_ar, *symptom.synonyms)
+            continuation |= normalize(req.message, strip_definite_article=False) in {
+                normalize(label, strip_definite_article=False) for label in labels
+            }
+        if step.kind in {"RESULT", "HANDOFF", "UNAVAILABLE"} and not continuation:
+            # No previous screening answers authorize a new symptom episode.
+            information_question = detect_section(req.message) is not None or requests_price(req.message)
+            if symptom is not None and not information_question:
+                return _symptom(db, kb, req, None, symptom, settings)
+            products = []
+            if step.kind == "RESULT" and step.adult_confirmed:
+                products = approved_products(
+                    db, step.eligible, adult_confirmed=step.adult_confirmed,
+                    symptom_id=state.symptom_id, context=step.product_contexts,
+                )
+            return _drug(db, matcher, req, classify(req.message), retriever, settings, products)
     intent = Intent.SYMPTOM_GUIDE if in_flow else classify(req.message, symptom_hit=symptom is not None)
 
     if intent == Intent.SYMPTOM_GUIDE:
@@ -129,9 +163,50 @@ def _symptom(db, kb: TriageKB, req: ChatRequest, state, symptom, settings: Setti
     return _refusal("SYMPTOM_GUIDE", "SYMPTOM_UNAVAILABLE", messages.SYMPTOM_UNAVAILABLE)
 
 
+def _clarify_drug(state: ChatState | None = None) -> ChatResponse:
+    return ChatResponse(intent=Intent.SEARCH.value, state=state,
+                        answer="حدد اسم الدواء أو العبوة المقصودة بوضوح عشان أقدر أجاوبك.")
+
+
+def _ingredient_info(ingredients: list[str], req: ChatRequest, section: str,
+                     retriever: HybridRetriever | None, settings: Settings) -> ChatResponse:
+    # A named ingredient does not select a strength, pack, price or OTC product.
+    facts = [Fact("name", "المادة الفعالة: " + " + ".join(ingredients) + ".")]
+    rag = rag_facts(retriever, ingredients, req.message, section)
+    facts.extend(rag.facts if rag.found else [Fact("rag_na", NOT_AVAILABLE)])
+    if prescription_information_only(ingredients, None):
+        facts.append(Fact("prescription_scope", PRESCRIPTION_ONLY_WARNING))
+    return ChatResponse(intent=Intent.DRUG_INFO.value, answer=grounded_answer(facts, settings), sources=rag.sources)
+
+
 def _drug(db: Session, matcher: Matcher, req: ChatRequest, intent: Intent,
-          retriever: HybridRetriever | None, settings: Settings) -> ChatResponse:
-    result = matcher.search(colloquial_drug_query(req.message), limit=5)
+          retriever: HybridRetriever | None, settings: Settings,
+          prior_products: list[Drug] | None = None) -> ChatResponse:
+    query = canonical_catalog_query(colloquial_drug_query(req.message))
+    section = detect_section(req.message)
+    if not query:
+        if prior_products is not None and len(prior_products) == 1:
+            return _resolved_drug(db, prior_products[0], req, intent, retriever, settings)
+        return _clarify_drug(req.state if prior_products is not None else None)
+    if section is not None and intent == Intent.DRUG_INFO:
+        # Resolve exact catalog ingredient identities before product matching;
+        # multiple brands of ibuprofen do not make its reviewed card ambiguous.
+        ingredient = db.scalar(select(DrugIngredient.ingredient_key).where(
+            DrugIngredient.ingredient_key == query,
+        ).limit(1))
+        if ingredient is not None:
+            return _ingredient_info([ingredient], req, section, retriever, settings)
+        # A brand follow-up may refer to the products just displayed. Use only
+        # exact name prefixes and identical ingredient sets, never fuzzy scores
+        # or a global assumption that every variant of a brand is equivalent.
+        named = [product for product in prior_products or [] if any(
+            name == query or name.startswith(query + " ")
+            for name in (normalize(product.name_en), normalize(product.name_ar or ""))
+        )]
+        scopes = {tuple(sorted(product.active_ingredients or [])) for product in named}
+        if len(scopes) == 1 and next(iter(scopes)):
+            return _ingredient_info(list(next(iter(scopes))), req, section, retriever, settings)
+    result = matcher.search(query, limit=5)
     if not result.items:
         return ChatResponse(intent=Intent.SEARCH.value, answer=messages.DRUG_NOT_FOUND)
     tied_best = len(result.items) > 1 and result.items[1].score == result.items[0].score
@@ -145,6 +220,11 @@ def _drug(db: Session, matcher: Matcher, req: ChatRequest, intent: Intent,
     drug = db.get(Drug, result.items[0].drug_id)
     if drug is None:
         return ChatResponse(intent=Intent.SEARCH.value, answer=messages.DRUG_NOT_FOUND)
+    return _resolved_drug(db, drug, req, intent, retriever, settings)
+
+
+def _resolved_drug(db: Session, drug: Drug, req: ChatRequest, intent: Intent,
+                   retriever: HybridRetriever | None, settings: Settings) -> ChatResponse:
     if intent == Intent.ALTERNATIVES:
         facts = alternatives_facts(drug, find_alternatives(db, drug))
         if prescription_information_only(drug.active_ingredients or [], drug.dispensing_status):

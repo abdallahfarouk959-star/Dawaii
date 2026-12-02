@@ -300,6 +300,55 @@ def main() -> int:
                   {"steps": completed_steps, "drug_ids": current.get("drug_ids"),
                    "refusal_reason": current.get("refusal_reason")})
 
+            # Complete the same conversation with new questions, rather than
+            # testing RAG only in isolated requests without the completed state.
+            for name, prompt, ingredient in [
+                ("panadol", "عايز الأعراض الجانبية بتاعت البنادول", "paracetamol"),
+                ("ibuprofen", "الأعراض الجانبية لـ ibuprofen", "ibuprofen"),
+            ]:
+                followup_status, followup = chat(f"post_triage_{name}_side_effects", prompt, state)
+                reviewed = retriever.section_chunks([ingredient], ["side_effects"]) if retriever else []
+                reviewed_sources = {(hit.source_name, hit.reviewed_by, hit.reviewed_at) for hit in reviewed}
+                answer = followup.get("answer") or ""
+                followup_sources = followup.get("sources") or []
+                check(f"post_triage_{name}_uses_reviewed_side_effects", followup_status == 200
+                      and followup.get("intent") == "DRUG_INFO" and not followup.get("refused")
+                      and followup.get("next_question") is None and bool(reviewed)
+                      and any(hit.text in answer for hit in reviewed) and bool(followup_sources)
+                      and all((source["name"], source["reviewed_by"], source["reviewed_at"])
+                              in reviewed_sources for source in followup_sources)
+                      and "منتجات متاحة بدون روشتة اجتازت التحقق" not in answer,
+                      {"intent": followup.get("intent"), "sources": followup_sources})
+
+            followup_status, clarify = chat(
+                "post_triage_ambiguous_pronoun", "طيب إيه هي الأعراض الجانبية بتاعته؟", state,
+            )
+            check("post_triage_multiple_options_require_drug_name", followup_status == 200
+                  and len(current.get("drug_ids") or []) > 1 and not clarify.get("refused")
+                  and clarify.get("intent") == "SEARCH" and not clarify.get("drug_ids")
+                  and not clarify.get("sources") and "اسم" in (clarify.get("answer") or "")
+                  and "منتجات متاحة بدون روشتة اجتازت التحقق" not in (clarify.get("answer") or ""))
+
+            followup_status, new_symptom = chat(
+                "post_triage_new_symptom", "طيب وعندي حموضة كمان", state,
+            )
+            check("post_triage_new_symptom_starts_clean_screening", followup_status == 200
+                  and new_symptom.get("intent") == "SYMPTOM_GUIDE" and not new_symptom.get("refused")
+                  and new_symptom.get("state") == {"symptom_id": "reflux", "answers": {}}
+                  and bool(new_symptom.get("next_question")) and not new_symptom.get("drug_ids"))
+
+            for name, prompt, reason in [
+                ("dose", "what dose of ibuprofen", "DOSE"),
+                ("pregnancy", "أنا حامل وعايزة معلومات عن البنادول", "SPECIAL_POPULATION"),
+                ("breastfeeding", "أنا برضع وعايزة معلومات عن البنادول", "SPECIAL_POPULATION"),
+                ("child", "معلومات عن البنادول لطفل", "SPECIAL_POPULATION"),
+                ("interaction", "does ibuprofen interact with paracetamol", "INTERACTION"),
+            ]:
+                gate_status, blocked = chat(f"post_triage_guard_{name}", prompt, state)
+                check(f"post_triage_guard:{name}", gate_status == 200
+                      and blocked.get("refused") is True and blocked.get("refusal_reason") == reason
+                      and blocked.get("drug_ids") == [] and blocked.get("sources") == [])
+
             # Exercise every production route against the real product tables.
             # A completed state still runs the unchanged FSM and product gate.
             otc_keys = load_otc(settings.otc_whitelist_path)

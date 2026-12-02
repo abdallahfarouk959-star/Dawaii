@@ -12,8 +12,23 @@ _CATALOG_FILLER = {
     "تعرفني", "اسمه", "اسم", "الدوا", "الدواء", "عندك", "عندكم", "دكتور", "يا", "باشا",
     "داكتور", "اعرفني", "احكيلي", "معلومات", "معلوماته", "الاعراض", "اعراض", "الجانبيه",
     "جانبيه", "اي", "للدواء", "للدوا", "السعر", "سعرها",
+    "طيب", "طب", "هيا", "بتاعت", "بتاعته", "بتاعتها", "بتاعهم", "بتاعتهم", "كام",
+    "دوا", "دواء", "are", "side", "effect", "effects",
 }
+
+_CATALOG_NAME_ALIASES = dict.fromkeys(
+    ("بنادول", "للبنادول", "لبنادول", "للبانادول", "لبانادول"), "بانادول",
+)
 
 
 def colloquial_drug_query(text: str) -> str:
     return " ".join(token for token in drug_query(text).split() if token not in _CATALOG_FILLER)
+
+
+def canonical_catalog_query(query: str) -> str:
+    """Expand only explicit, whole-token catalog spelling aliases.
+
+    This is a name spelling correction, not a product, ingredient or clinical
+    inference. The matcher must still resolve the resulting query normally.
+    """
+    return " ".join(_CATALOG_NAME_ALIASES.get(token, token) for token in query.split())
