@@ -27,6 +27,9 @@ mobile/node_modules/
 mobile/.expo/
 mobile/dist/
 mobile/web-build/
+mobile/android/
+mobile/ios/
+mobile/builds/
 stitch/
 # OS & Editors
 .DS_Store

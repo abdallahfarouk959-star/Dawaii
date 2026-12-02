@@ -12,9 +12,11 @@ import {
   CalendarCheck,
   Camera,
   Check,
+  ChevronLeft,
   Clock,
   LayoutGrid,
   MapPin,
+  MessageCircleHeart,
   Moon,
   Plus,
   ScanBarcode,
@@ -238,6 +240,32 @@ export default function HomeScreen() {
             </View>
           </Pressable>
         )}
+
+        {/* Ask Dawai AI Chatbot Banner */}
+        <Pressable
+          onPress={() => router.push("/chat")}
+          style={({ pressed }) => [
+            styles.chatBanner,
+            {
+              backgroundColor: colors.card,
+              borderColor: colors.outline,
+              opacity: pressed ? 0.92 : 1,
+            },
+          ]}
+        >
+          <View style={[styles.chatIconCircle, { backgroundColor: colors.primary }]}>
+            <MessageCircleHeart size={22} color={colors.onPrimary} />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={[styles.actionTitle, { color: colors.onSurface }]}>
+              اسأل دوائي (المساعد الذكي)
+            </Text>
+            <Text style={[styles.actionSub, { color: colors.onSurfaceVariant }]}>
+              استفسر عن الأدوية والبدائل والأعراض فوراً
+            </Text>
+          </View>
+          <ChevronLeft size={20} color={colors.primary} />
+        </Pressable>
 
         {/* Quick Actions 2x2 Grid */}
         <Text style={[styles.sectionTitle, { color: colors.onSurface }]}>
@@ -463,6 +491,21 @@ const styles = StyleSheet.create({
     fontSize: 17,
     textAlign: "left",
     marginTop: 4,
+  },
+  chatBanner: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: SPACING.md,
+    borderWidth: 1,
+    borderRadius: RADII.card,
+    padding: SPACING.lg,
+  },
+  chatIconCircle: {
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    alignItems: "center",
+    justifyContent: "center",
   },
   grid: {
     flexDirection: "row",

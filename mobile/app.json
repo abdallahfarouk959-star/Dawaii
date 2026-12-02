@@ -5,10 +5,10 @@
     "scheme": "dawai",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/dawai-logo.png",
+    "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "splash": {
-      "image": "./assets/dawai-logo.png",
+      "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#F6F7F6"
     },
@@ -25,7 +25,7 @@
       "package": "com.dawai.app",
       "adaptiveIcon": {
         "backgroundColor": "#F6F7F6",
-        "foregroundImage": "./assets/dawai-logo.png"
+        "foregroundImage": "./assets/android-icon-foreground.png"
       },
       "permissions": [
         "CAMERA",

@@ -56,6 +56,7 @@ function RootNavigator() {
         <Stack.Screen name="categories/[slug]" />
         <Stack.Screen name="scan-barcode" options={{ presentation: "fullScreenModal" }} />
         <Stack.Screen name="scan-rx" />
+        <Stack.Screen name="chat" />
         <Stack.Screen name="interactions" />
         <Stack.Screen name="add-medication" options={{ presentation: "modal" }} />
       </Stack>

@@ -1,6 +1,8 @@
 import type {
   AlternativesResponse,
   CategoryDrugPage,
+  ChatRequest,
+  ChatResponse,
   DrugCategory,
   DrugDetail,
   Envelope,
@@ -178,6 +180,18 @@ export const dawaiApi = {
       {
         method: "POST",
         body: form,
+      },
+      30000
+    );
+  },
+
+  sendChatMessage(payload: ChatRequest): Promise<ChatResponse> {
+    return requestJson<ChatResponse>(
+      "/chat",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
       },
       30000
     );

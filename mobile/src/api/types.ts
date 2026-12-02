@@ -242,6 +242,55 @@ export interface HealthData {
   data_updated_at: string | null;
 }
 
+export interface ChatState {
+  symptom_id: string | null;
+  answers: Record<string, string>;
+}
+
+export interface HealthProfile {
+  adult_confirmed: "yes" | "no" | "unknown";
+  allergies: "yes" | "no" | "unknown";
+  chronic_conditions: "yes" | "no" | "unknown";
+  regular_medicines: "yes" | "no" | "unknown";
+}
+
+export interface ChatRequest {
+  message: string;
+  state: ChatState | null;
+  recommended_drug_ids?: number[];
+  health_profile?: HealthProfile | null;
+}
+
+export interface QuestionOption {
+  value: string;
+  label_ar: string;
+}
+
+export interface NextQuestion {
+  id: string;
+  text_ar: string;
+  options: QuestionOption[];
+}
+
+export interface SourceRef {
+  name: string;
+  reviewed_by: string;
+  reviewed_at: string;
+}
+
+export interface ChatResponse {
+  intent: string;
+  answer: string | null;
+  drug_ids: number[];
+  refused: boolean;
+  refusal_reason: string | null;
+  next_question: NextQuestion | null;
+  question_group?: NextQuestion[];
+  state: ChatState | null;
+  sources: SourceRef[];
+  disclaimer: Disclaimer;
+}
+
 // Mobile User Medication & Reminder Models (Supabase + Local Cache)
 export type MealRelation = "BEFORE_MEAL" | "AFTER_MEAL" | "WITH_MEAL" | "ANY";
 export type DoseStatus = "taken" | "skipped" | "snoozed";
