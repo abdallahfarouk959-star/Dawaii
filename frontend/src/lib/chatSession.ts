@@ -3,10 +3,11 @@ import type { ChatRequest, ChatResponse, ChatState, HealthProfile } from "../typ
 export interface ChatSession {
   activeQuestionId: string | null;
   recommendedDrugIds: number[];
+  lastMentionedDrugIds: number[];
 }
 
 export function emptyChatSession(): ChatSession {
-  return { activeQuestionId: null, recommendedDrugIds: [] };
+  return { activeQuestionId: null, recommendedDrugIds: [], lastMentionedDrugIds: [] };
 }
 
 export function chatRequest(
@@ -22,6 +23,9 @@ export function chatRequest(
     ...(session.recommendedDrugIds.length > 0
       ? { recommended_drug_ids: [...session.recommendedDrugIds] }
       : {}),
+    ...(session.lastMentionedDrugIds.length > 0
+      ? { last_mentioned_drug_ids: [...session.lastMentionedDrugIds] }
+      : {}),
     ...(healthProfile ? { health_profile: { ...healthProfile } } : {}),
   };
 }
@@ -35,8 +39,12 @@ export function chatSessionAfterResponse(
     // A fresh screening retires the previous episode's product context.
     ? (activeQuestionId === null ? [...response.drug_ids] : [])
     : [...previous.recommendedDrugIds];
+  const lastMentionedDrugIds =
+    !response.refused && ["DRUG_INFO", "ALTERNATIVES", "SEARCH"].includes(response.intent) && response.drug_ids.length > 0
+      ? [...response.drug_ids]
+      : [...previous.lastMentionedDrugIds];
   return {
-    session: { activeQuestionId, recommendedDrugIds },
+    session: { activeQuestionId, recommendedDrugIds, lastMentionedDrugIds },
     // Terminal answers remain in the transcript, never in the next request.
     state: activeQuestionId === null ? null : (response.state ?? null),
   };

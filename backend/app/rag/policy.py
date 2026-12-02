@@ -12,7 +12,8 @@ SECTION_ALIASES: dict[str, tuple[str, ...]] = {
     "ask_first": ("who should ask a pharmacist first", "ask a pharmacist first",
                   "اسأل الصيدلي قبل", "مين يسأل الصيدلي الأول"),
     "side_effects": ("common side effects", "side effects", "الأعراض الجانبية",
-                     "الاعراض الجانبية"),
+                     "الاعراض الجانبية", "الأضرار الجانبية", "الاضرار الجانبية",
+                     "أضرار", "اضرار"),
     "general_instructions": ("general instructions", "تعليمات عامة"),
 }
 ALLOWED_SECTIONS = frozenset(SECTION_ALIASES)

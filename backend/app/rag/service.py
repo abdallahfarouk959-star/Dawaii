@@ -15,7 +15,9 @@ SECTION_AR = {
 NOT_AVAILABLE = "المعلومة دي مش متاحة عندنا حاليا. راجع النشرة الداخلية أو اسأل الصيدلي."
 
 _SUBINTENTS: list[tuple[str, re.Pattern]] = [
-    ("side_effects", re.compile(r"اعراض (ال)?جانبيه|مضاعفات|اثار (ال)?جانبيه|side effect")),
+    ("side_effects", re.compile(
+        r"اعراض (ال)?جانبيه|مضاعفات|اثار (ال)?جانبيه|اضرار|ضرر|side effect"
+    )),
     ("ask_first", re.compile(r"موانع|ميصحش|ممنوع|محتاج اسال|مين (لازم|يسال)|contraindic|who should|avoid")),
     ("general_instructions", re.compile(
         r"ازاي (اخد|استخدم|اتناول)|مع الاكل|قبل الاكل|بعد الاكل|how (to )?take|with food")),

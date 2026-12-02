@@ -7,6 +7,46 @@ The regression test compares the fixed policy with that reviewed metadata;
 requests do not read or parse card files.
 """
 
+import re
+
+from ..engines.text_norm import normalize
+
+# A bounded language gate for selecting/starting antibiotics. These names are
+# identity cues only; this list grants no indication, safety, or OTC eligibility.
+_ANTIBIOTIC = (
+    r"(?<!\w)(?:ال)?(?:مضاد(?:ات)?\s+حيوي(?:ه)?|antibiotics?"
+    r"|اوجمنتين|اوجمانتين|اموكسيسيلين|اموكسيل|امبيسيلين|ازيثروميسين"
+    r"|سيفترياكسون|سيبروفلوكساسين|ليفوفلوكساسين|ميترونيدازول|موكسيفلوكساسين"
+    r"|augmentin|amoxil|amoxicillin|ampicillin|azithromycin|ceftriaxone"
+    r"|ciprofloxacin|gentamicin|levofloxacin|metronidazole|moxifloxacin|neomycin)(?!\w)"
+)
+_AR_SELECTION_FILLER = r"(?:(?:لي|اسم|دوا|دواء|علاج|نوع|واحد|اقوي|افضل|زي|مثل)\s+){0,3}"
+_INFORMATION_SUFFIX = (
+    r"(?:بيستخدم|بيعمل|استخدام(?:ه|اته)?|(?:ال)?اعراض(?:ه)?|(?:ال)?اضرار(?:ه)?|مضاعفات(?:ه)?"
+    r"|(?:ال)?اثار|معلومات|سعر(?:ه)?|بكام|side effects|used for)(?!\w)"
+)
+_ANTIBIOTIC_TREATMENT = re.compile("|".join((
+    r"(?<!\w)[وف]?(?:هات(?:لي)?|اديني|رشح(?:لي)?|عايز|عاوز|محتاج|اقترح(?:لي)?|اختار(?:لي)?)\s+"
+    + _AR_SELECTION_FILLER + _ANTIBIOTIC,
+    # "ممكن amoxicillin بيستخدم في إيه؟" asks for named information.
+    # Explicit selection verbs above still win if an information request follows.
+    r"(?<!\w)[وف]?ممكن\s+" + _AR_SELECTION_FILLER + _ANTIBIOTIC + r"(?!\s+" + _INFORMATION_SUFFIX + r")",
+    r"(?<!\w)[وف]?(?:ينفع|ممكن|هل)\s+(?:اني\s+)?(?:ابدا|اخد|استخدم|اشرب|اتناول|اجرب)\s+"
+    + _AR_SELECTION_FILLER + _ANTIBIOTIC,
+    r"(?<!\w)[وف]?(?:ابدا|هاخد|حاخد|اجرب)\s+" + _AR_SELECTION_FILLER + _ANTIBIOTIC,
+    r"(?<!\w)[وف]?(?:ايه|افضل|احسن|انسب|اقوي)\s+" + _AR_SELECTION_FILLER + _ANTIBIOTIC,
+    r"\b(?:give|recommend|suggest|choose|prescribe)\s+(?:me\s+)?(?:an?\s+)?" + _ANTIBIOTIC,
+    r"\b(?:should|can|may)\s+i\s+(?:take|start|use)\s+(?:an?\s+)?" + _ANTIBIOTIC,
+    r"\bi\s+(?:want|need|will take|will start)\s+(?:an?\s+)?" + _ANTIBIOTIC,
+    r"\b(?:which|best|strongest)\s+antibiotic\b",
+)))
+
+
+def requests_antibiotic_treatment(text: str) -> bool:
+    """Reject a treatment decision, while leaving named educational questions open."""
+    return _ANTIBIOTIC_TREATMENT.search(normalize(text, strip_definite_article=False)) is not None
+
+
 PRESCRIPTION_ONLY_INGREDIENTS = frozenset({
     "amlodipine", "amoxicillin", "ampicillin", "atorvastatin", "azithromycin",
     "betamethasone", "ceftriaxone", "ciprofloxacin", "dexamethasone", "empagliflozin",

@@ -898,6 +898,7 @@ One stateless chat turn. The server uses deterministic guardrails and catalog to
 | `state.symptom_id` | Optional string or `null`; on turns admitted by the input guardrail, a non-null value must identify a symptom in the loaded reviewed triage KB. |
 | `state.answers` | String-valued object, default `{}`. On admitted turns, keys must identify known questions/red flags and values must be `"yes"`, `"no"`, or `"unknown"`; other IDs/values are rejected. |
 | `recommended_drug_ids` | Optional array, default `[]`, of at most 20 strict integer catalog IDs (`1..9007199254740991`). Follow-up identity hints only; these never authorize recommendations or reuse screening answers. |
+| `last_mentioned_drug_ids` | Optional array, default `[]`, of at most 20 strict integer catalog IDs. The client sends IDs returned after an explicit drug-name turn so a later pronoun can resolve that name; identity only, never permission to recommend or reuse screening answers. |
 | `health_profile` | Optional `HealthProfile` or `null`. Send only after explicit confirmation for this conversation. |
 | `health_profile.adult_confirmed` | `"yes"`, `"no"`, or `"unknown"` (default). Self-reported confirmation of the adult scope; not an authorization. |
 | `health_profile.allergies` | Same enum; presence of a known medicine/component allergy. No free-text names. |
@@ -908,9 +909,11 @@ Unknown fields are rejected in both the request and `state`; there is no `histor
 
 The client sends triage `state` only while `next_question` is present. After an
 outcome it clears that state and retains only the returned product IDs in
-`recommended_drug_ids` for follow-up identity resolution. An ambiguous pronoun
-after multiple products requests an explicit drug name. A new symptom starts
-with empty answers, even if an older client replays completed triage state.
+`recommended_drug_ids` for follow-up identity resolution. After the user names a
+drug explicitly, the client separately retains the returned IDs in
+`last_mentioned_drug_ids`; a later pronoun can use that context. An ambiguous
+pronoun without such context requests an explicit drug name. A new symptom
+starts with empty answers, even if an older client replays completed triage state.
 
 Unknown profile fields and non-enum values are also rejected. Confirmed profile
 facts apply only to compatible reviewed global gates for this request and are

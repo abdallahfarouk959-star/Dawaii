@@ -82,3 +82,38 @@ def test_complete_single_word_product_name_retains_exact_confidence():
     result = matcher.search("panadol")
     assert result.items[0].drug_id == 1 and result.items[0].score == 100 and result.confident
     assert all(item.score < 90 for item in result.items[1:])
+
+
+@pytest.mark.parametrize("query", [
+    "كروكوديلول 500 مجم", "nonexistentzyx 500 mg", "nonexistentzyx500mg",
+    "500 mg", "500 مجم", "500 mg tablets",
+])
+def test_strength_and_form_without_matching_name_never_suggest_unrelated_drugs(query):
+    matcher = Matcher([
+        (1, normalize("amoxicillin500mg 12 caps"), normalize("اموكسيسيللين 500 مجم 12 كبسوله"),
+         "amoxicillin"),
+        (2, normalize("i.v-globulin 50mg/ml 1g vial"), normalize("اي في جلوبيولين 50 مجم مل 1 جم فيال"),
+         "immunoglobulin"),
+        (3, normalize("mirabegron 50mg 30 tabs"), normalize("ميرابيجرون 50 مجم 30 اقراص"),
+         "mirabegron"),
+    ])
+    result = matcher.search(query)
+    assert result.items == []
+    assert result.did_you_mean_id is None
+    assert not result.confident
+
+
+@pytest.mark.parametrize("query", ["panadool 500 mg", "pandol 500 mg", "بنادولل 500 مجم"])
+def test_name_typo_with_strength_keeps_genuine_name_suggestions(query):
+    result = build().search(query)
+    assert result.items
+    assert result.items[0].drug_id in {1, 3}
+
+
+def test_strength_qualified_unknown_name_does_not_suggest_similar_brands_at_other_strengths():
+    matcher = Matcher([
+        (1, normalize("cardilol 25mg 30 tab"), normalize("كارديلول 25مجم 30 قرص"), "carvedilol"),
+        (2, normalize("carvedilol 25mg 30 tab"), normalize("كارفيديلول 25 مجم 30 قرص"), "carvedilol"),
+        (3, normalize("cokidol shampoo 200 ml"), normalize("كوكيدول شامبو 200 مل"), ""),
+    ])
+    assert matcher.search("كروكوديلول 500 مجم").items == []

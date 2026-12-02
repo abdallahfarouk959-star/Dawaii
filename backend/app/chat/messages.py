@@ -1,6 +1,12 @@
-"""Fixed patient-facing texts. Written by the team, reviewed by a pharmacist, never AI-generated."""
+"""Fixed patient-facing safety texts; never composed by the answer model."""
 
 REFUSALS = {
+    "ANTIBIOTIC_REQUEST": (
+        "مقدرش أختار لك مضاد حيوي أو أنصحك تبدأه لعلاج الأعراض. "
+        "التهاب الزور أو السخونية لوحدهم ما يحددوش إنك محتاج مضاد حيوي. "
+        "راجع طبيب لتقييم السبب وتحديد العلاج المناسب، وما تبدأش مضاد حيوي من نفسك. "
+        "أقدر أقدم معلومات عامة عن دواء بالاسم من المصادر المتاحة."
+    ),
     "DOSE": (
         "مقدرش أحدد جرعات. الجرعة بتتحدد حسب حالتك وسنك ووزنك، "
         "فاسأل الصيدلي أو الدكتور وراجع النشرة الداخلية للدوا."

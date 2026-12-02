@@ -36,8 +36,10 @@ See `CHAT_RAG_HANDOFF_AR.md` for consent, deletion, and provider behavior.
 
 After a terminal triage response, the client clears active state. Only catalog
 IDs from the last recommendation remain as optional `recommended_drug_ids` for
-follow-up identity resolution. These hints are separate from screening facts;
-new symptom episodes always start with empty answers. All session context is
+follow-up identity resolution. After an explicit drug-name turn, the client may
+also retain its returned IDs as `last_mentioned_drug_ids` so a later pronoun
+refers to that named drug. These hints are separate from screening facts; new
+symptom episodes always start with empty answers. All session context is
 cleared when starting a new conversation.
 
 ## ADR-4: Reviewed content only

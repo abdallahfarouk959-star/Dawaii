@@ -79,3 +79,12 @@ test("a new chat resets recommendation context and copies the confirmed profile 
   assert.notEqual(payload.health_profile, profile);
   assert.notEqual(emptyChatSession().recommendedDrugIds, session.recommendedDrugIds);
 });
+
+test("an explicit named drug becomes the pronoun context after clarification", () => {
+  const named = response({ intent: "DRUG_INFO", answer: "ibuprofen", drug_ids: [77] });
+  const { session, state } = chatSessionAfterResponse(named, emptyChatSession());
+  assert.deepEqual(
+    chatRequest("الأضرار الجانبية بتاعته", state, session, null).last_mentioned_drug_ids,
+    [77],
+  );
+});

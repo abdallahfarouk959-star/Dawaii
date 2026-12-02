@@ -59,6 +59,7 @@ def handle_chat(
         _validate_state(kb, state)
     in_flow = state is not None and state.symptom_id is not None
     prior_products = _followup_products(db, req.recommended_drug_ids)
+    last_mentioned_products = _followup_products(db, req.last_mentioned_drug_ids)
 
     symptom = kb.find_symptom(req.message) if kb.available else None
     if in_flow and kb.available:
@@ -85,12 +86,15 @@ def handle_chat(
                     db, step.eligible, adult_confirmed=step.adult_confirmed,
                     symptom_id=state.symptom_id, context=step.product_contexts,
                 )
-            return _drug(db, matcher, req, classify(req.message), retriever, settings, products)
+            return _drug(
+                db, matcher, req, classify(req.message), retriever, settings,
+                products, last_mentioned_products,
+            )
     intent = Intent.SYMPTOM_GUIDE if in_flow else classify(req.message, symptom_hit=symptom is not None)
 
     if intent == Intent.SYMPTOM_GUIDE:
         return _symptom(db, kb, req, state, symptom, settings)
-    return _drug(db, matcher, req, intent, retriever, settings, prior_products)
+    return _drug(db, matcher, req, intent, retriever, settings, prior_products, last_mentioned_products)
 
 
 def _followup_products(db: Session, identifiers: list[int]) -> list[Drug] | None:
@@ -191,12 +195,47 @@ def _ingredient_info(ingredients: list[str], req: ChatRequest, section: str,
     return ChatResponse(intent=Intent.DRUG_INFO.value, answer=grounded_answer(facts, settings), sources=rag.sources)
 
 
+def _multi_product_ingredient_info(products: list[Drug], req: ChatRequest, section: str,
+                                   retriever: HybridRetriever | None, settings: Settings) -> ChatResponse:
+    """Answer a pronoun from explicit brand context without picking a variant at random.
+
+    If every candidate contains one common ingredient, answer only that shared
+    ingredient. Otherwise answer the bounded union and tell the user that the
+    exact variant still matters. This path is used only for the explicit-name
+    context sent by the client, never for a generic recommendation context.
+    """
+    ingredient_sets = [set(product.active_ingredients or []) for product in products]
+    ingredient_sets = [items for items in ingredient_sets if items]
+    if not ingredient_sets:
+        return _clarify_drug()
+    common = set.intersection(*ingredient_sets)
+    ingredients = sorted(common or set.union(*ingredient_sets))
+    facts = [Fact("identity", (
+        "الاسم السابق يطابق أكثر من شكل تجاري؛ عشان ما نختارش منتجًا عشوائيًا، "
+        "المعلومة التالية تخص المادة المشتركة بين النتائج."
+        if common else
+        "الاسم السابق يطابق أكثر من شكل تجاري بمواد مختلفة؛ راجع اسم العبوة لتحديد المنتج بدقة."
+    ))]
+    facts.append(Fact("name", "المادة الفعالة: " + " + ".join(ingredients) + "."))
+    rag = rag_facts(retriever, ingredients, req.message, section)
+    facts.extend(rag.facts if rag.found else [Fact("rag_na", NOT_AVAILABLE)])
+    return ChatResponse(intent=Intent.DRUG_INFO.value, answer=grounded_answer(facts, settings), sources=rag.sources)
+
+
 def _drug(db: Session, matcher: Matcher, req: ChatRequest, intent: Intent,
           retriever: HybridRetriever | None, settings: Settings,
-          prior_products: list[Drug] | None = None) -> ChatResponse:
+          prior_products: list[Drug] | None = None,
+          last_mentioned_products: list[Drug] | None = None) -> ChatResponse:
     query = canonical_catalog_query(colloquial_drug_query(req.message))
     section = detect_section(req.message)
     if not query:
+        if section is not None and last_mentioned_products is not None:
+            if len(last_mentioned_products) == 1:
+                return _resolved_drug(db, last_mentioned_products[0], req, intent, retriever, settings)
+            if len(last_mentioned_products) > 1:
+                return _multi_product_ingredient_info(
+                    last_mentioned_products, req, section, retriever, settings,
+                )
         if prior_products is not None and len(prior_products) == 1:
             return _resolved_drug(db, prior_products[0], req, intent, retriever, settings)
         return _clarify_drug()

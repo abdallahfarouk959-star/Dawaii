@@ -100,7 +100,8 @@ def test_hash_embedder_is_deterministic_and_normalized():
 
 # ---------- facts and sub-intents ----------
 @pytest.mark.parametrize("text,section", [
-    ("ايه الاعراض الجانبية", "side_effects"), ("what are the side effects", "side_effects"),
+    ("ايه الاعراض الجانبية", "side_effects"), ("أضرار الدواء", "side_effects"),
+    ("الاضرار الجانبية", "side_effects"), ("what are the side effects", "side_effects"),
     ("بيستخدم في ايه", "uses"), ("what is it used for", "uses"),
     ("ينفع مع الاكل", "general_instructions"), ("مين لازم يسأل الصيدلي", "ask_first"),
     ("سعره كام", None),

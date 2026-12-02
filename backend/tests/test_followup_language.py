@@ -9,6 +9,8 @@ from app.chat.language import canonical_catalog_query, colloquial_drug_query
 @pytest.mark.parametrize("message,expected", [
     ("عايز الأعراض الجانبية بتاعت البنادول", "بنادول"),
     ("الأعراض الجانبية لـ ibuprofen", "ibuprofen"),
+    ("أضرار ibuprofen", "ibuprofen"),
+    ("الاضرار الجانبية لـ ibuprofen", "ibuprofen"),
     ("طيب سعر panadol advance 500", "panadol advance 500"),
     ("سعر كذا", "كذا"),
     ("طيب إيه هي الأعراض الجانبية بتاعته؟", ""),
@@ -34,6 +36,11 @@ def test_attached_preposition_is_expanded_only_for_the_explicit_known_name(name)
     query = colloquial_drug_query(f"الأعراض الجانبية {name} ادفانس 500")
     assert canonical_catalog_query(query) == "بانادول ادفانس 500"
     assert canonical_catalog_query(name + "ي") == name + "ي"
+
+
+@pytest.mark.parametrize("name", ["باندول", "للباندول", "لباندول"])
+def test_colloquial_panadol_spelling_is_bounded_to_catalog_alias(name):
+    assert canonical_catalog_query(colloquial_drug_query(f"أضرار {name}")) == "بانادول"
 
 
 @pytest.mark.parametrize("message,reason", [

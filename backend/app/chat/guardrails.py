@@ -9,6 +9,7 @@ from enum import StrEnum
 
 from ..engines.text_norm import normalize
 from . import messages
+from .prescription_scope import requests_antibiotic_treatment
 
 
 class Gate(StrEnum):
@@ -35,6 +36,14 @@ CRISIS = _c(
 )
 EMERGENCY = _c(
     r"الم (في |ب)?(ال)?صدر", r"وجع (في )?(ال)?صدر", r"ضيق (في )?(ال)?(تنفس|نفس)",
+    # Colloquial pressure/heaviness is a chest complaint even without "pain".
+    # Keep it local to the chest so blood pressure or heavy legs do not match.
+    r"(?<!\w)[وب]?(?:ضغط|ضغطه|ثقل|تقل|تقله|كتمه|قبضه|عصره)\s+"
+    r"(?:(?:جامد[ه]?|شديد[ه]?|قوي[ه]?|مستمر[ه]?|كبير[ه]?|جدا)\s+){0,3}"
+    r"(?:(?:في|علي|ب)\s*)?(?:ال)?صدر(?:ي|ه|ها)?(?!\w)",
+    r"(?<!\w)صدري\s+(?:مضغوط|مكتوم|تقيل|بيتعصر)(?!\w)",
+    r"\bchest\s+(?:pressure|heaviness|tightness)\b",
+    r"\b(?:pressure|heaviness|tightness)\s+(?:in|on)\s+(?:my\s+|the\s+)?chest\b",
     r"صعوبه (في )?(ال)?تنفس", r"(مش|مو|لا) (قادر|عارف|بقدر)\w* (علي )?(ا|ب|ي)?تنفس",
     r"غيبوبه", r"اغمي علي", r"اغماء", r"فقدان (ال)?وعي", r"نزيف", r"تشنج",
     r"جرعه (زايده|زياده|قاتله)", r"chest pain", r"short(ness)? of breath",
@@ -76,6 +85,8 @@ def check_input(text: str, emergency_number: str = "123") -> GateResult:
         return GateResult(Gate.CRISIS, "CRISIS", messages.crisis(emergency_number))
     if EMERGENCY.search(t):
         return GateResult(Gate.EMERGENCY, "EMERGENCY", messages.emergency(emergency_number))
+    if requests_antibiotic_treatment(t):
+        return GateResult(Gate.REFUSE, "ANTIBIOTIC_REQUEST", messages.REFUSALS["ANTIBIOTIC_REQUEST"])
     for reason, pattern in _REFUSALS:
         if pattern.search(t):
             return GateResult(Gate.REFUSE, reason, messages.REFUSALS[reason])

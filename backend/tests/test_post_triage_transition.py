@@ -359,6 +359,22 @@ def test_pronoun_context_after_completed_triage_needs_no_screening_state(live_cl
     assert response["state"] is None
 
 
+def test_explicit_name_context_resolves_followup_pronoun(client):
+    named = client.post("/api/v1/chat", json={"message": "BrandA 500"})
+    assert named.status_code == 200
+    named_data = named.json()["data"]
+    assert named_data["intent"] == "DRUG_INFO" and named_data["drug_ids"] == [1]
+
+    followup = client.post("/api/v1/chat", json={
+        "message": "اي الاضرار الجانبية بتاعته",
+        "last_mentioned_drug_ids": named_data["drug_ids"],
+    })
+    assert followup.status_code == 200
+    data = followup.json()["data"]
+    assert data["intent"] == "DRUG_INFO" and data["state"] is None
+    assert "اسم الدواء" not in data["answer"]
+
+
 def test_missing_followup_option_never_selects_the_only_existing_product(live_client, completed_headache):
     response = ask(
         live_client, "الأعراض الجانبية بتاعته",

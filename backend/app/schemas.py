@@ -485,6 +485,12 @@ class ChatRequest(BaseModel):
     recommended_drug_ids: list[Annotated[int, Field(strict=True, ge=MIN_DRUG_ID, le=MAX_DRUG_ID)]] = Field(
         default_factory=list, max_length=20,
     )
+    # Identity context for the most recently named drug in this client session.
+    # It is only an ID hint; the server re-reads every row and never trusts it
+    # as permission to recommend a product or reuse triage answers.
+    last_mentioned_drug_ids: list[Annotated[int, Field(strict=True, ge=MIN_DRUG_ID, le=MAX_DRUG_ID)]] = Field(
+        default_factory=list, max_length=20,
+    )
     health_profile: HealthProfile | None = None
 
 
