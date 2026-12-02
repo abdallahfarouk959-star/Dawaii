@@ -22,6 +22,12 @@ data/processed/dwaprices_similars.csv
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
+# Mobile / Expo & local Stitch design exports
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+stitch/
 # OS & Editors
 .DS_Store
 Thumbs.db

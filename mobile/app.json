@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "دوائي",
+    "slug": "dawai",
+    "scheme": "dawai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/dawai-logo.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/dawai-logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F6F7F6"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.dawai.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "يحتاج دوائي للكاميرا لمسح الباركود وقراءة الروشتة.",
+        "NSPhotoLibraryUsageDescription": "يحتاج دوائي للوصول للصور لاختيار صورة الروشتة.",
+        "NSLocationWhenInUseUsageDescription": "يحتاج دوائي لموقعك لعرض أقرب الصيدليات إليك."
+      }
+    },
+    "android": {
+      "package": "com.dawai.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#F6F7F6",
+        "foregroundImage": "./assets/dawai-logo.png"
+      },
+      "permissions": [
+        "CAMERA",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "POST_NOTIFICATIONS"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "السماح لتطبيق دوائي باستخدام الكاميرا لمسح الباركود والروشتات."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "السماح لتطبيق دوائي بتحديد موقعك لعرض أقرب الصيدليات."
+        }
+      ],
+      "expo-notifications",
+      "expo-web-browser"
+    ],
+    "extra": {
+      "supportsRTL": true
+    }
+  }
+}
