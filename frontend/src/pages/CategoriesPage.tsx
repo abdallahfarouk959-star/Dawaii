@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight, RefreshCw } from "lucide-react";
+import Lenis from "lenis";
 import { Navbar } from "../components/Navbar.tsx";
 import { DrugCard } from "../components/DrugCard.tsx";
 import { CategoryIllustration } from "../components/CategoryIllustration.tsx";
@@ -26,6 +27,8 @@ export default function CategoriesPage() {
   const [error, setError] = useState<string | null>(null);
   const [retryCategories, setRetryCategories] = useState(0);
   const [retryDrugs, setRetryDrugs] = useState(0);
+  const resultsSectionRef = useRef<HTMLElement>(null);
+  const lastScrolledSlugRef = useRef<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -42,6 +45,39 @@ export default function CategoriesPage() {
     });
     return () => controller.abort();
   }, [retryCategories]);
+
+  useEffect(() => {
+    if (!slug) {
+      lastScrolledSlugRef.current = null;
+      return;
+    }
+    if (categoriesLoading || lastScrolledSlugRef.current === slug) return;
+
+    let lenis: Lenis | undefined;
+    const scrollData = { categoryResults: slug };
+    const frame = window.requestAnimationFrame(() => {
+      const section = resultsSectionRef.current;
+      if (!section) return;
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      lenis = Lenis.get(document.documentElement);
+      if (lenis) {
+        lenis.resize();
+        lenis.scrollTo(section, { immediate: reducedMotion, lock: false, userData: scrollData });
+      } else {
+        section.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
+      }
+      lastScrolledSlugRef.current = slug;
+    });
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      if (lenis && Lenis.get(document.documentElement) === lenis
+          && lenis.isScrolling === "smooth" && lenis.userData === scrollData) {
+        lenis.scrollTo(lenis.actualScroll, { immediate: true });
+      }
+    };
+  }, [slug, categoriesLoading]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -75,11 +111,11 @@ export default function CategoriesPage() {
       <Navbar />
       <main className="mx-auto max-w-6xl px-5 py-8 sm:px-6 sm:py-12">
         <h1 className="mt-0 text-2xl font-bold sm:text-3xl">تصنيفات الأدوية</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-7">
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-forest">
           استكشف الأدوية والمنتجات حسب التصنيف، واعرف المادة الفعالة والسعر المسجل.
         </p>
 
-        {categoriesLoading && <p className="mt-6 text-sm" role="status">جارٍ تحميل التصنيفات…</p>}
+        {categoriesLoading && <p className="mt-6 text-sm text-forest" role="status">جارٍ تحميل التصنيفات…</p>}
         {categoriesError !== null && (
           <div className="mt-6 rounded-2xl border border-sage/50 bg-card p-5" role="alert">
             <p className="text-sm">{categoriesError}</p>
@@ -120,11 +156,16 @@ export default function CategoriesPage() {
           })}
         </div>
 
-        <section id="category-medicines" aria-labelledby="category-heading" className="mt-10 scroll-mt-24">
+        <section
+          ref={resultsSectionRef}
+          id="category-medicines"
+          aria-labelledby="category-heading"
+          className={`mt-10 scroll-mt-24 ${slug ? "min-h-[calc(100svh-6rem)]" : ""}`}
+        >
           <div className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-sage/50 bg-card p-5">
             <div>
               <h2 id="category-heading" className="text-xl font-bold">{selected?.name_ar ?? "اختر تصنيفاً لاستعراض الأدوية"}</h2>
-              {selected && <p className="mt-2 max-w-2xl text-sm leading-7">{selected.description_ar}</p>}
+              {selected && <p className="mt-2 max-w-2xl text-sm leading-7 text-forest">{selected.description_ar}</p>}
             </div>
             <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm">
               <input

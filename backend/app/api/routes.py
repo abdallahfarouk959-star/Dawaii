@@ -18,7 +18,7 @@ from ..engines.substitute import find_alternatives
 from ..engines.text_norm import normalize
 from ..engines.vision import extract_from_image, resolve_extraction
 from ..errors import CODE_FILE_TOO_LARGE, AppError
-from ..models import DatasetMeta, Drug
+from ..models import DatasetMeta, Drug, DrugDuplicateAlias
 from ..routers.drugs import router as categories_router
 from ..routers.pharmacies import router as pharmacies_router
 from ..schemas import (
@@ -145,7 +145,10 @@ def search(
         list(
             db.scalars(
                 select(Drug)
-                .where(Drug.barcode.in_((normalized_barcode, f"0{normalized_barcode}")))
+                .where(
+                    Drug.barcode.in_((normalized_barcode, f"0{normalized_barcode}")),
+                    Drug.id.not_in(select(DrugDuplicateAlias.duplicate_drug_id)),
+                )
                 .order_by(Drug.in_core.desc(), Drug.id.asc())
                 .limit(fetch_limit)
             )
@@ -158,7 +161,15 @@ def search(
         match.drug_id for match in result.items if match.drug_id not in barcode_ids
     ][:fetch_limit]
     rows = (
-        {d.id: d for d in db.scalars(select(Drug).where(Drug.id.in_(ids)).limit(fetch_limit))}
+        {
+            d.id: d
+            for d in db.scalars(
+                select(Drug).where(
+                    Drug.id.in_(ids),
+                    Drug.id.not_in(select(DrugDuplicateAlias.duplicate_drug_id)),
+                ).limit(fetch_limit)
+            )
+        }
         if ids
         else {}
     )
@@ -202,7 +213,7 @@ def search(
                 ),
                 match_score=round(score, 1),
                 matched_on=matched_on,
-                barcode=drug.barcode,
+                barcode=drug.barcode if (drug.barcode and drug.barcode.isdigit()) else None,
             )
         )
         if len(items) >= limit:
@@ -228,7 +239,10 @@ def drug_by_barcode(barcode: str, request: Request, db: Session = Depends(get_db
     validated = validate_barcode(barcode)
     drug = db.scalar(
         select(Drug)
-        .where(Drug.barcode == validated)
+        .where(
+            Drug.barcode == validated,
+            Drug.id.not_in(select(DrugDuplicateAlias.duplicate_drug_id)),
+        )
         .order_by(Drug.in_core.desc(), Drug.id.asc())
         .limit(1)
     )

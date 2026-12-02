@@ -23,12 +23,14 @@ from pathlib import Path
 from sqlalchemy import insert, text
 from sqlalchemy.orm import sessionmaker
 
+from app.catalog_identity import confirmed_duplicate_aliases, read_reviewed_aliases
 from app.config import REPO_ROOT
 from app.database import Base, make_write_engine
 from app.models import (
     SCHEMA_VERSION,
     DatasetMeta,
     Drug,
+    DrugDuplicateAlias,
     DrugIngredient,
     DrugInteraction,
     DrugTherapeuticUse,
@@ -71,6 +73,7 @@ class BuildReport:
     elapsed_seconds: float
     warnings: list[str]
     interactions: int = 0
+    confirmed_duplicates: int = 0
 
 
 def _is_protected_output_path(out_path: Path, input_dir: Path) -> bool:
@@ -166,6 +169,356 @@ def validate_drugs_in_memory(
     return valid
 
 
+_FORM_VARIANT_AR: dict[str, str] = {
+    "TABLET": "قرص عادي",
+    "CAPSULE": "كبسولة عادية",
+    "SYRUP": "شراب",
+    "SUSPENSION": "معلق",
+    "CREAM": "كريم",
+    "OINTMENT": "مرهم",
+    "GEL": "جل",
+    "LOTION": "لوشن",
+    "DROPS": "نقط / قطرة",
+    "INJECTION": "حقن",
+    "SPRAY": "بخاخ",
+    "SACHET": "أكياس",
+    "SUPPOSITORY": "لبوس",
+    "INHALER": "استنشاق",
+    "SHAMPOO": "شامبو",
+    "SOAP": "صابون",
+    "WASH": "غسول",
+    "POWDER": "بودرة",
+    "SOLUTION": "محلول",
+    "PATCH": "لصقة",
+}
+
+_SINGLE_CONTAINER_FORMS = frozenset({
+    "SYRUP",
+    "SUSPENSION",
+    "CREAM",
+    "OINTMENT",
+    "GEL",
+    "LOTION",
+    "SHAMPOO",
+    "WASH",
+    "SOLUTION",
+    "DROPS",
+    "SPRAY",
+    "INHALER",
+    "SOAP",
+})
+
+_SOLID_UNIT_FORMS = frozenset({"TABLET", "CAPSULE", "SUPPOSITORY", "SACHET", "PATCH"})
+
+
+_EQUIV_REASON_AR: dict[str, str] = {
+    "NO_STRENGTH": "غير قابل للمقارنة (ينقصه التركيز)",
+    "COMBO_STRENGTH_UNMAPPED": "غير قابل للمقارنة (تركيبة متعددة غير مفصلة التركيز)",
+    "NO_INGREDIENT": "غير قابل للمقارنة (تنقصه المادة الفعالة)",
+    "NO_FORM": "غير قابل للمقارنة (الشكل الصيدلي غير محدد)",
+    "NO_ROUTE": "غير قابل للمقارنة (مسار الإعطاء غير محدد)",
+    "NO_RELEASE": "غير قابل للمقارنة (نوع الإطلاق غير محدد)",
+    "RELEASE_RISK": "غير قابل للمقارنة (نوع الإطلاق غير مؤكد)",
+    "UNAVAILABLE_MARKER": "غير قابل للمقارنة (منتج غير متوفر)",
+    "POSSIBLE_DUPLICATE": "غير قابل للمقارنة (سجل مكرر محتمل)",
+    "ACTIVE_CONFLICT": "غير قابل للمقارنة (تضارب بالمادة الفعالة)",
+    "STRENGTH_CONFLICT": "غير قابل للمقارنة (تضارب بالتركيز)",
+}
+
+_COUNTED_COMPARE_FORMS = frozenset({"TABLET", "CAPSULE", "SUPPOSITORY", "SACHET", "INJECTION"})
+
+
+def _materialize_clean_display_fields(drugs: list[dict]) -> list[dict]:
+    """Eliminate ALL NULL/empty cells across ALL columns of drugs_normalized in SQLite.
+
+    Every absent or non-applicable value receives an explicit Arabic explanation of WHY
+    it is absent (e.g. 'لا ينطبق (أقراص/كبسولات)', 'لم يتغير السعر المسجل',
+    'غير مسجل بالمصدر'), while DisplayFloat/DisplayInt/DisplayDate and backend engine
+    guards transparently decode those explanatory labels back to None for the API,
+    Pydantic schemas, and Grade A/B/C/D matching.
+    """
+    live_cutoff = date(2026, 11, 30)
+    out: list[dict] = []
+    for raw in drugs:
+        d = dict(raw)
+        pt = (d.get("product_type") or "MEDICINE").upper()
+        df = (d.get("dosage_form") or "OTHER").upper()
+        ak_raw = d.get("active_ingredient_key") or ""
+        price_raw = d.get("price_egp")
+        old_price_raw = d.get("old_price_egp")
+        pack_raw = d.get("pack_size")
+        pv_raw = d.get("price_verified_at")
+        eq_status = (d.get("equivalence_status") or "").upper()
+
+        if not d.get("name_ar"):
+            d["name_ar"] = d["name_en"]
+            d["name_ar_normalized"] = d["name_normalized"]
+
+        if not d.get("dosage_form"):
+            d["dosage_form"] = "OTHER"
+            df = "OTHER"
+
+        if not ak_raw:
+            if pt == "COSMETIC":
+                d["active_ingredient_key"] = "لا ينطبق (مستحضر تجميل وعناية)"
+            elif pt == "MEDICAL_DEVICE":
+                d["active_ingredient_key"] = "لا ينطبق (مستلزم طبي)"
+            elif pt == "NUTRITION":
+                d["active_ingredient_key"] = "تركيبة تغذية (راجع العبوة)"
+            elif pt == "SUPPLEMENT":
+                d["active_ingredient_key"] = "تركيبة مكمل غذائي (غير مفصلة بالمصدر)"
+            elif pt == "EXCLUDED":
+                d["active_ingredient_key"] = "لا ينطبق (سجل مستبعد)"
+            else:
+                d["active_ingredient_key"] = "غير مسجلة بالمصدر"
+
+        if not d.get("strength_display"):
+            if pt == "COSMETIC":
+                d["strength_display"] = "لا ينطبق (مستحضر تجميل)"
+            elif pt == "MEDICAL_DEVICE":
+                d["strength_display"] = "لا ينطبق (مستلزم طبي)"
+            elif pt == "SUPPLEMENT":
+                d["strength_display"] = "تركيبة مكمل غذائي"
+            elif pt == "NUTRITION":
+                d["strength_display"] = "تركيبة تغذية"
+            elif pt == "EXCLUDED":
+                d["strength_display"] = "لا ينطبق"
+            elif "+" in ak_raw:
+                d["strength_display"] = "تركيبة متعددة"
+            else:
+                d["strength_display"] = "غير مسجل بالمصدر"
+
+        if not d.get("strength_key"):
+            if pt == "COSMETIC":
+                d["strength_key"] = "لا ينطبق (مستحضر تجميل)"
+            elif pt == "MEDICAL_DEVICE":
+                d["strength_key"] = "لا ينطبق (مستلزم طبي)"
+            elif pt == "SUPPLEMENT":
+                d["strength_key"] = "لا ينطبق (تركيبة مكمل غذائي)"
+            elif pt == "NUTRITION":
+                d["strength_key"] = "لا ينطبق (منتج تغذية)"
+            elif pt == "EXCLUDED":
+                d["strength_key"] = "لا ينطبق (سجل مستبعد)"
+            elif "+" in ak_raw:
+                d["strength_key"] = "تركيبة متعددة (تركيز غير مفصل بالمصدر)"
+            else:
+                d["strength_key"] = "غير مسجل بالمصدر"
+
+        if not d.get("volume"):
+            if df in ("TABLET", "CAPSULE"):
+                d["volume"] = "لا ينطبق (أقراص/كبسولات)"
+            elif df in ("SUPPOSITORY", "SACHET", "PATCH"):
+                d["volume"] = "لا ينطبق (وحدات مفردة)"
+            elif pt == "MEDICAL_DEVICE":
+                d["volume"] = "لا ينطبق (مستلزم طبي)"
+            elif pt == "EXCLUDED":
+                d["volume"] = "لا ينطبق"
+            else:
+                d["volume"] = "الحجم غير مسجل بالمصدر"
+
+        if not d.get("form_variant"):
+            d["form_variant"] = _FORM_VARIANT_AR.get(df, "قياسي")
+
+        if not d.get("strength_denominator"):
+            if pt in ("COSMETIC", "MEDICAL_DEVICE", "EXCLUDED"):
+                d["strength_denominator"] = "لا ينطبق"
+            elif df in _SOLID_UNIT_FORMS:
+                d["strength_denominator"] = "لكل وحدة"
+            else:
+                d["strength_denominator"] = "غير محدد بالمصدر"
+
+        if not d.get("route"):
+            d["route"] = "UNSPECIFIED"
+
+        if not d.get("manufacturer"):
+            d["manufacturer"] = "غير مسجل بالمصدر"
+
+        if not d.get("category"):
+            if pt == "COSMETIC":
+                d["category"] = "Skin & Hair Care"
+            elif pt == "SUPPLEMENT":
+                d["category"] = "Dietary supplement"
+            elif pt == "NUTRITION":
+                d["category"] = "Infant Formula & Nutrition"
+            elif pt == "MEDICAL_DEVICE":
+                d["category"] = "Medical Devices & Supplies"
+            elif pt == "EXCLUDED":
+                d["category"] = "Excluded / System"
+            else:
+                d["category"] = "غير مصنف"
+
+        if not d.get("dispensing_status"):
+            d["dispensing_status"] = "OTC" if pt in ("COSMETIC", "SUPPLEMENT", "NUTRITION", "MEDICAL_DEVICE") else "UNKNOWN"
+
+        if not d.get("equivalence_status"):
+            d["equivalence_status"] = "NOT_MEDICINE" if pt != "MEDICINE" else "NOT_GRADEABLE"
+            eq_status = d["equivalence_status"]
+
+        if not d.get("equivalence_key"):
+            if eq_status == "NOT_MEDICINE" or pt != "MEDICINE":
+                if pt == "COSMETIC":
+                    d["equivalence_key"] = "لا ينطبق (مستحضر تجميل - ليس دواء)"
+                elif pt == "SUPPLEMENT":
+                    d["equivalence_key"] = "لا ينطبق (مكمل غذائي - ليس دواء)"
+                elif pt == "NUTRITION":
+                    d["equivalence_key"] = "لا ينطبق (منتج تغذية - ليس دواء)"
+                elif pt == "MEDICAL_DEVICE":
+                    d["equivalence_key"] = "لا ينطبق (مستلزم طبي - ليس دواء)"
+                elif pt == "EXCLUDED":
+                    d["equivalence_key"] = "لا ينطبق (سجل مستبعد)"
+                else:
+                    d["equivalence_key"] = "لا ينطبق (ليس دواء)"
+            else:
+                d["equivalence_key"] = _EQUIV_REASON_AR.get(eq_status, "غير قابل للمقارنة")
+
+        # Pricing, pack economics, and date explanatory reasons (decoded back to None by DisplayFloat/Int/Date)
+        if not d.get("price_status_ar"):
+            if price_raw is None:
+                d["price_status_ar"] = "غير متوفر / غير مسعّر" if d.get("unavailable") else "غير مسعّر"
+            elif isinstance(pv_raw, date) and pv_raw >= live_cutoff:
+                d["price_status_ar"] = "مؤكد لايف 2026"
+            elif not d.get("price_stale"):
+                d["price_status_ar"] = "سعر حديث"
+            else:
+                d["price_status_ar"] = "سعر قديم يحتاج مراجعة"
+
+        if price_raw is None:
+            d["price_egp"] = "غير متوفر / استيراد غير مسجل" if d.get("unavailable") else "غير مسعّر بالمصدر"
+
+        if old_price_raw is None:
+            d["old_price_egp"] = "لا ينطبق (غير مسعّر)" if price_raw is None else "لم يتغير السعر المسجل"
+
+        if d.get("price_updated_at") is None:
+            d["price_updated_at"] = "لا ينطبق (غير مسعّر)" if price_raw is None else "تاريخ التحديث غير مسجل بالمصدر"
+
+        if pv_raw is None:
+            d["price_verified_at"] = "لا ينطبق (غير مسعّر)" if price_raw is None else "لم يتم التحقق لايف من الصيدليات بعد"
+
+        if not d.get("pack_size_display"):
+            if pack_raw is not None:
+                d["pack_size_display"] = f"{pack_raw} وحدة"
+            elif df in _SINGLE_CONTAINER_FORMS:
+                d["pack_size_display"] = "عبوة واحدة"
+            elif pt in ("MEDICAL_DEVICE", "EXCLUDED"):
+                d["pack_size_display"] = "لا ينطبق"
+            else:
+                d["pack_size_display"] = "عدد الوحدات غير مسجل"
+
+        if pack_raw is None:
+            if df in _SINGLE_CONTAINER_FORMS:
+                d["pack_size"] = "لا ينطبق (عبوة واحدة)"
+            elif pt in ("MEDICAL_DEVICE", "EXCLUDED"):
+                d["pack_size"] = "لا ينطبق (مستلزم / سجل مستبعد)"
+            else:
+                d["pack_size"] = "عدد الوحدات غير مسجل بالمصدر"
+
+        if d.get("unit_price_egp") is None:
+            if price_raw is None:
+                d["unit_price_egp"] = "لا ينطبق (غير مسعّر)"
+            elif df in _SINGLE_CONTAINER_FORMS:
+                d["unit_price_egp"] = "لا ينطبق (يُباع كعبوة واحدة)"
+            elif pt in ("MEDICAL_DEVICE", "EXCLUDED"):
+                d["unit_price_egp"] = "لا ينطبق"
+            else:
+                d["unit_price_egp"] = "لا ينطبق (عدد الوحدات غير مسجل)"
+
+        if d.get("units_major") is None:
+            if df in _SINGLE_CONTAINER_FORMS:
+                d["units_major"] = "لا ينطبق (عبوة واحدة)"
+            elif pt in ("MEDICAL_DEVICE", "EXCLUDED"):
+                d["units_major"] = "لا ينطبق"
+            else:
+                d["units_major"] = "غير مسجل بالمصدر"
+
+        if d.get("units_minor") is None:
+            if df in _SINGLE_CONTAINER_FORMS:
+                d["units_minor"] = "لا ينطبق (عبوة واحدة)"
+            elif pt in ("MEDICAL_DEVICE", "EXCLUDED"):
+                d["units_minor"] = "لا ينطبق"
+            else:
+                d["units_minor"] = "غير مسجل بالمصدر"
+
+        if price_raw is None:
+            cmp_reason = "لا ينطبق (غير مسعّر)"
+        elif pt in ("MEDICAL_DEVICE", "EXCLUDED"):
+            cmp_reason = "لا ينطبق (ليس دواء)"
+        elif df in _COUNTED_COMPARE_FORMS:
+            cmp_reason = "لا ينطبق (عدد الوحدات غير مسجل)"
+        else:
+            cmp_reason = "لا ينطبق (الحجم غير مسجل)"
+
+        if not d.get("compare_basis"):
+            d["compare_basis"] = cmp_reason
+
+        if d.get("compare_price_egp") is None:
+            d["compare_price_egp"] = cmp_reason
+
+        if not d.get("barcode"):
+            d["barcode"] = "غير مسجل بالمصدر"
+
+        if not d.get("image_url"):
+            d["image_url"] = "لا توجد صورة متاحة بالمصادر"
+
+        if not d.get("source_url"):
+            d["source_url"] = "مصدر محلي (egyptian_drugs - بدون رابط)"
+
+        if not d.get("usage_ar"):
+            if pt == "COSMETIC":
+                d["usage_ar"] = "مستحضر عناية وتجميل للاستخدام الظاهري وفقاً لإرشادات العبوة."
+            elif pt == "SUPPLEMENT":
+                d["usage_ar"] = "مكمل غذائي لدعم الصحة العامة وفقاً لإرشادات العبوة أو الصيدلي."
+            elif pt == "NUTRITION":
+                d["usage_ar"] = "منتج تغذية متوازن للاستخدام وفقاً لإرشادات العبوة أو الطبيب."
+            elif pt == "MEDICAL_DEVICE":
+                d["usage_ar"] = "مستلزم طبي للاستخدام وفقاً لتعليمات الاستخدام المرفقة أو إرشادات الطبيب."
+            elif pt == "EXCLUDED":
+                d["usage_ar"] = "لا ينطبق."
+            else:
+                d["usage_ar"] = "يُستخدم وفقاً لتوجيهات الطبيب أو الصيدلي."
+            if not d.get("usage_source"):
+                d["usage_source"] = "general"
+        elif not d.get("usage_source"):
+            d["usage_source"] = "direct"
+
+        if not d.get("pharmacology_en"):
+            if pt == "COSMETIC":
+                d["pharmacology_en"] = "Cosmetic / personal care product for external use."
+            elif pt == "SUPPLEMENT":
+                d["pharmacology_en"] = "Dietary supplement; refer to product label for full nutritional profile."
+            elif pt == "NUTRITION":
+                d["pharmacology_en"] = "Nutritional / infant formula product; refer to product label."
+            elif pt == "MEDICAL_DEVICE":
+                d["pharmacology_en"] = "Medical device / supply; follow included instructions for use."
+            elif pt == "EXCLUDED":
+                d["pharmacology_en"] = "Not applicable."
+            else:
+                d["pharmacology_en"] = "Refer to package insert for full pharmacological profile."
+            if not d.get("pharmacology_source"):
+                d["pharmacology_source"] = "general"
+        elif not d.get("pharmacology_source"):
+            d["pharmacology_source"] = "direct"
+
+        if not d.get("overview_ar"):
+            d["overview_ar"] = f"{d['name_ar']} ({d['name_en']})."
+        if not d.get("ingredients_ar"):
+            d["ingredients_ar"] = (
+                f"• المادة الفعالة المسجلة: {ak_raw.replace('+', ' + ')}."
+                if ak_raw
+                else "• راجع العبوة أو النشرة الداخلية لمعرفة المكونات الكاملة."
+            )
+        if not d.get("dosage_ar"):
+            d["dosage_ar"] = "• يجب مراجعة الطبيب أو الصيدلي لتحديد الجرعة وطريقة الاستخدام المناسبة."
+        if not d.get("side_effects_ar"):
+            d["side_effects_ar"] = "• راجع النشرة الداخلية واستشر الطبيب أو الصيدلي عند ظهور أي أعراض غير معتادة."
+        if not d.get("contraindications_ar"):
+            d["contraindications_ar"] = "• فرط الحساسية لأي من مكونات المنتج."
+        if not d.get("warnings_ar"):
+            d["warnings_ar"] = "• استشر الطبيب أو الصيدلي قبل الاستخدام في حالات الحمل أو الرضاعة أو الأمراض المزمنة."
+
+        out.append(d)
+    return out
+
+
 def _cleanup_temp_files(tmp_path: Path) -> None:
     for suffix in ("", "-wal", "-shm", "-journal"):
         candidate = Path(f"{tmp_path}{suffix}")
@@ -200,6 +553,9 @@ def build_database(
     all_source_paths: list[Path] = [resolved_input / name for name in dataset.source_files]
     all_source_paths.extend(safety_files)
     all_source_paths.extend(interaction_files)
+    alias_source = resolved_input / "manual_duplicate_aliases.csv"
+    if alias_source.is_file():
+        all_source_paths.append(alias_source)
     source_files = sorted(p.name for p in all_source_paths)
     source_sha256 = compute_files_sha256(all_source_paths)
 
@@ -210,6 +566,11 @@ def build_database(
         dataset.total_raw_rows,
     )
 
+    try:
+        duplicate_aliases = confirmed_duplicate_aliases(valid_drugs, read_reviewed_aliases(alias_source))
+    except ValueError as exc:
+        raise ImporterError(str(exc)) from exc
+    duplicate_ids = {alias["duplicate_drug_id"] for alias in duplicate_aliases}
     core_count = sum(1 for r in valid_drugs if r["in_core"])
     excluded_count = len(valid_drugs) - core_count
     missing_price = sum(1 for r in valid_drugs if r["price_missing"])
@@ -219,13 +580,35 @@ def build_database(
     tmp_path = resolved_out.parent / f".{resolved_out.name}.tmp-{os.getpid()}"
     _cleanup_temp_files(tmp_path)
 
+    # Snapshot FTS5 index rows from raw structured fields BEFORE filling human-readable fallbacks
+    # so FTS searches never match generic fallback labels like "غير محدد" or "غير مصنف".
+    fts_rows = [
+        {
+            "drug_id": d["id"],
+            "name_normalized": d.get("name_normalized") or "",
+            "name_ar_normalized": d.get("name_ar_normalized") or "",
+            "active_ingredient_key": (d.get("active_ingredient_key") or "").replace("+", " "),
+            "category": d.get("category") or "",
+            "manufacturer": d.get("manufacturer") or "",
+            "usage_ar": d.get("usage_ar") or "",
+            "pharmacology_en": d.get("pharmacology_en") or "",
+            "therapeutic_uses_text": " ".join(d.get("therapeutic_uses") or []),
+        }
+        for d in valid_drugs
+        if d["id"] not in duplicate_ids
+    ]
+    materialized_drugs = _materialize_clean_display_fields(valid_drugs)
+
     engine = make_write_engine(f"sqlite:///{tmp_path.as_posix()}")
     try:
         Base.metadata.create_all(engine)
         session_factory = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
         with session_factory() as db:
-            for idx in range(0, len(valid_drugs), BULK_CHUNK_SIZE):
-                db.execute(insert(Drug), valid_drugs[idx : idx + BULK_CHUNK_SIZE])
+            for idx in range(0, len(materialized_drugs), BULK_CHUNK_SIZE):
+                db.execute(insert(Drug), materialized_drugs[idx : idx + BULK_CHUNK_SIZE])
+
+            if duplicate_aliases:
+                db.execute(insert(DrugDuplicateAlias), duplicate_aliases)
 
             # Populate normalized relational index tables (drug_ingredients & drug_therapeutic_uses)
             ing_rows: list[dict] = []
@@ -296,20 +679,6 @@ def build_database(
                     """
                 )
             )
-            fts_rows = [
-                {
-                    "drug_id": d["id"],
-                    "name_normalized": d.get("name_normalized") or "",
-                    "name_ar_normalized": d.get("name_ar_normalized") or "",
-                    "active_ingredient_key": (d.get("active_ingredient_key") or "").replace("+", " "),
-                    "category": d.get("category") or "",
-                    "manufacturer": d.get("manufacturer") or "",
-                    "usage_ar": d.get("usage_ar") or "",
-                    "pharmacology_en": d.get("pharmacology_en") or "",
-                    "therapeutic_uses_text": " ".join(d.get("therapeutic_uses") or []),
-                }
-                for d in valid_drugs
-            ]
             for idx in range(0, len(fts_rows), BULK_CHUNK_SIZE):
                 db.execute(
                     text(
@@ -327,6 +696,62 @@ def build_database(
                 )
             db.commit()
 
+            # Create human-readable SQLite VIEW aligned with drugs_normalized (without price_source)
+            db.execute(
+                text(
+                    """
+                    CREATE VIEW IF NOT EXISTS v_drugs_clean AS
+                    SELECT
+                        id,
+                        product_id,
+                        name_en,
+                        name_ar,
+                        product_type,
+                        active_ingredient_key,
+                        strength_display,
+                        dosage_form,
+                        form_variant,
+                        strength_denominator,
+                        release_type,
+                        route,
+                        CASE
+                            WHEN price_missing = 0 AND price_egp IS NOT NULL AND typeof(price_egp) != 'text'
+                                THEN CAST(price_egp AS TEXT) || ' ج.م'
+                            ELSE CAST(price_egp AS TEXT)
+                        END AS price_display,
+                        CASE
+                            WHEN old_price_egp IS NOT NULL AND typeof(old_price_egp) != 'text'
+                                THEN CAST(old_price_egp AS TEXT) || ' ج.م'
+                            ELSE CAST(old_price_egp AS TEXT)
+                        END AS old_price_display,
+                        pack_size_display,
+                        volume AS volume_display,
+                        manufacturer,
+                        category,
+                        barcode,
+                        overview_ar,
+                        ingredients_ar,
+                        usage_ar,
+                        dosage_ar,
+                        side_effects_ar,
+                        contraindications_ar,
+                        warnings_ar,
+                        pharmacology_en,
+                        image_url,
+                        equivalence_key AS equivalence_display,
+                        dispensing_status,
+                        in_core,
+                        unavailable,
+                        CAST(price_updated_at AS TEXT) AS price_updated_at,
+                        CAST(price_verified_at AS TEXT) AS price_verified_at,
+                        price_status_ar
+                    FROM drugs_normalized
+                    WHERE id NOT IN (SELECT duplicate_drug_id FROM drug_duplicate_aliases)
+                    """
+                )
+            )
+            db.commit()
+
         with engine.connect().execution_options(isolation_level="AUTOCOMMIT") as conn:
             integrity = conn.exec_driver_sql("PRAGMA integrity_check").scalar()
             if str(integrity).lower() != "ok":
@@ -342,14 +767,22 @@ def build_database(
     else:
         engine.dispose()
 
-    try:
-        os.replace(tmp_path, resolved_out)
-    except PermissionError as exc:
+    last_perm_exc: PermissionError | None = None
+    for attempt in range(4):
+        try:
+            os.replace(tmp_path, resolved_out)
+            last_perm_exc = None
+            break
+        except PermissionError as exc:
+            last_perm_exc = exc
+            if attempt < 3:
+                time.sleep(0.2)
+        except OSError as exc:
+            _cleanup_temp_files(tmp_path)
+            raise PublishError(f"Failed to publish database: {exc}") from exc
+    if last_perm_exc is not None:
         _cleanup_temp_files(tmp_path)
-        raise PublishError("Stop the API server and re-run.") from exc
-    except OSError as exc:
-        _cleanup_temp_files(tmp_path)
-        raise PublishError(f"Failed to publish database: {exc}") from exc
+        raise PublishError("Stop the API server and re-run.") from last_perm_exc
 
     elapsed = time.perf_counter() - started
     return BuildReport(
@@ -367,6 +800,7 @@ def build_database(
         elapsed_seconds=elapsed,
         warnings=safety_warnings,
         interactions=len(interactions),
+        confirmed_duplicates=len(duplicate_aliases),
     )
 
 
@@ -382,6 +816,7 @@ def _print_report(report: BuildReport) -> None:
     print(f"Safety flags:       {report.flags}")
     print(f"Interactions:       {report.interactions}")
     print(f"Duplicates skipped: {report.duplicate_rows_skipped}")
+    print(f"Confirmed aliases:  {report.confirmed_duplicates}")
     print(f"Dropped by reason:  {report.dropped_by_reason or {}}")
     print(f"Source files:       {','.join(report.source_files)}")
     print(f"Source SHA-256:     {report.source_sha256}")

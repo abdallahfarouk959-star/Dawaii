@@ -93,9 +93,16 @@ export interface DrugDetail extends DrugSummary {
   volume?: string | null;
   usage_source?: string | null;
   pharmacology_source?: string | null;
-  price_source?: string | null;
+  pack_size_display?: string | null;
+  price_status_ar?: string | null;
   therapeutic_uses?: string[];
   dispensing_status?: string | null;
+  overview_ar?: string | null;
+  ingredients_ar?: string | null;
+  dosage_ar?: string | null;
+  side_effects_ar?: string | null;
+  contraindications_ar?: string | null;
+  warnings_ar?: string | null;
 }
 
 export interface DrugCategory {
@@ -130,6 +137,19 @@ export interface Pharmacy {
   opening_hours: string | null;
   is_24_7: boolean;
   navigation_url: string;
+  district: string | null;
+  has_delivery: boolean | null;
+}
+
+export interface PharmacyDistrict {
+  district: string;
+  lat: number;
+  lon: number;
+}
+
+export interface NearbyPharmacyFilters {
+  only_24_hours?: boolean;
+  only_delivery?: boolean;
 }
 
 export interface NearbyPharmaciesResponse {
@@ -138,6 +158,8 @@ export interface NearbyPharmaciesResponse {
   radius: number;
   total: number;
   items: Pharmacy[];
+  districts: PharmacyDistrict[];
+  warnings: string[];
 }
 
 export interface PharmacyArea {

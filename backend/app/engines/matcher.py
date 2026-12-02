@@ -7,7 +7,7 @@ from rapidfuzz import fuzz, process
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..models import Drug
+from ..models import Drug, DrugDuplicateAlias
 from .text_norm import normalize
 
 CONFIDENT = 90.0  # >= : confident match (proposed, tune with fixtures)
@@ -63,7 +63,7 @@ class Matcher:
             ar_first = ar_val.split(" ")[0]
             if len(ar_first) >= 3:
                 self._ar_brands.setdefault(ar_first, []).append(drug_id)
-            if ingredient_key:
+            if ingredient_key and ingredient_key.isascii():
                 key = normalize(ingredient_key.replace("+", " "), strip_definite_article=False)
                 self._ingredients.setdefault(key, []).append(drug_id)
         self._ingredient_keys = list(self._ingredients)
@@ -83,7 +83,7 @@ class Matcher:
             Drug.in_core,
             Drug.unavailable,
             Drug.possible_duplicate,
-        )
+        ).where(Drug.id.not_in(select(DrugDuplicateAlias.duplicate_drug_id)))
         return cls([tuple(r) for r in db.execute(stmt).all()])
 
     def __len__(self) -> int:

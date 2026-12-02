@@ -1,5 +1,6 @@
 from app.engines.substitute import find_alternatives
-from app.models import Drug
+from app.models import Drug, DrugDuplicateAlias
+from tests.conftest import make_drug
 
 
 def ids(items):
@@ -59,3 +60,54 @@ def test_every_graded_item_has_evidence_and_flags(db):
         assert item.evidence.verification_status == "PRELIMINARY"
     xr = next(i for i in res.related if i.id == 5)
     assert [f.type for f in xr.safety_flags] == ["DO_NOT_CRUSH"]
+
+
+def test_confirmed_duplicate_aliases_are_hidden_from_every_alternative_grade(db):
+    # A possible-duplicate flag alone must not hide an otherwise valid product.
+    for canonical_id in (2, 4, 6, 8):
+        db.get(Drug, canonical_id).possible_duplicate = True
+    db.add_all([
+        make_drug(201, "BrandB 500 legacy"),
+        make_drug(
+            202, "BrandD 1000 legacy", strength_display="1000 mg", strength_key="1000mg",
+            equivalence_key="paracetamol|1000mg|TABLET|IMMEDIATE|ORAL",
+        ),
+        make_drug(
+            203, "BrandF 500 syrup legacy", dosage_form="SYRUP",
+            equivalence_key="paracetamol|500mg|SYRUP|IMMEDIATE|ORAL",
+        ),
+        make_drug(
+            204, "Ibuprofen 400 legacy", active_ingredient_key="ibuprofen",
+            active_ingredients=["ibuprofen"], strength_key="400mg",
+            equivalence_key="ibuprofen|400mg|TABLET|IMMEDIATE|ORAL",
+        ),
+    ])
+    db.flush()
+    before = find_alternatives(db, db.get(Drug, 1))
+    before_grades = {
+        item.id: item.match_grade
+        for item in before.equivalents + before.related + before.therapeutic
+    }
+    assert {drug_id: before_grades[drug_id] for drug_id in (201, 202, 203, 204)} == {
+        201: "A", 202: "B", 203: "C", 204: "D",
+    }
+
+    db.add_all([
+        DrugDuplicateAlias(
+            duplicate_drug_id=duplicate_id,
+            canonical_drug_id=canonical_id,
+            reason="reviewed duplicate product",
+        )
+        for duplicate_id, canonical_id in ((201, 2), (202, 4), (203, 6), (204, 8))
+    ])
+    db.commit()
+
+    result = find_alternatives(db, db.get(Drug, 1))
+    grades = {
+        item.id: item.match_grade
+        for item in result.equivalents + result.related + result.therapeutic
+    }
+    assert not {201, 202, 203, 204} & grades.keys()
+    assert {drug_id: grades[drug_id] for drug_id in (2, 4, 6, 8)} == {
+        2: "A", 4: "B", 6: "C", 8: "D",
+    }

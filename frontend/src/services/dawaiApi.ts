@@ -10,6 +10,7 @@ import type {
   ErrorDetail,
   ErrorEnvelope,
   NearbyPharmaciesResponse,
+  NearbyPharmacyFilters,
   PharmacyArea,
   RxExtractResponse,
   SearchFilters,
@@ -218,6 +219,7 @@ export function getNearbyPharmacies(
   radius = 3000,
   limit = 30,
   signal?: AbortSignal,
+  filters: NearbyPharmacyFilters = {},
 ): Promise<NearbyPharmaciesResponse> {
   const params = new URLSearchParams({
     lat: String(lat),
@@ -225,6 +227,8 @@ export function getNearbyPharmacies(
     radius: String(radius),
     limit: String(limit),
   });
+  if (filters.only_24_hours !== undefined) params.set("only_24_hours", String(filters.only_24_hours));
+  if (filters.only_delivery !== undefined) params.set("only_delivery", String(filters.only_delivery));
   return fetchApi<NearbyPharmaciesResponse>(`/pharmacies/nearby?${params}`, signal, undefined, 40_000);
 }
 

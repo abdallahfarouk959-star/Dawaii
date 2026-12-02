@@ -719,7 +719,9 @@ The frontend route is `/categories`. Selection is stored in its URL query parame
 
 ### 3.4.3 `GET /api/v1/pharmacies/nearby`
 
-Anonymous, API-key-free nearby-pharmacy lookup backed by OpenStreetMap Overpass.
+Anonymous, API-key-free nearby-pharmacy lookup merging bundled Aswan records with
+OpenStreetMap Overpass. The backend owns the local dataset in
+`backend/app/data/aswan_pharmacies.json`; the frontend does not bundle pharmacy seed records.
 This endpoint is independent of catalog database readiness and uses the normal gateway
 rate limit and success/error envelopes. Pharmacy locations do not imply drug availability,
 an open-now guarantee, or verified pharmacy contact information.
@@ -730,8 +732,10 @@ an open-now guarantee, or verified pharmacy contact information.
 | `lon` | required | Finite float, `-180..180`; invalid values return `422 VALIDATION_ERROR` |
 | `radius` | `3000` | Integer meters, clamped to `500..10000` |
 | `limit` | `30` | Integer, clamped to `1..60` |
+| `only_24_hours` | `false` | When true, include only records explicitly marked as 24-hour pharmacies |
+| `only_delivery` | `false` | When true, exclude records explicitly marked as not offering delivery; unknown availability remains visible |
 
-Malformed numeric values return `422 VALIDATION_ERROR`; out-of-range integer radius
+Malformed numeric or boolean values return `422 VALIDATION_ERROR`; out-of-range integer radius
 and limit values are clamped rather than rejected.
 
 Success data is `NearbyPharmaciesResponse`:
@@ -740,23 +744,37 @@ Success data is `NearbyPharmaciesResponse`:
 | --- | --- |
 | `lat`, `lon` | floats; the original request coordinates |
 | `radius` | integer; the effective clamped radius in meters |
-| `total` | integer; all normalized pharmacies within the radius before applying `limit` |
+| `total` | integer; unique merged pharmacies within the radius after service filters and before applying `limit` |
 | `items` | `Pharmacy[]`, sorted by exact `distance_m`, then stable ID |
+| `districts` | `PharmacyDistrict[]`; all bundled Aswan district names and centroid coordinates, independent of radius, filters, and result limit |
+| `warnings` | string array; safe user-facing notices, including when only local results are available after an Overpass failure |
+
+Each `PharmacyDistrict` contains `district: string`, `lat: number`, and `lon: number`.
+These coordinates are averages of the bundled pharmacy coordinates in that district;
+they are navigation presets, not administrative boundary definitions.
 
 Each `Pharmacy` contains:
 
 | Field | Type / meaning |
 | --- | --- |
-| `id` | string; OSM element type and ID, e.g. `node/123` or `way/456` |
-| `name` | string; `name:ar`, then `name`, then `name:en`, then `صيدلية (بدون اسم مسجل)` |
+| `id` | string; stable local identifier such as `local:aswan-1`, or OSM type/ID such as `node/123` or `way/456` |
+| `name` | string; preserved bundled name, or OSM `name:ar`, then `name`, then `name:en`, then `صيدلية (بدون اسم مسجل)` |
 | `name_en` | string or null; `name:en` when different from the primary name |
-| `lat`, `lon` | finite floats; node coordinates or the center reported for a way |
+| `lat`, `lon` | finite floats; bundled coordinates, node coordinates, or the center reported for a way |
 | `distance_m` | float; straight-line Haversine distance in meters from the original request coordinates |
-| `address` | string or null; distinct, nonempty `addr:street`, `addr:district`, `addr:city` joined with Arabic commas |
-| `phone` | string or null; `phone`, falling back to `contact:phone` |
-| `opening_hours` | string or null; recorded OSM opening-hours text |
-| `is_24_7` | boolean; true only when recorded `opening_hours` contains `24/7` |
+| `address` | string or null; preserved bundled address, or distinct OSM `addr:street`, `addr:district`, `addr:city` values joined with Arabic commas |
+| `phone` | string or null; bundled phone, or OSM `phone` falling back to `contact:phone`; duplicate OSM records can fill a missing bundled phone |
+| `opening_hours` | string or null; recorded local or OSM hours, without inferring current open/closed status |
+| `is_24_7` | boolean; true for an explicit local 24-hour flag or OSM hours containing `24/7`; false is not an open/closed assertion |
 | `navigation_url` | string; `https://www.google.com/maps/dir/?api=1&destination={lat},{lon}` |
+| `district` | string or null; bundled district or OSM `addr:district`, falling back to `addr:suburb` |
+| `has_delivery` | boolean or null; recorded delivery availability, with null representing unknown |
+
+Nearby records with matching or conservatively similar normalized names are deduplicated
+within 50 meters. Different names and geographically separate branches remain distinct.
+Bundled records retain their stable ID, coordinates, and known metadata; duplicate OSM
+records can fill missing metadata. Names are used only for record matching, not for
+inferring services. Unknown delivery information is never converted to a negative value.
 
 Both `node["amenity"="pharmacy"]` and `way["amenity"="pharmacy"]` are queried,
 using `out center tags;`. The proxy tries these mirrors in order:
@@ -767,18 +785,27 @@ using `out center tags;`. The proxy tries these mirrors in order:
 
 Each mirror has an eight-second request deadline. Timeouts, network errors, unsuccessful
 HTTP responses (including `429` and `5xx`), invalid JSON, and Overpass runtime remarks
-fall through to the next mirror. If all mirrors fail, the response is `503` with code
-`PHARMACIES_UNAVAILABLE` and a fixed Arabic message; upstream details are not exposed.
+fall through to the next mirror. If all mirrors fail but bundled records exist within
+the requested radius, the response remains successful, with local results and a fixed
+Arabic warning. Filters may legitimately reduce those local results to an empty list.
+When there is no local coverage within the requested radius, the response is `503`
+with code `PHARMACIES_UNAVAILABLE`; upstream details are not exposed.
 Clients should allow at least 30 seconds for this endpoint's ordered fallback sequence.
 
-Normalized candidates, including successful empty results, are cached for 1800 seconds
+Normalized Overpass candidates, including successful empty results, are cached for 1800 seconds
 under `(round(lat, 3), round(lon, 3), radius)` in a bounded 128-entry LRU cache. The
 upstream query uses that rounded center plus a 100-meter radius buffer, so reuse within
 the grid does not drop pharmacies near the requested circle's edge. Every response
-recomputes Haversine distances, filters to the original radius, sorts, and only then
-applies `limit`. A small-limit request therefore cannot truncate later cached results,
+merges the bundled data, recomputes Haversine distances, filters to the original radius,
+deduplicates, applies service filters, sorts, and only then applies `limit`.
+Filters and limits do not become part of the cached candidate set.
+A small-limit request therefore cannot truncate later cached results,
 and neighboring requests do not inherit the first caller's distances. Concurrent
 requests for the same grid/radius share one upstream lookup. Failed lookups are not cached.
+
+The frontend renders this response directly and converts meters to display kilometers.
+It does not merge local seeds, retain results from other reference points, or apply
+service filters after the result limit. Its maximum search radius is 10 kilometers.
 
 This cache and request coalescing are process-local. Public upstream services are free
 and require no API key, but provide no uptime or unlimited-capacity guarantee. Keep
@@ -828,7 +855,7 @@ health data to area search.
 
 Look up a drug directly by its EAN-13 / GTIN-14 barcode or full **GS1 DataMatrix / QR** string printed on Egyptian medicine boxes (automatically extracts the 13-digit GTIN from `(01)` + GTIN-14 payloads). Returns `Envelope[DrugDetail]` (`200 OK`), `404 DRUG_NOT_FOUND` if not indexed, or `422 VALIDATION_ERROR` for malformed inputs.
 
-`DrugDetail` (returned by `/drugs/{id}`, `/drugs/by-barcode/{barcode}`, and `/drugs/{id}/alternatives`) also includes optional Schema v2 metadata fields: `barcode`, `old_price_egp`, `pack_size`, `unit_price_egp`, `volume`, `usage_source`, `pharmacology_source`, `price_source`, `therapeutic_uses`, and `dispensing_status` (`CONTROLLED`, `HOSPITAL_ONLY`, `RX`, `OTC`, or `null`).
+`DrugDetail` (returned by `/drugs/{id}`, `/drugs/by-barcode/{barcode}`, and `/drugs/{id}/alternatives`) also includes optional Schema v2 metadata fields: `barcode`, `old_price_egp`, `pack_size`, `pack_size_display`, `unit_price_egp`, `volume`, `usage_source`, `pharmacology_source`, `price_status_ar`, `therapeutic_uses`, `dispensing_status` (`CONTROLLED`, `HOSPITAL_ONLY`, `RX`, `OTC`, or `null`), and Arabic leaflet sections (`overview_ar`, `ingredients_ar`, `dosage_ar`, `side_effects_ar`, `contraindications_ar`, `warnings_ar`).
 
 ### 3.4.4 `GET /api/v1/interactions/check`
 

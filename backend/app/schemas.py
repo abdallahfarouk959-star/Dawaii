@@ -281,9 +281,16 @@ class DrugDetail(DrugSummary):
     volume: str | None = None
     usage_source: str | None = None
     pharmacology_source: str | None = None
-    price_source: str | None = None
+    pack_size_display: str | None = None
+    price_status_ar: str | None = None
     therapeutic_uses: list[str] = []
     dispensing_status: str | None = None
+    overview_ar: str | None = None
+    ingredients_ar: str | None = None
+    dosage_ar: str | None = None
+    side_effects_ar: str | None = None
+    contraindications_ar: str | None = None
+    warnings_ar: str | None = None
 
 
 class InteractionItem(BaseModel):
@@ -341,6 +348,14 @@ class Pharmacy(BaseModel):
     opening_hours: str | None
     is_24_7: bool
     navigation_url: str
+    district: str | None = None
+    has_delivery: bool | None = None
+
+
+class PharmacyDistrict(BaseModel):
+    district: str
+    lat: float
+    lon: float
 
 
 class NearbyPharmaciesResponse(BaseModel):
@@ -349,6 +364,8 @@ class NearbyPharmaciesResponse(BaseModel):
     radius: int
     total: int
     items: list[Pharmacy]
+    districts: list[PharmacyDistrict] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
 
 
 class PharmacyArea(BaseModel):

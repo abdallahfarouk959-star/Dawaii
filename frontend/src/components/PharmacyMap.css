@@ -46,6 +46,30 @@
   color: var(--color-forest);
 }
 
+.pharmacy-map-frame .leaflet-bar,
+.pharmacy-map-frame .leaflet-popup-content-wrapper,
+.pharmacy-map-frame .leaflet-popup-tip,
+.pharmacy-map-frame .leaflet-tooltip {
+  box-shadow: none;
+}
+
+.pharmacy-map-frame .leaflet-popup-content-wrapper,
+.pharmacy-map-frame .leaflet-tooltip {
+  border: 1px solid #A3BFA8;
+  background: #FAFAF5;
+  color: #344E41;
+}
+
+.pharmacy-map-frame .leaflet-popup-tip {
+  background: #FAFAF5;
+}
+
+.pharmacy-map-frame .leaflet-control-zoom a:focus-visible,
+.pharmacy-map-frame .leaflet-popup a:focus-visible {
+  outline: 2px solid #344E41;
+  outline-offset: 2px;
+}
+
 .pharmacy-map-frame .leaflet-control-attribution {
   max-width: calc(100% - 1rem);
   padding: 0.2rem 0.5rem;

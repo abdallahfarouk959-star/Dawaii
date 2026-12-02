@@ -48,7 +48,6 @@ def test_barcode_endpoint_valid_404_and_422(client, db):
     d.pack_size = 20
     d.unit_price_egp = 1.6
     d.usage_source = "direct"
-    d.price_source = "egyptdwa.com"
     d.therapeutic_uses = ["المسكنات", "خافض حرارة"]
     db.commit()
 
@@ -60,7 +59,6 @@ def test_barcode_endpoint_valid_404_and_422(client, db):
     assert body["data"]["barcode"] == "6221025032348"
     assert body["data"]["old_price_egp"] == 25.0
     assert body["data"]["pack_size"] == 20
-    assert body["data"]["price_source"] == "egyptdwa.com"
     assert body["data"]["therapeutic_uses"] == ["المسكنات", "خافض حرارة"]
 
     # Also supports GS1 DataMatrix / QR (01) + GTIN-14 strings from Egyptian medicine boxes
@@ -195,7 +193,6 @@ def test_normalizer_builds_v2_tables_and_fts5(tmp_path):
         "volume",
         "usage_source",
         "pharmacology_source",
-        "price_source",
         "therapeutic_uses",
     ]
     row = {c: "" for c in cols}
@@ -237,7 +234,6 @@ def test_normalizer_builds_v2_tables_and_fts5(tmp_path):
             "unit_price_egp": "2.4",
             "usage_source": "direct",
             "pharmacology_source": "direct",
-            "price_source": "egyptdwa.com",
             "therapeutic_uses": "الضغط;القلب",
         }
     )
