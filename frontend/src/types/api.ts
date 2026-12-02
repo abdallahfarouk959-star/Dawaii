@@ -262,6 +262,7 @@ export interface HealthProfile {
 export interface ChatRequest {
   message: string;
   state: ChatState | null;
+  recommended_drug_ids?: number[];
   health_profile?: HealthProfile | null;
 }
 

@@ -14,7 +14,7 @@ Only facts about drugs and fixed texts go to a composer. Triage decisions are ma
 `chat/triage/fsm.py`, a pure function.
 
 ## ADR-3: Profile is local-first, the server is stateless
-The client keeps `state` (symptom + yes/no/unknown answers) and sends it with each chat request. The
+The client keeps `state` (symptom + yes/no/unknown answers) while a triage question is active and sends it with those requests. The
 server stores and logs nothing. Sending it per request is still processing under Egypt's Law 151/2020
 (health data is sensitive; cross-border transfer needs a license). Options: (a) lawyer-confirmed
 stateless processing in Egypt, (b) port `fsm.py` + reviewed rules to the client so the profile never
@@ -33,6 +33,12 @@ Unknown stored facts do not answer questions; risky/conflicting explicit answers
 cannot be overwritten by reassuring stored facts. Red flags always remain first.
 The LLM never receives the profile, triage answers, raw question, or transcript.
 See `CHAT_RAG_HANDOFF_AR.md` for consent, deletion, and provider behavior.
+
+After a terminal triage response, the client clears active state. Only catalog
+IDs from the last recommendation remain as optional `recommended_drug_ids` for
+follow-up identity resolution. These hints are separate from screening facts;
+new symptom episodes always start with empty answers. All session context is
+cleared when starting a new conversation.
 
 ## ADR-4: Reviewed content only
 Triage questions, red flags, rules and symptoms load only with `review.reviewed_by` and

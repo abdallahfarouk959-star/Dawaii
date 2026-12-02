@@ -62,10 +62,12 @@ def live_client():
     assert {path: _digest(path) for path in before} == before
 
 
-def ask(client, message, state=None, profile=None):
+def ask(client, message, state=None, profile=None, recommended_drug_ids=None):
     payload = {"message": message, "state": copy.deepcopy(state)}
     if profile is not None:
         payload["health_profile"] = profile
+    if recommended_drug_ids is not None:
+        payload["recommended_drug_ids"] = recommended_drug_ids
     response = client.post("/api/v1/chat", json=payload)
     assert response.status_code == 200, response.text
     return response.json()["data"]
@@ -155,6 +157,7 @@ def test_pronoun_after_multiple_options_asks_for_the_intended_drug(live_client, 
     assert response["refused"] is False
     assert response["next_question"] is None
     assert response["drug_ids"] == [] and response["sources"] == []
+    assert response["state"] is None
     assert "اسم" in response["answer"]
     assert OTC_HEADING not in response["answer"]
 
@@ -301,18 +304,81 @@ def test_confirmed_profile_followup_reaches_reviewed_cards_without_persisting_ga
 
 
 @pytest.mark.parametrize("adult", ["yes", "no", "unknown"])
-def test_legacy_exact_symptom_label_replay_keeps_completed_state_and_adult_gate(
+def test_exact_symptom_label_after_terminal_state_starts_fresh_screening(
     live_client, completed_headache, adult,
 ):
     state = copy.deepcopy(completed_headache["state"])
     state["answers"][live_client.app.state.triage_kb.adult_question_id] = adult
     label = live_client.app.state.triage_kb.symptoms["headache"].name_ar
     response = ask(live_client, label, state)
-    assert response["intent"] == "SYMPTOM_GUIDE" and response["next_question"] is None
-    if adult == "yes":
-        assert response["state"] == state
-        assert response["drug_ids"] == completed_headache["drug_ids"]
-        assert response["refused"] is False
-    else:
-        assert response["refused"] is True and response["refusal_reason"] == "ADULT_AGE_NOT_CONFIRMED"
-        assert response["drug_ids"] == []
+    assert response["intent"] == "SYMPTOM_GUIDE" and response["next_question"] is not None
+    assert response["state"] == {"symptom_id": "headache", "answers": {}}
+    assert response["drug_ids"] == [] and response["refused"] is False
+
+
+@pytest.mark.parametrize("reuse_stale_state", [False, True])
+def test_four_consecutive_messages_leave_headache_for_rag_then_fresh_reflux(live_client, reuse_stale_state):
+    first = ask(live_client, "أنا عايز مسكن مصدع")
+    assert first["intent"] == "SYMPTOM_GUIDE" and first["next_question"]
+    state = copy.deepcopy(first["state"])
+    state["answers"] = dict.fromkeys(live_client.app.state.triage_kb.known_fact_ids(), "no")
+    state["answers"][live_client.app.state.triage_kb.adult_question_id] = "yes"
+
+    outcome = ask(live_client, "تأكيد الإجابات", state)
+    assert outcome["refused"] is False and outcome["drug_ids"]
+    assert outcome["next_question"] is None and OTC_HEADING in outcome["answer"]
+    stale_state = outcome["state"] if reuse_stale_state else None
+    information = ask(
+        live_client, "الأعراض الجانبية لـ ibuprofen", stale_state,
+        recommended_drug_ids=outcome["drug_ids"],
+    )
+    assert_reviewed_side_effects(live_client, information, "ibuprofen")
+    assert information["state"] is None
+
+    reflux = ask(
+        live_client, "طب وعندي حموضة دلوقتي", stale_state,
+        recommended_drug_ids=outcome["drug_ids"],
+    )
+    assert reflux["intent"] == "SYMPTOM_GUIDE"
+    assert reflux["state"] == {"symptom_id": "reflux", "answers": {}}
+    assert reflux["next_question"] is not None
+    assert reflux["drug_ids"] == [] and OTC_HEADING not in (reflux["answer"] or "")
+
+
+def test_pronoun_context_after_completed_triage_needs_no_screening_state(live_client, completed_headache):
+    response = ask(
+        live_client, "طيب إيه هي الأعراض الجانبية بتاعته؟",
+        recommended_drug_ids=completed_headache["drug_ids"],
+    )
+    assert response["intent"] == "SEARCH" and "اسم" in response["answer"]
+    assert response["state"] is None and response["drug_ids"] == []
+
+    single = finish_triage(live_client, "عندي حموضة")
+    response = ask(live_client, "الأعراض الجانبية بتاعته", recommended_drug_ids=single["drug_ids"])
+    assert_reviewed_side_effects(live_client, response, "famotidine")
+    assert response["state"] is None
+
+
+def test_missing_followup_option_never_selects_the_only_existing_product(live_client, completed_headache):
+    response = ask(
+        live_client, "الأعراض الجانبية بتاعته",
+        recommended_drug_ids=[completed_headache["drug_ids"][0], 1],
+    )
+    assert response["intent"] == "SEARCH" and response["state"] is None
+    assert response["drug_ids"] == [] and response["sources"] == []
+
+
+def test_cleared_profile_does_not_reactivate_completed_triage(live_client, profiled_headache):
+    response = ask(
+        live_client, "الأعراض الجانبية لـ ibuprofen", profiled_headache["state"],
+        recommended_drug_ids=profiled_headache["drug_ids"],
+    )
+    assert_reviewed_side_effects(live_client, response, "ibuprofen")
+    assert response["state"] is None
+
+    reflux = ask(
+        live_client, "طب وعندي حموضة دلوقتي", profiled_headache["state"],
+        recommended_drug_ids=profiled_headache["drug_ids"],
+    )
+    assert reflux["intent"] == "SYMPTOM_GUIDE" and reflux["next_question"] is not None
+    assert reflux["state"] == {"symptom_id": "reflux", "answers": {}}

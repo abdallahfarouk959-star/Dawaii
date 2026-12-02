@@ -6,7 +6,7 @@ frontend/src/types/api.ts must mirror these response models field for field.
 import re
 import unicodedata
 from collections.abc import Iterable
-from typing import Generic, Literal, TypeVar
+from typing import Annotated, Generic, Literal, TypeVar
 from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -481,6 +481,10 @@ class ChatRequest(BaseModel):
 
     message: str = Field(min_length=1, max_length=500)
     state: ChatState | None = None
+    # Follow-up identity context is not permission to reuse screening answers.
+    recommended_drug_ids: list[Annotated[int, Field(strict=True, ge=MIN_DRUG_ID, le=MAX_DRUG_ID)]] = Field(
+        default_factory=list, max_length=20,
+    )
     health_profile: HealthProfile | None = None
 
 

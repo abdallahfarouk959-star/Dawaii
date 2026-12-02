@@ -58,26 +58,29 @@ def handle_chat(
     if state is not None:
         _validate_state(kb, state)
     in_flow = state is not None and state.symptom_id is not None
+    prior_products = _followup_products(db, req.recommended_drug_ids)
 
     symptom = kb.find_symptom(req.message) if kb.available else None
     if in_flow and kb.available:
         step = next_step(kb, state.symptom_id, effective_gate_answers(kb, state.answers, req.health_profile))
-        continuation = normalize(req.message, strip_definite_article=False) in _FLOW_ANSWERS
-        if symptom is not None and symptom.id == state.symptom_id:
-            # Older clients submit the original symptom label along with the
-            # final structured answers. Keep that replay on its original FSM;
-            # a new complaint such as "عندي صداع تاني" still starts from zero.
-            labels = (symptom.name_ar, *symptom.synonyms)
-            continuation |= normalize(req.message, strip_definite_article=False) in {
-                normalize(label, strip_definite_article=False) for label in labels
-            }
-        if step.kind in {"RESULT", "HANDOFF", "UNAVAILABLE"} and not continuation:
+        continuation = (
+            not req.recommended_drug_ids
+            and normalize(req.message, strip_definite_article=False) in _FLOW_ANSWERS
+        )
+        terminal = step.kind in {"RESULT", "HANDOFF", "EMERGENCY", "UNAVAILABLE"}
+        # New clients carry recommendations only after an outcome, independently
+        # of triage. This also identifies stale state if a formerly confirmed
+        # profile has since been cleared and its gate answers are absent.
+        if (terminal or req.recommended_drug_ids) and not continuation:
             # No previous screening answers authorize a new symptom episode.
+            # Clear the request state too: clarification must never echo an
+            # ended FSM back as a conversation that is still being screened.
+            req = req.model_copy(update={"state": None})
             information_question = detect_section(req.message) is not None or requests_price(req.message)
             if symptom is not None and not information_question:
                 return _symptom(db, kb, req, None, symptom, settings)
-            products = []
-            if step.kind == "RESULT" and step.adult_confirmed:
+            products = prior_products
+            if products is None and step.kind == "RESULT" and step.adult_confirmed:
                 products = approved_products(
                     db, step.eligible, adult_confirmed=step.adult_confirmed,
                     symptom_id=state.symptom_id, context=step.product_contexts,
@@ -87,7 +90,16 @@ def handle_chat(
 
     if intent == Intent.SYMPTOM_GUIDE:
         return _symptom(db, kb, req, state, symptom, settings)
-    return _drug(db, matcher, req, intent, retriever, settings)
+    return _drug(db, matcher, req, intent, retriever, settings, prior_products)
+
+
+def _followup_products(db: Session, identifiers: list[int]) -> list[Drug] | None:
+    """Resolve identity hints only; they never authorize a product recommendation."""
+    if not identifiers:
+        return None
+    products = [db.get(Drug, identifier) for identifier in dict.fromkeys(identifiers)]
+    # A missing option must not turn ambiguous context into one selected drug.
+    return [] if any(product is None for product in products) else products
 
 
 def _validate_state(kb: TriageKB, state: ChatState) -> None:
@@ -163,8 +175,8 @@ def _symptom(db, kb: TriageKB, req: ChatRequest, state, symptom, settings: Setti
     return _refusal("SYMPTOM_GUIDE", "SYMPTOM_UNAVAILABLE", messages.SYMPTOM_UNAVAILABLE)
 
 
-def _clarify_drug(state: ChatState | None = None) -> ChatResponse:
-    return ChatResponse(intent=Intent.SEARCH.value, state=state,
+def _clarify_drug() -> ChatResponse:
+    return ChatResponse(intent=Intent.SEARCH.value,
                         answer="حدد اسم الدواء أو العبوة المقصودة بوضوح عشان أقدر أجاوبك.")
 
 
@@ -187,7 +199,7 @@ def _drug(db: Session, matcher: Matcher, req: ChatRequest, intent: Intent,
     if not query:
         if prior_products is not None and len(prior_products) == 1:
             return _resolved_drug(db, prior_products[0], req, intent, retriever, settings)
-        return _clarify_drug(req.state if prior_products is not None else None)
+        return _clarify_drug()
     if section is not None and intent == Intent.DRUG_INFO:
         # Resolve exact catalog ingredient identities before product matching;
         # multiple brands of ibuprofen do not make its reviewed card ambiguous.

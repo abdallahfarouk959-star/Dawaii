@@ -28,6 +28,7 @@ import {
   validatedHealthProfile,
 } from "../lib/healthProfile.ts";
 import { groupedRedFlagAnswers, type ScreeningGroupMode } from "../lib/triageGroup.ts";
+import { chatRequest, chatSessionAfterResponse, emptyChatSession } from "../lib/chatSession.ts";
 
 export interface ChatMessage {
   id: string;
@@ -93,6 +94,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const abortRef = useRef<AbortController | null>(null);
   const busyRef = useRef(false);
   const confirmedProfileRef = useRef<HealthProfile | null>(null);
+  const sessionRef = useRef(emptyChatSession());
 
   const latestAssistant = [...messages].reverse().find((message) => message.role === "assistant");
   const activeQuestionMessageId =
@@ -180,11 +182,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       try {
         const requestProfile = confirmedProfileRef.current;
         const res = await sendChatMessage(
-          {
-            message: trimmed,
-            state: nextState,
-            ...(requestProfile ? { health_profile: { ...requestProfile } } : {}),
-          },
+          chatRequest(trimmed, nextState, sessionRef.current, requestProfile),
           controller.signal,
         );
         if (controller.signal.aborted || abortRef.current !== controller) return false;
@@ -208,7 +206,9 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         if (controller.signal.aborted || abortRef.current !== controller) return false;
 
         setDemoMode(isDemoMode());
-        setChatState(res.state ?? null);
+        const nextSession = chatSessionAfterResponse(res, sessionRef.current);
+        sessionRef.current = nextSession.session;
+        setChatState(nextSession.state);
         const assistantMsg: ChatMessage = {
           id: `a-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
           role: "assistant",
@@ -308,6 +308,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     setLoading(false);
     setMessages([]);
     setChatState(null);
+    sessionRef.current = emptyChatSession();
     setError(null);
     setInput("");
     setDemoMode(false);

@@ -442,7 +442,7 @@ def test_reviewed_adult_product_binding_is_reachable_through_chat_http(approved,
     client = _http_client(approved, kb)
     try:
         response = client.post("/api/v1/chat", json={
-            "message": "synthetic symptom", "state": {"symptom_id": "synthetic_symptom", "answers": _answers()},
+            "message": "تأكيد الإجابات", "state": {"symptom_id": "synthetic_symptom", "answers": _answers()},
         })
         assert response.status_code == 200, response.text
         data = response.json()["data"]
@@ -457,7 +457,7 @@ def test_chat_http_never_returns_product_for_nonadult_or_unknown_age(approved, t
     client = _http_client(approved, _knowledge(tmp_path))
     try:
         response = client.post("/api/v1/chat", json={
-            "message": "synthetic symptom",
+            "message": "تأكيد الإجابات",
             "state": {"symptom_id": "synthetic_symptom", "answers": _answers(q_adult=answer)},
         })
         assert response.status_code == 200, response.text
