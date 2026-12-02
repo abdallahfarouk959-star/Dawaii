@@ -26,7 +26,8 @@ OVERPASS_MIRRORS = (
 CACHE_TTL_SECONDS = 1800
 CACHE_MAX_ENTRIES = 128
 CACHE_GRID_BUFFER_M = 100
-UPSTREAM_TIMEOUT_SECONDS = 8.0
+UPSTREAM_TIMEOUT_SECONDS = 5.5
+PHARMACY_RETRY_AFTER_SECONDS = "15"
 NOMINATIM_REQUEST_INTERVAL_SECONDS = 1.0
 EARTH_RADIUS_M = 6_371_000
 LOCAL_PHARMACIES_PATH = Path(__file__).resolve().parents[1] / "data" / "aswan_pharmacies.json"
@@ -312,15 +313,38 @@ class PharmacyService:
         self._last_area_request: float | None = None
 
     def _cached_pharmacies(self, key: tuple[float, float, int]) -> tuple[Pharmacy, ...] | None:
+        now = self.clock()
         cached = self._pharmacy_cache.get(key)
-        if cached is None:
-            return None
-        expires, pharmacies = cached
-        if expires <= self.clock():
-            self._pharmacy_cache.pop(key, None)
-            return None
-        self._pharmacy_cache.move_to_end(key)
-        return pharmacies
+        if cached is not None:
+            expires, pharmacies = cached
+            if expires <= now:
+                self._pharmacy_cache.pop(key, None)
+            else:
+                self._pharmacy_cache.move_to_end(key)
+                return pharmacies
+
+        lat_bucket, lon_bucket, radius = key
+        best_key: tuple[float, float, int] | None = None
+        best_pharmacies: tuple[Pharmacy, ...] | None = None
+        expired_keys: list[tuple[float, float, int]] = []
+        for cached_key, (expires, pharmacies) in self._pharmacy_cache.items():
+            if expires <= now:
+                expired_keys.append(cached_key)
+                continue
+            if (
+                cached_key[0] == lat_bucket
+                and cached_key[1] == lon_bucket
+                and cached_key[2] >= radius
+            ):
+                if best_key is None or cached_key[2] < best_key[2]:
+                    best_key = cached_key
+                    best_pharmacies = pharmacies
+        for expired_key in expired_keys:
+            self._pharmacy_cache.pop(expired_key, None)
+        if best_key is not None and best_pharmacies is not None:
+            self._pharmacy_cache.move_to_end(best_key)
+            return best_pharmacies
+        return None
 
     async def nearby(
         self,
@@ -343,7 +367,12 @@ class PharmacyService:
                 task = self._in_flight.get(key)
                 if task is None or task.get_loop() is not asyncio.get_running_loop():
                     if len(self._in_flight) >= 16:
-                        raise AppError(503, "PHARMACIES_UNAVAILABLE", PHARMACIES_UNAVAILABLE_AR)
+                        raise AppError(
+                            503,
+                            "PHARMACIES_UNAVAILABLE",
+                            PHARMACIES_UNAVAILABLE_AR,
+                            headers={"Retry-After": PHARMACY_RETRY_AFTER_SECONDS},
+                        )
                     task = asyncio.create_task(self._fetch_pharmacies(key))
                     self._in_flight[key] = task
                     task.add_done_callback(lambda finished, cache_key=key: self._finish_fetch(cache_key, finished))
@@ -384,7 +413,7 @@ class PharmacyService:
         lat, lon, radius = key
         upstream_radius = radius + CACHE_GRID_BUFFER_M
         query = (
-            "[out:json][timeout:7];("
+            "[out:json][timeout:5];("
             f'node["amenity"="pharmacy"](around:{upstream_radius},{lat},{lon});'
             f'way["amenity"="pharmacy"](around:{upstream_radius},{lat},{lon});'
             ");out center tags;"
@@ -413,7 +442,12 @@ class PharmacyService:
                 while len(self._pharmacy_cache) > CACHE_MAX_ENTRIES:
                     self._pharmacy_cache.popitem(last=False)
                 return pharmacies
-        raise AppError(503, "PHARMACIES_UNAVAILABLE", PHARMACIES_UNAVAILABLE_AR)
+        raise AppError(
+            503,
+            "PHARMACIES_UNAVAILABLE",
+            PHARMACIES_UNAVAILABLE_AR,
+            headers={"Retry-After": PHARMACY_RETRY_AFTER_SECONDS},
+        )
 
     def _cached_areas(self, key: str) -> tuple[PharmacyArea, ...] | None:
         cached = self._area_cache.get(key)
@@ -473,7 +507,12 @@ class PharmacyService:
                 if not isinstance(payload, list):
                     raise ValueError("Invalid area response")
         except (httpx.HTTPError, TimeoutError, ValueError, TypeError) as error:
-            raise AppError(503, "GEOCODING_UNAVAILABLE", AREAS_UNAVAILABLE_AR) from error
+            raise AppError(
+                503,
+                "GEOCODING_UNAVAILABLE",
+                AREAS_UNAVAILABLE_AR,
+                headers={"Retry-After": PHARMACY_RETRY_AFTER_SECONDS},
+            ) from error
         areas = []
         identifiers = set()
         for element in payload:

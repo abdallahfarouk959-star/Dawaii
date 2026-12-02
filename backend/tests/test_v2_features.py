@@ -503,3 +503,17 @@ def test_normalizer_loads_controlled_pregnancy_and_interactions(tmp_path):
         assert inter == [("ibuprofen", "warfarin", "MAJOR")]
     finally:
         conn.close()
+
+
+def test_search_pagination_returns_non_overlapping_pages(client):
+    p1 = client.get("/api/v1/drugs/search", params={"q": "Brand", "limit": 2, "page": 1})
+    p2 = client.get("/api/v1/drugs/search", params={"q": "Brand", "limit": 2, "page": 2})
+    assert p1.status_code == 200 and p2.status_code == 200
+    ids1 = [item["id"] for item in p1.json()["data"]["items"]]
+    ids2 = [item["id"] for item in p2.json()["data"]["items"]]
+    assert len(ids1) == 2 and len(ids2) >= 1
+    assert not (set(ids1) & set(ids2))
+
+    bad_page = client.get("/api/v1/drugs/search", params={"q": "Brand", "page": 0})
+    assert bad_page.status_code == 422
+    assert bad_page.json()["error"]["code"] == "VALIDATION_ERROR"
