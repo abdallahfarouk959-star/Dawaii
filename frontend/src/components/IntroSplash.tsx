@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useLockBodyScroll } from "../hooks/useLockBodyScroll.ts";
 
 type SplashState = "playing" | "fading" | "hidden";
 
@@ -262,8 +263,8 @@ export function IntroSplash({ onExitStart }: IntroSplashProps) {
   const completionTimerRef = useRef<number | null>(null);
   const finishedRef = useRef(false);
   const onExitStartRef = useRef(onExitStart);
-  const originalOverflowRef = useRef<string | null>(null);
   const [state, setState] = useState<SplashState>("playing");
+  useLockBodyScroll(state !== "hidden");
 
   useEffect(() => {
     onExitStartRef.current = onExitStart;
@@ -273,8 +274,6 @@ export function IntroSplash({ onExitStart }: IntroSplashProps) {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    originalOverflowRef.current = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     let disposed = false;
     let started = false;
     let layout: LogoLayout | null = null;
@@ -303,12 +302,6 @@ export function IntroSplash({ onExitStart }: IntroSplashProps) {
       head: new Path2D("M1024 261C1032 251 1043 243 1056 240C1065 238 1074 241 1080 247C1077 253 1070 260 1062 265C1050 274 1037 276 1022 272C1021 268 1021 264 1024 261Z"),
     };
 
-    const restoreBodyOverflow = () => {
-      if (originalOverflowRef.current === null) return;
-      document.body.style.overflow = originalOverflowRef.current;
-      originalOverflowRef.current = null;
-    };
-
     const finish = () => {
       if (disposed || finishedRef.current) return;
       finishedRef.current = true;
@@ -321,7 +314,6 @@ export function IntroSplash({ onExitStart }: IntroSplashProps) {
       setState("fading");
       onExitStartRef.current();
       completionTimerRef.current = window.setTimeout(() => {
-        restoreBodyOverflow();
         setState("hidden");
       }, FADE_DURATION);
     };
@@ -458,7 +450,6 @@ export function IntroSplash({ onExitStart }: IntroSplashProps) {
 
     return () => {
       disposed = true;
-      restoreBodyOverflow();
       resizeObserver?.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("orientationchange", resize);

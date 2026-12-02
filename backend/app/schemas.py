@@ -210,6 +210,7 @@ class SearchQueryParams(BaseModel):
 
     q: str
     limit: int = Field(default=DEFAULT_LIMIT, ge=MIN_LIMIT, le=MAX_LIMIT)
+    page: int = Field(default=1, ge=1, le=20)
     dosage_form: str | None = Field(default=None, max_length=40)
     max_price: float | None = Field(default=None, gt=0, le=1000000)
     exclude_ingredient: str | None = Field(default=None, min_length=2, max_length=100)
@@ -476,6 +477,54 @@ class HealthProfile(BaseModel):
     regular_medicines: Literal["yes", "no", "unknown"] = "unknown"
 
 
+class AccountMedicationContext(BaseModel):
+    """Minimal client-supplied account record used for bounded chat context.
+
+    The API does not persist this data or use it as authorization. It is kept
+    deliberately smaller than the Supabase row and never reaches the LLM.
+    """
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    drug_name: str = Field(min_length=1, max_length=200)
+    active_ingredient: str | None = Field(default=None, max_length=300)
+    product_id: Annotated[int, Field(strict=True, ge=MIN_DRUG_ID, le=MAX_DRUG_ID)] | None = None
+    is_active: bool = True
+    schedule_times: list[str] = Field(default_factory=list, max_length=16)
+
+
+class AccountReminderContext(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    drug_name: str = Field(min_length=1, max_length=200)
+    schedule_times: list[str] = Field(default_factory=list, max_length=16)
+    start_date: str | None = Field(default=None, max_length=20)
+    end_date: str | None = Field(default=None, max_length=20)
+
+
+class AccountContext(BaseModel):
+    """Ephemeral account summary sent by an authenticated frontend session."""
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    authenticated: bool = False
+    user_name: str | None = Field(default=None, max_length=160)
+    age: int | None = Field(default=None, ge=0, le=130)
+    chronic_conditions: list[str] = Field(default_factory=list, max_length=20)
+    allergies: list[str] = Field(default_factory=list, max_length=20)
+    medications: list[AccountMedicationContext] = Field(default_factory=list, max_length=50)
+    reminders: list[AccountReminderContext] = Field(default_factory=list, max_length=50)
+
+
+class SuggestedAction(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    type: Literal["add_medication", "create_reminder"]
+    drug_id: Annotated[int, Field(strict=True, ge=MIN_DRUG_ID, le=MAX_DRUG_ID)]
+    drug_name: str
+    active_ingredients: list[str] = Field(default_factory=list)
+
+
 class ChatRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
@@ -492,6 +541,7 @@ class ChatRequest(BaseModel):
         default_factory=list, max_length=20,
     )
     health_profile: HealthProfile | None = None
+    account_context: AccountContext | None = None
 
 
 class QuestionOption(BaseModel):
@@ -521,4 +571,5 @@ class ChatResponse(BaseModel):
     question_group: list[NextQuestion] = Field(default_factory=list)
     state: ChatState | None = None
     sources: list[SourceRef] = []
+    suggested_actions: list[SuggestedAction] = Field(default_factory=list)
     disclaimer: Disclaimer = Disclaimer()

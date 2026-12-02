@@ -116,6 +116,7 @@ def search(
     request: Request,
     q: str = Query(..., description="Drug name, active ingredient, or barcode / GS1 identifier"),
     limit: int = Query(DEFAULT_LIMIT, ge=MIN_LIMIT, le=MAX_LIMIT),
+    page: int = Query(1, ge=1, le=20),
     dosage_form: str | None = Query(None, max_length=40),
     max_price: float | None = Query(None, gt=0, le=1000000),
     exclude_ingredient: str | None = Query(None, min_length=2, max_length=100),
@@ -135,7 +136,9 @@ def search(
     has_filters = any(
         (form_filter, max_price is not None, excl_key, in_core_only, hide_unavailable)
     )
-    fetch_limit = min(limit * 8, 200) if has_filters else limit
+    offset = (page - 1) * limit
+    target_count = offset + limit
+    fetch_limit = min(max(target_count * 4, limit * 8), 500) if has_filters else min(target_count, 500)
 
     result = matcher.search(cleaned_q, limit=fetch_limit)
     normalized_barcode = None
@@ -223,9 +226,10 @@ def search(
                 barcode=drug.barcode if (drug.barcode and drug.barcode.isdigit()) else None,
             )
         )
-        if len(items) >= limit:
+        if len(items) >= target_count:
             break
 
+    page_items = items[offset:target_count]
     dym = None
     if result.did_you_mean_id and result.did_you_mean_id in rows:
         dym = rows[result.did_you_mean_id].name_en
@@ -234,8 +238,8 @@ def search(
             query=cleaned_q,
             normalized_query=result.normalized_query,
             did_you_mean=dym,
-            total=len(items),
-            items=items,
+            total=len(page_items),
+            items=page_items,
         )
     )
 

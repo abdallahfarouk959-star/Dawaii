@@ -3,8 +3,10 @@ import { useNavigate } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   AlertTriangle,
+  CalendarPlus,
   HeartHandshake,
   Info,
+  Pill,
   Phone,
   RotateCcw,
   Send,
@@ -16,6 +18,7 @@ import { ScreeningQuestionGroup } from "./ScreeningQuestionGroup.tsx";
 import { MAX_CHAT_MESSAGE_LENGTH, useChat } from "../context/ChatContext.tsx";
 import type { HealthProfile } from "../types/api.ts";
 import { DawaiiLogo } from "./DawaiiLogo.tsx";
+import { TranslatedMedicalText } from "./TranslatedMedicalText.tsx";
 
 const EXAMPLE_PROMPTS = [
   "سعر كونكور 5",
@@ -233,6 +236,7 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
 
           const res = msg.response;
           if (!res) return null;
+          const preserveTerms = (msg.drugs ?? []).flatMap((drug) => [drug.name_en, ...drug.active_ingredients]);
 
           const isEmergency =
             res.intent === "EMERGENCY" ||
@@ -276,7 +280,7 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
                       </p>
                       {res.answer !== null && (
                         <p className="mt-2 whitespace-pre-line text-sm font-medium leading-7 text-[var(--error-text)]">
-                          {res.answer}
+                          <TranslatedMedicalText text={res.answer} preserveTerms={preserveTerms} />
                         </p>
                       )}
                       <a
@@ -307,7 +311,7 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
                       </p>
                       {res.answer !== null && (
                         <p className="mt-2 whitespace-pre-line text-sm leading-7 text-pine">
-                          {res.answer}
+                          <TranslatedMedicalText text={res.answer} preserveTerms={preserveTerms} />
                         </p>
                       )}
                       <a
@@ -335,7 +339,7 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
                     <div className="min-w-0 flex-1">
                       {res.answer !== null && (
                         <p className="whitespace-pre-line text-sm leading-7 text-pine">
-                          {res.answer}
+                          <TranslatedMedicalText text={res.answer} preserveTerms={preserveTerms} />
                         </p>
                       )}
                     </div>
@@ -388,7 +392,7 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
 
                       {res.answer !== null && (
                         <p className="whitespace-pre-line text-sm leading-7 text-pine">
-                          {res.answer}
+                          <TranslatedMedicalText text={res.answer} preserveTerms={preserveTerms} />
                         </p>
                       )}
 
@@ -425,6 +429,34 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
                   ))}
                 </div>
               )}
+
+              {res.suggested_actions?.length ? (
+                <div className="flex flex-wrap gap-2" aria-label="إجراءات مقترحة في الحساب">
+                  {res.suggested_actions.map((action) => {
+                    const params = new URLSearchParams({
+                      chatAction: action.type,
+                      drugId: String(action.drug_id),
+                      drugName: action.drug_name,
+                      ingredients: action.active_ingredients.join(", "),
+                    });
+                    const isReminder = action.type === "create_reminder";
+                    return (
+                      <button
+                        key={`${action.type}-${action.drug_id}`}
+                        type="button"
+                        onClick={() => {
+                          onNavigate?.();
+                          navigate(`/medications?${params.toString()}`);
+                        }}
+                        className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-forest/50 bg-base px-3 py-2 text-xs font-bold text-pine hover:bg-pine hover:text-base"
+                      >
+                        {isReminder ? <CalendarPlus className="h-4 w-4" aria-hidden="true" /> : <Pill className="h-4 w-4" aria-hidden="true" />}
+                        <span>{isReminder ? "إعداد تذكير" : "إضافة إلى أدويتي"}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : null}
 
               {res.sources?.length > 0 && (
                 <div className="rounded-lg border border-sage px-3 py-2 text-xs leading-6 text-pine">

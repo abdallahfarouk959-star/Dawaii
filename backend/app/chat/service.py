@@ -1,17 +1,20 @@
 """Chat orchestration: gate -> router -> deterministic engines -> composer -> verifier."""
 
+import re
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..config import Settings
 from ..engines.matcher import Matcher
+from ..engines.safety import check_interactions
 from ..engines.substitute import find_alternatives
 from ..engines.text_norm import normalize
 from ..errors import AppError
 from ..models import Drug, DrugIngredient
 from ..rag.retriever import HybridRetriever
 from ..rag.service import NOT_AVAILABLE, detect_section, rag_facts
-from ..schemas import ChatRequest, ChatResponse, ChatState, NextQuestion, QuestionOption
+from ..schemas import ChatRequest, ChatResponse, ChatState, NextQuestion, QuestionOption, SuggestedAction
 from . import messages
 from .composer import build_answer
 from .guardrails import Gate, check_input
@@ -31,6 +34,168 @@ OPTIONS = [
     QuestionOption(value="no", label_ar="لا"),
     QuestionOption(value="unknown", label_ar="مش عارف"),
 ]
+
+_ACCOUNT_QUERY = re.compile(
+    r"(?:ادويتي|أدويتي|الادويه(?: الحاليه| المسجله)?|الأدوية(?: الحالية| المسجلة)?|"
+    r"تذكيرات(?:ي|ي القادمة)?|مواعيد(?:ي)?|امراضي المزمنه|أمراضي المزمنة|"
+    r"الأمراض المزمنة|الامراض المزمنة|حالاتي المزمنة|حساس(?:ية|يتي|ياتي)|"
+    r"عمري|العمر|اسمي|بياناتي|ملفي في الحساب)"
+)
+_ACCOUNT_MISSING = (
+    "لا أستطيع قراءة أدوية أو تذكيرات شخصية من دون تسجيل الدخول وربط الحساب. "
+    "يمكنك تسجيل الدخول من صفحة الحساب، أو استخدام الملف الصحي الاختياري لهذه المحادثة فقط."
+)
+
+
+def _account_query(text: str) -> bool:
+    return _ACCOUNT_QUERY.search(normalize(text, strip_definite_article=False)) is not None
+
+
+def _account_response(req: ChatRequest) -> ChatResponse:
+    ctx = req.account_context
+    if ctx is None or not ctx.authenticated:
+        return ChatResponse(intent="ACCOUNT_INFO", answer=_ACCOUNT_MISSING)
+
+    text = normalize(req.message, strip_definite_article=False)
+    name = ctx.user_name or "المستخدم"
+    if "عمري" in text or "العمر" in text:
+        age = f"العمر المسجل في حسابك: {ctx.age} سنة." if ctx.age is not None else "لا يوجد عمر مسجل في حسابك."
+        return ChatResponse(intent="ACCOUNT_INFO", answer=age)
+    if "اسمي" in text or "بياناتي" in text or "ملفي" in text:
+        details = [f"الاسم المسجل: {name}."]
+        if ctx.age is not None:
+            details.append(f"العمر المسجل: {ctx.age} سنة.")
+        if ctx.chronic_conditions:
+            details.append("الأمراض المزمنة المسجلة: " + "، ".join(ctx.chronic_conditions) + ".")
+        if ctx.allergies:
+            details.append("الحساسيات المسجلة: " + "، ".join(ctx.allergies) + ".")
+        return ChatResponse(intent="ACCOUNT_INFO", answer="\n".join(details))
+
+    if "تذكير" in text or "مواعيد" in text:
+        reminders = [(reminder.drug_name, reminder.schedule_times) for reminder in ctx.reminders]
+        if not reminders:
+            reminders = [
+                (medication.drug_name, medication.schedule_times)
+                for medication in ctx.medications if medication.is_active
+            ]
+        if not reminders:
+            return ChatResponse(intent="ACCOUNT_INFO", answer=f"يا {name}، لا توجد تذكيرات مسجلة حالياً.")
+        lines = [f"تذكيراتك القادمة يا {name}:"]
+        for drug_name, schedule_times in reminders:
+            times = "، ".join(schedule_times) if schedule_times else "موعد غير محدد"
+            lines.append(f"- {drug_name}: {times}.")
+        return ChatResponse(intent="ACCOUNT_INFO", answer="\n".join(lines))
+
+    if "ادوي" in text or "أدوي" in req.message or "الادويه" in text or "الأدوية" in req.message:
+        medications = [medication for medication in ctx.medications if medication.is_active]
+        if not medications:
+            return ChatResponse(intent="ACCOUNT_INFO", answer=f"يا {name}، لا توجد أدوية نشطة مسجلة حالياً.")
+        lines = [f"أدويتك النشطة يا {name}:"]
+        for medication in medications:
+            ingredient = f" ({medication.active_ingredient})" if medication.active_ingredient else ""
+            lines.append(f"- {medication.drug_name}{ingredient}.")
+        return ChatResponse(intent="ACCOUNT_INFO", answer="\n".join(lines))
+
+    if "حساس" in text:
+        values = "، ".join(ctx.allergies) if ctx.allergies else "لا توجد حساسية مسجلة"
+        return ChatResponse(intent="ACCOUNT_INFO", answer=f"الحساسيات المسجلة في حسابك: {values}.")
+    if "مزمن" in text or "امراض" in text or "أمراض" in req.message:
+        values = "، ".join(ctx.chronic_conditions) if ctx.chronic_conditions else "لا توجد أمراض مزمنة مسجلة"
+        return ChatResponse(intent="ACCOUNT_INFO", answer=f"الأمراض المزمنة المسجلة في حسابك: {values}.")
+    return ChatResponse(intent="ACCOUNT_INFO", answer=f"مرحباً يا {name}. يمكنك السؤال عن أدويتك أو تذكيراتك المسجلة.")
+
+
+def _account_warning(db: Session, drug: Drug, req: ChatRequest) -> str | None:
+    """Return a conservative warning from the ephemeral account summary.
+
+    Supabase identity is not verified by this read-only API. Therefore account
+    data can add a block or warning, but it never grants eligibility or changes
+    the reviewed triage decision. The summary is never sent to the LLM.
+    """
+    ctx = req.account_context
+    if ctx is None or not ctx.authenticated:
+        return None
+    searchable = normalize(" ".join(filter(None, (
+        drug.name_en, drug.name_ar, drug.active_ingredient_key,
+        *(drug.active_ingredients or []), drug.contraindications_ar, drug.warnings_ar,
+    ))), strip_definite_article=False)
+    for allergy in ctx.allergies:
+        allergy_text = normalize(allergy, strip_definite_article=False)
+        if allergy_text and allergy_text in searchable:
+            return (
+                f"توقف: يوجد تعارض محتمل مع الحساسية المسجلة ({allergy}). "
+                f"لا تستخدم {drug.name_en} قبل مراجعة الطبيب أو الصيدلي."
+            )
+    condition_aliases = {
+        "ضغط": ("ضغط", "hypertension", "blood pressure"),
+        "سكر": ("سكر", "سكري", "diabetes"),
+        "قلب": ("قلب", "heart", "cardiac"),
+        "كلى": ("كلى", "kidney", "renal"),
+        "قرحة": ("قرحة", "ulcer", "gastric"),
+        "ربو": ("ربو", "asthma", "bronchospasm"),
+    }
+    for condition in ctx.chronic_conditions:
+        normalized = normalize(condition, strip_definite_article=False)
+        aliases = next((values for key, values in condition_aliases.items() if key in normalized), (normalized,))
+        if normalized and any(alias in searchable for alias in aliases):
+            return (
+                f"يوجد تحذير محتمل مع الحالة المسجلة ({condition}) عند استخدام {drug.name_en}. "
+                "راجع الطبيب أو الصيدلي قبل الترشيح."
+            )
+
+    account_drugs: list[Drug] = []
+    for medication in ctx.medications:
+        if not medication.is_active:
+            continue
+        if medication.product_id is not None:
+            account_drug = db.get(Drug, medication.product_id)
+        elif medication.active_ingredient:
+            key = normalize(medication.active_ingredient, strip_definite_article=False).replace(" ", "")
+            account_drug = db.scalar(select(Drug).where(Drug.active_ingredient_key == key).limit(1))
+        else:
+            account_drug = None
+        if account_drug is not None:
+            account_drugs.append(account_drug)
+    interactions = [
+        interaction for interaction in check_interactions(db, [drug, *account_drugs])
+        if drug.id in {interaction.drug_a_id, interaction.drug_b_id}
+    ]
+    if interactions:
+        first = interactions[0]
+        account_name = first.drug_b_name if first.drug_a_id == drug.id else first.drug_a_name
+        return (
+            f"يوجد تداخل دوائي {first.severity} محتمل بين {drug.name_en} ودوائك المسجل {account_name}. "
+            "لا تبدأه أو تضفه قبل مراجعة الطبيب أو الصيدلي."
+        )
+    return None
+
+
+def _account_action_eligible(drug: Drug) -> bool:
+    """Only expose account actions for a reviewed, available, non-Rx medicine."""
+    return (
+        drug.in_core is True
+        and drug.unavailable is False
+        and drug.product_type == "MEDICINE"
+        and drug.equivalence_status == "OK"
+        and drug.needs_review is False
+        and drug.possible_duplicate is False
+        and drug.release_assumed is False
+        and drug.release_risk is False
+        and drug.dispensing_status in {None, "", "UNKNOWN", "OTC"}
+        and not prescription_information_only(drug.active_ingredients or [], drug.dispensing_status)
+    )
+
+
+def _suggested_actions(drug: Drug, req: ChatRequest, *, blocked: bool = False) -> list[SuggestedAction]:
+    if (blocked or not _account_action_eligible(drug) or req.account_context is None
+            or not req.account_context.authenticated):
+        return []
+    return [
+        SuggestedAction(type="add_medication", drug_id=drug.id, drug_name=drug.name_en,
+                        active_ingredients=list(drug.active_ingredients or [])),
+        SuggestedAction(type="create_reminder", drug_id=drug.id, drug_name=drug.name_en,
+                        active_ingredients=list(drug.active_ingredients or [])),
+    ]
 
 # These carry structured answers, including the final answer that produces the
 # first result. A completed FSM alone cannot distinguish that turn from a later
@@ -53,6 +218,9 @@ def handle_chat(
     gate = check_input(req.message, settings.emergency_number)
     if gate.action != Gate.ALLOW:
         return _refusal(gate.action.value, gate.reason or gate.action.value, gate.message or "")
+
+    if _account_query(req.message):
+        return _account_response(req)
 
     state = req.state
     if state is not None:
@@ -164,7 +332,16 @@ def _symptom(db, kb: TriageKB, req: ChatRequest, state, symptom, settings: Setti
             db, step.eligible, adult_confirmed=step.adult_confirmed,
             symptom_id=symptom_id, context=step.product_contexts,
         )
+        blocked = [(product, _account_warning(db, product, req)) for product in products]
+        account_blocked = [(product, warning) for product, warning in blocked if warning]
+        products = [product for product, warning in blocked if warning is None]
         if not products:
+            if account_blocked:
+                return _refusal(
+                    "REFUSE", "ACCOUNT_SAFETY_CONFLICT",
+                    "لا أقدر أرشح منتجًا من القائمة مع بيانات حسابك الحالية. "
+                    + " ".join(warning for _, warning in account_blocked if warning),
+                )
             return _refusal("SYMPTOM_GUIDE", "NO_APPROVED_PRODUCT_FOR_THIS_CONTEXT", messages.HANDOFF)
         facts = [Fact("eligible", "منتجات متاحة بدون روشتة اجتازت التحقق للعرض ده:")]
         facts.extend(Fact(f"otc{i}", f"{product.name_en}: {price_text(product)}.")
@@ -172,10 +349,14 @@ def _symptom(db, kb: TriageKB, req: ChatRequest, state, symptom, settings: Setti
         if step.excluded:
             facts.append(Fact("excluded", "اتشال من الاقتراحات: " + "، ".join(
                 f"{ing} ({reason})" for ing, reason in step.excluded) + "."))
+        if account_blocked:
+            facts.append(Fact("account_safety", "اتشال منتج بسبب حسابك: " + "؛ ".join(
+                warning for _, warning in account_blocked if warning) + "."))
         facts.append(Fact("handoff", "اسأل الصيدلي قبل ما تاخد أي دوا، وراجع النشرة الداخلية."))
         ids = [product.id for product in products]
+        actions = [action for product in products for action in _suggested_actions(product, req)]
         return ChatResponse(intent="SYMPTOM_GUIDE", answer=build_answer(facts),
-                            drug_ids=ids, state=new_state)
+                            drug_ids=ids, state=new_state, suggested_actions=actions)
     return _refusal("SYMPTOM_GUIDE", "SYMPTOM_UNAVAILABLE", messages.SYMPTOM_UNAVAILABLE)
 
 
@@ -276,13 +457,19 @@ def _drug(db: Session, matcher: Matcher, req: ChatRequest, intent: Intent,
 
 def _resolved_drug(db: Session, drug: Drug, req: ChatRequest, intent: Intent,
                    retriever: HybridRetriever | None, settings: Settings) -> ChatResponse:
+    account_warning = _account_warning(db, drug, req)
     if intent == Intent.ALTERNATIVES:
+        if account_warning:
+            return _refusal("REFUSE", "ACCOUNT_SAFETY_CONFLICT", account_warning)
         facts = alternatives_facts(drug, find_alternatives(db, drug))
         if prescription_information_only(drug.active_ingredients or [], drug.dispensing_status):
             facts.append(Fact("prescription_scope", PRESCRIPTION_ONLY_WARNING))
         if requests_price(req.message):
             facts.insert(0, Fact("original_price", f"{drug.name_en}: {price_text(drug)}."))
-        return ChatResponse(intent=intent.value, answer=grounded_answer(facts, settings), drug_ids=[drug.id])
+        return ChatResponse(
+            intent=intent.value, answer=grounded_answer(facts, settings), drug_ids=[drug.id],
+            suggested_actions=_suggested_actions(drug, req),
+        )
     # Catalog usage text has no knowledge-card review provenance.
     facts = [f for f in drug_facts(db, drug) if f.id != "usage"]
     sources = []
@@ -301,5 +488,8 @@ def _resolved_drug(db: Session, drug: Drug, req: ChatRequest, intent: Intent,
         facts.append(Fact("partial", "بيانات المنتج ده ناقصة، فمش بنقترح له بدائل."))
     if prescription_information_only(drug.active_ingredients or [], drug.dispensing_status):
         facts.append(Fact("prescription_scope", PRESCRIPTION_ONLY_WARNING))
+    if account_warning:
+        facts.append(Fact("account_safety", account_warning))
     return ChatResponse(intent=Intent.DRUG_INFO.value, answer=grounded_answer(facts, settings),
-                        drug_ids=[drug.id], sources=sources)
+                        drug_ids=[drug.id], sources=sources,
+                        suggested_actions=_suggested_actions(drug, req, blocked=account_warning is not None))

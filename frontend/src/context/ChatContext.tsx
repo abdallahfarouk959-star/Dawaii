@@ -3,6 +3,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
@@ -11,12 +12,15 @@ import {
   ApiTransportError,
   getProduct,
   isDemoMode,
+  searchDrugs,
   sendChatMessage,
 } from "../services/dawaiApi.ts";
 import type {
+  AccountContext,
   ChatResponse,
   ChatState,
   DrugDetail,
+  DrugSummary,
   HealthProfile,
 } from "../types/api.ts";
 import {
@@ -29,13 +33,16 @@ import {
 } from "../lib/healthProfile.ts";
 import { groupedRedFlagAnswers, type ScreeningGroupMode } from "../lib/triageGroup.ts";
 import { chatRequest, chatSessionAfterResponse, emptyChatSession } from "../lib/chatSession.ts";
+import { usePatient } from "./PatientContext.tsx";
+
+type ChatDrug = DrugSummary & { barcode?: string | null };
 
 export interface ChatMessage {
   id: string;
   role: "user" | "assistant";
   text?: string;
   response?: ChatResponse;
-  drugs?: DrugDetail[];
+  drugs?: ChatDrug[];
   answeredQuestionId?: string;
 }
 
@@ -90,6 +97,37 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const [confirmedHealthProfile, setConfirmedHealthProfile] = useState<HealthProfile | null>(null);
   const [hasSavedHealthProfile, setHasSavedHealthProfile] = useState(false);
   const [healthProfileNotice, setHealthProfileNotice] = useState<string | null>(null);
+  const { user, profile, medications, todayDate, loading: patientLoading, dataError: patientDataError } = usePatient();
+
+  const accountContext = useMemo<AccountContext | null>(() => {
+    if (!user || patientLoading || patientDataError) return null;
+    const userName = user.user_metadata.full_name;
+    const activeMedications = medications.filter((medication) => medication.is_active);
+    return {
+      authenticated: true,
+      user_name: profile?.full_name || (typeof userName === "string" ? userName : null),
+      age: profile?.age ?? null,
+      chronic_conditions: (profile?.chronic_conditions ?? []).slice(0, 20),
+      allergies: (profile?.allergies ?? []).slice(0, 20),
+      medications: medications.slice(0, 50).map((medication) => ({
+        drug_name: medication.drug_name,
+        active_ingredient: medication.active_ingredient,
+        product_id: medication.product_id,
+        is_active: medication.is_active,
+        schedule_times: medication.schedule_times.slice(0, 16),
+      })),
+      reminders: activeMedications
+        .filter((medication) => medication.start_date <= todayDate &&
+          (!medication.end_date || medication.end_date >= todayDate))
+        .slice(0, 50)
+        .map((medication) => ({
+          drug_name: medication.drug_name,
+          schedule_times: medication.schedule_times.slice(0, 16),
+          start_date: medication.start_date,
+          end_date: medication.end_date,
+        })),
+    };
+  }, [medications, patientDataError, patientLoading, profile, todayDate, user]);
 
   const abortRef = useRef<AbortController | null>(null);
   const busyRef = useRef(false);
@@ -181,10 +219,18 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 
       try {
         const requestProfile = confirmedProfileRef.current;
-        const res = await sendChatMessage(
-          chatRequest(trimmed, nextState, sessionRef.current, requestProfile),
-          controller.signal,
-        );
+        const databaseSearch = nextState === null
+          ? searchDrugs(trimmed, 3, controller.signal)
+            .then((result) => result.items.filter((item) => item.match_score >= 70))
+            .catch(() => [])
+          : Promise.resolve([]);
+        const [res, searchResult] = await Promise.all([
+          sendChatMessage(
+            chatRequest(trimmed, nextState, sessionRef.current, requestProfile, accountContext),
+            controller.signal,
+          ),
+          databaseSearch,
+        ]);
         if (controller.signal.aborted || abortRef.current !== controller) return false;
 
         const idsToFetch =
@@ -205,6 +251,12 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 
         if (controller.signal.aborted || abortRef.current !== controller) return false;
 
+        const drugCards = new Map<number, ChatDrug>();
+        if (["SEARCH", "DRUG_INFO", "ALTERNATIVES"].includes(res.intent)) {
+          searchResult.forEach((drug) => drugCards.set(drug.id, drug));
+        }
+        drugs.forEach((drug) => drugCards.set(drug.id, drug));
+
         setDemoMode(isDemoMode());
         const nextSession = chatSessionAfterResponse(res, sessionRef.current);
         sessionRef.current = nextSession.session;
@@ -213,7 +265,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
           id: `a-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
           role: "assistant",
           response: res,
-          drugs,
+          drugs: [...drugCards.values()],
         };
 
         setMessages((prev) => [...prev, assistantMsg]);
@@ -238,7 +290,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         }
       }
     },
-    [],
+    [accountContext],
   );
 
   const handleOptionSelect = useCallback(

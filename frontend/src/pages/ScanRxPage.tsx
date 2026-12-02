@@ -5,7 +5,10 @@ import { ChevronLeft, FlaskConical, Search, ShieldAlert } from "lucide-react";
 import { Navbar } from "../components/Navbar.tsx";
 import { RxUploader } from "../components/RxUploader.tsx";
 import { DrugCard } from "../components/DrugCard.tsx";
-import { ApiTransportError, extractPrescription } from "../services/dawaiApi.ts";
+import { ApiTransportError, extractPrescription, getAlternatives, getProduct } from "../services/dawaiApi.ts";
+import { usePatient } from "../context/PatientContext.tsx";
+import { getPatientSafetyWarnings, type SafetyDrug } from "../utils/patientSafety.ts";
+import { TranslatedMedicalText } from "../components/TranslatedMedicalText.tsx";
 import type { RxExtractItem, RxExtractResponse, RxMatchStatus } from "../types/api.ts";
 
 const RX_ERROR_MESSAGES: Record<string, string> = {
@@ -22,11 +25,36 @@ const RX_STATUS_LABELS: Record<RxMatchStatus, string> = {
 };
 
 function RxItemCard({ item }: { item: RxExtractItem }) {
+  const { user, profile, medications } = usePatient();
+  const [candidateDetails, setCandidateDetails] = useState<Record<number, SafetyDrug>>({});
   const searchPath = `/search?q=${encodeURIComponent(item.extracted.name)}`;
   const hasMatches = item.status === "MATCHED" || item.status === "AMBIGUOUS";
+  const preserveTerms = item.candidates.flatMap((candidate) => [candidate.name_en, ...candidate.active_ingredients]);
+  const unmatchedWarnings = user && item.candidates.length === 0
+    ? getPatientSafetyWarnings({ name_en: item.extracted.name }, profile, medications)
+    : [];
+
+  useEffect(() => {
+    if (!user || item.candidates.length === 0) return;
+    const controller = new AbortController();
+    void Promise.all(item.candidates.map(async (candidate) => {
+      try {
+        const [detail, alternatives] = await Promise.all([
+          getProduct(candidate.id, controller.signal),
+          getAlternatives(candidate.id, controller.signal),
+        ]);
+        return [candidate.id, { ...detail, safety_flags: alternatives.safety_flags }] as const;
+      } catch {
+        return [candidate.id, candidate] as const;
+      }
+    })).then((results) => {
+      if (!controller.signal.aborted) setCandidateDetails((current) => ({ ...current, ...Object.fromEntries(results) }));
+    });
+    return () => controller.abort();
+  }, [item.candidates, user]);
 
   return (
-    <article className="rounded-2xl border border-sage/50 bg-card p-5">
+    <article className="min-w-0 rounded-2xl border border-sage/50 bg-card p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <h3 className="break-words text-base font-bold text-pine" dir="auto">
@@ -55,7 +83,9 @@ function RxItemCard({ item }: { item: RxExtractItem }) {
         <div className="min-w-0 sm:col-span-2">
           <dt className="text-xs text-forest/75">التعليمات المكتوبة</dt>
           <dd className="mt-1 whitespace-pre-line break-words leading-6 text-pine" dir="auto">
-            {item.extracted.instructions ?? "لم تُذكر تعليمات"}
+            {item.extracted.instructions
+              ? <TranslatedMedicalText text={item.extracted.instructions} preserveTerms={preserveTerms} />
+              : "لم تُذكر تعليمات"}
           </dd>
         </div>
         <div className="min-w-0 sm:col-span-2">
@@ -82,6 +112,20 @@ function RxItemCard({ item }: { item: RxExtractItem }) {
         </div>
       )}
 
+      {unmatchedWarnings.length > 0 && (
+        <div className="mt-3 rounded-xl border border-forest/70 bg-base p-3 text-pine" role="alert">
+          <div className="flex items-start gap-2">
+            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
+            <div>
+              <p className="text-xs font-bold">تنبيه متعلق بملفك الصحي</p>
+              <ul className="mt-1 list-inside list-disc space-y-1 text-xs leading-6 text-forest/90">
+                {unmatchedWarnings.map((warning) => <li key={warning}>{warning}</li>)}
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
+
       {hasMatches && (
         <div className="mt-4 space-y-3">
           <h4 className="text-sm font-bold text-forest">
@@ -90,10 +134,26 @@ function RxItemCard({ item }: { item: RxExtractItem }) {
           {item.candidates.map((candidate) => (
             <div key={candidate.id} className="space-y-2">
               <DrugCard product={candidate} />
+              {user && (() => {
+                const warnings = getPatientSafetyWarnings(candidateDetails[candidate.id] ?? candidate, profile, medications);
+                return warnings.length > 0 ? (
+                  <div className="rounded-xl border border-forest/70 bg-base p-3 text-pine" role="alert">
+                    <div className="flex items-start gap-2">
+                      <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
+                      <div>
+                        <p className="text-xs font-bold">تنبيه متعلق بملفك الصحي</p>
+                        <ul className="mt-1 list-inside list-disc space-y-1 text-xs leading-6 text-forest/90">
+                          {warnings.map((warning) => <li key={warning}>{warning}</li>)}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                ) : null;
+              })()}
               <Link
                 to={`/drugs/${candidate.id}`}
-                aria-label={`عرض تفاصيل ${candidate.name_ar ?? candidate.name_en} والبدائل`}
-                className="inline-flex items-center gap-2 rounded-lg bg-pine px-4 py-2.5 text-sm font-bold text-base transition-opacity hover:opacity-90"
+                aria-label={`عرض تفاصيل ${candidate.name_ar?.trim() || candidate.name_en} والبدائل`}
+                className="inline-flex min-h-11 max-w-full flex-wrap items-center gap-2 rounded-xl bg-pine px-4 py-2.5 text-start text-sm font-bold text-base transition-opacity hover:opacity-90"
               >
                 عرض التفاصيل والبدائل
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -102,7 +162,7 @@ function RxItemCard({ item }: { item: RxExtractItem }) {
           ))}
           <Link
             to={searchPath}
-            className="inline-flex items-center gap-2 rounded-lg border border-sage/50 px-4 py-2.5 text-sm text-forest/90 transition-colors hover:border-forest hover:text-forest"
+            className="inline-flex min-h-11 max-w-full flex-wrap items-center gap-2 rounded-xl border border-sage/50 px-4 py-2.5 text-sm text-forest/90 transition-colors hover:border-forest hover:text-forest"
           >
             <Search className="h-4 w-4" aria-hidden="true" />
             البحث يدويًا باسم الدواء
@@ -117,7 +177,7 @@ function RxItemCard({ item }: { item: RxExtractItem }) {
           </p>
           <Link
             to={searchPath}
-            className="mt-3 inline-flex items-center gap-2 rounded-lg border border-sage/50 px-4 py-2.5 text-sm text-forest/90 transition-colors hover:border-forest hover:text-forest"
+            className="mt-3 inline-flex min-h-11 max-w-full flex-wrap items-center gap-2 rounded-xl border border-sage/50 px-4 py-2.5 text-sm text-forest/90 transition-colors hover:border-forest hover:text-forest"
           >
             <Search className="h-4 w-4" aria-hidden="true" />
             البحث باسم الدواء
@@ -182,10 +242,10 @@ export default function ScanRxPage() {
   };
 
   return (
-    <div className="min-h-screen bg-base text-pine" dir="rtl">
+    <div className="min-h-screen overflow-x-hidden bg-base text-pine" dir="rtl">
       <Navbar />
 
-      <main className="mx-auto max-w-4xl px-6 py-8 sm:py-12" aria-busy={loading}>
+      <main className="mx-auto min-w-0 max-w-4xl px-4 py-7 sm:px-6 sm:py-12" aria-busy={loading}>
         <h1 className="mt-0 text-2xl font-bold text-pine sm:text-3xl">اقرأ روشتتك</h1>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm leading-7 text-forest/85">
@@ -193,7 +253,7 @@ export default function ScanRxPage() {
           </p>
           <Link
             to="/search"
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-sage/50 px-3 py-1.5 text-xs text-forest/90 transition-colors hover:border-forest hover:text-forest"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-sage/50 px-3 py-2 text-xs text-forest/90 transition-colors hover:border-forest hover:text-forest"
           >
             <Search className="h-3.5 w-3.5" aria-hidden="true" />
             أو ابحث باسم الدواء
@@ -231,7 +291,7 @@ export default function ScanRxPage() {
               <button
                 type="button"
                 onClick={() => void doUpload(pendingFile)}
-                className="mt-3 rounded-lg border border-sage/50 px-4 py-2 text-xs text-forest/90 transition-colors hover:border-forest hover:text-forest"
+                className="mt-3 min-h-11 rounded-xl border border-sage/50 px-4 py-2 text-xs text-forest/90 transition-colors hover:border-forest hover:text-forest"
               >
                 إعادة المحاولة
               </button>
@@ -244,7 +304,7 @@ export default function ScanRxPage() {
             initial={reducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reducedMotion ? 0 : 0.35 }}
-            className="mt-8 space-y-6"
+            className="mt-8 min-w-0 space-y-6"
           >
             {result.items.length > 0 ? (
               <section className="space-y-4" aria-labelledby="rx-items-heading">
@@ -254,9 +314,9 @@ export default function ScanRxPage() {
                 ))}
               </section>
             ) : (
-              <div className="rounded-2xl border border-sage/50 bg-card p-5">
+              <div className="min-w-0 rounded-2xl border border-sage/50 bg-card p-4 sm:p-5">
                 <p className="text-sm leading-7 text-forest/85">لم تُستخرج أسماء أدوية من هذه الصورة. يمكنك اختيار صورة أوضح أو البحث يدويًا.</p>
-                <Link to="/search" className="mt-3 inline-flex min-h-10 items-center text-sm text-forest underline">البحث عن دواء</Link>
+                <Link to="/search" className="mt-3 inline-flex min-h-11 items-center text-sm text-forest underline">البحث عن دواء</Link>
               </div>
             )}
 
@@ -268,7 +328,7 @@ export default function ScanRxPage() {
                 </h2>
                 <ul className="mt-3 list-inside list-disc space-y-2 text-sm leading-7 text-forest/85">
                   {result.lab_tests.map((test, index) => (
-                    <li key={`${test}-${index}`} className="whitespace-pre-line break-words"><bdi dir="auto">{test}</bdi></li>
+                    <li key={`${test}-${index}`} className="whitespace-pre-line break-words"><TranslatedMedicalText text={test} /></li>
                   ))}
                 </ul>
               </section>
@@ -282,7 +342,7 @@ export default function ScanRxPage() {
                 </h2>
                 <ul className="mt-3 list-inside list-disc space-y-2 text-sm leading-7 text-forest/85">
                   {result.warnings.map((warning, index) => (
-                    <li key={`${warning}-${index}`} className="whitespace-pre-line break-words"><bdi dir="auto">{warning}</bdi></li>
+                    <li key={`${warning}-${index}`} className="whitespace-pre-line break-words"><TranslatedMedicalText text={warning} /></li>
                   ))}
                 </ul>
               </section>

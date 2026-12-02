@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 
 import httpx
 from PIL import Image, ImageOps, UnidentifiedImageError
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -326,6 +326,25 @@ class _WorkerResponse(BaseModel):
     lab_tests: list[str] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
     safety_warnings: list[str] = Field(default_factory=list)
+
+    @field_validator("lab_tests", "warnings", "safety_warnings", mode="before")
+    @classmethod
+    def _coerce_string_entries(cls, value: object) -> list[str]:
+        if not isinstance(value, list):
+            return []
+        normalized: list[str] = []
+        for entry in value:
+            if isinstance(entry, str):
+                text = entry.strip()
+                if text:
+                    normalized.append(text)
+            elif isinstance(entry, dict):
+                for key in ("message_ar", "message", "text", "label", "name"):
+                    candidate = entry.get(key)
+                    if isinstance(candidate, str) and candidate.strip():
+                        normalized.append(candidate.strip())
+                        break
+        return normalized
 
     @model_validator(mode="after")
     def _validate_items_present_when_ok(self) -> _WorkerResponse:

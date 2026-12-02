@@ -57,10 +57,11 @@ PY
   fi
 fi
 
-echo "[dawai] Starting Uvicorn on 0.0.0.0:${PORT} (env=${DAWAI_ENV:-development})..."
+WORKERS="${WEB_CONCURRENCY:-1}"
+echo "[dawai] Starting Uvicorn on 0.0.0.0:${PORT} (env=${DAWAI_ENV:-development}, workers=${WORKERS})..."
 exec python -m uvicorn app.main:app \
   --host 0.0.0.0 \
   --port "${PORT}" \
-  --workers 1 \
+  --workers "${WORKERS}" \
   --no-access-log \
   --no-server-header

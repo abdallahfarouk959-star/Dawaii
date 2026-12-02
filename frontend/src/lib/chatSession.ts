@@ -1,4 +1,4 @@
-import type { ChatRequest, ChatResponse, ChatState, HealthProfile } from "../types/api.ts";
+import type { AccountContext, ChatRequest, ChatResponse, ChatState, HealthProfile } from "../types/api.ts";
 
 export interface ChatSession {
   activeQuestionId: string | null;
@@ -15,6 +15,7 @@ export function chatRequest(
   state: ChatState | null,
   session: ChatSession,
   healthProfile: HealthProfile | null,
+  accountContext: AccountContext | null = null,
 ): ChatRequest {
   return {
     message,
@@ -27,6 +28,7 @@ export function chatRequest(
       ? { last_mentioned_drug_ids: [...session.lastMentionedDrugIds] }
       : {}),
     ...(healthProfile ? { health_profile: { ...healthProfile } } : {}),
+    ...(accountContext ? { account_context: { ...accountContext } } : {}),
   };
 }
 

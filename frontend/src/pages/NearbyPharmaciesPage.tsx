@@ -5,7 +5,7 @@ import { Navbar } from "../components/Navbar.tsx";
 import { PharmacyMap } from "../components/PharmacyMap.tsx";
 import { ApiTransportError, getNearbyPharmacies } from "../services/dawaiApi.ts";
 import { toMapPharmacies, type MapPharmacy } from "../utils/pharmacies.ts";
-import type { NearbyPharmaciesResponse, PharmacyDistrict } from "../types/api.ts";
+import type { NearbyPharmaciesResponse } from "../types/api.ts";
 
 type SearchLocation = {
   lat: number;
@@ -147,7 +147,6 @@ export default function NearbyPharmaciesPage() {
   const [onlyDelivery, setOnlyDelivery] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [result, setResult] = useState<LookupResult | null>(null);
-  const [districts, setDistricts] = useState<PharmacyDistrict[]>([]);
   const [error, setError] = useState<LookupError | null>(null);
   const [loading, setLoading] = useState(false);
   const [retry, setRetry] = useState(0);
@@ -193,7 +192,6 @@ export default function NearbyPharmaciesPage() {
     }).then((data) => {
       if (!controller.signal.aborted) {
         setResult({ key, data });
-        setDistricts(data.districts);
       }
     }).catch((cause: unknown) => {
       if (!controller.signal.aborted) setError({ key, message: friendlyError(cause, "تعذر تحميل الصيدليات القريبة. يُرجى المحاولة مرة أخرى.") });
@@ -296,28 +294,6 @@ export default function NearbyPharmaciesPage() {
             <span className="text-xs text-forest/85">أو اضغط على الخريطة لتحديد نقطة البحث</span>
           </div>
           {locationError && <p className="mb-0 mt-3 text-sm leading-7 text-pine" role="alert">{locationError}</p>}
-
-          {districts.length > 0 && (
-            <fieldset className="m-0 mt-5 min-w-0 border-0 p-0">
-              <legend className="mb-2 text-sm font-bold text-forest">مناطق أسوان</legend>
-              <div className="flex flex-wrap gap-2">
-                {districts.map((district) => {
-                  const selected = location.kind === "default" && location.label === district.district;
-                  return (
-                    <button
-                      key={district.district}
-                      type="button"
-                      aria-pressed={selected}
-                      onClick={() => chooseLocation({ lat: district.lat, lon: district.lon, label: district.district, kind: "default" })}
-                      className={`min-h-10 rounded-full border px-4 py-2 text-sm font-bold transition-colors ${selected ? "border-pine bg-pine text-base" : "border-sage/50 bg-base text-pine hover:border-forest"}`}
-                    >
-                      {district.district}
-                    </button>
-                  );
-                })}
-              </div>
-            </fieldset>
-          )}
 
           <div className="mt-5 flex flex-wrap items-end justify-between gap-5 border-t border-sage/60 pt-5">
             <fieldset className="m-0 min-w-0 border-0 p-0">

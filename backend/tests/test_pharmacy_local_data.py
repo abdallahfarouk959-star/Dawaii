@@ -9,7 +9,7 @@ import pytest
 from app.config import Settings
 from app.schemas import Pharmacy
 from app.services import pharmacies
-from app.services.pharmacies import PharmacyService, haversine_distance
+from app.services.pharmacies import PharmacyService, _merge_pharmacies, haversine_distance, normalize_pharmacies
 
 from .test_pharmacies import mock_upstream, node
 
@@ -59,7 +59,7 @@ def test_local_loader_rejects_duplicate_source_ids(tmp_path):
 
 
 def test_backend_seed_preserves_all_38_pharmacies_and_source_fields(client, monkeypatch):
-    mock_upstream(monkeypatch, lambda _: httpx.Response(200, json={"elements": []}))
+    calls = mock_upstream(monkeypatch, lambda _: httpx.Response(200, json={"elements": []}))
     response = client.get(
         "/api/v1/pharmacies/nearby", params={"lat": 24.04, "lon": 32.88, "radius": 10000, "limit": 60}
     )
@@ -88,6 +88,7 @@ def test_backend_seed_preserves_all_38_pharmacies_and_source_fields(client, monk
     assert [record["distance_m"] for record in data["items"]] == sorted(
         record["distance_m"] for record in records.values()
     )
+    assert calls == []
 
 
 def test_district_centers_cover_entire_seed_independent_of_limit_and_origin(client, monkeypatch):
@@ -107,49 +108,44 @@ def test_district_centers_cover_entire_seed_independent_of_limit_and_origin(clie
         assert district["lon"] == pytest.approx(sum(record["lon"] for record in members) / len(members))
 
 
-def test_merge_deduplicates_nearby_arabic_variants_and_enriches_local_metadata(client, monkeypatch):
+def test_merge_deduplicates_nearby_arabic_variants_and_enriches_local_metadata():
     local = local_pharmacy()
-    with_local_pharmacies(monkeypatch, local)
-    mock_upstream(monkeypatch, lambda _: httpx.Response(200, json={"elements": [
+    upstream = normalize_pharmacies([
         node(1, lat=30.0001, tags={
             "name": "صيدليه د. احمد حسن", "phone": "01234567890", "delivery": "yes",
             "addr:street": "شارع النيل", "addr:district": "منطقة من الخرائط",
         }),
         node(2, lat=30.001, tags={"name": "صيدلية الدكتور أحمد حسن"}),
         node(3, lat=30.00005, tags={"name": "صيدلية أحمد علي"}),
-    ]}))
-    response = client.get("/api/v1/pharmacies/nearby?lat=30&lon=31&radius=500&limit=60")
-    assert response.status_code == 200
-    data = response.json()["data"]
-    records = {record["id"]: record for record in data["items"]}
-    assert data["total"] == 3
+    ], 30, 31)
+    records = {record.id: record for record in _merge_pharmacies([local], list(upstream))}
+    assert len(records) == 3
     assert set(records) == {"local:test-1", "node/2", "node/3"}
     merged = records["local:test-1"]
-    assert merged["name"] == local.name
-    assert merged["lat"] == local.lat and merged["lon"] == local.lon
-    assert merged["phone"] == "01234567890" and merged["has_delivery"] is True
-    assert merged["address"] == "شارع النيل، منطقة من الخرائط"
-    assert merged["district"] == "حي النيل" and merged["distance_m"] == 0
+    assert merged.name == local.name
+    assert merged.lat == local.lat and merged.lon == local.lon
+    assert merged.phone == "01234567890" and merged.has_delivery is True
+    assert merged.address == "شارع النيل، منطقة من الخرائط"
+    assert merged.district == "حي النيل" and merged.distance_m == 0
 
 
-def test_deduplication_uses_english_alias_when_primary_name_is_arabic(client, monkeypatch):
-    with_local_pharmacies(monkeypatch, local_pharmacy(name="David Major Pharmacy"))
-    mock_upstream(monkeypatch, lambda _: httpx.Response(200, json={"elements": [
+def test_deduplication_uses_english_alias_when_primary_name_is_arabic():
+    local = local_pharmacy(name="David Major Pharmacy")
+    upstream = normalize_pharmacies([
         node(1, lat=30.0001, tags={"name:ar": "صيدلية ديفيد ماجور", "name:en": "DAVID MAJOR PHARMACY"}),
-    ]}))
-    data = client.get("/api/v1/pharmacies/nearby?lat=30&lon=31&radius=500").json()["data"]
-    assert data["total"] == 1
-    assert [record["id"] for record in data["items"]] == ["local:test-1"]
+    ], 30, 31)
+    merged = _merge_pharmacies([local], list(upstream))
+    assert [record.id for record in merged] == ["local:test-1"]
 
 
-def test_common_single_token_does_not_merge_distinct_nearby_pharmacies(client, monkeypatch):
-    with_local_pharmacies(monkeypatch, local_pharmacy(name="صيدلية أحمد"))
-    mock_upstream(monkeypatch, lambda _: httpx.Response(200, json={"elements": [
+def test_common_single_token_does_not_merge_distinct_nearby_pharmacies():
+    local = local_pharmacy(name="صيدلية أحمد")
+    upstream = normalize_pharmacies([
         node(1, lat=30.0001, tags={"name": "صيدلية أحمد حسن"}),
-    ]}))
-    data = client.get("/api/v1/pharmacies/nearby?lat=30&lon=31&radius=500").json()["data"]
-    assert data["total"] == 2
-    assert {record["id"] for record in data["items"]} == {"local:test-1", "node/1"}
+    ], 30, 31)
+    merged = _merge_pharmacies([local], list(upstream))
+    assert len(merged) == 2
+    assert {record.id for record in merged} == {"local:test-1", "node/1"}
 
 
 def test_unnamed_pharmacies_do_not_merge_using_placeholder_parenthetical_alias(client, monkeypatch):
@@ -177,7 +173,7 @@ def test_outside_radius_local_record_does_not_suppress_inside_osm_record(client,
 
 
 @pytest.mark.parametrize("failure", ["timeout", 503])
-def test_overpass_failure_returns_in_radius_local_records_with_safe_warning(client, monkeypatch, failure):
+def test_local_records_skip_overpass_even_when_upstream_is_unavailable(client, monkeypatch, failure):
     def handler(request):
         if failure == "timeout":
             raise httpx.ReadTimeout("private upstream detail", request=request)
@@ -192,9 +188,9 @@ def test_overpass_failure_returns_in_radius_local_records_with_safe_warning(clie
     assert data["items"] and data["total"] == len(data["items"])
     assert all(record["id"].startswith("local:aswan-") for record in data["items"])
     assert all(record["distance_m"] <= 3000 for record in data["items"])
-    assert data["warnings"] and any("\u0600" <= character <= "\u06ff" for character in data["warnings"][0])
+    assert data["warnings"] == []
     assert "private" not in response.text
-    assert len(calls) == 3
+    assert calls == []
 
 
 def test_overpass_failure_does_not_return_local_records_outside_radius(client, monkeypatch):
@@ -206,14 +202,44 @@ def test_overpass_failure_does_not_return_local_records_outside_radius(client, m
     assert "private" not in response.text
 
 
-def test_local_fallback_can_be_empty_after_filters_without_becoming_service_failure(client, monkeypatch):
+@pytest.mark.parametrize("parameter", ["only_24_hours", "only_delivery"])
+def test_local_matches_skip_upstream_even_when_filters_remove_every_result(client, monkeypatch, parameter):
     with_local_pharmacies(monkeypatch, local_pharmacy(is_24_7=False, has_delivery=False))
-    mock_upstream(monkeypatch, lambda _: httpx.Response(503))
-    response = client.get("/api/v1/pharmacies/nearby?lat=30&lon=31&radius=500&only_24_hours=true")
+    calls = mock_upstream(monkeypatch, lambda _: httpx.Response(503))
+    response = client.get(f"/api/v1/pharmacies/nearby?lat=30&lon=31&radius=500&{parameter}=true")
     assert response.status_code == 200
     data = response.json()["data"]
-    assert data["total"] == 0 and data["items"] == [] and data["warnings"]
+    assert data["total"] == 0 and data["items"] == [] and data["warnings"] == []
     assert data["districts"] == [{"district": "حي النيل", "lat": 30.0, "lon": 31.0}]
+    assert calls == []
+
+
+def test_local_matches_bypass_cache_and_recalculate_exact_origin_distances(monkeypatch):
+    local = local_pharmacy()
+    with_local_pharmacies(monkeypatch, local)
+    service = PharmacyService(Settings())
+
+    def unexpected_cache_lookup(_):
+        pytest.fail("Local coverage must bypass upstream cache and fetch tasks")
+
+    monkeypatch.setattr(service, "_cached_pharmacies", unexpected_cache_lookup)
+
+    async def scenario():
+        pending = asyncio.create_task(asyncio.Event().wait())
+        key = (30.0, 31.0, 500)
+        service._in_flight[key] = pending
+        try:
+            first = await asyncio.wait_for(service.nearby(30.0001, 31, 500, 1), timeout=0.25)
+            second = await asyncio.wait_for(service.nearby(30.0004, 31, 500, 60), timeout=0.25)
+            assert first.items[0].distance_m == pytest.approx(haversine_distance(30.0001, 31, 30, 31))
+            assert second.items[0].distance_m == pytest.approx(haversine_distance(30.0004, 31, 30, 31))
+            assert local.distance_m == 0
+            assert service._in_flight == {key: pending}
+        finally:
+            pending.cancel()
+            await asyncio.gather(pending, return_exceptions=True)
+
+    asyncio.run(scenario())
 
 
 def test_filters_precede_limit_and_do_not_poison_cached_upstream_candidates(monkeypatch):

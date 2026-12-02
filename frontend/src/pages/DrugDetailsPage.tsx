@@ -7,9 +7,14 @@ import { DrugImageSlot } from "../components/DrugImageSlot.tsx";
 import { getProduct, getAlternatives, ApiTransportError } from "../services/dawaiApi.ts";
 import { displayForm, displayPrice, RELEASE_AR } from "../utils/drugDisplay.ts";
 import { usageBullets } from "../utils/drugDescription.ts";
+import { getPatientSafetyWarnings } from "../utils/patientSafety.ts";
+import { trustedSourceLabel } from "../utils/trustedSources.ts";
+import { TranslatedMedicalText } from "../components/TranslatedMedicalText.tsx";
+import { usePatient } from "../context/PatientContext.tsx";
 import type { DrugDetail, AlternativesResponse } from "../types/api.ts";
 
 export default function DrugDetailsPage() {
+  const { profile, medications, user } = usePatient();
   const { drug_id } = useParams<{ drug_id: string }>();
   const navigate = useNavigate();
   const [product, setProduct] = useState<DrugDetail | null>(null);
@@ -69,12 +74,12 @@ export default function DrugDetailsPage() {
 
   if (notFound) {
     return (
-      <div className="min-h-screen bg-base text-pine" dir="rtl">
+      <div className="min-h-screen overflow-x-hidden bg-base text-pine" dir="rtl">
         <Navbar />
-        <main className="mx-auto max-w-4xl px-6 py-16 text-center">
+        <main className="mx-auto min-w-0 max-w-4xl px-4 py-12 text-center sm:px-6 sm:py-16">
           <h1 className="text-2xl font-bold text-pine">الدواء غير موجود</h1>
           <p className="mt-3 text-sm text-forest/85">لم يتم العثور على دواء بالمعرّف "{drug_id}".</p>
-          <Link to="/search" className="mt-6 inline-block rounded-lg bg-pine px-5 py-2.5 text-sm font-bold text-base">
+          <Link to="/search" className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-pine px-5 py-2.5 text-sm font-bold text-base">
             العودة للبحث
           </Link>
         </main>
@@ -83,9 +88,9 @@ export default function DrugDetailsPage() {
   }
   if (loading) {
     return (
-      <div className="min-h-screen bg-base text-pine" dir="rtl">
+      <div className="min-h-screen overflow-x-hidden bg-base text-pine" dir="rtl">
         <Navbar />
-        <main className="mx-auto flex max-w-4xl items-center justify-center gap-3 px-6 py-24 text-forest/80" aria-busy="true" role="status">
+        <main className="mx-auto flex min-w-0 max-w-4xl items-center justify-center gap-3 px-4 py-24 text-forest/80 sm:px-6" aria-busy="true" role="status">
           <RefreshCw className="h-5 w-5 animate-spin" aria-hidden="true" />
           <p className="text-sm">جارٍ تحميل بيانات الدواء…</p>
         </main>
@@ -94,11 +99,11 @@ export default function DrugDetailsPage() {
   }
   if (error !== null || product === null) {
     return (
-      <div className="min-h-screen bg-base text-pine" dir="rtl">
+      <div className="min-h-screen overflow-x-hidden bg-base text-pine" dir="rtl">
         <Navbar />
-        <main className="mx-auto max-w-4xl px-6 py-16 text-center">
+        <main className="mx-auto min-w-0 max-w-4xl px-4 py-12 text-center sm:px-6 sm:py-16">
           <p className="text-sm text-forest/85" role="alert">{error ?? "حدث خطأ غير متوقع."}</p>
-          <button type="button" onClick={fetchData} className="mt-4 rounded-lg border border-sage/50 px-4 py-2 text-xs text-forest/90">
+          <button type="button" onClick={fetchData} className="mt-4 min-h-11 rounded-xl border border-sage/50 px-4 py-2 text-xs text-forest/90">
             إعادة المحاولة
           </button>
         </main>
@@ -114,43 +119,70 @@ export default function DrugDetailsPage() {
   ];
   const usage = usageBullets(product.usage_ar);
   const pharmacology = product.pharmacology_en?.trim();
+  const nameAr = product.name_ar?.trim();
+  const preserveTerms = [product.name_en, ...product.active_ingredients];
+  const clinicalSections = [
+    ["نظرة عامة", product.overview_ar],
+    ["المكونات المسجلة", product.ingredients_ar],
+    ["الجرعة وطريقة الاستخدام", product.dosage_ar],
+    ["الآثار الجانبية", product.side_effects_ar],
+    ["موانع الاستعمال", product.contraindications_ar],
+    ["التحذيرات والاحتياطات", product.warnings_ar],
+  ].filter((section): section is [string, string] => Boolean(section[1]?.trim()));
+  const patientWarnings = user ? getPatientSafetyWarnings({
+    ...product,
+    safety_flags: alternatives?.safety_flags ?? [],
+  }, profile, medications) : [];
 
   return (
-    <div className="min-h-screen bg-base text-pine" dir="rtl">
+    <div className="min-h-screen overflow-x-hidden bg-base text-pine" dir="rtl">
       <Navbar />
-      <main className="mx-auto max-w-4xl px-6 py-8 sm:py-12">
+      <main className="mx-auto min-w-0 max-w-4xl px-4 py-7 sm:px-6 sm:py-12">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <button type="button" onClick={() => window.history.state?.idx > 0 ? navigate(-1) : navigate("/search")} className="flex items-center gap-1.5 text-sm text-forest/85">
+          <button type="button" onClick={() => window.history.state?.idx > 0 ? navigate(-1) : navigate("/search")} className="flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm text-forest/85">
             <ArrowRight className="h-4 w-4" aria-hidden="true" /> رجوع
           </button>
           <div className="flex flex-wrap gap-2">
             <Link
               to={`/pharmacies?drug=${encodeURIComponent(product.name_en)}`}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-pine px-3 py-1.5 text-xs font-bold text-base transition-opacity hover:opacity-90"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-pine px-3 py-2 text-xs font-bold text-base transition-opacity hover:opacity-90"
             >
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" /> ابحث في أقرب صيدلية
             </Link>
-            <Link to="/search" className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-sage/50 px-3 py-1.5 text-xs text-forest/90">
+            <Link to="/search" className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-sage/50 px-3 py-2 text-xs text-forest/90">
               <Search className="h-3.5 w-3.5" aria-hidden="true" /> بحث الأدوية
             </Link>
-            <Link to="/scan-rx" className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-sage/50 px-3 py-1.5 text-xs text-forest/90">
+            <Link to="/scan-rx" className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-sage/50 px-3 py-2 text-xs text-forest/90">
               <Camera className="h-3.5 w-3.5" aria-hidden="true" /> مسح الروشتة
             </Link>
           </div>
         </div>
-        <div className="rounded-2xl border border-sage/50 bg-card">
+        {patientWarnings.length > 0 && (
+          <div className="mb-5 rounded-2xl border border-forest/70 bg-card p-4 text-pine" role="alert">
+            <div className="flex items-start gap-3">
+              <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+              <div>
+                <p className="text-sm font-bold">تنبيه متعلق بملفك الصحي</p>
+                <ul className="mt-1 list-inside list-disc space-y-1 text-sm leading-6">
+                  {patientWarnings.map((warning) => <li key={warning}>{warning}</li>)}
+                </ul>
+              </div>
+            </div>
+          </div>
+        )}
+        <div className="min-w-0 rounded-2xl border border-sage/50 bg-card">
           <div className="flex flex-wrap items-start justify-between gap-4 p-5 sm:p-6">
             <div className="flex min-w-0 basis-full items-start gap-4 sm:flex-1 sm:basis-0">
               <DrugImageSlot
                 imageUrl={product.image_url}
-                alt={product.name_ar ?? product.name_en}
+                alt={nameAr || product.name_en}
                 priceEgp={product.price_egp}
                 barcode={product.barcode}
                 size="showcase"
               />
               <div className="min-w-0 flex-1">
-                <h1 className="break-words text-xl font-bold text-pine [overflow-wrap:anywhere] sm:text-2xl" dir="auto">{product.name_ar ?? product.name_en}</h1>
-                {product.name_ar !== null && (
+                <h1 className="break-words text-xl font-bold text-pine [overflow-wrap:anywhere] sm:text-2xl" dir="auto">{nameAr || product.name_en}</h1>
+                {nameAr && (
                   <p className="mt-1 break-words font-english text-sm text-forest/85 [overflow-wrap:anywhere]" dir="ltr">{product.name_en}</p>
                 )}
                 <p className="mt-2 break-words text-xs text-forest/80 [overflow-wrap:anywhere]">{product.manufacturer ?? "الشركة المصنعة غير محددة"}</p>
@@ -158,7 +190,7 @@ export default function DrugDetailsPage() {
               </div>
             </div>
             <div className="shrink-0 text-end">
-              <p className="text-xs text-forest/80">السعر المسجل</p>
+              <p className="text-xs text-forest/80">السعر الفعلي للدواء</p>
               <p className="mt-1 font-english text-xl font-bold text-pine" dir="auto">{displayPrice(product.price_egp)}</p>
               {product.price_updated_at !== null && <p className="mt-1 text-xs text-forest/80">آخر تحديث: {product.price_updated_at}</p>}
               {product.price_stale && <p className="mt-1 text-xs text-forest/80">قد يكون السعر قديماً، تأكد من الصيدلية.</p>}
@@ -197,7 +229,7 @@ export default function DrugDetailsPage() {
                 <div className="mt-2 flex min-w-0 flex-wrap gap-1.5">
                   {product.therapeutic_uses.map((use, index) => (
                     <span key={`${use}-${index}`} className="max-w-full break-words rounded-xl border border-sage/50 bg-base px-2.5 py-1 text-xs leading-snug text-forest/90 [overflow-wrap:anywhere]">
-                      {use}
+                      <TranslatedMedicalText text={use} preserveTerms={preserveTerms} />
                     </span>
                   ))}
                 </div>
@@ -212,18 +244,28 @@ export default function DrugDetailsPage() {
                 {usage.length > 0 && (
                   <ul dir="rtl" className="list-disc space-y-2 ps-5 text-sm leading-7 text-forest/85">
                     {usage.map((text, index) => (
-                      <li key={index} className="break-words [overflow-wrap:anywhere]">{text}</li>
+                      <li key={index} className="break-words [overflow-wrap:anywhere]">
+                        <TranslatedMedicalText text={text} preserveTerms={preserveTerms} />
+                      </li>
                     ))}
                   </ul>
                 )}
                 {pharmacology && (
                   <div className="min-w-0">
                     <p className="text-xs text-forest/75">المعلومات الدوائية المسجلة</p>
-                    <p className="mt-1 whitespace-pre-line break-words [overflow-wrap:anywhere] font-english text-sm text-forest/95" dir="ltr">
-                      {pharmacology}
+                    <p className="mt-1 whitespace-pre-line break-words [overflow-wrap:anywhere] text-sm text-forest/95">
+                      <TranslatedMedicalText text={pharmacology} preserveTerms={preserveTerms} />
                     </p>
                   </div>
                 )}
+                {clinicalSections.map(([heading, text]) => (
+                  <div key={heading} className="min-w-0">
+                    <p className="text-xs font-bold text-forest/80">{heading}</p>
+                    <p className="mt-1 whitespace-pre-line break-words text-sm leading-7 text-forest/95 [overflow-wrap:anywhere]">
+                      <TranslatedMedicalText text={text} preserveTerms={preserveTerms} />
+                    </p>
+                  </div>
+                ))}
               </div>
             </section>
           )}
@@ -237,10 +279,12 @@ export default function DrugDetailsPage() {
                 {alternatives.safety_flags.map((flag, index) => (
                   <div key={`${flag.type}-${index}`} className="flex items-start gap-3 rounded-xl border border-forest/70 bg-base p-4 text-pine">
                     <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-                    <div>
-                      <p className="text-sm font-bold leading-7">{flag.message_ar || flag.message_en}</p>
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold leading-7">
+                        <TranslatedMedicalText text={flag.message_ar || flag.message_en} preserveTerms={preserveTerms} />
+                      </p>
                       <p className="mt-1 text-xs text-forest/85">
-                        {flag.source} · {flag.verification_status === "PHARMACIST_REVIEWED" ? "تمت المراجعة بواسطة صيدلي" : "بيانات أولية"}
+                        {trustedSourceLabel(flag.source)} · {flag.verification_status === "PHARMACIST_REVIEWED" ? "تمت المراجعة بواسطة صيدلي" : "بيانات أولية"}
                       </p>
                     </div>
                   </div>

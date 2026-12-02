@@ -65,29 +65,44 @@ VALIDATION_TYPE_MESSAGES = {
 
 class AppError(Exception):
     def __init__(
-        self, status: int, code: str, message: str, details: list[dict] | None = None
+        self,
+        status: int,
+        code: str,
+        message: str,
+        details: list[dict] | None = None,
+        headers: dict[str, str] | None = None,
     ) -> None:
         super().__init__(message)
         self.status = status
         self.code = code
         self.message = message
         self.details = details or []
+        self.headers = headers
 
 
-def error_response(status: int, code: str, message: str, details=None) -> JSONResponse:
+def error_response(
+    status: int,
+    code: str,
+    message: str,
+    details=None,
+    headers: dict[str, str] | None = None,
+) -> JSONResponse:
     return JSONResponse(
         status_code=status,
         content={
             "success": False,
             "error": {"code": code, "message": message, "details": details or []},
         },
+        headers=headers,
     )
 
 
 def install_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(AppError)
     async def _app_error(_: Request, exc: AppError):
-        return error_response(exc.status, exc.code, exc.message, exc.details)
+        return error_response(
+            exc.status, exc.code, exc.message, exc.details, headers=exc.headers
+        )
 
     @app.exception_handler(RequestValidationError)
     async def _validation(_: Request, exc: RequestValidationError):
