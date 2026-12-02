@@ -181,7 +181,7 @@ export const dawaiApi = {
         method: "POST",
         body: form,
       },
-      30000
+      120000
     );
   },
 
