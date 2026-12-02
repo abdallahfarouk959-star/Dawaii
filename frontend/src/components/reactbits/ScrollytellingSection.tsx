@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { trustedSourceLabel } from "../../utils/trustedSources.ts";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -89,7 +90,7 @@ function ChapterVisual({ index }: { index: number }) {
         </div>
         <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {[
-            ["المصدر", "eg-drugs dataset"],
+            ["المصدر", trustedSourceLabel("catalog")],
             ["تاريخ التحديث", "2026-06-01"],
             ["الحقول المتطابقة", "4 / 4"],
           ].map(([label, value]) => (

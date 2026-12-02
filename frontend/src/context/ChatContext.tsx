@@ -11,20 +11,24 @@ import {
   ApiTransportError,
   getProduct,
   isDemoMode,
+  searchDrugs,
   sendChatMessage,
 } from "../services/dawaiApi.ts";
 import type {
   ChatResponse,
   ChatState,
   DrugDetail,
+  DrugSummary,
 } from "../types/api.ts";
+
+type ChatDrug = DrugSummary & { barcode?: string | null };
 
 export interface ChatMessage {
   id: string;
   role: "user" | "assistant";
   text?: string;
   response?: ChatResponse;
-  drugs?: DrugDetail[];
+  drugs?: ChatDrug[];
   answeredQuestionId?: string;
 }
 
@@ -96,10 +100,15 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       setLoading(true);
 
       try {
-        const res = await sendChatMessage(
-          { message: trimmed, state: nextState },
-          controller.signal,
-        );
+        const databaseSearch = nextState === null
+          ? searchDrugs(trimmed, 3, controller.signal)
+            .then((result) => result.items.filter((item) => item.match_score >= 70))
+            .catch(() => [])
+          : Promise.resolve([]);
+        const [res, searchResult] = await Promise.all([
+          sendChatMessage({ message: trimmed, state: nextState }, controller.signal),
+          databaseSearch,
+        ]);
         if (controller.signal.aborted) return;
 
         setDemoMode(isDemoMode());
@@ -108,12 +117,12 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         const idsToFetch =
           res.intent === "SEARCH" ? res.drug_ids.slice(0, 3) : res.drug_ids;
 
-        let drugs: DrugDetail[] = [];
+        let detailedDrugs: DrugDetail[] = [];
         if (idsToFetch.length > 0) {
           const settled = await Promise.allSettled(
             idsToFetch.map((id) => getProduct(id, controller.signal)),
           );
-          drugs = settled
+          detailedDrugs = settled
             .filter(
               (r): r is PromiseFulfilledResult<Awaited<ReturnType<typeof getProduct>>> =>
                 r.status === "fulfilled",
@@ -123,11 +132,18 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 
         if (controller.signal.aborted) return;
 
+        const canUseSearchMatches = ["SEARCH", "DRUG_INFO", "ALTERNATIVES"].includes(res.intent);
+        const drugCards = new Map<number, ChatDrug>();
+        if (canUseSearchMatches) {
+          searchResult.forEach((drug) => drugCards.set(drug.id, drug));
+        }
+        detailedDrugs.forEach((drug) => drugCards.set(drug.id, drug));
+
         const assistantMsg: ChatMessage = {
           id: `a-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
           role: "assistant",
           response: res,
-          drugs,
+          drugs: [...drugCards.values()],
         };
 
         setMessages((prev) => [...prev, assistantMsg]);

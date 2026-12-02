@@ -1,31 +1,36 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { LogIn, LogOut, Menu, Moon, Sun, UserRound, X } from "lucide-react";
 import { DawaiiLogo } from "./DawaiiLogo.tsx";
 import { useTheme } from "../context/ThemeContext.tsx";
+import { usePatient } from "../context/PatientContext.tsx";
+import { useLockBodyScroll } from "../hooks/useLockBodyScroll.ts";
 
 const links = [
-  { to: "/", label: "الرئيسية", isRoute: true },
-  { to: "/search", label: "بحث الأدوية", isRoute: true },
-  { to: "/categories", label: "تصنيفات الأدوية", isRoute: true },
-  { to: "/pharmacies", label: "أقرب صيدلية", isRoute: true },
-  { to: "/scan-rx", label: "مسح الروشتة", isRoute: true },
-  { to: "/#how-it-works", label: "كيف يعمل دوائي", isRoute: false },
-  { to: "/about", label: "عن دوائي", isRoute: true },
+  { to: "/", label: "الرئيسية" },
+  { to: "/search", label: "بحث الأدوية" },
+  { to: "/categories", label: "تصنيفات الأدوية" },
+  { to: "/pharmacies", label: "أقرب صيدلية" },
+  { to: "/scan-rx", label: "مسح الروشتة" },
+  { to: "/medications", label: "أدويتي" },
+  { to: "/about", label: "عن دوائي" },
 ];
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const { pathname } = useLocation();
-  const isHome = pathname === "/";
   const { theme, toggleTheme } = useTheme();
+  const { user, profile, signOut } = usePatient();
+  useLockBodyScroll(menuOpen);
 
-  const scrollToHowItWorks = () => {
-    const target = document.getElementById("how-it-works");
-    if (!target) return;
-    const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - 64);
-    window.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  const handleSignOut = async () => {
+    try {
+      await signOut();
+      setMenuOpen(false);
+    } catch {
+      return;
+    }
   };
 
   useEffect(() => {
@@ -41,56 +46,77 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 h-16 border-b border-sage/40 bg-base/90 backdrop-blur-md" dir="rtl">
-      <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-6 xl:grid xl:grid-cols-[1fr_auto_1fr]">
-        <Link
-          to="/"
-          aria-label="دوائي Dawai - الرئيسية"
-          className="flex min-h-11 shrink-0 items-center gap-2.5 text-pine xl:justify-self-start"
-          onClick={() => setMenuOpen(false)}
-        >
-          <DawaiiLogo variant="lockup" className="h-10 w-auto max-w-[10.5rem]" />
-        </Link>
+      <div className="mx-auto flex h-full w-full max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:grid lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-3 xl:gap-4">
+        <div className="flex min-w-0 shrink-0 items-center lg:justify-self-start">
+          <Link
+            to="/"
+            aria-label="دوائي Dawai - الرئيسية"
+            className="flex min-h-11 min-w-0 items-center text-pine"
+            onClick={() => setMenuOpen(false)}
+          >
+            <DawaiiLogo variant="lockup" className="h-8 w-auto max-w-[6rem] sm:h-10 sm:max-w-[9rem] xl:max-w-[10.5rem]" />
+          </Link>
+        </div>
 
-        <nav aria-label="التنقل الرئيسي" className="hidden items-center gap-4 xl:flex xl:justify-self-center">
-          {links.map(({ to, label, isRoute }) =>
-            isRoute ? (
-              <Link
-                key={to}
-                to={to}
-                aria-current={pathname === to ? "page" : undefined}
-                className={`inline-flex min-h-11 items-center whitespace-nowrap text-sm transition-colors hover:text-forest ${pathname === to ? "font-bold text-forest" : "text-pine/80"}`}
-              >
-                {label}
-              </Link>
-            ) : (
-              <Link
-                key={to}
-                to={to}
-                onClick={() => {
-                  if (isHome) scrollToHowItWorks();
-                }}
-                className="inline-flex min-h-11 items-center whitespace-nowrap text-sm text-forest/90 transition-colors hover:text-forest"
-              >
-                {label}
-              </Link>
-            ),
-          )}
+        <nav aria-label="التنقل الرئيسي" className="hidden min-w-0 items-center justify-center gap-2 lg:flex lg:justify-self-center xl:gap-3 2xl:gap-4">
+          {links.map(({ to, label }) => (
+            <Link
+              key={to}
+              to={to}
+              aria-current={pathname === to ? "page" : undefined}
+              className={`inline-flex min-h-11 items-center whitespace-nowrap text-xs transition-colors hover:text-forest xl:text-sm ${pathname === to ? "font-bold text-forest" : "text-pine/80"}`}
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
 
-        <div className="flex shrink-0 items-center justify-end gap-2 xl:justify-self-end">
+        <div className="flex min-w-0 shrink-0 items-center justify-end gap-2.5 lg:justify-self-end">
           <button
             type="button"
             onClick={toggleTheme}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-sage/50 text-pine transition-colors hover:bg-card"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-sage/50 text-pine transition-colors hover:bg-card"
             aria-label={theme === "dark" ? "التبديل إلى الوضع الفاتح" : "التبديل إلى الوضع الداكن"}
             title={theme === "dark" ? "التبديل إلى الوضع الفاتح" : "التبديل إلى الوضع الداكن"}
           >
             {theme === "dark" ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
           </button>
+          <div className="hidden items-center gap-2.5 lg:flex">
+            {user ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => void handleSignOut()}
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-sage/40 text-forest/75 transition-colors hover:bg-card hover:text-pine"
+                  title="تسجيل الخروج"
+                  aria-label="تسجيل الخروج"
+                >
+                  <LogOut className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <Link
+                  to="/profile"
+                  title={profile?.full_name || "بروفايلي"}
+                  aria-current={pathname === "/profile" ? "page" : undefined}
+                  className="inline-flex min-h-11 min-w-0 max-w-[148px] items-center gap-1.5 rounded-full border border-sage/50 bg-card px-2 text-xs font-semibold text-pine transition-colors hover:bg-base xl:max-w-[190px] xl:gap-2 xl:px-3 xl:text-sm"
+                >
+                  <UserRound className="h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
+                  <span className="max-w-[120px] truncate">{profile?.full_name || "بروفايلي"}</span>
+                </Link>
+              </>
+            ) : (
+              <Link
+                to="/auth"
+                className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-pine px-3 text-xs font-bold text-base transition-opacity hover:opacity-90 xl:gap-2 xl:px-4 xl:text-sm"
+              >
+                <LogIn className="h-4 w-4" aria-hidden="true" />
+                تسجيل الدخول
+              </Link>
+            )}
+          </div>
           <button
             ref={menuButtonRef}
             type="button"
-            className="flex h-11 w-11 items-center justify-center rounded-lg border border-sage/50 text-pine xl:hidden"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sage/50 text-pine lg:hidden"
             aria-label={menuOpen ? "إغلاق القائمة" : "فتح القائمة"}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
@@ -102,33 +128,57 @@ export function Navbar() {
       </div>
 
       {menuOpen && (
-        <nav id="mobile-navigation" aria-label="التنقل الرئيسي" className="absolute inset-x-0 top-full flex max-h-[calc(100dvh-4rem)] flex-col overflow-y-auto overscroll-contain border-b border-sage/50 bg-base px-6 py-2 xl:hidden">
-          {links.map(({ to, label, isRoute }) =>
-            isRoute ? (
-              <Link
-                key={to}
-                to={to}
-                aria-current={pathname === to ? "page" : undefined}
-                onClick={() => setMenuOpen(false)}
-                className={`border-b border-sage/50 py-3 text-sm last:border-b-0 ${pathname === to ? "font-bold text-forest" : "text-pine/80"}`}
-              >
-                {label}
-              </Link>
+        <div className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-hidden bg-pine/25 backdrop-blur-[1px] lg:hidden" data-lenis-prevent onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setMenuOpen(false);
+        }}>
+        <nav id="mobile-navigation" aria-label="التنقل الرئيسي" className="absolute inset-x-0 top-0 flex max-h-full flex-col overflow-y-auto overscroll-contain border-b border-sage/50 bg-base px-4 py-2 sm:px-6" data-lenis-prevent onMouseDown={(event) => event.stopPropagation()}>
+          {links.map(({ to, label }) => (
+            <Link
+              key={to}
+              to={to}
+              aria-current={pathname === to ? "page" : undefined}
+              onClick={() => setMenuOpen(false)}
+              className={`flex min-h-11 w-full items-center border-b border-sage/50 py-3 text-sm ${pathname === to ? "font-bold text-forest" : "text-pine/80"}`}
+            >
+              {label}
+            </Link>
+          ))}
+          <div className="mt-3 flex items-center gap-2 border-t border-sage/50 pt-3">
+            {user ? (
+              <>
+                <Link
+                  to="/profile"
+                  aria-current={pathname === "/profile" ? "page" : undefined}
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-xl border border-sage/50 bg-card px-4 text-sm font-semibold text-pine"
+                >
+                  <UserRound className="h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
+                  <span className="truncate">{profile?.full_name || "بروفايلي"}</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => void handleSignOut()}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-sage/50 px-3 text-sm font-semibold text-forest transition-colors hover:bg-card"
+                  title="تسجيل الخروج"
+                  aria-label="تسجيل الخروج"
+                >
+                  <LogOut className="h-4 w-4" aria-hidden="true" />
+                  <span>تسجيل الخروج</span>
+                </button>
+              </>
             ) : (
               <Link
-                key={to}
-                to={to}
-                onClick={() => {
-                  setMenuOpen(false);
-                  if (isHome) scrollToHowItWorks();
-                }}
-                className="border-b border-sage/50 py-3 text-sm text-forest/90 last:border-b-0"
+                to="/auth"
+                onClick={() => setMenuOpen(false)}
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-pine px-4 text-sm font-bold text-base transition-opacity hover:opacity-90"
               >
-                {label}
+                <LogIn className="h-4 w-4" aria-hidden="true" />
+                تسجيل الدخول
               </Link>
-            ),
-          )}
+            )}
+          </div>
         </nav>
+        </div>
       )}
     </header>
   );

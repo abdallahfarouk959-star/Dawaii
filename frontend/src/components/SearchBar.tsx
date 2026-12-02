@@ -79,14 +79,14 @@ export function SearchBar({
 
   return (
     <form onSubmit={handleSubmit} role="search" className="w-full">
-      <div className="flex items-center rounded-xl border border-sage/50 bg-card p-1.5 transition-colors focus-within:border-forest">
+      <div className="flex items-center rounded-2xl border border-sage/40 bg-card p-1.5 transition-colors focus-within:border-pine focus-within:ring-2 focus-within:ring-pine/25">
         <Search className="mx-2 h-5 w-5 shrink-0 text-forest/80" aria-hidden="true" />
         <input
           value={value}
           onChange={(e) => handleChange(e.target.value)}
           dir={isLtr ? "ltr" : "rtl"}
           inputMode="search"
-          className={`min-h-10 min-w-0 flex-1 px-2 py-2 text-sm text-pine outline-none ${isLtr ? "font-english" : ""}`}
+          className={`min-h-11 min-w-0 flex-1 border-0 bg-transparent px-2 py-2 text-sm text-pine outline-none focus:outline-none focus:ring-0 ${isLtr ? "font-english" : ""}`}
           placeholder="ابحث بالاسم العربي أو الإنجليزي أو المادة الفعالة أو الباركود"
           aria-label="البحث عن دواء"
           maxLength={MAX_LENGTH}
@@ -98,7 +98,7 @@ export function SearchBar({
             type="button"
             onClick={handleClear}
             disabled={disabled}
-            className="mx-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-forest/80 transition-colors hover:text-forest"
+            className="mx-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-forest/80 transition-colors hover:text-forest"
             aria-label="مسح البحث"
           >
             <X className="h-4 w-4" />
@@ -107,7 +107,7 @@ export function SearchBar({
         <button
           type="submit"
           disabled={disabled || value.trim().length < 2}
-          className="min-h-10 shrink-0 rounded-lg bg-pine px-3 py-2.5 text-sm font-bold text-base transition-opacity hover:opacity-90 disabled:opacity-50 sm:px-5"
+          className="min-h-11 shrink-0 rounded-xl bg-pine px-3 py-2.5 text-sm font-bold text-base transition-opacity hover:opacity-90 disabled:opacity-50 sm:px-5"
         >
           ابحث
         </button>

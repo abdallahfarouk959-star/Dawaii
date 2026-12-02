@@ -1,19 +1,9 @@
 import { ShieldAlert, RefreshCw } from "lucide-react";
-import type { AlternativeItem, AlternativesResponse, CompareBasis, PriceNote } from "../types/api.ts";
+import type { AlternativeItem, AlternativesResponse } from "../types/api.ts";
 import { displayPrice } from "../utils/drugDisplay.ts";
 import { DrugCard } from "./DrugCard.tsx";
 import { EvidenceCard } from "./EvidenceCard.tsx";
 
-const BASIS_AR: Record<CompareBasis, string> = {
-  PER_UNIT: "للوحدة",
-  PER_ML: "لكل مل",
-  PER_G: "لكل جرام",
-};
-const PRICE_NOTE_AR: Record<PriceNote, string> = {
-  STALE_PRICE: "الأسعار قديمة؛ لا يمكن حساب التوفير بشكل موثوق.",
-  PRICE_MISSING: "السعر غير متاح للمقارنة.",
-  BASIS_MISMATCH: "أساس مقارنة السعر مختلف؛ لا يمكن حساب التوفير.",
-};
 const REASON_AR: Record<string, string> = {
   STRENGTH_UNPARSED: "التركيز غير محدد بدقة.",
   FORM_UNKNOWN: "الشكل الصيدلي غير محدد.",
@@ -122,19 +112,7 @@ export function AlternativesList({
                   safetyFlags={alternative.safety_flags}
                   onClick={onCandidateClick ? () => onCandidateClick(alternative.id) : undefined}
                 />
-                <div className="px-2 text-xs leading-6 text-forest/85">
-                  {alternative.compare_basis !== null && alternative.compare_price_egp !== null && (
-                    <p>سعر المقارنة: <bdi>{displayPrice(alternative.compare_price_egp)}</bdi> {BASIS_AR[alternative.compare_basis]}</p>
-                  )}
-                  {alternative.is_cheaper === true && alternative.price_note === null &&
-                    alternative.compare_basis !== null && alternative.price_difference_egp !== null && (
-                    <p>
-                      توفير {displayPrice(Math.abs(alternative.price_difference_egp))} {BASIS_AR[alternative.compare_basis]}
-                      {alternative.price_difference_pct !== null && ` (${Math.abs(alternative.price_difference_pct).toFixed(1)}%)`}
-                    </p>
-                  )}
-                  {alternative.price_note !== null && <p>{PRICE_NOTE_AR[alternative.price_note]}</p>}
-                </div>
+                <PackagePriceComparison original={data.drug} alternative={alternative} />
                 <EvidenceCard evidence={alternative.evidence} />
               </div>
             ))}
@@ -143,6 +121,43 @@ export function AlternativesList({
       ))}
 
       <p className="text-xs leading-7 text-forest/85">{data.disclaimer.message_ar}</p>
+    </div>
+  );
+}
+function PackagePriceComparison({
+  original,
+  alternative,
+}: {
+  original: AlternativesResponse["drug"];
+  alternative: AlternativeItem;
+}) {
+  const originalPrice = original.price_egp;
+  const alternativePrice = alternative.price_egp;
+  const hasPackagePrices = originalPrice !== null && alternativePrice !== null;
+  const hasCurrentPrices = originalPrice !== null && alternativePrice !== null && !original.price_stale && !alternative.price_stale;
+  const difference = originalPrice !== null && alternativePrice !== null && !original.price_stale && !alternative.price_stale
+    ? originalPrice - alternativePrice
+    : null;
+  const differencePercent = difference !== null && originalPrice !== null && originalPrice > 0
+    ? Math.abs(difference / originalPrice) * 100
+    : null;
+
+  return (
+    <div className="px-2 text-xs leading-6 text-forest/85">
+      <p>سعر العبوة: <bdi>{displayPrice(alternativePrice)}</bdi></p>
+      {!hasPackagePrices ? (
+        <p>لا تتوفر أسعار العبوة اللازمة للمقارنة.</p>
+      ) : !hasCurrentPrices ? (
+        <p>قد تكون أسعار العبوة قديمة؛ لا تتوفر مقارنة سعرية موثوقة.</p>
+      ) : difference === 0 ? (
+        <p>السعر الفعلي للدواء يساوي سعر العبوة الأصلية.</p>
+      ) : (
+        <p>
+          {difference! > 0 ? "أوفر في سعر العبوة بـ " : "أعلى من سعر العبوة بـ "}
+          <bdi>{displayPrice(Math.abs(difference!))}</bdi>
+          {differencePercent !== null && " (" + differencePercent.toFixed(1) + "%)"}
+        </p>
+      )}
     </div>
   );
 }

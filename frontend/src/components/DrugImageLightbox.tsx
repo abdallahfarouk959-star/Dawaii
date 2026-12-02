@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
+import { useLockBodyScroll } from "../hooks/useLockBodyScroll.ts";
 import { displayPrice } from "../utils/drugDisplay.ts";
 
 interface DrugImageLightboxProps {
@@ -26,23 +27,22 @@ export function DrugImageLightbox({
   const descriptionId = useId();
   const [hasError, setHasError] = useState(false);
 
+  useLockBodyScroll(true);
+
   useEffect(() => {
     const overlay = overlayRef.current;
     if (!overlay) return;
 
     const previousFocus = document.activeElement;
-    const previousOverflow = document.body.style.overflow;
     const backgroundElements = Array.from(document.body.children)
       .filter((element): element is HTMLElement => element instanceof HTMLElement && element !== overlay)
       .map((element) => ({ element, inert: element.inert }));
 
     backgroundElements.forEach(({ element }) => { element.inert = true; });
-    document.body.style.overflow = "hidden";
     closeButtonRef.current?.focus({ preventScroll: true });
 
     return () => {
       backgroundElements.forEach(({ element, inert }) => { element.inert = inert; });
-      document.body.style.overflow = previousOverflow;
       if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
         previousFocus.focus({ preventScroll: true });
       }
@@ -56,7 +56,7 @@ export function DrugImageLightbox({
       initial={reducedMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ type: "tween", duration: reducedMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#000]/70 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden overscroll-none bg-[#000]/70 p-4"
       onClick={(event) => {
         event.stopPropagation();
         if (event.target === event.currentTarget) onClose();
@@ -72,7 +72,7 @@ export function DrugImageLightbox({
         initial={reducedMotion ? false : { opacity: 0, scale: 0.9, y: 8 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ type: "tween", duration: reducedMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
-        className="flex h-[92dvh] max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-sage/50 bg-base p-4 text-pine sm:p-5"
+        className="flex h-[90dvh] max-h-[90dvh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-sage/50 bg-base p-4 text-pine sm:p-5"
         onKeyDown={(event) => {
           if (event.key === "Escape") {
             event.preventDefault();

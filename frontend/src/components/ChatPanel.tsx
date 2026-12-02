@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { DrugCard } from "./DrugCard.tsx";
 import { MAX_CHAT_MESSAGE_LENGTH, useChat } from "../context/ChatContext.tsx";
-import { DawaiiLogo } from "./DawaiiLogo.tsx";
+import { TranslatedMedicalText } from "./TranslatedMedicalText.tsx";
 
 const EXAMPLE_PROMPTS = [
   "سعر كونكور 5",
@@ -79,14 +79,14 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
         aria-live="polite"
         aria-busy={loading}
         data-lenis-prevent
-        className={`min-w-0 flex-1 space-y-4 overflow-y-auto [overflow-wrap:anywhere] ${
+        className={`min-w-0 flex-1 space-y-4 overflow-y-auto overscroll-contain [overflow-wrap:anywhere] ${
           compact ? "px-1 py-2" : "py-2"
         }`}
       >
         {messages.length === 0 && !loading && (
           <div className="rounded-2xl border border-sage bg-card p-5 sm:p-6">
             <div className="flex items-center gap-2.5 text-pine">
-              <DawaiiLogo variant="mark" className="h-9 w-9 shrink-0" />
+              <img src="/logo-mark.svg" className="h-9 w-9 object-contain shrink-0" alt="دوائي" />
               <h2 className="text-base font-bold text-pine">ابدأ محادثة جديدة</h2>
             </div>
             <p className="mt-2 text-sm leading-7 text-pine/85">
@@ -127,6 +127,7 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
 
           const res = msg.response;
           if (!res) return null;
+          const preserveTerms = (msg.drugs ?? []).flatMap((drug) => [drug.name_en, ...drug.active_ingredients]);
 
           const isEmergency =
             res.intent === "EMERGENCY" ||
@@ -171,7 +172,7 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
                       </p>
                       {res.answer !== null && (
                         <p className="mt-2 whitespace-pre-line text-sm font-medium leading-7 text-[var(--error-text)]">
-                          {res.answer}
+                          <TranslatedMedicalText text={res.answer} preserveTerms={preserveTerms} />
                         </p>
                       )}
                       <a
@@ -202,7 +203,7 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
                       </p>
                       {res.answer !== null && (
                         <p className="mt-2 whitespace-pre-line text-sm leading-7 text-pine">
-                          {res.answer}
+                          <TranslatedMedicalText text={res.answer} preserveTerms={preserveTerms} />
                         </p>
                       )}
                       <a
@@ -230,7 +231,7 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
                     <div className="min-w-0 flex-1">
                       {res.answer !== null && (
                         <p className="whitespace-pre-line text-sm leading-7 text-pine">
-                          {res.answer}
+                          <TranslatedMedicalText text={res.answer} preserveTerms={preserveTerms} />
                         </p>
                       )}
                     </div>
@@ -277,7 +278,7 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
 
                       {res.answer !== null && (
                         <p className="whitespace-pre-line text-sm leading-7 text-pine">
-                          {res.answer}
+                          <TranslatedMedicalText text={res.answer} preserveTerms={preserveTerms} />
                         </p>
                       )}
 
@@ -315,9 +316,9 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
                 </div>
               )}
 
-              {res.disclaimer?.message_ar && (
+              {(res.disclaimer?.message_ar || res.disclaimer?.message_en) && (
                 <p className="px-1 text-xs font-medium leading-6 text-pine/80">
-                  {res.disclaimer.message_ar}
+                  <TranslatedMedicalText text={res.disclaimer.message_ar || res.disclaimer.message_en} preserveTerms={preserveTerms} />
                 </p>
               )}
             </motion.div>
@@ -351,7 +352,7 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
         onSubmit={handleFormSubmit}
         className="mt-3 shrink-0 border-t border-sage bg-base pt-3"
       >
-        <div className="flex items-end gap-2 rounded-2xl border border-forest/50 bg-card p-2 focus-within:border-pine">
+        <div className="flex items-end gap-2 rounded-2xl border border-sage/40 bg-base/60 p-2 transition-colors focus-within:border-pine focus-within:ring-2 focus-within:ring-pine/25">
           <textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -369,13 +370,13 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
             aria-label="رسالتك إلى دوائي"
             disabled={loading}
             dir="auto"
-            className="max-h-28 min-h-[2.5rem] min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-sm text-pine placeholder:text-pine/60 focus:outline-none disabled:opacity-60"
+            className="max-h-28 min-h-11 min-w-0 flex-1 resize-none border-0 bg-transparent px-2 py-2 text-sm text-pine placeholder:text-pine/60 outline-none focus:outline-none focus:ring-0 disabled:opacity-60"
           />
           <button
             type="submit"
             disabled={!canSend}
             aria-label="إرسال"
-            className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-pine px-4 text-xs font-bold text-base transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-pine px-4 text-xs font-bold text-base transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
           >
             <Send className="h-3.5 w-3.5" aria-hidden="true" />
             <span>إرسال</span>
