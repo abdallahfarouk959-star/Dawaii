@@ -30,6 +30,8 @@ mobile/web-build/
 mobile/android/
 mobile/ios/
 mobile/builds/
+mobile/.gradle_home/
+mobile/.tmp/
 stitch/
 # OS & Editors
 .DS_Store
