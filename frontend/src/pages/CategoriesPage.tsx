@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight, RefreshCw } from "lucide-react";
+import Lenis from "lenis";
 import { Navbar } from "../components/Navbar.tsx";
 import { DrugCard } from "../components/DrugCard.tsx";
 import { CategoryIllustration } from "../components/CategoryIllustration.tsx";
@@ -26,6 +27,8 @@ export default function CategoriesPage() {
   const [error, setError] = useState<string | null>(null);
   const [retryCategories, setRetryCategories] = useState(0);
   const [retryDrugs, setRetryDrugs] = useState(0);
+  const resultsSectionRef = useRef<HTMLElement>(null);
+  const lastScrolledSlugRef = useRef<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -42,6 +45,39 @@ export default function CategoriesPage() {
     });
     return () => controller.abort();
   }, [retryCategories]);
+
+  useEffect(() => {
+    if (!slug) {
+      lastScrolledSlugRef.current = null;
+      return;
+    }
+    if (categoriesLoading || lastScrolledSlugRef.current === slug) return;
+
+    let lenis: Lenis | undefined;
+    const scrollData = { categoryResults: slug };
+    const frame = window.requestAnimationFrame(() => {
+      const section = resultsSectionRef.current;
+      if (!section) return;
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      lenis = Lenis.get(document.documentElement);
+      if (lenis) {
+        lenis.resize();
+        lenis.scrollTo(section, { immediate: reducedMotion, lock: false, userData: scrollData });
+      } else {
+        section.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
+      }
+      lastScrolledSlugRef.current = slug;
+    });
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      if (lenis && Lenis.get(document.documentElement) === lenis
+          && lenis.isScrolling === "smooth" && lenis.userData === scrollData) {
+        lenis.scrollTo(lenis.actualScroll, { immediate: true });
+      }
+    };
+  }, [slug, categoriesLoading]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -71,22 +107,25 @@ export default function CategoriesPage() {
     ? result : null;
 
   return (
-    <div className="min-h-screen bg-[#F7F6F2] text-[#3D5A3E]" dir="rtl">
+    <div className="min-h-screen bg-base text-pine" dir="rtl">
       <Navbar />
       <main className="mx-auto max-w-6xl px-5 py-8 sm:px-6 sm:py-12">
         <h1 className="mt-0 text-2xl font-bold sm:text-3xl">تصنيفات الأدوية</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-7">
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-forest">
           استكشف الأدوية والمنتجات حسب التصنيف، واعرف المادة الفعالة والسعر المسجل.
         </p>
 
-        {categoriesLoading && <p className="mt-6 text-sm" role="status">جارٍ تحميل التصنيفات…</p>}
+        {categoriesLoading && <p className="mt-6 text-sm text-forest" role="status">جارٍ تحميل التصنيفات…</p>}
         {categoriesError !== null && (
-          <div className="mt-6 rounded-2xl border border-sage/50 bg-[#FAF9F6] p-5" role="alert">
+          <div className="mt-6 rounded-2xl border border-sage/50 bg-card p-5" role="alert">
             <p className="text-sm">{categoriesError}</p>
             <button type="button" onClick={() => setRetryCategories((value) => value + 1)} className="mt-3 rounded-xl border border-sage px-4 py-2 text-sm">
               إعادة المحاولة
             </button>
           </div>
+        )}
+        {!categoriesLoading && categoriesError === null && categories.length === 0 && (
+          <p className="mt-6 rounded-2xl border border-sage/50 bg-card p-5 text-sm leading-7" role="status">لا توجد تصنيفات متاحة حاليًا. يمكنك استخدام بحث الأدوية أو إعادة المحاولة لاحقًا.</p>
         )}
 
         <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="تصنيفات الأدوية">
@@ -99,13 +138,12 @@ export default function CategoriesPage() {
                 aria-pressed={active}
                 aria-controls="category-medicines"
                 onClick={() => updateSelection(category.slug, 1)}
-                className={`group flex min-w-0 flex-col items-start rounded-2xl border p-5 text-start transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3D5A3E] ${active
-                  ? "border-[#3D5A3E] bg-[#3D5A3E] text-[#FAF9F6]"
-                  : "border-sage/50 bg-[#FAF9F6] hover:border-[#3D5A3E]"}`}
+                className={`group flex min-w-0 flex-col items-start rounded-2xl border p-5 text-start transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine ${active
+                  ? "border-pine bg-pine text-base"
+                  : "border-sage/50 bg-card hover:border-pine"}`}
               >
                 <div
                   className="mb-4 flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-sage/50 bg-gradient-to-br from-sage/30 via-forest/10 to-base shadow-sm transition-all duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none"
-                  style={{ boxShadow: "0 2px 6px rgb(27 67 50 / 0.08)" }}
                 >
                   <CategoryIllustration slug={category.slug} iconKey={category.icon_key} />
                 </div>
@@ -118,18 +156,23 @@ export default function CategoriesPage() {
           })}
         </div>
 
-        <section id="category-medicines" aria-labelledby="category-heading" className="mt-10 scroll-mt-24">
-          <div className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-sage/50 bg-[#FAF9F6] p-5">
+        <section
+          ref={resultsSectionRef}
+          id="category-medicines"
+          aria-labelledby="category-heading"
+          className={`mt-10 scroll-mt-24 ${slug ? "min-h-[calc(100svh-6rem)]" : ""}`}
+        >
+          <div className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-sage/50 bg-card p-5">
             <div>
               <h2 id="category-heading" className="text-xl font-bold">{selected?.name_ar ?? "اختر تصنيفاً لاستعراض الأدوية"}</h2>
-              {selected && <p className="mt-2 max-w-2xl text-sm leading-7">{selected.description_ar}</p>}
+              {selected && <p className="mt-2 max-w-2xl text-sm leading-7 text-forest">{selected.description_ar}</p>}
             </div>
-            <label className="inline-flex cursor-pointer items-center gap-2 text-sm">
+            <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm">
               <input
                 type="checkbox"
                 checked={coreOnly}
                 onChange={(event) => updateSelection(slug, 1, event.target.checked)}
-                className="h-4 w-4 accent-[#3D5A3E]"
+                className="h-4 w-4 accent-pine"
               />
               الأدوية المسجلة فقط
             </label>
@@ -142,7 +185,7 @@ export default function CategoriesPage() {
               </p>
             )}
             {error !== null && (
-              <div className="rounded-2xl border border-sage/50 bg-[#FAF9F6] p-5" role="alert">
+              <div className="rounded-2xl border border-sage/50 bg-card p-5" role="alert">
                 <p className="text-sm">{error}</p>
                 <button type="button" onClick={() => setRetryDrugs((value) => value + 1)} className="mt-3 rounded-xl border border-sage px-4 py-2 text-sm">
                   إعادة المحاولة
@@ -153,7 +196,7 @@ export default function CategoriesPage() {
               <>
                 <p className="mb-4 text-sm">{formatCount(visibleResult.total)} دواء / منتج</p>
                 {visibleResult.items.length === 0 ? (
-                  <div className="rounded-2xl border border-sage/50 bg-[#FAF9F6] p-6 text-sm leading-7">
+                  <div className="rounded-2xl border border-sage/50 bg-card p-6 text-sm leading-7">
                     {visibleResult.total === 0
                       ? coreOnly ? "لا توجد أدوية مسجلة في هذا التصنيف. يمكنك إلغاء الفلتر لعرض كل المنتجات." : "لا توجد منتجات في هذا التصنيف حالياً."
                       : "لا توجد نتائج في هذه الصفحة."}
@@ -177,7 +220,7 @@ export default function CategoriesPage() {
                       type="button"
                       disabled={page <= 1 || loading}
                       onClick={() => updateSelection(slug, page - 1)}
-                      className="inline-flex items-center gap-1 rounded-xl border border-sage/60 bg-[#FAF9F6] px-4 py-2 text-sm disabled:cursor-default disabled:opacity-40"
+                      className="inline-flex items-center gap-1 rounded-xl border border-sage/60 bg-base px-4 py-2 text-sm disabled:cursor-default disabled:opacity-40"
                     >
                       <ChevronRight className="h-4 w-4" aria-hidden="true" /> السابق
                     </button>
@@ -186,7 +229,7 @@ export default function CategoriesPage() {
                       type="button"
                       disabled={page >= visibleResult.total_pages || loading}
                       onClick={() => updateSelection(slug, page + 1)}
-                      className="inline-flex items-center gap-1 rounded-xl border border-sage/60 bg-[#FAF9F6] px-4 py-2 text-sm disabled:cursor-default disabled:opacity-40"
+                      className="inline-flex items-center gap-1 rounded-xl border border-sage/60 bg-base px-4 py-2 text-sm disabled:cursor-default disabled:opacity-40"
                     >
                       التالي <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                     </button>

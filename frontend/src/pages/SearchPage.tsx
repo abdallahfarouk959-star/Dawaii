@@ -69,6 +69,15 @@ export default function SearchPage() {
 
   const doSearch = useCallback(async (query: string) => {
     abortRef.current?.abort();
+    const normalized = query.trim();
+    if (normalized.length < 2 || normalized.length > 100) {
+      setError("اكتب من حرفين إلى ١٠٠ حرف للبحث عن دواء.");
+      setItems([]);
+      setTotal(0);
+      setDidYouMean(null);
+      setLoading(false);
+      return;
+    }
     const controller = new AbortController();
     abortRef.current = controller;
     setLoading(true);
@@ -77,7 +86,7 @@ export default function SearchPage() {
     setTotal(0);
     setDidYouMean(null);
     try {
-      const result = await searchDrugs(query, SEARCH_LIMIT, controller.signal, filters);
+      const result = await searchDrugs(normalized, SEARCH_LIMIT, controller.signal, filters);
       if (controller.signal.aborted) return;
       setItems(result.items);
       setTotal(result.total);
@@ -151,11 +160,11 @@ export default function SearchPage() {
   return (
     <div className="min-h-screen bg-base text-pine" dir="rtl">
       <Navbar />
-      <main className="mx-auto max-w-4xl px-6 py-8 sm:py-12">
+      <main className="mx-auto max-w-4xl px-6 py-8 sm:py-12" aria-busy={loading}>
         <h1 className="mt-0 text-2xl font-bold text-pine sm:text-3xl">ابحث عن دواء</h1>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm leading-7 text-forest/85">{SEARCH_SUBTITLE}</p>
-          <Link to="/scan-rx" className="inline-flex items-center gap-1.5 rounded-lg border border-sage/50 px-3 py-1.5 text-xs text-forest/90">
+          <Link to="/scan-rx" className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-sage/50 px-3 py-1.5 text-xs text-forest/90">
             <Camera className="h-3.5 w-3.5" aria-hidden="true" />
             أو امسح الروشتة
           </Link>
@@ -218,11 +227,11 @@ export default function SearchPage() {
               />
             </label>
             <div className="flex flex-wrap gap-x-5 gap-y-3 text-xs text-forest sm:col-span-3">
-              <label className="inline-flex items-center gap-2">
+              <label className="inline-flex min-h-10 items-center gap-2">
                 <input type="checkbox" name="in_core_only" checked={filterDraft.inCoreOnly} onChange={(event) => setFilterDraft((current) => ({ ...current, inCoreOnly: event.target.checked }))} className="h-4 w-4 accent-pine" />
                 الاقتصار على الأدوية المسجلة
               </label>
-              <label className="inline-flex items-center gap-2">
+              <label className="inline-flex min-h-10 items-center gap-2">
                 <input type="checkbox" name="hide_unavailable" checked={filterDraft.hideUnavailable} onChange={(event) => setFilterDraft((current) => ({ ...current, hideUnavailable: event.target.checked }))} className="h-4 w-4 accent-pine" />
                 إخفاء الأدوية غير المتاحة
               </label>

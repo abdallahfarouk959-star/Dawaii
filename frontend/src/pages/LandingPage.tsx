@@ -1,6 +1,5 @@
-import { useEffect } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Camera, Grid2X2, MapPin, Search, ShieldAlert } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { Camera, Grid2X2, MapPin, Search } from "lucide-react";
 import { Navbar } from "../components/Navbar";
 import { ArabicWordReveal } from "../components/reactbits/ArabicWordReveal";
 import { HeroAmbientField } from "../components/reactbits/HeroAmbientField";
@@ -8,56 +7,8 @@ import { MagneticPill } from "../components/reactbits/MagneticPill";
 import { SafetyMarquee } from "../components/reactbits/SafetyMarquee";
 import { ScrollytellingSection } from "../components/reactbits/ScrollytellingSection";
 
-const footerLinks = [
-  { href: "#home", label: "الرئيسية" },
-  { href: "#safety", label: "قواعد الأمان" },
-];
-
-function scrollToSection(id: string): boolean {
-  const target = document.getElementById(id);
-  if (!target) return false;
-  const rect = target.getBoundingClientRect();
-  if (rect.height <= 0) return false;
-
-  const navbarOffset = 64;
-  const top = Math.max(0, window.scrollY + rect.top - navbarOffset);
-  window.scrollTo({ top, behavior: "smooth" });
-  return true;
-}
-
 export function LandingPage() {
   const navigate = useNavigate();
-  const { pathname, hash } = useLocation();
-
-  useEffect(() => {
-    if (pathname !== "/" || !hash) return;
-    const id = hash.slice(1);
-    if (!id) return;
-
-    let cancelled = false;
-    let rafId = 0;
-    let timerId: ReturnType<typeof setTimeout> | undefined;
-    const deadline = Date.now() + 1500;
-
-    const tryScroll = () => {
-      if (cancelled) return;
-      if (scrollToSection(id)) return;
-      if (Date.now() >= deadline) return;
-      timerId = setTimeout(() => {
-        rafId = requestAnimationFrame(tryScroll);
-      }, 60);
-    };
-
-    rafId = requestAnimationFrame(() => {
-      rafId = requestAnimationFrame(tryScroll);
-    });
-
-    return () => {
-      cancelled = true;
-      cancelAnimationFrame(rafId);
-      if (timerId !== undefined) clearTimeout(timerId);
-    };
-  }, [pathname, hash]);
 
   return (
     <div className="min-h-screen bg-base text-pine" dir="rtl">
@@ -121,53 +72,7 @@ export function LandingPage() {
 
       </main>
 
-      <footer className="border-t border-sage/50 bg-base">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-6 py-12 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <a href="#home" className="inline-flex items-center gap-2 text-pine">
-              <span className="text-xl font-bold">دوائي</span>
-              <span className="font-english text-xs text-forest/80">Dawai</span>
-            </a>
-            <p className="mt-4 max-w-sm text-sm leading-7 text-forest/85">مساعدة المريض المصري في معرفة السعر الرسمي والمثيل المطابق الآمن بوضوح وشفافية.</p>
-          </div>
 
-          <div className="md:col-span-3">
-            <h2 className="text-sm font-bold text-pine">روابط سريعة</h2>
-            <nav aria-label="روابط التذييل" className="mt-3 flex flex-col items-start gap-2">
-              {footerLinks.map(({ href, label }) => <a key={href} href={href} className="text-sm text-forest/85 transition-colors hover:text-forest">{label}</a>)}
-              <Link
-                to="/#how-it-works"
-                onClick={() => scrollToSection("how-it-works")}
-                className="text-sm text-forest/85 transition-colors hover:text-forest"
-              >
-                كيف يعمل دوائي
-              </Link>
-              <Link to="/categories" className="text-sm text-forest/85 transition-colors hover:text-forest">تصنيفات الأدوية</Link>
-              <Link to="/pharmacies" className="text-sm text-forest/85 transition-colors hover:text-forest">أقرب صيدلية</Link>
-              <Link to="/about" className="text-sm text-forest/85 transition-colors hover:text-forest">عن دوائي</Link>
-            </nav>
-          </div>
-
-          <div className="md:col-span-4">
-            <div className="rounded-xl border border-sage/60 bg-card p-4">
-              <div className="flex items-start gap-3">
-                <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-forest/90" aria-hidden="true" />
-                <div>
-                  <h2 className="text-sm font-bold text-pine">تنبيه طبي</h2>
-                  <p className="mt-2 text-sm leading-7 text-forest/90">هذه المعلومات استرشادية فقط راجع الصيدلي أو الطبيب قبل تغيير أي دواء وتأكد من السعر في الصيدلية.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="border-t border-sage/50">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5 text-xs text-forest/80">
-            <p>© 2026 دوائي (Dawai) · جميع الحقوق محفوظة</p>
-            <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="rounded-lg border border-sage/50 px-3 py-2 text-forest/90 transition-colors hover:border-forest hover:text-forest">العودة للأعلى ↑</button>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

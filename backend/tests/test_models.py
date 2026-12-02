@@ -26,7 +26,7 @@ def write_session(tmp_path):
 
 
 def test_schema_version_constant():
-    assert SCHEMA_VERSION == 2
+    assert SCHEMA_VERSION == 3
 
 
 def test_required_indexes_and_unique_product_id(write_session):

@@ -19,7 +19,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from .database import Base
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 
 class UTCDateTime(TypeDecorator):
@@ -43,17 +43,152 @@ class UTCDateTime(TypeDecorator):
         return value.astimezone(timezone.utc)
 
 
+class DisplayFloat(TypeDecorator):
+    """Float column that stores Arabic absence reasons in SQLite while returning float | None in Python."""
+
+    impl = Float
+    cache_ok = True
+
+    def bind_processor(self, dialect):
+        is_sqlite = dialect.name == "sqlite"
+
+        def process(value):
+            if value is None:
+                return None
+            if isinstance(value, str):
+                s = value.strip()
+                if not s:
+                    return None
+                try:
+                    return float(s)
+                except ValueError:
+                    return s if is_sqlite else None
+            return float(value)
+
+        return process
+
+    def result_processor(self, dialect, coltype):
+        def process(value):
+            if value is None:
+                return None
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                return float(value)
+            if isinstance(value, str):
+                try:
+                    return float(value.strip())
+                except ValueError:
+                    return None
+            return None
+
+        return process
+
+
+class DisplayInt(TypeDecorator):
+    """Integer column that stores Arabic absence reasons in SQLite while returning int | None in Python."""
+
+    impl = Integer
+    cache_ok = True
+
+    def bind_processor(self, dialect):
+        is_sqlite = dialect.name == "sqlite"
+
+        def process(value):
+            if value is None:
+                return None
+            if isinstance(value, str):
+                s = value.strip()
+                if not s:
+                    return None
+                try:
+                    return int(round(float(s)))
+                except ValueError:
+                    return s if is_sqlite else None
+            return int(value)
+
+        return process
+
+    def result_processor(self, dialect, coltype):
+        def process(value):
+            if value is None:
+                return None
+            if isinstance(value, int) and not isinstance(value, bool):
+                return value
+            if isinstance(value, float):
+                return int(round(value))
+            if isinstance(value, str):
+                try:
+                    return int(round(float(value.strip())))
+                except ValueError:
+                    return None
+            return None
+
+        return process
+
+
+class DisplayDate(TypeDecorator):
+    """Date column that stores Arabic absence reasons in SQLite while returning date | None in Python."""
+
+    impl = Date
+    cache_ok = True
+
+    def bind_processor(self, dialect):
+        is_sqlite = dialect.name == "sqlite"
+
+        def process(value):
+            if value is None:
+                return None
+            if isinstance(value, datetime):
+                d = value.date()
+                return d.isoformat() if is_sqlite else d
+            if isinstance(value, date):
+                return value.isoformat() if is_sqlite else value
+            if isinstance(value, str):
+                s = value.strip()
+                if not s:
+                    return None
+                try:
+                    d = date.fromisoformat(s[:10])
+                    return d.isoformat() if is_sqlite else d
+                except ValueError:
+                    return s if is_sqlite else None
+            return None
+
+        return process
+
+    def result_processor(self, dialect, coltype):
+        def process(value):
+            if value is None:
+                return None
+            if isinstance(value, datetime):
+                return value.date()
+            if isinstance(value, date):
+                return value
+            if isinstance(value, str):
+                try:
+                    return date.fromisoformat(value.strip()[:10])
+                except ValueError:
+                    return None
+            return None
+
+        return process
+
+
 class Drug(Base):
     """One commercial product row (brand, strength, form, pack)."""
 
     __tablename__ = "drugs_normalized"
     __table_args__ = (
-        CheckConstraint("price_egp IS NULL OR price_egp > 0", name="ck_drugs_price_positive"),
         CheckConstraint(
-            "old_price_egp IS NULL OR old_price_egp > 0", name="ck_drugs_old_price_positive"
+            "price_egp IS NULL OR typeof(price_egp) = 'text' OR price_egp > 0",
+            name="ck_drugs_price_positive",
         ),
         CheckConstraint(
-            "(price_missing AND price_egp IS NULL) OR (NOT price_missing AND price_egp IS NOT NULL)",
+            "old_price_egp IS NULL OR typeof(old_price_egp) = 'text' OR old_price_egp > 0",
+            name="ck_drugs_old_price_positive",
+        ),
+        CheckConstraint(
+            "(price_missing AND (price_egp IS NULL OR typeof(price_egp) = 'text')) "
+            "OR (NOT price_missing AND price_egp IS NOT NULL AND typeof(price_egp) != 'text')",
             name="ck_drugs_price_missing_consistent",
         ),
         CheckConstraint(
@@ -83,14 +218,14 @@ class Drug(Base):
     release_assumed: Mapped[bool] = mapped_column(Boolean, default=False)
     route: Mapped[str | None] = mapped_column(String(20), nullable=True)
 
-    # NULL means unknown, never 0.
-    price_egp: Mapped[float | None] = mapped_column(Float, nullable=True)
+    # NULL or Arabic reason text in SQLite means unknown, never 0.
+    price_egp: Mapped[float | None] = mapped_column(DisplayFloat(), nullable=True)
     price_missing: Mapped[bool] = mapped_column(Boolean, default=False)
-    price_updated_at: Mapped[date | None] = mapped_column(Date, nullable=True)
+    price_updated_at: Mapped[date | None] = mapped_column(DisplayDate(), nullable=True)
     price_stale: Mapped[bool] = mapped_column(Boolean, default=True)
     savings_allowed: Mapped[bool] = mapped_column(Boolean, default=False)
-    compare_basis: Mapped[str | None] = mapped_column(String(20), nullable=True)
-    compare_price_egp: Mapped[float | None] = mapped_column(Float, nullable=True)
+    compare_basis: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    compare_price_egp: Mapped[float | None] = mapped_column(DisplayFloat(), nullable=True)
 
     manufacturer: Mapped[str | None] = mapped_column(String(300), nullable=True)
     category: Mapped[str | None] = mapped_column(String(300), index=True, nullable=True)
@@ -110,22 +245,48 @@ class Drug(Base):
     data_sources: Mapped[str | None] = mapped_column(String(100), nullable=True)
 
     # Schema v2 additive fields (barcode, pack/unit economics, provenance, Arabic uses)
-    barcode: Mapped[str | None] = mapped_column(String(32), index=True, nullable=True)
-    old_price_egp: Mapped[float | None] = mapped_column(Float, nullable=True)
-    pack_size: Mapped[int | None] = mapped_column(Integer, nullable=True)
-    unit_price_egp: Mapped[float | None] = mapped_column(Float, nullable=True)
-    units_major: Mapped[int | None] = mapped_column(Integer, nullable=True)
-    units_minor: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    barcode: Mapped[str | None] = mapped_column(String(60), index=True, nullable=True)
+    old_price_egp: Mapped[float | None] = mapped_column(DisplayFloat(), nullable=True)
+    pack_size: Mapped[int | None] = mapped_column(DisplayInt(), nullable=True)
+    unit_price_egp: Mapped[float | None] = mapped_column(DisplayFloat(), nullable=True)
+    units_major: Mapped[int | None] = mapped_column(DisplayInt(), nullable=True)
+    units_minor: Mapped[int | None] = mapped_column(DisplayInt(), nullable=True)
     volume: Mapped[str | None] = mapped_column(String(80), nullable=True)
     form_variant: Mapped[str | None] = mapped_column(String(40), nullable=True)
     strength_denominator: Mapped[str | None] = mapped_column(String(40), nullable=True)
     release_risk: Mapped[bool] = mapped_column(Boolean, default=False)
     usage_source: Mapped[str | None] = mapped_column(String(20), nullable=True)
     pharmacology_source: Mapped[str | None] = mapped_column(String(20), nullable=True)
-    price_source: Mapped[str | None] = mapped_column(String(60), nullable=True)
-    price_verified_at: Mapped[date | None] = mapped_column(Date, nullable=True)
+    price_verified_at: Mapped[date | None] = mapped_column(DisplayDate(), nullable=True)
+    pack_size_display: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    price_status_ar: Mapped[str | None] = mapped_column(String(40), nullable=True)
     therapeutic_uses: Mapped[list] = mapped_column(JSON, default=list)
     dispensing_status: Mapped[str | None] = mapped_column(String(20), index=True, nullable=True)
+
+    # Rich patient-friendly Arabic clinical leaflet sections (directly editable in drugs_normalized)
+    overview_ar: Mapped[str | None] = mapped_column(Text, nullable=True)
+    ingredients_ar: Mapped[str | None] = mapped_column(Text, nullable=True)
+    dosage_ar: Mapped[str | None] = mapped_column(Text, nullable=True)
+    side_effects_ar: Mapped[str | None] = mapped_column(Text, nullable=True)
+    contraindications_ar: Mapped[str | None] = mapped_column(Text, nullable=True)
+    warnings_ar: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class DrugDuplicateAlias(Base):
+    """Confirmed duplicate rows retained for legacy links, hidden from catalog lists."""
+
+    __tablename__ = "drug_duplicate_aliases"
+    __table_args__ = (
+        CheckConstraint("duplicate_drug_id != canonical_drug_id", name="ck_duplicate_alias_not_self"),
+    )
+
+    duplicate_drug_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("drugs_normalized.id"), primary_key=True,
+    )
+    canonical_drug_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("drugs_normalized.id"), nullable=False, index=True,
+    )
+    reason: Mapped[str] = mapped_column(Text, nullable=False)
 
 
 class DrugIngredient(Base):

@@ -1,0 +1,308 @@
+﻿.hero-ambient-field {
+  isolation: isolate;
+}
+
+.hero-ambient-field,
+.hero-ambient-field * {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hero-ambient-field__dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--color-forest) 0.8px, transparent 1.2px);
+  background-position: center;
+  background-size: 28px 28px;
+  opacity: 0.18;
+  -webkit-mask-image: radial-gradient(ellipse at center, transparent 20%, #000 100%);
+  mask-image: radial-gradient(ellipse at center, transparent 20%, #000 100%);
+}
+
+.hero-medicine {
+  --size: 44px;
+  --angle: 0deg;
+  position: absolute;
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  opacity: 0.36;
+  transform: rotate(var(--angle));
+}
+
+.hero-medicine * {
+  vector-effect: non-scaling-stroke;
+}
+
+.hero-medicine--center {
+  --size: 30px;
+  opacity: 0.21;
+}
+
+.hero-medicine--from-tablet,
+.hero-medicine--from-desktop {
+  display: none;
+}
+
+.hero-medicine--capsule-top-left {
+  --angle: -15deg;
+  top: 36px;
+  left: 36px;
+  opacity: 0.4;
+}
+
+.hero-medicine--blister-top-center {
+  --size: 40px;
+  --angle: 4deg;
+  top: 36px;
+  left: calc(50% - 20px);
+}
+
+.hero-medicine--dropper-top-right {
+  --angle: 10deg;
+  top: 36px;
+  right: 36px;
+  opacity: 0.38;
+}
+
+.hero-medicine--oval-bottom-left {
+  --angle: -10deg;
+  bottom: 36px;
+  left: 36px;
+}
+
+.hero-medicine--cross-bottom-center {
+  --size: 40px;
+  --angle: -6deg;
+  bottom: 36px;
+  left: calc(50% - 20px);
+  opacity: 0.32;
+}
+
+.hero-medicine--round-bottom-right {
+  --size: 40px;
+  --angle: 15deg;
+  bottom: 36px;
+  right: 36px;
+  opacity: 0.4;
+}
+
+.hero-medicine--capsule-center-high {
+  --angle: -24deg;
+  top: max(112px, calc(50% - 210px));
+  left: calc(50% - 22px);
+  opacity: 0.22;
+}
+
+.hero-medicine--round-center-left {
+  --size: 28px;
+  --angle: 22deg;
+  top: calc(50% - 58px);
+  left: 18%;
+  opacity: 0.18;
+}
+
+.hero-medicine--oval-center-right {
+  --size: 32px;
+  --angle: -32deg;
+  top: calc(50% + 60px);
+  left: 72%;
+  opacity: 0.2;
+}
+
+@media (min-width: 640px) {
+  .hero-medicine--from-tablet {
+    display: block;
+  }
+
+  .hero-medicine--capsule-top-left {
+    --size: 52px;
+    left: clamp(40px, 7vw, 112px);
+  }
+
+  .hero-medicine--blister-top-center {
+    --size: 44px;
+    left: calc(65% - 22px);
+  }
+
+  .hero-medicine--dropper-top-right {
+    --size: 50px;
+    --angle: 8deg;
+    right: clamp(40px, 7vw, 112px);
+  }
+
+  .hero-medicine--oval-bottom-left {
+    --size: 54px;
+    left: clamp(40px, 7vw, 112px);
+  }
+
+  .hero-medicine--cross-bottom-center {
+    --size: 44px;
+    left: calc(35% - 22px);
+  }
+
+  .hero-medicine--round-bottom-right {
+    --size: 56px;
+    --angle: 12deg;
+    right: clamp(40px, 7vw, 112px);
+  }
+
+  .hero-medicine--syrup-top-inner {
+    --size: 48px;
+    --angle: 6deg;
+    top: 36px;
+    left: calc(35% - 24px);
+    opacity: 0.34;
+  }
+
+  .hero-medicine--mortar-bottom-inner {
+    --size: 50px;
+    --angle: -6deg;
+    bottom: 36px;
+    left: calc(65% - 25px);
+    opacity: 0.38;
+  }
+
+  .hero-medicine--capsule-left-upper {
+    --size: 54px;
+    --angle: 20deg;
+    top: 27%;
+    left: 36px;
+    opacity: 0.4;
+  }
+
+  .hero-medicine--blister-right-upper {
+    --size: 54px;
+    --angle: 12deg;
+    top: 27%;
+    right: 36px;
+    opacity: 0.42;
+  }
+
+  .hero-medicine--capsule-center-high {
+    --size: 34px;
+    top: max(112px, calc(50% - 202px));
+    left: calc(50% - 40px);
+  }
+
+  .hero-medicine--round-center-left {
+    --size: 36px;
+    top: calc(50% - 100px);
+    left: calc(50% - 280px);
+  }
+
+  .hero-medicine--oval-center-right {
+    --size: 40px;
+    top: calc(50% - 46px);
+    left: calc(50% + 230px);
+  }
+
+  .hero-medicine--cross-center-low {
+    --size: 28px;
+    --angle: 14deg;
+    top: calc(50% + 74px);
+    left: calc(50% + 100px);
+    opacity: 0.2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-medicine--from-desktop {
+    display: block;
+  }
+
+  .hero-medicine--round-bottom-right {
+    --size: 64px;
+  }
+
+  .hero-medicine--syrup-left-middle {
+    --size: 48px;
+    --angle: -6deg;
+    top: 49%;
+    left: 36px;
+    opacity: 0.34;
+  }
+
+  .hero-medicine--oval-left-lower {
+    --size: 58px;
+    --angle: -10deg;
+    bottom: 24%;
+    left: 36px;
+    opacity: 0.32;
+  }
+
+  .hero-medicine--cross-right-middle {
+    --size: 40px;
+    --angle: 8deg;
+    top: 49%;
+    right: 36px;
+    opacity: 0.34;
+  }
+
+  .hero-medicine--capsule-right-lower {
+    --size: 58px;
+    --angle: -15deg;
+    bottom: 24%;
+    right: 36px;
+    opacity: 0.4;
+  }
+
+  .hero-medicine--round-top-inner {
+    --size: 44px;
+    --angle: -18deg;
+    top: 72px;
+    left: calc(50% - 110px);
+    opacity: 0.32;
+  }
+
+  .hero-medicine--dropper-bottom-inner {
+    --size: 46px;
+    --angle: -12deg;
+    bottom: 56px;
+    left: calc(50% + 36px);
+    opacity: 0.36;
+  }
+
+  .hero-medicine--capsule-center-high {
+    --size: 32px;
+    left: calc(50% + 12px);
+  }
+
+  .hero-medicine--round-center-left {
+    left: calc(50% - 350px);
+  }
+
+  .hero-medicine--oval-center-right {
+    left: calc(50% + 280px);
+  }
+
+  .hero-medicine--cross-center-low {
+    top: calc(50% + 90px);
+  }
+
+  .hero-medicine--blister-center-headline {
+    --size: 30px;
+    --angle: -12deg;
+    top: calc(50% - 18px);
+    left: calc(50% - 60px);
+    opacity: 0.18;
+  }
+
+  .hero-medicine--mortar-center-copy {
+    --size: 34px;
+    --angle: 10deg;
+    top: calc(50% + 50px);
+    left: calc(50% - 180px);
+    opacity: 0.24;
+  }
+
+  .hero-medicine--dropper-center-inner {
+    --size: 36px;
+    --angle: 16deg;
+    top: calc(50% + 8px);
+    left: calc(50% + 245px);
+    opacity: 0.2;
+  }
+}
+

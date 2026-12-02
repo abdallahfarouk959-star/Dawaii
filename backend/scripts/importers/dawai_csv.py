@@ -170,10 +170,17 @@ def row_to_drug(row: dict[str, str], in_core: bool) -> dict:
         "release_risk": _b(row.get("release_risk")),
         "usage_source": _s(row.get("usage_source")),
         "pharmacology_source": _s(row.get("pharmacology_source")),
-        "price_source": _s(row.get("price_source")),
         "price_verified_at": _d(row.get("price_verified_at")),
+        "pack_size_display": _s(row.get("pack_size_display")),
+        "price_status_ar": _s(row.get("price_status_ar")),
         "therapeutic_uses": _semicolon_list(row.get("therapeutic_uses")),
         "dispensing_status": _s(row.get("dispensing_status")),
+        "overview_ar": _s(row.get("overview_ar")),
+        "ingredients_ar": _s(row.get("ingredients_ar")),
+        "dosage_ar": _s(row.get("dosage_ar")),
+        "side_effects_ar": _s(row.get("side_effects_ar")),
+        "contraindications_ar": _s(row.get("contraindications_ar")),
+        "warnings_ar": _s(row.get("warnings_ar")),
     }
 
 

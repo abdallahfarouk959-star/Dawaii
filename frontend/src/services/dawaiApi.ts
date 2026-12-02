@@ -10,15 +10,18 @@ import type {
   ErrorDetail,
   ErrorEnvelope,
   NearbyPharmaciesResponse,
+  NearbyPharmacyFilters,
   PharmacyArea,
-  ScanResultData,
+  RxExtractResponse,
   SearchFilters,
   SearchItem,
   SearchResponse,
 } from "../types/api.ts";
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL?.trim() || "/api/v1")
-  .replace(/\/+$/, "");
+const API_BASE =
+  import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, "") ||
+  import.meta.env.VITE_API_BASEURL?.trim().replace(/\/+$/, "") ||
+  "/api/v1";
 
 let demoMode = false;
 export function isDemoMode(): boolean {
@@ -47,6 +50,23 @@ function isErrorEnvelope(value: unknown): value is ErrorEnvelope {
     "message" in error && typeof error.message === "string";
 }
 
+function errorMessage(status: number, code: string, message?: string): string {
+  const messages: Record<string, string> = {
+    FILE_TOO_LARGE: "حجم الصورة أكبر من الحد المسموح. اختر صورة أصغر من ٨ ميجابايت.",
+    UNSUPPORTED_MEDIA_TYPE: "صيغة الصورة غير مدعومة. اختر صورة JPEG أو PNG أو WebP.",
+    LOW_IMAGE_QUALITY: "الصورة غير واضحة بما يكفي. اختر صورة أوضح وحاول مرة أخرى.",
+    VISION_UNAVAILABLE: "خدمة قراءة الروشتات غير متاحة حاليًا. حاول لاحقًا أو ابحث يدويًا.",
+  };
+  if (messages[code]) return messages[code];
+  if (message && /[\u0600-\u06ff]/.test(message)) return message;
+  if (status === 404) return "لم يتم العثور على البيانات المطلوبة. راجع البحث أو ارجع لصفحة الأدوية.";
+  if (status === 501) return "هذه الخدمة غير متاحة حاليًا. يمكنك المحاولة لاحقًا.";
+  if (status === 503) return "الخدمة غير متاحة مؤقتًا. يُرجى المحاولة مرة أخرى بعد قليل.";
+  if (status === 429) return "طلبات كثيرة خلال وقت قصير. انتظر قليلًا ثم حاول مرة أخرى.";
+  if (status === 400 || status === 422) return "راجع البيانات المدخلة وحاول مرة أخرى.";
+  return "تعذر إكمال الطلب. يُرجى المحاولة مرة أخرى.";
+}
+
 async function fetchApi<T>(
   path: string,
   signal?: AbortSignal,
@@ -55,49 +75,61 @@ async function fetchApi<T>(
 ): Promise<T> {
   const headers = new Headers(init?.headers);
   headers.set("Accept", "application/json");
-  let response: Response;
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  if (signal?.aborted) throw new DOMException("تم إلغاء الطلب.", "AbortError");
+  signal?.addEventListener("abort", cancel, { once: true });
+  let timedOut = false;
+  const timeout = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
   try {
-    response = await fetch(`${API_BASE}${path}`, {
+    const response = await fetch(`${API_BASE}${path}`, {
       ...init,
       headers,
-      signal: AbortSignal.any([
-        ...(signal ? [signal] : []),
-        AbortSignal.timeout(timeoutMs),
-      ]),
+      signal: controller.signal,
     });
+    const payload: unknown = await response.json().catch((error: unknown) => {
+      if (controller.signal.aborted) throw error;
+      return null;
+    });
+    if (signal?.aborted) throw new DOMException("تم إلغاء الطلب.", "AbortError");
+    if (isErrorEnvelope(payload)) {
+      throw new ApiTransportError(
+        errorMessage(response.status, payload.error.code, payload.error.message),
+        response.status,
+        response.status >= 500 || response.status === 429,
+        payload.error.code,
+        Array.isArray(payload.error.details) ? payload.error.details : [],
+      );
+    }
+    if (!response.ok) {
+      throw new ApiTransportError(
+        errorMessage(response.status, "HTTP_ERROR"),
+        response.status,
+        response.status >= 500 || response.status === 429,
+        "HTTP_ERROR",
+      );
+    }
+    if (typeof payload !== "object" || payload === null ||
+        !("success" in payload) || payload.success !== true || !("data" in payload) || payload.data === null) {
+      throw new ApiTransportError("استجابة الخادم غير صالحة. حاول مرة أخرى.", response.status, false, "INVALID_RESPONSE");
+    }
+    return (payload as Envelope<T>).data;
   } catch (error) {
-    signal?.throwIfAborted();
+    if (signal?.aborted) throw new DOMException("تم إلغاء الطلب.", "AbortError");
+    if (error instanceof ApiTransportError) throw error;
     throw new ApiTransportError(
-      error instanceof Error ? error.message : "تعذر الاتصال بالخادم.",
+      timedOut ? "استغرق الاتصال وقتًا أطول من المعتاد. تحقق من اتصالك وحاول مرة أخرى." : "تعذر الاتصال بالخادم. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.",
       null,
       true,
+      timedOut ? "TIMEOUT" : "NETWORK_ERROR",
     );
+  } finally {
+    clearTimeout(timeout);
+    signal?.removeEventListener("abort", cancel);
   }
-
-  const payload: unknown = await response.json().catch(() => null);
-  signal?.throwIfAborted();
-  if (isErrorEnvelope(payload)) {
-    throw new ApiTransportError(
-      payload.error.message,
-      response.status,
-      response.status >= 500 || response.status === 429,
-      payload.error.code,
-      Array.isArray(payload.error.details) ? payload.error.details : [],
-    );
-  }
-  if (!response.ok) {
-    throw new ApiTransportError(
-      `تعذر إكمال الطلب (HTTP ${response.status}).`,
-      response.status,
-      response.status >= 500 || response.status === 429,
-      "HTTP_ERROR",
-    );
-  }
-  if (typeof payload !== "object" || payload === null ||
-      !("success" in payload) || payload.success !== true || !("data" in payload)) {
-    throw new ApiTransportError("استجابة الخادم غير صالحة.", response.status, false, "INVALID_RESPONSE");
-  }
-  return (payload as Envelope<T>).data;
 }
 
 async function withDemoFallback<T>(
@@ -112,8 +144,7 @@ async function withDemoFallback<T>(
   } catch (error) {
     signal?.throwIfAborted();
     if (!(error instanceof ApiTransportError) ||
-        (error.statusCode !== null &&
-          !(error.statusCode === 501 && error.code === "NOT_IMPLEMENTED"))) {
+        (error.statusCode !== null && error.statusCode !== 501 && error.statusCode !== 503)) {
       throw error;
     }
     const result = await mocker();
@@ -140,7 +171,7 @@ export function searchDrugs(
 
 function drugPath(drugId: number): string {
   if (!Number.isSafeInteger(drugId) || drugId < 1) {
-    throw new ApiTransportError("Drug not found.", 404, false, "DRUG_NOT_FOUND");
+    throw new ApiTransportError("لم يتم العثور على هذا الدواء.", 404, false, "DRUG_NOT_FOUND");
   }
   return `/drugs/${drugId}`;
 }
@@ -188,6 +219,7 @@ export function getNearbyPharmacies(
   radius = 3000,
   limit = 30,
   signal?: AbortSignal,
+  filters: NearbyPharmacyFilters = {},
 ): Promise<NearbyPharmaciesResponse> {
   const params = new URLSearchParams({
     lat: String(lat),
@@ -195,6 +227,8 @@ export function getNearbyPharmacies(
     radius: String(radius),
     limit: String(limit),
   });
+  if (filters.only_24_hours !== undefined) params.set("only_24_hours", String(filters.only_24_hours));
+  if (filters.only_delivery !== undefined) params.set("only_delivery", String(filters.only_delivery));
   return fetchApi<NearbyPharmaciesResponse>(`/pharmacies/nearby?${params}`, signal, undefined, 40_000);
 }
 
@@ -206,8 +240,6 @@ export function searchPharmacyAreas(
   return fetchApi<PharmacyArea[]>(`/pharmacies/areas?${params}`, signal, undefined, 15_000);
 }
 
-// Resolve demo references through the real catalog so their IDs remain navigable.
-// Offline demos show text and search actions rather than inventing catalog IDs.
 async function demoSearch(query: string, signal?: AbortSignal): Promise<SearchItem[]> {
   try {
     const result = await searchDrugs(query, 3, signal);
@@ -219,33 +251,10 @@ async function demoSearch(query: string, signal?: AbortSignal): Promise<SearchIt
   }
 }
 
-async function mockScanRx(signal?: AbortSignal): Promise<ScanResultData> {
-  const names = ["Paracetamol 500", "Metformin 500", "Amlodipine 5"];
-  const lines = await Promise.all(names.map(async (name) => {
-    const candidates = await demoSearch(name, signal);
-    const matched = candidates[0];
-    return {
-      raw_text: name,
-      confidence: 0.85,
-      ambiguous: true,
-      matched_product_id: matched?.id ?? null,
-      matched_name_ar: matched?.name_ar ?? null,
-      matched_name_en: matched?.name_en ?? null,
-      candidates,
-      suggested_action: matched ? "navigate" as const : "search" as const,
-    };
-  }));
-  return { lines, image_hash: crypto.randomUUID() };
-}
-
-export function scanPrescription(file: File, signal?: AbortSignal): Promise<ScanResultData> {
+export function extractPrescription(imageFile: File, signal?: AbortSignal): Promise<RxExtractResponse> {
   const body = new FormData();
-  body.append("image", file);
-  return withDemoFallback(
-    () => fetchApi<ScanResultData>("/rx/extract", signal, { method: "POST", body }),
-    () => mockScanRx(signal),
-    signal,
-  );
+  body.append("image", imageFile);
+  return fetchApi<RxExtractResponse>("/rx/extract", signal, { method: "POST", body }, 120_000);
 }
 
 const DEMO_DISCLAIMER: Disclaimer = {

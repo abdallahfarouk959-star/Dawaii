@@ -7,7 +7,7 @@ from rapidfuzz import fuzz, process
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..models import Drug
+from ..models import Drug, DrugDuplicateAlias
 from .text_norm import normalize
 
 CONFIDENT = 90.0  # >= : confident match (proposed, tune with fixtures)
@@ -22,6 +22,7 @@ class MatchItem:
     drug_id: int
     score: float
     matched_on: str  # name_en | name_ar | active_ingredient
+    name_prefix: bool = False  # Exact/prefix name evidence, independent of a fuzzy score.
 
 
 @dataclass
@@ -63,7 +64,7 @@ class Matcher:
             ar_first = ar_val.split(" ")[0]
             if len(ar_first) >= 3:
                 self._ar_brands.setdefault(ar_first, []).append(drug_id)
-            if ingredient_key:
+            if ingredient_key and ingredient_key.isascii():
                 key = normalize(ingredient_key.replace("+", " "), strip_definite_article=False)
                 self._ingredients.setdefault(key, []).append(drug_id)
         self._ingredient_keys = list(self._ingredients)
@@ -83,7 +84,7 @@ class Matcher:
             Drug.in_core,
             Drug.unavailable,
             Drug.possible_duplicate,
-        )
+        ).where(Drug.id.not_in(select(DrugDuplicateAlias.duplicate_drug_id)))
         return cls([tuple(r) for r in db.execute(stmt).all()])
 
     def __len__(self) -> int:
@@ -111,36 +112,39 @@ class Matcher:
         )
         best: dict[int, MatchItem] = {}
 
-        def offer(drug_id: int, score: float, matched_on: str) -> None:
+        def offer(drug_id: int, score: float, matched_on: str, *, name_prefix: bool = False) -> None:
             if brand_only and drug_id not in exact_name_ids:
                 score = min(score, CONFIDENT - 1.0)
             cur = best.get(drug_id)
+            name_prefix = name_prefix or (cur is not None and cur.name_prefix)
             if cur is None or score > cur.score:
-                best[drug_id] = MatchItem(drug_id, score, matched_on)
+                best[drug_id] = MatchItem(drug_id, score, matched_on, name_prefix=name_prefix)
+            elif name_prefix:
+                cur.name_prefix = True
 
         if search_en and search_ar:
             for i, (en, ar) in enumerate(zip(self._en, self._ar, strict=True)):
                 if en == nq:
-                    offer(self._ids[i], 100.0, "name_en")
+                    offer(self._ids[i], 100.0, "name_en", name_prefix=True)
                 elif ar and ar == nq:
-                    offer(self._ids[i], 100.0, "name_ar")
+                    offer(self._ids[i], 100.0, "name_ar", name_prefix=True)
                 elif en.startswith(nq):
-                    offer(self._ids[i], 95.0, "name_en")
+                    offer(self._ids[i], 95.0, "name_en", name_prefix=True)
                 elif ar and ar.startswith(nq):
-                    offer(self._ids[i], 95.0, "name_ar")
+                    offer(self._ids[i], 95.0, "name_ar", name_prefix=True)
         elif search_en:
             for i, en in enumerate(self._en):
                 if en == nq:
-                    offer(self._ids[i], 100.0, "name_en")
+                    offer(self._ids[i], 100.0, "name_en", name_prefix=True)
                 elif en.startswith(nq):
-                    offer(self._ids[i], 95.0, "name_en")
+                    offer(self._ids[i], 95.0, "name_en", name_prefix=True)
         else:
             for i, ar in enumerate(self._ar):
                 if ar:
                     if ar == nq:
-                        offer(self._ids[i], 100.0, "name_ar")
+                        offer(self._ids[i], 100.0, "name_ar", name_prefix=True)
                     elif ar.startswith(nq):
-                        offer(self._ids[i], 95.0, "name_ar")
+                        offer(self._ids[i], 95.0, "name_ar", name_prefix=True)
 
         if len(best) < limit:
             fuzzy_targets: list[tuple[list[str], str]] = []

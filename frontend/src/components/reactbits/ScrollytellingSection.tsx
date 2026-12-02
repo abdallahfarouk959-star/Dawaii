@@ -13,6 +13,7 @@ const chapters = [
 ];
 
 function ChapterVisual({ index }: { index: number }) {
+  const reducedMotion = useReducedMotion();
   if (index === 0) {
     return (
       <div className="space-y-5">
@@ -31,9 +32,9 @@ function ChapterVisual({ index }: { index: number }) {
             ["الشكل الصيدلي", "Tablet"],
             ["نوع الإطلاق", "IMMEDIATE"],
           ].map(([label, value]) => (
-            <div key={label} className="rounded-xl border border-sage/50 bg-card p-3">
+            <div key={label} className="min-w-0 rounded-xl border border-sage/50 bg-card p-3">
               <span className="block text-[0.62rem] text-forest/80">{label}</span>
-              <span className="mt-2 block font-english text-xs font-bold text-pine" dir="ltr">{value}</span>
+              <span className="mt-2 block break-words font-english text-xs font-bold text-pine [overflow-wrap:anywhere]" dir="ltr">{value}</span>
             </div>
           ))}
         </div>
@@ -50,7 +51,7 @@ function ChapterVisual({ index }: { index: number }) {
         </div>
         <p className="text-sm leading-7 text-forest/90">نوع الإطلاق جزء من التطابق؛ اختلافه يمنع دمج المنتجين في مثيل واحد.</p>
         <div className="flex flex-wrap gap-2">
-          <span className="max-w-full break-words rounded-full border border-forest bg-sage/35 px-3 py-1.5 text-xs font-bold text-pine">لا يسحق (<bdi>DO_NOT_CRUSH</bdi>)</span>
+          <span className="max-w-full break-words rounded-full border border-forest bg-sage/35 px-3 py-1.5 text-xs font-bold text-pine [overflow-wrap:anywhere]">لا يسحق (<bdi>DO_NOT_CRUSH</bdi>)</span>
           <span className="rounded-full border border-forest bg-sage/35 px-3 py-1.5 text-xs font-bold text-pine">أدوية حساسة (<bdi>NTI</bdi>) · تحتاج مراجعة</span>
         </div>
       </div>
@@ -66,12 +67,12 @@ function ChapterVisual({ index }: { index: number }) {
           { name: "السعر غير متاح", price: "—", width: "18%" },
         ].map((row, rowIndex) => (
           <div key={row.name}>
-            <div className="mb-2 flex items-center justify-between gap-3 text-sm">
-              <span className="font-english text-pine" dir="ltr">{row.name}</span>
-              <span className="font-english text-forest/85" dir="ltr">{row.price}</span>
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-3 text-sm">
+              <bdi className="min-w-0 break-words font-english text-pine">{row.name}</bdi>
+              <bdi className="font-english text-forest/85">{row.price}</bdi>
             </div>
             <div className="h-3 overflow-hidden rounded-full bg-card">
-              <motion.div initial={{ width: 0 }} animate={{ width: row.width }} transition={{ delay: rowIndex * 0.1, duration: 0.7 }} className="h-full rounded-full bg-forest" />
+              <motion.div initial={reducedMotion ? false : { width: 0 }} animate={{ width: row.width }} transition={{ delay: reducedMotion ? 0 : rowIndex * 0.1, duration: reducedMotion ? 0 : 0.7 }} className="h-full rounded-full bg-forest" />
             </div>
           </div>
         ))}
@@ -162,18 +163,18 @@ export function ScrollytellingSection() {
   return (
     <section ref={sectionRef} id="how-it-works" aria-labelledby="story-heading" className="border-y border-sage/50 bg-card lg:min-h-[calc(100vh-4rem)]">
       <div ref={wrapperRef} className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-6 py-14 lg:min-h-[calc(100vh-4rem)] lg:grid-cols-2 lg:gap-14 lg:py-12">
-        <div className="text-start">
+        <div className="min-w-0 text-start">
           <h2 id="story-heading" className="mt-0 text-2xl font-bold leading-relaxed text-pine sm:text-3xl">من البحث إلى دليل واضح</h2>
 
           <div className="mt-8 flex flex-wrap gap-2" aria-label="مراحل المقارنة">
             {chapters.map((chapter, index) => (
-              <button key={chapter.id} type="button" onClick={() => setActiveStep(index)} aria-current={activeStep === index ? "step" : undefined} className={"rounded-full border px-3 py-2 font-english text-xs transition-colors " + (activeStep === index ? "border-forest bg-forest text-base" : "border-sage/50 text-forest/80 hover:border-forest hover:text-forest")}>
+              <button key={chapter.id} type="button" onClick={() => setActiveStep(index)} aria-label={chapter.title} aria-current={activeStep === index ? "step" : undefined} className={"min-h-11 min-w-11 rounded-full border px-3 py-2 font-english text-xs transition-colors " + (activeStep === index ? "border-forest bg-forest text-base" : "border-sage/50 text-forest/80 hover:border-forest hover:text-forest")}>
                 {chapter.id}
               </button>
             ))}
           </div>
 
-          <div className="mt-4 h-1 overflow-hidden rounded-full bg-base" role="progressbar" aria-valuemin={1} aria-valuemax={chapters.length} aria-valuenow={activeStep + 1}>
+          <div className="mt-4 h-1 overflow-hidden rounded-full bg-base" role="progressbar" aria-label="تقدم مراحل المقارنة" aria-valuemin={1} aria-valuemax={chapters.length} aria-valuenow={activeStep + 1}>
             <motion.div className="h-full rounded-full bg-forest" animate={{ width: `${((activeStep + 1) / chapters.length) * 100}%` }} transition={{ duration: prefersReducedMotion ? 0 : 0.35 }} />
           </div>
 

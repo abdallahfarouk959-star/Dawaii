@@ -18,7 +18,7 @@ export function MagneticPill({ children, className = "", onClick, ariaLabel }: M
   const springY = useSpring(y, { stiffness: 260, damping: 18, mass: 0.3 });
 
   const move = (event: PointerEvent<HTMLButtonElement>) => {
-    if (reducedMotion) return;
+    if (reducedMotion || event.pointerType !== "mouse") return;
     const bounds = elementRef.current?.getBoundingClientRect();
     if (!bounds) return;
     x.set(((event.clientX - bounds.left) / bounds.width - 0.5) * 8);
@@ -38,6 +38,8 @@ export function MagneticPill({ children, className = "", onClick, ariaLabel }: M
       onClick={onClick}
       onPointerMove={move}
       onPointerLeave={reset}
+      onPointerCancel={reset}
+      onBlur={reset}
       style={{ x: springX, y: springY }}
       whileTap={reducedMotion ? undefined : { scale: 0.97 }}
       className={className}

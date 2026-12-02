@@ -21,22 +21,24 @@ export function DrugCard({ product, safetyFlags = [], onClick }: DrugCardProps) 
       className="group min-w-0 rounded-2xl border border-sage/50 bg-card"
     >
       <div className="flex flex-wrap items-start justify-between gap-4 p-5">
-        <div className="flex min-w-0 flex-1 items-start gap-3.5">
+        <div className="flex min-w-0 basis-full items-start gap-3.5 sm:flex-1 sm:basis-0">
           <DrugImageSlot
             imageUrl={product.image_url}
             alt={product.name_ar ?? product.name_en}
+            priceEgp={product.price_egp}
+            barcode={product.barcode}
             size="compact"
           />
           <div className="min-w-0 flex-1">
-            <h3 className="text-base font-bold text-pine" dir="auto">
+            <h3 className="break-words text-base font-bold text-pine [overflow-wrap:anywhere]" dir="auto">
               {product.name_ar ?? product.name_en}
             </h3>
             {product.name_ar !== null && (
-              <p className="mt-1 font-english text-sm text-forest/85" dir="ltr">
+              <p className="mt-1 break-words font-english text-sm text-forest/85 [overflow-wrap:anywhere]" dir="ltr">
                 {product.name_en}
               </p>
             )}
-            <p className="mt-2 text-xs text-forest/80">
+            <p className="mt-2 break-words text-xs text-forest/80 [overflow-wrap:anywhere]">
               {product.manufacturer ?? "الشركة المصنعة غير محددة"}
             </p>
             {product.barcode?.trim() && (
@@ -97,14 +99,19 @@ export function DrugCard({ product, safetyFlags = [], onClick }: DrugCardProps) 
       )}
 
       {onClick && (
-        <button
-          type="button"
-          onClick={onClick}
-          className="flex w-full items-center justify-between rounded-b-2xl border-t border-sage/50 px-5 py-3 text-sm text-forest/90 transition-colors hover:bg-base hover:text-forest"
-        >
-          <span>عرض التفاصيل والبدائل</span>
-          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-        </button>
+        <div className="border-t border-sage/50 p-4">
+          <button
+            type="button"
+            onClick={onClick}
+            className="group/details flex min-h-12 w-full items-center justify-between gap-3 rounded-lg border border-pine bg-pine px-4 py-3 text-start text-sm font-semibold leading-6 text-[color:theme(colors.base)] transition-colors duration-200 md:border-forest/60 md:bg-forest/15 md:text-pine md:hover:border-pine md:hover:bg-pine md:hover:text-[color:theme(colors.base)] focus-visible:border-pine focus-visible:bg-pine focus-visible:text-[color:theme(colors.base)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+          >
+            <span>عرض التفاصيل والبدائل</span>
+            <ChevronLeft
+              className="h-4 w-4 shrink-0 transition-transform duration-200 motion-safe:-translate-x-1 md:motion-safe:translate-x-0 md:motion-safe:group-hover/details:-translate-x-1 md:motion-safe:group-focus-visible/details:-translate-x-1"
+              aria-hidden="true"
+            />
+          </button>
+        </div>
       )}
     </motion.article>
   );

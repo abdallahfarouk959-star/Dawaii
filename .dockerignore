@@ -1,0 +1,21 @@
+# Ignore everything by default except backend runtime + compressed SQLite catalog
+.git
+.github
+.venv
+backend/.venv
+**/__pycache__
+**/*.pyc
+frontend/
+docs/
+tests/
+backend/tests/
+backend/scripts/
+scripts/
+data/*
+!data/processed/
+data/processed/*
+!data/processed/dawai.db.gz
+*.env
+*.env.*
+*.log
+*.md

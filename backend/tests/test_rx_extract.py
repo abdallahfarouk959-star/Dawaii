@@ -17,6 +17,7 @@ from app.database import get_db
 from app.engines import vision
 from app.engines.matcher import Matcher
 from app.main import create_app
+from tests.conftest import make_drug
 
 
 def _make_image_bytes(
@@ -77,12 +78,15 @@ class _StubAsyncClient:
         return False
 
     async def post(self, url, *, files=None, headers=None, **_kwargs):
-        image_tuple = (files or {}).get("image")
+        files_dict = files or {}
+        file_field = "file" if "file" in files_dict else "image"
+        image_tuple = files_dict.get(file_field)
         uploaded_bytes = image_tuple[1] if image_tuple else b""
         self._captured.append(
             {
                 "url": url,
                 "headers": dict(headers or {}),
+                "file_field": file_field if image_tuple else None,
                 "filename": image_tuple[0] if image_tuple else None,
                 "content_type": image_tuple[2] if image_tuple else None,
                 "bytes": uploaded_bytes,
@@ -554,3 +558,91 @@ def test_normalize_extracted_drug_name_strips_noise():
     assert vision.is_arabic_only_instruction("مرتين يومياً قبل النوم") is True
     assert vision.is_arabic_only_instruction("بنادول") is False
     assert vision.is_arabic_only_instruction("Panadol 500 mg") is False
+
+
+def test_analyze_rx_worker_format_supported(db, monkeypatch):
+    payload = {
+        "success": True,
+        "retake_warning": False,
+        "safety_warnings": [],
+        "drugs": [
+            {
+                "raw_text": "BrandA 500 mg tab",
+                "status": "CONFIDENT",
+                "confidence": 85.5,
+                "instructions": "1 tab tid",
+            }
+        ],
+    }
+    captured = _patch_httpx(monkeypatch, lambda _attempt: _json_response(200, payload))
+    client = _make_client(
+        db,
+        vision_api_url="https://rx-tunnel.example.test/analyze-rx",
+        vision_api_token=None,
+    )
+
+    resp = client.post(
+        "/api/v1/rx/extract",
+        files={"image": ("rx.jpg", _make_image_bytes("JPEG"), "image/jpeg")},
+    )
+    assert resp.status_code == 200
+    assert captured[0]["url"] == "https://rx-tunnel.example.test/analyze-rx"
+    assert captured[0]["file_field"] == "file"
+    item = resp.json()["data"]["items"][0]
+    assert item["status"] == "MATCHED"
+    assert item["confidence"] == pytest.approx(0.855)
+    assert item["extracted"]["name"] == "BrandA"
+    assert item["extracted"]["strength"] == "500 mg"
+    assert item["extracted"]["form"] == "TABLET"
+    assert item["extracted"]["instructions"] == "1 tab tid"
+    assert [candidate["id"] for candidate in item["candidates"]] == [1]
+
+
+def test_analyze_rx_worker_confidence_does_not_resolve_ambiguous_name(db, monkeypatch):
+    # The catalog contains BrandA/BrandB/etc.; "Brand A" is not an exact catalog name.
+    payload = {
+        "success": True,
+        "drugs": [{"raw_text": "Brand A 500 mg tab", "status": "CONFIDENT", "confidence": 100}],
+    }
+    _patch_httpx(monkeypatch, lambda _attempt: _json_response(200, payload))
+    client = _make_client(db, vision_api_url="https://rx-tunnel.example.test/analyze-rx")
+
+    resp = client.post(
+        "/api/v1/rx/extract",
+        files={"image": ("rx.jpg", _make_image_bytes("JPEG"), "image/jpeg")},
+    )
+
+    assert resp.status_code == 200
+    item = resp.json()["data"]["items"][0]
+    assert item["confidence"] == 1.0
+    assert item["extracted"]["name"] == "Brand A"
+    assert item["status"] == "AMBIGUOUS"
+    candidate_ids = [candidate["id"] for candidate in item["candidates"]]
+    assert 1 in candidate_ids
+    assert len(candidate_ids) > 1
+
+
+@pytest.mark.parametrize("strength,expected_id", [(250, 20), (500, 21)])
+def test_analyze_rx_strength_resolves_same_brand_variants(db, monkeypatch, strength, expected_id):
+    db.add_all([
+        make_drug(20, "Dualbrand 250 mg tablets", strength_display="250 mg", strength_key="250mg"),
+        make_drug(21, "Dualbrand 500 mg tablets"),
+    ])
+    db.commit()
+    payload = {
+        "success": True,
+        "drugs": [{"raw_text": f"Dualbrand {strength} mg tab", "confidence": 100}],
+    }
+    _patch_httpx(monkeypatch, lambda _attempt: _json_response(200, payload))
+    client = _make_client(db, vision_api_url="https://rx-tunnel.example.test/analyze-rx")
+
+    response = client.post(
+        "/api/v1/rx/extract",
+        files={"image": ("rx.jpg", _make_image_bytes("JPEG"), "image/jpeg")},
+    )
+
+    assert response.status_code == 200
+    item = response.json()["data"]["items"][0]
+    assert item["extracted"]["strength"] == f"{strength} mg"
+    assert item["status"] == "MATCHED"
+    assert [candidate["id"] for candidate in item["candidates"]] == [expected_id]

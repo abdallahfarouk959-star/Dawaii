@@ -161,7 +161,6 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       if (trimmed.length < 1 || trimmed.length > MAX_CHAT_MESSAGE_LENGTH || busyRef.current) {
         return false;
       }
-
       busyRef.current = true;
       abortRef.current?.abort();
       const controller = new AbortController();
@@ -230,6 +229,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
             ? err.message
             : "حصل خطأ. حاول تاني.";
         setError(msg);
+        setInput(trimmed);
         return false;
       } finally {
         if (abortRef.current === controller) {
@@ -310,6 +310,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     setChatState(null);
     setError(null);
     setInput("");
+    setDemoMode(false);
     confirmedProfileRef.current = null;
     setConfirmedHealthProfile(null);
     const saved = loadSavedHealthProfile(browserProfileStorage());

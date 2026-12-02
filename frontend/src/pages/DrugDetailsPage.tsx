@@ -85,7 +85,7 @@ export default function DrugDetailsPage() {
     return (
       <div className="min-h-screen bg-base text-pine" dir="rtl">
         <Navbar />
-        <main className="mx-auto flex max-w-4xl items-center justify-center gap-3 px-6 py-24 text-forest/80">
+        <main className="mx-auto flex max-w-4xl items-center justify-center gap-3 px-6 py-24 text-forest/80" aria-busy="true" role="status">
           <RefreshCw className="h-5 w-5 animate-spin" aria-hidden="true" />
           <p className="text-sm">جارٍ تحميل بيانات الدواء…</p>
         </main>
@@ -120,34 +120,40 @@ export default function DrugDetailsPage() {
       <Navbar />
       <main className="mx-auto max-w-4xl px-6 py-8 sm:py-12">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <button type="button" onClick={() => navigate(-1)} className="flex items-center gap-1.5 text-sm text-forest/85">
+          <button type="button" onClick={() => window.history.state?.idx > 0 ? navigate(-1) : navigate("/search")} className="flex items-center gap-1.5 text-sm text-forest/85">
             <ArrowRight className="h-4 w-4" aria-hidden="true" /> رجوع
           </button>
           <div className="flex flex-wrap gap-2">
             <Link
               to={`/pharmacies?drug=${encodeURIComponent(product.name_en)}`}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-pine px-3 py-1.5 text-xs font-bold text-base transition-opacity hover:opacity-90"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-pine px-3 py-1.5 text-xs font-bold text-base transition-opacity hover:opacity-90"
             >
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" /> ابحث في أقرب صيدلية
             </Link>
-            <Link to="/search" className="inline-flex items-center gap-1.5 rounded-lg border border-sage/50 px-3 py-1.5 text-xs text-forest/90">
+            <Link to="/search" className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-sage/50 px-3 py-1.5 text-xs text-forest/90">
               <Search className="h-3.5 w-3.5" aria-hidden="true" /> بحث الأدوية
             </Link>
-            <Link to="/scan-rx" className="inline-flex items-center gap-1.5 rounded-lg border border-sage/50 px-3 py-1.5 text-xs text-forest/90">
+            <Link to="/scan-rx" className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-sage/50 px-3 py-1.5 text-xs text-forest/90">
               <Camera className="h-3.5 w-3.5" aria-hidden="true" /> مسح الروشتة
             </Link>
           </div>
         </div>
         <div className="rounded-2xl border border-sage/50 bg-card">
           <div className="flex flex-wrap items-start justify-between gap-4 p-5 sm:p-6">
-            <div className="flex min-w-0 flex-1 items-start gap-4">
-              <DrugImageSlot imageUrl={product.image_url} alt={product.name_ar ?? product.name_en} size="showcase" />
+            <div className="flex min-w-0 basis-full items-start gap-4 sm:flex-1 sm:basis-0">
+              <DrugImageSlot
+                imageUrl={product.image_url}
+                alt={product.name_ar ?? product.name_en}
+                priceEgp={product.price_egp}
+                barcode={product.barcode}
+                size="showcase"
+              />
               <div className="min-w-0 flex-1">
-                <h1 className="text-xl font-bold text-pine sm:text-2xl" dir="auto">{product.name_ar ?? product.name_en}</h1>
+                <h1 className="break-words text-xl font-bold text-pine [overflow-wrap:anywhere] sm:text-2xl" dir="auto">{product.name_ar ?? product.name_en}</h1>
                 {product.name_ar !== null && (
-                  <p className="mt-1 font-english text-sm text-forest/85" dir="ltr">{product.name_en}</p>
+                  <p className="mt-1 break-words font-english text-sm text-forest/85 [overflow-wrap:anywhere]" dir="ltr">{product.name_en}</p>
                 )}
-                <p className="mt-2 text-xs text-forest/80">{product.manufacturer ?? "الشركة المصنعة غير محددة"}</p>
+                <p className="mt-2 break-words text-xs text-forest/80 [overflow-wrap:anywhere]">{product.manufacturer ?? "الشركة المصنعة غير محددة"}</p>
                 {product.unavailable && <p className="mt-2 text-sm font-bold">الدواء غير متاح حالياً</p>}
               </div>
             </div>
@@ -179,9 +185,9 @@ export default function DrugDetailsPage() {
             )}
             <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {facts.map(([label, value]) => (
-                <div key={label} className="rounded-xl bg-base p-3">
+                <div key={label} className="min-w-0 break-words rounded-xl bg-base p-3 [overflow-wrap:anywhere]">
                   <dt className="text-xs text-forest/75">{label}</dt>
-                  <dd className="mt-1 text-sm font-bold text-forest/95">{value}</dd>
+                  <dd className="mt-1 text-sm font-bold text-forest/95"><bdi dir="auto">{value}</bdi></dd>
                 </div>
               ))}
             </dl>

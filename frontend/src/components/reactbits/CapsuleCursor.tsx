@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 type CursorMode = "default" | "interactive" | "drag" | "text";
 
@@ -92,10 +93,10 @@ export function CapsuleCursor() {
 
   if (!enabled) return null;
 
-  return (
+  return createPortal(
     <div
       ref={wrapperRef}
-      className="capsule-cursor"
+      className="capsule-cursor pointer-events-none z-[9999]"
       data-mode={mode}
       aria-hidden="true"
       style={{ transform: "translate3d(-100px, -100px, 0)", opacity: 0 }}
@@ -115,22 +116,23 @@ export function CapsuleCursor() {
           </clipPath>
         </defs>
         <g transform="translate(1 6) rotate(-35 0 0)">
-          <rect x="0" y="-6" width="28" height="12" rx="6" fill="#FAFAF5" />
+          <rect x="0" y="-6" width="28" height="12" rx="6" fill="var(--color-base)" />
           <g clipPath="url(#capsule-cursor-shape)">
-            <rect className="capsule-cursor__half capsule-cursor__half--pine" x="0" y="-6" width="14" height="12" fill="#344E41" />
-            <rect className="capsule-cursor__half capsule-cursor__half--forest" x="14" y="-6" width="14" height="12" fill="#58856B" />
-            <rect x="13.25" y="-6" width="1.5" height="12" fill="#FAFAF5" />
+            <rect className="capsule-cursor__half capsule-cursor__half--pine" x="0" y="-6" width="14" height="12" fill="var(--color-pine)" />
+            <rect className="capsule-cursor__half capsule-cursor__half--forest" x="14" y="-6" width="14" height="12" fill="var(--color-forest)" />
+            <rect x="13.25" y="-6" width="1.5" height="12" fill="var(--color-base)" />
           </g>
-          <path d="M2 1.5C3.5-2 7-4.5 11-4.7" stroke="#A3BFA8" strokeWidth="1" strokeLinecap="round" />
-          <rect x="0.625" y="-5.375" width="26.75" height="10.75" rx="5.375" stroke="#344E41" strokeWidth="1.25" />
+          <path d="M2 1.5C3.5-2 7-4.5 11-4.7" stroke="var(--color-sage)" strokeWidth="1" strokeLinecap="round" />
+          <rect x="0.625" y="-5.375" width="26.75" height="10.75" rx="5.375" stroke="var(--color-pine)" strokeWidth="1.25" />
         </g>
       </svg>
       <span className="capsule-cursor__text-beam" />
       {mode === "drag" && (
         <svg className="capsule-cursor__drag-indicator" width="22" height="14" viewBox="0 0 22 14" fill="none" aria-hidden="true">
-          <path d="M7 2 3 7l4 5M15 2l4 5-4 5" stroke="#344E41" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M7 2 3 7l4 5M15 2l4 5-4 5" stroke="var(--color-pine)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       )}
-    </div>
+    </div>,
+    document.body,
   );
 }

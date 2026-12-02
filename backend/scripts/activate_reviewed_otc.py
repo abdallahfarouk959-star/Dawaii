@@ -17,6 +17,7 @@ import sqlite3
 import tempfile
 import time
 import uuid
+from collections.abc import Mapping
 from contextlib import closing
 from datetime import date
 from pathlib import Path
@@ -29,6 +30,8 @@ from app.chat.triage.otc_identity import identity_digest
 from app.chat.triage.otc_scope import approved_otc_scope
 from app.chat.triage.products import approved_products
 from app.database import make_runtime_engine
+from scripts.importers.dawai_csv import import_format_a
+from scripts.normalize_db import _materialize_clean_display_fields
 from scripts.otc_import_validation import file_sha256
 from scripts.otc_publication import _guard_journals, publish_otc
 
@@ -50,8 +53,37 @@ def _reviewed(entry: dict) -> bool:
             and entry.get("reviewed_at") == "2026-12-02" and stamp <= date.today())
 
 
-def apply_corrections(connection: sqlite3.Connection, manifest: dict) -> dict:
-    """Apply only the exact reviewed before identity, or accept its exact after identity."""
+def _materialized_review_identities(item: dict, source_rows: Mapping[int, dict]) -> tuple[str, str]:
+    """Bridge only proven source absences to the builder's exact display representation.
+
+    The source must retain both pharmacist-reviewed fingerprints. Only the two
+    presentation fields may differ after materialization; every other identity
+    field stays exact. Runtime fingerprints remain strict and are generated from
+    the actual materialized rows by publish_otc, without changing the review.
+    """
+    raw = source_rows.get(item["drug_id"])
+    changes = item["changes"]
+    if (raw is None or raw["product_id"] != item["product_id"]
+            or identity_digest(raw) != item["catalog_identity_before"]
+            or any(raw[key] != value["before"] for key, value in changes.items())):
+        raise ValueError("Catalog source does not match the exact pharmacist-reviewed before identity")
+    after = {**raw, **{key: value["after"] for key, value in changes.items()}}
+    if identity_digest(after) != item["catalog_identity_after"]:
+        raise ValueError("Catalog source does not match the exact pharmacist-reviewed after identity")
+    materialized = _materialize_clean_display_fields([raw])[0]
+    restored = {**materialized, **{key: raw[key] for key in ("form_variant", "strength_denominator")}}
+    if identity_digest(restored) != item["catalog_identity_before"]:
+        raise ValueError("Catalog display migration changed additional reviewed identity fields")
+    # Apply only the approved clinical corrections. In particular, a reviewed
+    # dosage-form correction must not rewrite an already filled display cell.
+    materialized_after = {**materialized, **{key: value["after"] for key, value in changes.items()}}
+    return identity_digest(materialized), identity_digest(materialized_after)
+
+
+def apply_corrections(
+    connection: sqlite3.Connection, manifest: dict, *, source_rows: Mapping[int, dict] | None = None,
+) -> dict:
+    """Require exact reviewed identities or a proven, source-backed display migration."""
     if not _reviewed(manifest) or manifest.get("runtime_status") != "FULL_PRODUCTION_OTC_ENABLED":
         raise ValueError("Production manifest lacks the supplied final clinical approval")
     corrections = manifest.get("catalog_corrections")
@@ -79,16 +111,20 @@ def apply_corrections(connection: sqlite3.Connection, manifest: dict) -> dict:
                 or not approved_otc_scope(current["active_ingredient_key"], current["route"])):
             raise ValueError("Reviewed correction cannot override catalog quality, prescription or route exclusions")
         fingerprint = identity_digest(current)
+        before_identity = item.get("catalog_identity_before")
+        after_identity = item.get("catalog_identity_after")
+        if fingerprint not in {before_identity, after_identity} and source_rows is not None:
+            before_identity, after_identity = _materialized_review_identities(item, source_rows)
         after_matches = all(current[key] == value["after"] for key, value in changes.items())
-        if fingerprint == item.get("catalog_identity_after") and after_matches:
+        if fingerprint == after_identity and after_matches:
             unchanged += 1
             continue
-        if (fingerprint != item.get("catalog_identity_before")
+        if (fingerprint != before_identity
                 or any(current[key] != value["before"] for key, value in changes.items())):
             raise ValueError("Catalog identity changed since pharmacist review; a new review is required")
         proposed = {**current, **{key: value["after"] for key, value in changes.items()}}
         if (proposed["release_type"] != "IMMEDIATE" or proposed["release_assumed"] != 0
-                or identity_digest(proposed) != item.get("catalog_identity_after")):
+                or identity_digest(proposed) != after_identity):
             raise ValueError("Correction does not match the exact reviewed immediate-release identity")
         columns = sorted(changes)
         connection.execute(
@@ -156,7 +192,14 @@ def activate(database: Path, *, apply: bool = False, manifest_path: Path = MANIF
     before = file_sha256(database)
     sources = [manifest_path, SAFETY / "otc_products.csv", SAFETY / "otc_db_matches.csv",
                SAFETY / "otc_ingredients.csv", *(ROOT / "data/triage").glob("*.yaml")]
+    catalog_dir = ROOT / "data/processed"
+    catalog_sources = [catalog_dir / name for name in ("dawai_core.csv", "dawai_excluded.csv")
+                       if (catalog_dir / name).is_file()]
+    sources.extend(catalog_sources)
     source_hashes = {str(p.relative_to(ROOT)): file_sha256(p) for p in sources}
+    source_rows = None
+    if (catalog_dir / "dawai_core.csv").is_file():
+        source_rows = {row["id"]: row for row in import_format_a(catalog_dir).drugs}
     descriptor, name = tempfile.mkstemp(prefix=".otc-production-", suffix=".db", dir=database.parent)
     os.close(descriptor)
     stage = Path(name)
@@ -167,7 +210,7 @@ def activate(database: Path, *, apply: bool = False, manifest_path: Path = MANIF
             with closing(sqlite3.connect(stage)) as copy:
                 original.backup(copy)
                 with copy:
-                    corrections = apply_corrections(copy, manifest)
+                    corrections = apply_corrections(copy, manifest, source_rows=source_rows)
         publication = publish_otc(SAFETY / "otc_products.csv", SAFETY / "otc_db_matches.csv", stage)
         staged_backup = Path(publication["backup"])
         runtime = verify_runtime(stage)
@@ -179,6 +222,9 @@ def activate(database: Path, *, apply: bool = False, manifest_path: Path = MANIF
             raise ValueError("Staged production database failed integrity checks")
         if source_hashes != {str(p.relative_to(ROOT)): file_sha256(p) for p in sources}:
             raise RuntimeError("Reviewed production inputs changed during activation")
+        if catalog_sources != [catalog_dir / name for name in ("dawai_core.csv", "dawai_excluded.csv")
+                               if (catalog_dir / name).is_file()]:
+            raise RuntimeError("Catalog source files changed during activation")
         _guard_journals(database)
         if before != file_sha256(database):
             raise RuntimeError("Production catalog changed concurrently; publication aborted")

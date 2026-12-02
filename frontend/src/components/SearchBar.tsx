@@ -31,9 +31,10 @@ export function SearchBar({
   }, []);
 
   useEffect(() => {
+    clearDebounce();
     setValue(initialQuery);
     lastEmittedRef.current = initialQuery;
-  }, [initialQuery]);
+  }, [initialQuery, clearDebounce]);
 
   useEffect(() => clearDebounce, [clearDebounce]);
 
@@ -85,7 +86,7 @@ export function SearchBar({
           onChange={(e) => handleChange(e.target.value)}
           dir={isLtr ? "ltr" : "rtl"}
           inputMode="search"
-          className={`min-w-0 flex-1 px-2 py-2 text-sm text-pine outline-none ${isLtr ? "font-english" : ""}`}
+          className={`min-h-10 min-w-0 flex-1 px-2 py-2 text-sm text-pine outline-none ${isLtr ? "font-english" : ""}`}
           placeholder="ابحث بالاسم العربي أو الإنجليزي أو المادة الفعالة أو الباركود"
           aria-label="البحث عن دواء"
           maxLength={MAX_LENGTH}
@@ -96,7 +97,8 @@ export function SearchBar({
           <button
             type="button"
             onClick={handleClear}
-            className="mx-1 flex h-7 w-7 items-center justify-center rounded-lg text-forest/80 transition-colors hover:text-forest"
+            disabled={disabled}
+            className="mx-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-forest/80 transition-colors hover:text-forest"
             aria-label="مسح البحث"
           >
             <X className="h-4 w-4" />
@@ -105,7 +107,7 @@ export function SearchBar({
         <button
           type="submit"
           disabled={disabled || value.trim().length < 2}
-          className="rounded-lg bg-pine px-5 py-2.5 text-sm font-bold text-base transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="min-h-10 shrink-0 rounded-lg bg-pine px-3 py-2.5 text-sm font-bold text-base transition-opacity hover:opacity-90 disabled:opacity-50 sm:px-5"
         >
           ابحث
         </button>

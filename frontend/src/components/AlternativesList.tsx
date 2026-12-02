@@ -47,7 +47,7 @@ export function AlternativesList({
 }: AlternativesListProps) {
   if (loading) {
     return (
-      <div className="flex items-center gap-3 rounded-2xl border border-sage/50 bg-card p-6 text-forest/80">
+      <div className="flex items-center gap-3 rounded-2xl border border-sage/50 bg-card p-6 text-forest/80" role="status">
         <RefreshCw className="h-4 w-4 animate-spin" aria-hidden="true" />
         <p className="text-sm">جارٍ تحميل البدائل…</p>
       </div>
@@ -99,7 +99,7 @@ export function AlternativesList({
         </div>
       )}
 
-      {data.equivalents_note !== null && (
+      {(data.equivalents_note !== null || sections.every((section) => section.items.length === 0)) && (
         <div className="rounded-2xl border border-sage/50 bg-card p-5 text-sm text-forest/85">
           <p>{data.equivalents_note === "INSUFFICIENT_DATA"
             ? "لا تتوفر بيانات كافية لتحديد بدائل مطابقة."

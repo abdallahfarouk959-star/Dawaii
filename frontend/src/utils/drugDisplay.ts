@@ -7,7 +7,7 @@ const FORM_AR: Record<string, string> = {
   INJECTION: "حقن",
   CREAM: "كريم",
   DROPS: "قطرة",
-  SUPPOSITORY: "تحاميل",
+  SUPPOSITORY: "لبوس",
   INHALER: "بخاخ",
   PATCH: "لاصقة",
   OTHER: "أخرى",

@@ -1,145 +1,178 @@
-﻿import { useEffect, useRef, useState, type FocusEvent, type MouseEvent, type PointerEvent } from "react";
+﻿import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { useReducedMotion } from "framer-motion";
 
 export type SafetyRule = {
   id: string;
   title: string;
   body: string;
-  example: string;
 };
 
 export const SAFETY_RULES: SafetyRule[] = [
-  { id: "grade-a", title: "مثيل مطابق (A)", body: "نفس المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق  مرتب من الأرخص.", example: "Paracetamol 500 وBrandB 500 يمران عندما تتطابق الحقول الأربعة." },
-  { id: "grade-b", title: "تركيز مختلف (B)", body: "نفس المادة والشكل الصيدلي بتركيز مختلف  مطوي مع تنبيه استشارة الصيدلي وبدون حساب جرعات.", example: "يظهر الاختلاف في التركيز كخيار يحتاج مراجعة، ولا نحسب جرعة بديلة." },
-  { id: "grade-c", title: "شكل أو إطلاق مختلف (C)", body: "نفس المادة بشكل صيدلي أو نوع إطلاق مختلف (مثل أقراص عادية IR مقابل ممتدة المفعول XR).", example: "Metformin XR لا يندمج مع Metformin IR لأن نوع الإطلاق جزء من المطابقة." },
-  { id: "grade-d", title: "بديل علاجي (D)", body: "مادة فعالة مختلفة لنفس الاستخدام الطبي  يتطلب قرار الطبيب.", example: "البديل العلاجي لا يظهر كمثيل تلقائي؛ القرار للطبيب وحده." },
-  { id: "xr", title: "ممتد المفعول (XR) · لا يسحق", body: "الأقراص ممتدة المفعول لا تسحق ولا تخلط أبدا مع العادية.", example: "تظهر شارة DO_NOT_CRUSH ويُحجب خلط XR مع IR." },
-  { id: "nti", title: "أدوية حساسة (NTI)", body: "أدوية ضيقة النطاق العلاجي  ثبت الاسم التجاري ولا تغيره دون استشارة.", example: "Warfarin 5mg يطلب تثبيت الاسم التجاري واستشارة الصيدلي أو الطبيب." },
-  { id: "insufficient", title: "بيانات غير كافية", body: "عند نقص بيانات التركيز أو الشكل نظهر «بيانات غير كافية» بدل اقتراح بديل غير مؤكد.", example: "غياب التركيز أو الشكل يوقف الترتيب حتى تصل بيانات موثوقة." },
+  { id: "grade-a", title: "مثيل مطابق (A)", body: "نفس المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق  مرتب من الأرخص." },
+  { id: "grade-b", title: "تركيز مختلف (B)", body: "نفس المادة والشكل الصيدلي بتركيز مختلف  مطوي مع تنبيه استشارة الصيدلي وبدون حساب جرعات." },
+  { id: "grade-c", title: "شكل أو إطلاق مختلف (C)", body: "نفس المادة بشكل صيدلي أو نوع إطلاق مختلف (مثل أقراص عادية IR مقابل ممتدة المفعول XR)." },
+  { id: "grade-d", title: "بديل علاجي (D)", body: "مادة فعالة مختلفة لنفس الاستخدام الطبي  يتطلب قرار الطبيب." },
+  { id: "xr", title: "ممتد المفعول (XR) · لا يسحق", body: "الأقراص ممتدة المفعول لا تسحق ولا تخلط أبدا مع العادية." },
+  { id: "nti", title: "أدوية حساسة (NTI)", body: "أدوية ضيقة النطاق العلاجي  ثبت الاسم التجاري ولا تغيره دون استشارة." },
+  { id: "insufficient", title: "بيانات غير كافية", body: "عند نقص بيانات التركيز أو الشكل نظهر «بيانات غير كافية» بدل اقتراح بديل غير مؤكد." },
 ];
 
 type MarqueeRowProps = {
   items: SafetyRule[];
   reverse: boolean;
-  onSelect: (id: string) => void;
-  selectedId: string;
+  paused: boolean;
+  reducedMotion: boolean;
 };
 
-function MarqueeRow({ items, reverse, onSelect, selectedId }: MarqueeRowProps) {
-  const reducedMotion = useReducedMotion();
+function DirectionalText({ text }: { text: string }) {
+  return text.split(/([A-Za-z][A-Za-z0-9_]*(?:[ .-]+[A-Za-z0-9_]+)*)/g).map((part, index) => (
+    /^[A-Za-z]/.test(part) ? <bdi key={index} dir="ltr">{part}</bdi> : part
+  ));
+}
+
+function MarqueeRow({ items, reverse, paused, reducedMotion }: MarqueeRowProps) {
+  const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const firstTrackRef = useRef<HTMLDivElement>(null);
+  const boundsRef = useRef({ minOffset: 0, maxOffset: 0 });
   const offsetRef = useRef(0);
-  const widthRef = useRef(0);
-  const frameRef = useRef(0);
-  const previousFrameRef = useRef(0);
+  const directionRef = useRef(reverse ? -1 : 1);
   const hoveredRef = useRef(false);
   const draggingRef = useRef(false);
   const pointerIdRef = useRef<number | null>(null);
-  const pointerTypeRef = useRef<string | null>(null);
-  const startPointRef = useRef({ x: 0, y: 0 });
   const previousPointRef = useRef({ x: 0, time: 0 });
-  const maximumTravelRef = useRef(0);
   const velocityRef = useRef(0);
   const momentumEndRef = useRef(0);
-  const suppressClickRef = useRef(false);
+  const [canScroll, setCanScroll] = useState(false);
   const [dragging, setDragging] = useState(false);
 
-  const wrapOffset = (value: number) => {
-    const width = widthRef.current;
-    if (!width) return value;
-    const wrapped = value % width;
-    return wrapped > 0 ? wrapped - width : wrapped;
+  const clampOffset = (value: number) => {
+    const { minOffset, maxOffset } = boundsRef.current;
+    return Math.max(minOffset, Math.min(maxOffset, value));
   };
 
-  const applyOffset = () => {
+  const applyOffset = (value: number) => {
+    offsetRef.current = clampOffset(value);
     const track = trackRef.current;
     if (track) track.style.transform = "translate3d(" + offsetRef.current + "px, 0, 0)";
   };
 
-  const setHovered = (value: boolean) => {
-    hoveredRef.current = value;
+  const faceInward = () => {
+    const { minOffset, maxOffset } = boundsRef.current;
+    if (minOffset === maxOffset) return;
+    if (offsetRef.current <= minOffset) directionRef.current = 1;
+    else if (offsetRef.current >= maxOffset) directionRef.current = -1;
   };
 
-  useEffect(() => {
-    const firstTrack = firstTrackRef.current;
-    if (!firstTrack) return;
+  useLayoutEffect(() => {
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+    if (!viewport || !track) return;
+    let wasScrollable: boolean | null = null;
 
     const measure = () => {
-      widthRef.current = firstTrack.getBoundingClientRect().width;
-      offsetRef.current = wrapOffset(offsetRef.current);
-      applyOffset();
+      const trackWidth = track.getBoundingClientRect().width;
+      const viewportWidth = viewport.getBoundingClientRect().width;
+      const scrollable = trackWidth > viewportWidth;
+      const centeredOffset = Math.round((viewportWidth - trackWidth) / 2);
+      const maxTravel = Math.max(0, trackWidth - viewportWidth);
+      boundsRef.current = scrollable
+        ? { minOffset: -maxTravel, maxOffset: 0 }
+        : { minOffset: centeredOffset, maxOffset: centeredOffset };
+      setCanScroll(scrollable);
+      velocityRef.current = 0;
+      momentumEndRef.current = 0;
+      if (reducedMotion) track.style.removeProperty("transform");
+
+      if (!scrollable) {
+        offsetRef.current = centeredOffset;
+        draggingRef.current = false;
+        setDragging(false);
+        const pointerId = pointerIdRef.current;
+        pointerIdRef.current = null;
+        if (pointerId !== null && viewport.hasPointerCapture(pointerId)) {
+          viewport.releasePointerCapture(pointerId);
+        }
+        if (reducedMotion) viewport.scrollLeft = 0;
+      } else if (wasScrollable !== true) {
+        offsetRef.current = reverse ? 0 : -maxTravel;
+        directionRef.current = reverse ? -1 : 1;
+        if (reducedMotion) viewport.scrollLeft = reverse ? 0 : maxTravel;
+      } else {
+        offsetRef.current = clampOffset(offsetRef.current);
+      }
+      wasScrollable = scrollable;
+
+      if (!reducedMotion) {
+        viewport.scrollLeft = 0;
+        applyOffset(offsetRef.current);
+        faceInward();
+      }
     };
 
-    const resizeObserver = new ResizeObserver(measure);
-    resizeObserver.observe(firstTrack);
+    const observer = new ResizeObserver(measure);
+    observer.observe(viewport);
+    observer.observe(track);
+    window.addEventListener("resize", measure);
     measure();
 
-    if (reducedMotion) {
-      return () => resizeObserver.disconnect();
-    }
-
-    const tick = (now: number) => {
-      const previous = previousFrameRef.current || now;
-      const delta = Math.min(40, now - previous);
-      previousFrameRef.current = now;
-      const width = widthRef.current;
-
-      if (width && !draggingRef.current) {
-        if (momentumEndRef.current && now < momentumEndRef.current) {
-          offsetRef.current += velocityRef.current * delta;
-          velocityRef.current *= Math.exp(-delta / 135);
-        } else if (momentumEndRef.current) {
-          momentumEndRef.current = 0;
-          velocityRef.current = 0;
-        } else if (!hoveredRef.current && !reducedMotion) {
-          offsetRef.current += (reverse ? 1 : -1) * 18 * delta / 1000;
-        }
-
-        offsetRef.current = wrapOffset(offsetRef.current);
-        applyOffset();
-      }
-
-      frameRef.current = window.requestAnimationFrame(tick);
-    };
-
-    frameRef.current = window.requestAnimationFrame(tick);
     return () => {
-      resizeObserver.disconnect();
-      window.cancelAnimationFrame(frameRef.current);
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
     };
   }, [reducedMotion, reverse]);
 
-  const onPointerEnter = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "touch" || draggingRef.current) return;
-    setHovered(true);
-  };
-
-  const onPointerLeave = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "touch" || draggingRef.current) return;
-    setHovered(false);
-  };
-
-  const onFocus = () => setHovered(true);
-
-  const onBlur = (event: FocusEvent<HTMLDivElement>) => {
-    if (!event.currentTarget.contains(event.relatedTarget as Node | null) && !draggingRef.current) {
-      setHovered(false);
-    }
-  };
-
-  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
-    pointerIdRef.current = event.pointerId;
-    pointerTypeRef.current = event.pointerType;
-    draggingRef.current = true;
-    setDragging(true);
-    setHovered(true);
-    suppressClickRef.current = false;
-    maximumTravelRef.current = 0;
+  useEffect(() => {
+    draggingRef.current = false;
+    pointerIdRef.current = null;
+    hoveredRef.current = false;
     velocityRef.current = 0;
     momentumEndRef.current = 0;
-    startPointRef.current = { x: event.clientX, y: event.clientY };
+    setDragging(false);
+    if (reducedMotion) return;
+
+    let frame = 0;
+    let previousFrame = 0;
+    const tick = (now: number) => {
+      const delta = Math.min(40, now - (previousFrame || now));
+      previousFrame = now;
+      const { minOffset, maxOffset } = boundsRef.current;
+
+      if (minOffset < maxOffset && !draggingRef.current && !document.hidden) {
+        if (momentumEndRef.current && now < momentumEndRef.current) {
+          applyOffset(offsetRef.current + velocityRef.current * delta);
+          velocityRef.current *= Math.exp(-delta / 135);
+          if (offsetRef.current <= minOffset || offsetRef.current >= maxOffset) {
+            velocityRef.current = 0;
+            momentumEndRef.current = 0;
+            faceInward();
+          }
+        } else {
+          momentumEndRef.current = 0;
+          velocityRef.current = 0;
+          if (!paused && !hoveredRef.current && delta > 0) {
+            applyOffset(offsetRef.current + directionRef.current * 22 * delta / 1000);
+            if (offsetRef.current >= maxOffset || offsetRef.current <= minOffset) {
+              directionRef.current *= -1;
+            }
+          }
+        }
+      }
+
+      frame = window.requestAnimationFrame(tick);
+    };
+
+    frame = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(frame);
+  }, [paused, reducedMotion]);
+
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (!canScroll || !event.isPrimary || pointerIdRef.current !== null ||
+        (event.pointerType === "mouse" && event.button !== 0)) return;
+    pointerIdRef.current = event.pointerId;
+    draggingRef.current = true;
+    setDragging(true);
+    velocityRef.current = 0;
+    momentumEndRef.current = 0;
     previousPointRef.current = { x: event.clientX, time: performance.now() };
     event.currentTarget.setPointerCapture(event.pointerId);
   };
@@ -147,120 +180,104 @@ function MarqueeRow({ items, reverse, onSelect, selectedId }: MarqueeRowProps) {
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     if (!draggingRef.current || pointerIdRef.current !== event.pointerId) return;
     const now = performance.now();
-    const start = startPointRef.current;
-    maximumTravelRef.current = Math.max(
-      maximumTravelRef.current,
-      Math.hypot(event.clientX - start.x, event.clientY - start.y),
-    );
-
     const previous = previousPointRef.current;
     const deltaX = event.clientX - previous.x;
     const deltaTime = Math.max(1, now - previous.time);
-    offsetRef.current = wrapOffset(offsetRef.current + deltaX);
-    applyOffset();
-    velocityRef.current = velocityRef.current * 0.55 + (deltaX / deltaTime) * 0.45;
+    const previousOffset = offsetRef.current;
+    applyOffset(previousOffset + deltaX);
+    const { minOffset, maxOffset } = boundsRef.current;
+    if (offsetRef.current <= minOffset || offsetRef.current >= maxOffset) {
+      velocityRef.current = 0;
+      faceInward();
+    } else {
+      velocityRef.current = Math.max(-1.5, Math.min(
+        1.5,
+        velocityRef.current * 0.55 + (offsetRef.current - previousOffset) / deltaTime * 0.45,
+      ));
+    }
     previousPointRef.current = { x: event.clientX, time: now };
   };
 
   const finishPointer = (event: PointerEvent<HTMLDivElement>, cancelled: boolean) => {
     if (!draggingRef.current || pointerIdRef.current !== event.pointerId) return;
     draggingRef.current = false;
-    setDragging(false);
-    suppressClickRef.current = maximumTravelRef.current > 6;
-    const pointerType = pointerTypeRef.current;
     pointerIdRef.current = null;
-    pointerTypeRef.current = null;
-
-    if (cancelled || !suppressClickRef.current) {
+    setDragging(false);
+    hoveredRef.current = !cancelled && event.pointerType !== "touch" &&
+      event.currentTarget.matches(":hover");
+    if (cancelled || Math.abs(velocityRef.current) < 0.02) {
       velocityRef.current = 0;
       momentumEndRef.current = 0;
     } else {
-      velocityRef.current = Math.max(-1.5, Math.min(1.5, velocityRef.current));
       momentumEndRef.current = performance.now() + 400;
     }
-
-    if (pointerType === "touch" || cancelled) setHovered(false);
+    faceInward();
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
   };
 
-  const onCardClick = (event: MouseEvent<HTMLButtonElement>, id: string) => {
-    if (suppressClickRef.current) {
-      suppressClickRef.current = false;
-      event.preventDefault();
-      event.stopPropagation();
-      return;
-    }
-    onSelect(id);
-  };
-
-  const renderTrack = (copy: number) => (
-    <div
-      key={copy}
-      ref={copy === 0 ? firstTrackRef : undefined}
-      className="flex w-max shrink-0 gap-4 py-2 pe-4"
-      aria-hidden={copy === 1 ? true : undefined}
-    >
-      {items.map((rule) => (
-        <button
-          key={rule.id}
-          type="button"
-          tabIndex={copy === 1 ? -1 : undefined}
-          aria-pressed={selectedId === rule.id}
-          onClick={(event) => onCardClick(event, rule.id)}
-          className={"group w-[280px] shrink-0 rounded-2xl border bg-card p-5 text-start transition-colors md:w-[330px] " + (selectedId === rule.id ? "border-forest" : "border-sage/50 hover:border-forest")}
-          dir="rtl"
-        >
-          <h3 className="mt-0 text-base font-bold leading-7 text-pine">{rule.title}</h3>
-          <p className="mt-2 text-sm leading-7 text-forest/85">{rule.body}</p>
-        </button>
-      ))}
-    </div>
-  );
-
   return (
     <div
-      className={"overflow-hidden touch-pan-y select-none " + (dragging ? "cursor-grabbing" : "cursor-grab")}
+      ref={viewportRef}
+      className={"min-w-0 select-none " + (reducedMotion
+        ? "overflow-x-auto overscroll-x-contain" + (canScroll ? "" : " cursor-default")
+        : "overflow-hidden touch-pan-y " + (!canScroll ? "cursor-default" : dragging ? "cursor-grabbing" : "cursor-grab"))}
       dir="ltr"
-      data-cursor="drag"
-      style={{ touchAction: "pan-y" }}
-      onPointerEnter={onPointerEnter}
-      onPointerLeave={onPointerLeave}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={(event) => finishPointer(event, false)}
-      onPointerCancel={(event) => finishPointer(event, true)}
-      onFocus={onFocus}
-      onBlur={onBlur}
+      role="region"
+      aria-label={reverse ? "قواعد أمان إضافية" : "درجات مطابقة الأدوية"}
+      tabIndex={reducedMotion ? 0 : undefined}
+      data-cursor={reducedMotion || !canScroll ? undefined : "drag"}
+      onPointerEnter={reducedMotion ? undefined : (event) => {
+        if (event.pointerType !== "touch") hoveredRef.current = true;
+      }}
+      onPointerLeave={reducedMotion ? undefined : () => { hoveredRef.current = false; }}
+      onPointerDown={reducedMotion ? undefined : onPointerDown}
+      onPointerMove={reducedMotion ? undefined : onPointerMove}
+      onPointerUp={reducedMotion ? undefined : (event) => finishPointer(event, false)}
+      onPointerCancel={reducedMotion ? undefined : (event) => finishPointer(event, true)}
+      onLostPointerCapture={reducedMotion ? undefined : (event) => finishPointer(event, true)}
     >
-      <div ref={trackRef} className="flex w-max" style={{ willChange: "transform" }}>
-        {renderTrack(0)}
-        {renderTrack(1)}
+      <div
+        ref={trackRef}
+        className={"flex w-max flex-row-reverse gap-4 py-2 px-1" + (reducedMotion ? " mx-auto" : "")}
+        style={reducedMotion ? undefined : { willChange: "transform" }}
+      >
+        {items.map((rule) => (
+          <article
+            key={rule.id}
+            className="w-[250px] sm:w-[290px] md:w-[330px] shrink-0 rounded-2xl border border-sage/50 bg-card p-5 text-start"
+            dir="rtl"
+          >
+            <h3 className="mt-0 text-base font-bold leading-7 text-pine"><DirectionalText text={rule.title} /></h3>
+            <p className="mt-2 text-sm leading-7 text-forest/85"><DirectionalText text={rule.body} /></p>
+          </article>
+        ))}
       </div>
     </div>
   );
 }
 
 export function SafetyMarquee() {
-  const [selectedId, setSelectedId] = useState(SAFETY_RULES[0].id);
-  const selectedRule = SAFETY_RULES.find((rule) => rule.id === selectedId) ?? SAFETY_RULES[0];
+  const reducedMotion = useReducedMotion() === true;
+  const [paused, setPaused] = useState(false);
+  const motionPaused = paused || reducedMotion;
 
   return (
-    <div>
-      <div className="space-y-2" aria-label="قواعد الأمان المتحركة">
-        <MarqueeRow items={SAFETY_RULES.slice(0, 4)} reverse={false} onSelect={setSelectedId} selectedId={selectedId} />
-        <MarqueeRow items={SAFETY_RULES.slice(4)} reverse={true} onSelect={setSelectedId} selectedId={selectedId} />
+    <div className="min-w-0 space-y-2 overflow-x-hidden" aria-label="قواعد الأمان">
+      <div className="flex justify-end pb-2">
+        <button
+          type="button"
+          onClick={() => setPaused((value) => !value)}
+          aria-pressed={motionPaused}
+          disabled={reducedMotion}
+          className="min-h-11 rounded-lg border border-sage/60 px-4 py-2 text-sm text-pine disabled:cursor-default disabled:opacity-60"
+        >
+          {motionPaused ? "تشغيل حركة البطاقات" : "إيقاف حركة البطاقات"}
+        </button>
       </div>
-      <div className="mt-6 rounded-2xl border border-sage/50 bg-card p-5" aria-live="polite">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="text-xs text-forest/80">معاينة القاعدة الحتمية</p>
-            <h3 className="mt-1 text-lg font-bold text-pine">{selectedRule.title}</h3>
-          </div>
-        </div>
-        <p className="mt-4 text-sm leading-7 text-forest/90">{selectedRule.example}</p>
-      </div>
+      <MarqueeRow items={SAFETY_RULES.slice(0, 4)} reverse={false} paused={paused} reducedMotion={reducedMotion} />
+      <MarqueeRow items={SAFETY_RULES.slice(4)} reverse={true} paused={paused} reducedMotion={reducedMotion} />
     </div>
   );
 }
