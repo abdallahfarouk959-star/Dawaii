@@ -3,6 +3,7 @@ import { Bell, CalendarDays, Check, CheckCircle2, CircleDashed, Clock3, LoaderCi
 import { Link } from "react-router-dom";
 import { Navbar } from "../components/Navbar.tsx";
 import { SupabaseConfigurationNotice } from "../components/ProtectedPatientRoute.tsx";
+import { ConfirmDeleteModal } from "../components/common/ConfirmDeleteModal.tsx";
 import { usePatient, type DoseStatus, type NewPatientMedication, type PatientMedication } from "../context/PatientContext.tsx";
 import { useLockBodyScroll } from "../hooks/useLockBodyScroll.ts";
 import { deleteMedicationCalendarEvents, downloadMedicationIcs, syncMedicationToGoogleCalendar } from "../services/googleCalendar.ts";
@@ -233,6 +234,7 @@ function AddMedicationDialog({ onClose }: { onClose: () => void }) {
 function MedicationCard({ medication, onActionError }: { medication: PatientMedication; onActionError: (message: string | null) => void }) {
   const { googleProviderToken, updateMedication, removeMedication } = usePatient();
   const [busy, setBusy] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
   const [calendarNote, setCalendarNote] = useState<string | null>(null);
 
   const syncCalendar = async () => {
@@ -286,17 +288,23 @@ function MedicationCard({ medication, onActionError }: { medication: PatientMedi
   };
 
   const deleteMedication = async () => {
-    if (!window.confirm(`هل تريد حذف ${medication.drug_name} من جدولك؟`)) return;
     setBusy(true);
     setCalendarNote(null);
     onActionError(null);
+    let calendarWarning: string | null = null;
     try {
       if (medication.google_event_ids.length > 0 && googleProviderToken) {
-        await deleteMedicationCalendarEvents(medication.google_event_ids, googleProviderToken);
+        try {
+          await deleteMedicationCalendarEvents(medication.google_event_ids, googleProviderToken);
+        } catch {
+          calendarWarning = "تم حذف الدواء، لكن تعذر إزالة بعض تذكيرات Google.";
+        }
       } else if (medication.google_event_ids.length > 0) {
-        throw new Error("سجّل الدخول باستخدام Google لإزالة تذكيرات هذا الدواء قبل حذفه.");
+        calendarWarning = "تم حذف الدواء، لكن تعذر إزالة تذكيرات Google لعدم توفر رمز الاتصال.";
       }
       await removeMedication(medication.id);
+      setDeleteOpen(false);
+      if (calendarWarning) onActionError(calendarWarning);
     } catch (error) {
       onActionError(error instanceof Error ? error.message : "تعذر حذف الدواء.");
     } finally {
@@ -350,12 +358,21 @@ function MedicationCard({ medication, onActionError }: { medication: PatientMedi
           <button type="button" className={buttonClass} onClick={() => void toggleActive()} disabled={busy} aria-label={medication.is_active ? "إيقاف الدواء" : "تفعيل الدواء"}>
             {medication.is_active ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}{medication.is_active ? "إيقاف" : "تفعيل"}
           </button>
-          <button type="button" className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-sage/50 px-3 py-2 text-sm text-forest hover:bg-base disabled:opacity-55" onClick={() => void deleteMedication()} disabled={busy}>
+          <button type="button" className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-sage/50 px-3 py-2 text-sm text-forest hover:bg-base disabled:opacity-55" onClick={() => setDeleteOpen(true)} disabled={busy}>
             <Trash2 className="h-4 w-4" />حذف
           </button>
         </div>
       </div>
       {calendarNote && <p className="mt-3 rounded-xl border border-sage/50 bg-base p-3 text-xs leading-5 text-forest" role="status">{calendarNote}</p>}
+      <ConfirmDeleteModal
+        isOpen={deleteOpen}
+        drugName={medication.drug_name}
+        isDeleting={busy}
+        onConfirm={() => void deleteMedication()}
+        onClose={() => {
+          if (!busy) setDeleteOpen(false);
+        }}
+      />
     </article>
   );
 }
