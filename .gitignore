@@ -81,6 +81,11 @@ data/raw/eda/
 
 # Local QA screenshots & large raw/backup files
 docs/qa/*/screenshots/
+docs/qa/*/*.html
+docs/qa/*/*.json
+docs/qa/*/*.xml
+docs/qa/*/*.csv
+docs/qa/*/*.log
 data/raw/*.csv
 !data/raw/drug_interactions.csv
 !data/raw/pregnancy_lactation_flags.csv
