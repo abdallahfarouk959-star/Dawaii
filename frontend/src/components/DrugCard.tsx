@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import type { DrugSummary, SafetyFlagOut } from "../types/api.ts";
 import { displayForm, displayPrice, RELEASE_AR } from "../utils/drugDisplay.ts";
 import { DrugImageSlot } from "./DrugImageSlot.tsx";
+import { TranslatedMedicalText } from "./TranslatedMedicalText.tsx";
 
 interface DrugCardProps {
   product: DrugSummary & { barcode?: string | null };
@@ -12,6 +13,7 @@ interface DrugCardProps {
 
 export function DrugCard({ product, safetyFlags = [], onClick }: DrugCardProps) {
   const reducedMotion = useReducedMotion();
+  const nameAr = product.name_ar?.trim();
 
   return (
     <motion.article
@@ -24,16 +26,16 @@ export function DrugCard({ product, safetyFlags = [], onClick }: DrugCardProps) 
         <div className="flex min-w-0 basis-full items-start gap-3.5 sm:flex-1 sm:basis-0">
           <DrugImageSlot
             imageUrl={product.image_url}
-            alt={product.name_ar ?? product.name_en}
+            alt={nameAr || product.name_en}
             priceEgp={product.price_egp}
             barcode={product.barcode}
             size="compact"
           />
           <div className="min-w-0 flex-1">
             <h3 className="break-words text-base font-bold text-pine [overflow-wrap:anywhere]" dir="auto">
-              {product.name_ar ?? product.name_en}
+              {nameAr || product.name_en}
             </h3>
-            {product.name_ar !== null && (
+            {nameAr && (
               <p className="mt-1 break-words font-english text-sm text-forest/85 [overflow-wrap:anywhere]" dir="ltr">
                 {product.name_en}
               </p>
@@ -50,7 +52,7 @@ export function DrugCard({ product, safetyFlags = [], onClick }: DrugCardProps) 
           </div>
         </div>
         <div className="shrink-0 text-end">
-          <p className="text-[0.65rem] text-forest/80">السعر المسجل</p>
+          <p className="text-[0.65rem] text-forest/80">سعر العبوة</p>
           <p className="mt-1 font-english text-base font-bold text-pine" dir="auto">
             {displayPrice(product.price_egp)}
           </p>
@@ -61,6 +63,7 @@ export function DrugCard({ product, safetyFlags = [], onClick }: DrugCardProps) 
       </div>
 
       <div className="min-w-0 border-t border-sage/50 px-5 py-3">
+        <p className="mb-2 text-xs font-bold text-forest/85">المادة الفعالة</p>
         <div className="min-w-0 flex flex-wrap gap-1.5">
           {product.active_ingredients.map((ingredient, index) => (
             <span
@@ -92,7 +95,10 @@ export function DrugCard({ product, safetyFlags = [], onClick }: DrugCardProps) 
               className="inline-flex items-center gap-1.5 rounded-full border border-forest bg-sage/35 px-2.5 py-1 text-xs font-bold text-pine"
             >
               <ShieldAlert className="h-3 w-3" aria-hidden="true" />
-              {flag.message_ar || flag.message_en}
+              <TranslatedMedicalText
+                text={flag.message_ar || flag.message_en}
+                preserveTerms={[product.name_en, ...product.active_ingredients]}
+              />
             </span>
           ))}
         </div>

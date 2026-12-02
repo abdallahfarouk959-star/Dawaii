@@ -2,7 +2,6 @@ import { RotateCcw } from "lucide-react";
 import { Navbar } from "../components/Navbar.tsx";
 import { ChatPanel } from "../components/ChatPanel.tsx";
 import { useChat } from "../context/ChatContext.tsx";
-import { DawaiiLogo } from "../components/DawaiiLogo.tsx";
 
 export default function ChatPage() {
   const { messages, handleNewChat } = useChat();
@@ -15,7 +14,7 @@ export default function ChatPage() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h1 className="mt-0 flex items-center gap-3 text-2xl font-bold text-pine sm:text-3xl">
-              <DawaiiLogo variant="mark" className="h-8 w-8 shrink-0" />
+              <img src="/logo-mark.svg" className="h-8 w-8 object-contain shrink-0" alt="دوائي" />
               اسأل دوائي
             </h1>
             <p className="mt-2 text-sm leading-7 text-pine/85">

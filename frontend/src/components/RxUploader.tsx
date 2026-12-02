@@ -79,7 +79,7 @@ export function RxUploader({
   };
 
   return (
-    <div className="rounded-2xl border border-sage/50 bg-card p-5 sm:p-6" dir="rtl">
+    <div className="min-w-0 rounded-2xl border border-sage/50 bg-card p-4 sm:p-6" dir="rtl">
       <div className="mb-5 rounded-xl border border-sage/50 bg-base p-4">
         <p className="text-xs leading-5 text-forest/85">
           الصور مؤقتة ولا يتم تخزينها. تُعالج الصورة لاستخراج النص فقط ثم تُحذف فورًا.
@@ -91,7 +91,7 @@ export function RxUploader({
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={disabled || uploading}
-          className="flex w-full flex-col items-center gap-3 rounded-xl border-2 border-dashed border-sage/50 bg-base p-8 text-forest/85 transition-colors hover:border-forest hover:text-forest disabled:opacity-50"
+          className="flex min-h-36 w-full min-w-0 flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-sage/50 bg-base p-5 text-center text-forest/85 transition-colors hover:border-forest hover:text-forest disabled:opacity-50 sm:p-8"
         >
           <Upload className="h-8 w-8" aria-hidden="true" />
           <span className="text-sm font-bold">اختر صورة الروشتة</span>
@@ -114,7 +114,7 @@ export function RxUploader({
             </div>
           )}
 
-          <div className="flex items-center justify-between gap-3 text-xs text-forest/85">
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 text-xs text-forest/85">
             <span className="min-w-0 truncate font-english" dir="ltr">
               {file.name}
             </span>
@@ -128,7 +128,7 @@ export function RxUploader({
               <button
                 type="button"
                 onClick={onCancel}
-                className="rounded-lg border border-forest/70 px-4 py-2 text-xs text-pine transition-colors hover:bg-base"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-forest/70 px-4 py-2 text-xs text-pine transition-colors hover:bg-base"
               >
                 إلغاء الرفع
               </button>
@@ -138,14 +138,14 @@ export function RxUploader({
                   type="button"
                   onClick={() => inputRef.current?.click()}
                   disabled={disabled || uploading}
-                  className="rounded-lg border border-sage/50 px-4 py-2 text-xs text-forest/90 transition-colors hover:border-forest hover:text-forest"
+                  className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center rounded-xl border border-sage/50 px-3 py-2 text-center text-xs text-forest/90 transition-colors hover:border-forest hover:text-forest sm:flex-none sm:px-4"
                 >
                   اختيار صورة أخرى
                 </button>
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="flex items-center gap-1.5 rounded-lg border border-sage/50 px-4 py-2 text-xs text-forest/85 transition-colors hover:border-forest hover:text-forest"
+                  className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl border border-sage/50 px-3 py-2 text-xs text-forest/85 transition-colors hover:border-forest hover:text-forest sm:flex-none sm:px-4"
                 >
                   <X className="h-3 w-3" aria-hidden="true" />
                   إزالة

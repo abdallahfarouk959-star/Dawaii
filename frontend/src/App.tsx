@@ -7,6 +7,8 @@ import { ChatWidget } from "./components/ChatWidget.tsx";
 import { Footer } from "./components/Footer.tsx";
 import { IntroSplash } from "./components/IntroSplash.tsx";
 import { ThemeProvider } from "./context/ThemeContext.tsx";
+import { PatientProvider } from "./context/PatientContext.tsx";
+import { ProtectedPatientRoute } from "./components/ProtectedPatientRoute.tsx";
 
 const SearchPage = lazy(() => import("./pages/SearchPage.tsx"));
 const DrugDetailsPage = lazy(() => import("./pages/DrugDetailsPage.tsx"));
@@ -16,6 +18,9 @@ const ScanRxPage = lazy(() => import("./pages/ScanRxPage.tsx"));
 const ChatPage = lazy(() => import("./pages/ChatPage.tsx"));
 const AboutPage = lazy(() => import("./pages/AboutPage.tsx"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage.tsx"));
+const AuthPage = lazy(() => import("./pages/AuthPage.tsx"));
+const ProfilePage = lazy(() => import("./pages/ProfilePage.tsx"));
+const MedicationsPage = lazy(() => import("./pages/MedicationsPage.tsx"));
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -94,27 +99,32 @@ export default function App() {
         aria-hidden={!appVisible}
       >
         <BrowserRouter>
-          <ScrollToTop />
-          <ChatProvider>
-            <CapsuleCursor />
-            <RecoverableRoutes>
-              <Suspense fallback={<PageLoader />}>
-                <Routes>
-                  <Route path="/" element={<LandingPage />} />
-                  <Route path="/search" element={<SearchPage />} />
-                  <Route path="/categories" element={<CategoriesPage />} />
-                  <Route path="/pharmacies" element={<NearbyPharmaciesPage />} />
-                  <Route path="/drugs/:drug_id" element={<DrugDetailsPage />} />
-                  <Route path="/scan-rx" element={<ScanRxPage />} />
-                  <Route path="/chat" element={<ChatPage />} />
-                  <Route path="/about" element={<AboutPage />} />
-                  <Route path="*" element={<NotFoundPage />} />
-                </Routes>
-              </Suspense>
-            </RecoverableRoutes>
-            <Footer />
-            <ChatWidget />
-          </ChatProvider>
+          <PatientProvider>
+            <ScrollToTop />
+            <ChatProvider>
+              <CapsuleCursor />
+              <RecoverableRoutes>
+                <Suspense fallback={<PageLoader />}>
+                  <Routes>
+                    <Route path="/" element={<LandingPage />} />
+                    <Route path="/search" element={<SearchPage />} />
+                    <Route path="/categories" element={<CategoriesPage />} />
+                    <Route path="/pharmacies" element={<NearbyPharmaciesPage />} />
+                    <Route path="/drugs/:drug_id" element={<DrugDetailsPage />} />
+                    <Route path="/scan-rx" element={<ScanRxPage />} />
+                    <Route path="/chat" element={<ChatPage />} />
+                    <Route path="/about" element={<AboutPage />} />
+                    <Route path="/auth" element={<AuthPage />} />
+                    <Route path="/profile" element={<ProtectedPatientRoute><ProfilePage /></ProtectedPatientRoute>} />
+                    <Route path="/medications" element={<ProtectedPatientRoute><MedicationsPage /></ProtectedPatientRoute>} />
+                    <Route path="*" element={<NotFoundPage />} />
+                  </Routes>
+                </Suspense>
+              </RecoverableRoutes>
+              <Footer />
+              <ChatWidget />
+            </ChatProvider>
+          </PatientProvider>
         </BrowserRouter>
       </div>
     </ThemeProvider>
