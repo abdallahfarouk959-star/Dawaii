@@ -1,4 +1,4 @@
-"""Merge bundled pharmacies with cached OSM lookups and proxy Egyptian area search."""
+"""Serve bundled pharmacies first, with cached OSM lookups outside local coverage."""
 
 import asyncio
 import json
@@ -33,9 +33,6 @@ EARTH_RADIUS_M = 6_371_000
 LOCAL_PHARMACIES_PATH = Path(__file__).resolve().parents[1] / "data" / "aswan_pharmacies.json"
 DEDUPLICATION_DISTANCE_M = 50
 PHARMACIES_UNAVAILABLE_AR = "تعذر تحميل الصيدليات القريبة مؤقتًا. يرجى المحاولة مرة أخرى أو اختيار منطقة أخرى."
-LOCAL_FALLBACK_AR = (
-    "تعذر تحديث نتائج OpenStreetMap مؤقتًا؛ تُعرض الصيدليات المحلية المتاحة ضمن النطاق والفلاتر المحددة."
-)
 AREAS_UNAVAILABLE_AR = "تعذر البحث عن المنطقة حاليًا. اختر مدينة من القائمة أو حاول مرة أخرى لاحقًا."
 _INVISIBLE_CHARACTERS = re.compile(r"[\x00-\x1f\x7f\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]")
 _UNNAMED_PHARMACY_NAME = "صيدلية (بدون اسم مسجل)"
@@ -359,9 +356,11 @@ class PharmacyService:
         radius = min(10000, max(500, radius))
         limit = min(60, max(1, limit))
         local = _within_radius(self._local_pharmacies, lat, lon, radius)
-        warnings = []
-        key = (round(lat, 3), round(lon, 3), radius)
-        try:
+        # Local coverage must not wait for the cache or any upstream mirror,
+        # even when the requested service filters subsequently remove every row.
+        pharmacies: tuple[Pharmacy, ...] = ()
+        if not local:
+            key = (round(lat, 3), round(lon, 3), radius)
             pharmacies = self._cached_pharmacies(key)
             if pharmacies is None:
                 task = self._in_flight.get(key)
@@ -377,12 +376,6 @@ class PharmacyService:
                     self._in_flight[key] = task
                     task.add_done_callback(lambda finished, cache_key=key: self._finish_fetch(cache_key, finished))
                 pharmacies = await asyncio.shield(task)
-        except AppError as error:
-            if error.status != 503 or error.code != "PHARMACIES_UNAVAILABLE" or not local:
-                raise
-            pharmacies = ()
-            warnings.append(LOCAL_FALLBACK_AR)
-
         # Filter geography before deduplication so an out-of-radius local record
         # cannot hide an in-radius OSM counterpart. Never mutate cached distances.
         nearby = _merge_pharmacies(local, _within_radius(pharmacies, lat, lon, radius))
@@ -400,7 +393,7 @@ class PharmacyService:
             total=len(nearby),
             items=nearby[:limit],
             districts=list(self._districts),
-            warnings=warnings,
+            warnings=[],
         )
 
     def _finish_fetch(self, key: tuple[float, float, int], task: asyncio.Task[tuple[Pharmacy, ...]]) -> None:
