@@ -619,3 +619,38 @@ def test_analyze_rx_worker_confidence_does_not_resolve_ambiguous_name(db, monkey
     candidate_ids = [candidate["id"] for candidate in item["candidates"]]
     assert 1 in candidate_ids
     assert len(candidate_ids) > 1
+
+
+def test_analyze_rx_worker_accepts_structured_safety_warnings(db, monkeypatch):
+    payload = {
+        "success": True,
+        "retake_warning": False,
+        "safety_warnings": [
+            {
+                "type": "DUPLICATE_ACTIVE_INGREDIENT",
+                "active_ingredient": "levocetirizine",
+                "drugs": ["BrandA 500mg tab"],
+                "message": "تحذير طبي: تكرار المادة الفعالة.",
+            }
+        ],
+        "drugs": [
+            {
+                "raw_text": "BrandA 500mg tab",
+                "status": "CONFIDENT",
+                "confidence": 88.0,
+            }
+        ],
+    }
+    captured = _patch_httpx(monkeypatch, lambda _attempt: _json_response(200, payload))
+    client = _make_client(db, vision_api_url="https://rx-tunnel.example.test/analyze-rx")
+
+    resp = client.post(
+        "/api/v1/rx/extract",
+        files={"image": ("rx.jpg", _make_image_bytes("JPEG"), "image/jpeg")},
+    )
+
+    assert resp.status_code == 200
+    assert len(captured) == 1
+    data = resp.json()["data"]
+    assert "تحذير طبي: تكرار المادة الفعالة." in data["warnings"]
+    assert data["items"][0]["status"] == "MATCHED"
