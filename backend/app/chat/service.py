@@ -13,9 +13,10 @@ from ..schemas import ChatRequest, ChatResponse, ChatState, NextQuestion, Questi
 from . import messages
 from .composer import build_answer
 from .guardrails import Gate, check_input
-from .intents import Intent, classify
+from .intents import Intent, classify, requests_price
 from .language import colloquial_drug_query
 from .llm import grounded_answer
+from .prescription_scope import PRESCRIPTION_ONLY_WARNING, prescription_information_only
 from .profile import effective_gate_answers
 from .tools import alternatives_facts, drug_facts, price_text
 from .triage.fsm import VALID_ANSWERS, next_step
@@ -86,9 +87,20 @@ def _symptom(db, kb: TriageKB, req: ChatRequest, state, symptom, settings: Setti
 
     if step.kind == "QUESTION" and step.question is not None:
         q = step.question
+        pending_flags = [
+            flag for flag in kb.red_flags
+            if ("*" in flag.symptom_ids or symptom_id in flag.symptom_ids)
+            and flag.id not in answers and flag.reviewed
+        ]
+        group = [NextQuestion(id=flag.id, text_ar=flag.text_ar, options=OPTIONS) for flag in pending_flags]
+        # Keep the individual question for existing clients. Grouping changes
+        # presentation only; the FSM still evaluates every original fact ID.
+        if len(group) < 2 or q.id not in {flag.id for flag in pending_flags}:
+            group = []
         return ChatResponse(
             intent="SYMPTOM_GUIDE", answer=None, state=new_state,
             next_question=NextQuestion(id=q.id, text_ar=q.text_ar, options=OPTIONS),
+            question_group=group,
         )
     if step.kind == "EMERGENCY":
         return _refusal("EMERGENCY", "RED_FLAG", messages.emergency(settings.emergency_number))
@@ -135,6 +147,10 @@ def _drug(db: Session, matcher: Matcher, req: ChatRequest, intent: Intent,
         return ChatResponse(intent=Intent.SEARCH.value, answer=messages.DRUG_NOT_FOUND)
     if intent == Intent.ALTERNATIVES:
         facts = alternatives_facts(drug, find_alternatives(db, drug))
+        if prescription_information_only(drug.active_ingredients or [], drug.dispensing_status):
+            facts.append(Fact("prescription_scope", PRESCRIPTION_ONLY_WARNING))
+        if requests_price(req.message):
+            facts.insert(0, Fact("original_price", f"{drug.name_en}: {price_text(drug)}."))
         return ChatResponse(intent=intent.value, answer=grounded_answer(facts, settings), drug_ids=[drug.id])
     # Catalog usage text has no knowledge-card review provenance.
     facts = [f for f in drug_facts(db, drug) if f.id != "usage"]
@@ -152,5 +168,7 @@ def _drug(db: Session, matcher: Matcher, req: ChatRequest, intent: Intent,
             facts.append(Fact("rag_na", NOT_AVAILABLE))
     if not drug.in_core:
         facts.append(Fact("partial", "بيانات المنتج ده ناقصة، فمش بنقترح له بدائل."))
+    if prescription_information_only(drug.active_ingredients or [], drug.dispensing_status):
+        facts.append(Fact("prescription_scope", PRESCRIPTION_ONLY_WARNING))
     return ChatResponse(intent=Intent.DRUG_INFO.value, answer=grounded_answer(facts, settings),
                         drug_ids=[drug.id], sources=sources)

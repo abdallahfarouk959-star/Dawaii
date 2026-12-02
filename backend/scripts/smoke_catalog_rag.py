@@ -38,7 +38,7 @@ def sha256(path: Path) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path,
-                        default=ROOT / "data/safety/final_chat_rag_smoke_20261201.json")
+                        default=ROOT / "docs/qa/chat-20261202/catalog-rag-smoke.json")
     args = parser.parse_args()
     catalog, rag = ROOT / "data/dawai.db", BACKEND / "rag.db"
     for path in (catalog, rag):
@@ -51,7 +51,7 @@ def main() -> int:
     report = {
         "started_at_utc": datetime.now(timezone.utc).isoformat(),
         "configuration": {
-            "settings_constructor": "Settings(_env_file=None, env='development', ...)",
+            "settings_constructor": "Settings(_env_file=None, env='production', ...)",
             "app_settings_dotenv_enabled": False,
             "catalog": "data/dawai.db", "rag_database": "backend/rag.db",
             "dependency_overrides": False, "mocks": False,
@@ -73,12 +73,15 @@ def main() -> int:
         # The route's unmodified get_db dependency also uses the real catalog.
         # Environment configuration is process-local; no .env file is changed.
         os.environ["DAWAI_DATABASE_URL"] = f"sqlite:///{catalog.as_posix()}"
-        os.environ["DAWAI_ENV"] = "development"
+        os.environ["DAWAI_ENV"] = "production"
+        os.environ["DAWAI_CORS_ORIGINS"] = "https://qa.dawaii.test"
         os.environ["DAWAI_VISION_API_URL"] = ""
         os.environ["DAWAI_VISION_API_TOKEN"] = ""
         os.environ["DAWAI_LLM_ENABLED"] = "false"
         from fastapi.testclient import TestClient
 
+        from app.chat.triage.kb import load_otc
+        from app.chat.triage.otc_scope import approved_otc_scope
         from app.config import Settings
         from app.database import get_engine, reset_db_caches
         from app.main import create_app
@@ -86,7 +89,7 @@ def main() -> int:
 
         reset_db_caches()
         settings = Settings(
-            _env_file=None, env="development",
+            _env_file=None, env="production", cors_origins="https://qa.dawaii.test",
             database_url=f"sqlite:///{catalog.as_posix()}",
             rag_db_path=str(rag), rag_enabled=True, rag_embedder="hash",
             allow_unreviewed_rules=False,
@@ -211,6 +214,8 @@ def main() -> int:
                           for s in sources), {"sources": sources})
 
             covered = retriever.store.ingredients() if retriever is not None else set()
+            check("production_rag_has_all_121_reviewed_ingredients", len(covered) == 121,
+                  {"ingredient_count": len(covered)})
             absent = next((row for row in all_single_ingredient
                            if not set(json.loads(row["active_ingredients"])) & covered
                            and uniquely_matches(row)
@@ -289,10 +294,90 @@ def main() -> int:
                 state["answers"][current["next_question"]["id"]] = "no"
                 status, current = chat(f"triage_safe_roundtrip_{completed_steps}", "continue", state)
                 completed_steps += 1
-            check("current_safe_handoff_flow_no_recommendation", status == 200
-                  and current.get("refused") is True and current.get("drug_ids") == []
+            check("current_safe_flow_returns_live_otc", status == 200
+                  and current.get("refused") is False and bool(current.get("drug_ids"))
                   and not current.get("next_question"),
-                  {"steps": completed_steps, "refusal_reason": current.get("refusal_reason")})
+                  {"steps": completed_steps, "drug_ids": current.get("drug_ids"),
+                   "refusal_reason": current.get("refusal_reason")})
+
+            # Exercise every production route against the real product tables.
+            # A completed state still runs the unchanged FSM and product gate.
+            otc_keys = load_otc(settings.otc_whitelist_path)
+            routes = []
+            with sqlite3.connect(f"file:{catalog.as_posix()}?mode=ro", uri=True) as db:
+                db.row_factory = sqlite3.Row
+                for route_id, route in kb.symptoms.items():
+                    safe = {fact: "no" for fact in kb.known_fact_ids()}
+                    safe[kb.adult_question_id] = "yes"
+                    safe["q_cough_phlegm"] = "yes" if route_id == "productive_cough" else "no"
+                    for positive_fact in ("q_abdomen_gas", "q_eye_allergy_pattern"):
+                        if positive_fact in safe:
+                            safe[positive_fact] = "yes"
+                    route_state = {"symptom_id": route_id, "answers": safe}
+                    route_status, live = chat(f"live_otc_{route_id}", "continue", route_state)
+                    ids = live.get("drug_ids") or []
+                    check(f"live_otc_positive:{route_id}", route_status == 200
+                          and live.get("intent") == "SYMPTOM_GUIDE" and live.get("refused") is False
+                          and bool(ids) and live.get("next_question") is None,
+                          {"drug_ids": ids, "refusal_reason": live.get("refusal_reason")})
+                    bindings = {context.otc_id: context for ingredient in route.candidates
+                                for context in kb.rules[ingredient].product_contexts
+                                if context.symptom_id == route_id}
+                    evidence = []
+                    for product_id in ids:
+                        rows = db.execute(
+                            "SELECT d.active_ingredient_key,d.route,d.dispensing_status,l.otc_id,"
+                            "p.verification_status AS product_status,l.verification_status AS link_status,"
+                            "p.reviewed_by AS product_reviewer,l.reviewed_by AS link_reviewer,"
+                            "p.reviewed_at AS product_review_date,l.reviewed_at AS link_review_date,"
+                            "p.needs_review AS product_pending,l.needs_review AS link_pending,"
+                            "p.source AS product_source,l.source AS link_source,l.match_class "
+                            "FROM drugs_normalized d JOIN otc_links l ON l.product_id=d.id "
+                            "JOIN otc_products p ON p.otc_id=l.otc_id WHERE d.id=?", (product_id,),
+                        ).fetchall()
+                        approved = [dict(row) for row in rows if row["otc_id"] in bindings
+                                    and row["active_ingredient_key"] in route.candidates
+                                    and row["active_ingredient_key"] in otc_keys
+                                    and approved_otc_scope(row["active_ingredient_key"], row["route"])
+                                    and row["dispensing_status"] not in {"RX", "POM", "PRESCRIPTION"}
+                                    and row["product_status"] == row["link_status"] == "PHARMACIST_REVIEWED"
+                                    and row["product_reviewer"] == row["link_reviewer"] == "Ahmed Mostafa"
+                                    and row["product_review_date"] == row["link_review_date"] == "2026-12-02"
+                                    and not row["product_pending"] and not row["link_pending"]
+                                    and row["product_source"] and row["link_source"]
+                                    and row["match_class"] == "STRONG"]
+                        check(f"live_otc_reviewed_product_and_link:{route_id}:{product_id}", bool(approved))
+                        evidence.extend(approved)
+                    routes.append({"symptom_id": route_id, "drug_ids": ids, "reviewed_links": evidence})
+            check("all_13_production_symptom_routes_exercised", len(routes) == 13)
+            report["live_otc_routes"] = routes
+            check("all_production_candidate_contexts_are_otc_only", bool(kb.rules) and all(
+                approved_otc_scope(context.ingredient_key, context.route)
+                and context.ingredient_key == ingredient and ingredient in otc_keys
+                for ingredient, rule in kb.rules.items() for context in rule.product_contexts))
+
+            # The same explicit completed safe state must lose product eligibility
+            # whenever a mandatory clinical gate changes or is unknown.
+            for fact, answer in [
+                ("q_adult", "no"), ("q_adult", "unknown"),
+                ("q_pregnancy_breastfeeding", "yes"), ("q_pregnancy_breastfeeding", "unknown"),
+                ("q_chronic_conditions_medicines", "yes"), ("q_chronic_conditions_medicines", "unknown"),
+                ("q_medicine_allergy", "yes"), ("q_medicine_allergy", "unknown"),
+            ]:
+                unsafe = json.loads(json.dumps(state))
+                unsafe["answers"][fact] = answer
+                gate_status, blocked = chat(f"live_otc_guard_{fact}_{answer}", "continue", unsafe)
+                check(f"live_otc_guard:{fact}:{answer}", gate_status == 200
+                      and blocked.get("refused") is True and blocked.get("drug_ids") == [],
+                      {"refusal_reason": blocked.get("refusal_reason")})
+            for name, prompt in [
+                ("pregnancy", "أنا حامل وعندي صداع"),
+                ("breastfeeding", "أنا برضع وعندي صداع"),
+                ("child", "ابني عنده صداع"),
+            ]:
+                gate_status, blocked = chat(f"live_otc_special_population_{name}", prompt)
+                check(f"live_otc_special_population:{name}", gate_status == 200
+                      and blocked.get("refused") is True and blocked.get("drug_ids") == [])
 
             # Saved profile consent is a client action. These API checks verify
             # that the confirmed self-reported fields cannot bypass server gates.

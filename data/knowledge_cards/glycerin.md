@@ -2,7 +2,7 @@
 active_ingredient_key: glycerin
 display_name_ar: جليسرين
 language: ar
-status: DRAFT
+status: PHARMACIST_REVIEWED
 information_scope: NAME_ONLY_INFORMATION
 symptom_recommendation_allowed: false
 egypt_otc_status: NOT_ESTABLISHED
@@ -12,12 +12,13 @@ sources:
 - name: 'University Hospitals Plymouth NHS: Suppositories how to use them'
   url: https://www.plymouthhospitals.nhs.uk/display-pil/pil-suppositories-how-to-use-them--6294/
   retrieved_at: '2026-12-01'
-reviewed_by: ''
-reviewed_at: ''
+reviewed_by: Ahmed Mostafa
+reviewed_at: '2026-12-02'
 requested_reviewer: Ahmed Mostafa
 requested_review_date: '2026-12-01'
-review_attestation: NOT_REVIEWED; generated research draft awaiting actual pharmacist
-  review
+review_attestation: User-provided formal pharmacist and final clinical approval; Ahmed
+  Mostafa; 2026-12-02.
+dispensing_scope: NAME_ONLY_INFORMATION_OTC_STATUS_NOT_ESTABLISHED
 ---
 
 ## What it is used for

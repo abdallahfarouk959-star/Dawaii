@@ -1,0 +1,65 @@
+{
+  "task": "Group reviewed red-flag screening in the chat UI without changing clinical rules",
+  "date_context": "2026-12-02",
+  "timestamp_note": "No exact execution timestamp was recorded; this artifact summarizes commands already completed.",
+  "raw_log_saved": false,
+  "raw_log_note": "Command output was returned in tool results but no standalone raw log was saved. No checks were rerun to create this summary.",
+  "environment": {
+    "python": "D:/Coding/Dawaii/.venv/Scripts/python.exe",
+    "llm_enabled_for_checks": false
+  },
+  "checks": [
+    {
+      "name": "targeted_pytest",
+      "cwd": "backend",
+      "command": "..\\.venv\\Scripts\\python.exe -B -m pytest tests/test_grouped_screening.py tests/test_api.py tests/test_triage.py tests/test_health_profile.py -p no:cacheprovider",
+      "exit_code": 0,
+      "passed": 61,
+      "failures": 0,
+      "warnings": [
+        "Existing Starlette/httpx deprecation warning"
+      ]
+    },
+    {
+      "name": "ruff_changed_python",
+      "cwd": "backend",
+      "command": "..\\.venv\\Scripts\\python.exe -B -m ruff check app/schemas.py app/chat/service.py tests/test_grouped_screening.py",
+      "exit_code": 0,
+      "result": "All checks passed"
+    },
+    {
+      "name": "types_sync",
+      "cwd": "backend",
+      "command": "..\\.venv\\Scripts\\python.exe -B -m scripts.check_types_sync",
+      "exit_code": 0,
+      "result": "types in sync"
+    },
+    {
+      "name": "frontend_group_and_profile_tests",
+      "cwd": "frontend",
+      "command": "node --experimental-strip-types --test tests/triageGroup.test.mjs tests/healthProfile.test.mjs",
+      "exit_code": 0,
+      "passed": 16,
+      "failures": 0,
+      "group_tests": 7,
+      "profile_tests": 9
+    },
+    {
+      "name": "frontend_build",
+      "cwd": "frontend",
+      "command": "npm.cmd run build",
+      "exit_code": 0,
+      "result": "TypeScript and Vite production build succeeded"
+    }
+  ],
+  "safety_properties": [
+    "Original next_question remains available for existing clients.",
+    "question_group contains original pending reviewed red-flag question IDs and texts.",
+    "Negative answers require an explicit group confirmation.",
+    "A selected positive flag remains positive if other flags are uncertain.",
+    "Unanswered or uncertain flags are not silently made negative.",
+    "No changes to the FSM, clinical YAML, OTC rules, or database were made in this task."
+  ],
+  "historical_phase_only": true,
+  "superseded_by": "backend-final-checks.json"
+}

@@ -1,0 +1,13 @@
+INFO:     Started server process [24112]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:52084 (Press CTRL+C to quit)
+
+--- Chrome ---
+[15268:52792:1202/114147.362:ERROR:components\os_crypt\async\browser\os_crypt_win.cc:63] Failed to encrypt: The system cannot find the file specified. (0x2)
+[15268:49168:1202/114147.428:ERROR:chrome\installer\util\google_update_settings_win.cc:272] Failed opening key Software\Google\Update\ClientStateMedium\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5
+[15268:18876:1202/114147.565:ERROR:components\password_manager\core\browser\password_store\login_database_async_helper.cc:100] Encryption is not available.
+
+DevTools listening on ws://127.0.0.1:59037/devtools/browser/d6b1b160-419c-4a01-9eea-f0a1fd3ee9a4
+[15268:53156:1202/114147.577:ERROR:components\password_manager\core\browser\password_store\login_database_async_helper.cc:100] Encryption is not available.
+[15268:43016:1202/114153.933:ERROR:services\device\public\cpp\geolocation\system_geolocation_source_win.cc:124] Failed to create IAppCapability: Access is denied. (0x80070005)

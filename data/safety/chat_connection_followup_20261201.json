@@ -1,0 +1,64 @@
+{
+  "default_cors_origins": [
+    "http://localhost:5173"
+  ],
+  "cors_preflight_reproduction": [
+    {
+      "origin": "http://localhost:5173",
+      "status": 200,
+      "allow_origin": "http://localhost:5173",
+      "body": "OK"
+    },
+    {
+      "origin": "http://localhost:5174",
+      "status": 400,
+      "allow_origin": null,
+      "body": "Disallowed CORS origin"
+    }
+  ],
+  "development_fix": {
+    "frontend_default_api_base": "/api/v1",
+    "vite_proxy": "/api -> http://127.0.0.1:8000"
+  },
+  "live_existing_server": {
+    "url": "http://127.0.0.1:8000/api/v1/health",
+    "status": "ReadTimeout",
+    "timeout_seconds": 8,
+    "stale_reloader_pid": 24100,
+    "current_reloader_pid": 31520,
+    "processes_stopped": false,
+    "old_listener_project_ownership": "Not established; no process was stopped.",
+    "diagnostic_conclusion": "Existing port 8000 timed out with old and current Uvicorn reloaders visible; separate test server responded normally."
+  },
+  "manual_test_guide": "docs/CHAT_MANUAL_TESTS_AR.md",
+  "isolated_live_proxy_test": {
+    "configuration": "Loaded actual Vite config; verified default /api target 127.0.0.1:8000, overridden only in test memory to a private backend port.",
+    "backend_health_status": 200,
+    "backend_catalog_products": 30401,
+    "vite_proxied_health_status": 200,
+    "vite_proxied_chat_status": 200,
+    "chat_intent": "DRUG_INFO",
+    "chat_product_id": 854158620953339,
+    "same_origin_request": true,
+    "test_servers_closed": true,
+    "user_processes_stopped": false
+  },
+  "release_checks_at_connection_fix": {
+    "full_pytest_passed": 668,
+    "ruff_backend": "passed",
+    "frontend_build": "passed",
+    "smoke_checks_passed": 53
+  },
+  "post_suite_language_regressions": {
+    "cases_added": 5,
+    "affected_tests_passed": 54,
+    "files": [
+      "backend/app/chat/triage/kb.py",
+      "backend/tests/test_api.py"
+    ],
+    "ruff": "passed",
+    "all_thirteen_symptom_starts_verified": true,
+    "full_suite_before_this_localized_addition": 668,
+    "full_suite_repeated": false
+  }
+}

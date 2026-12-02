@@ -1,4 +1,4 @@
-"""Check reviewed and explicit draft-preview indexes without changing either.
+"""Check the reviewed index and an optional draft preview without changing either.
 
 These are scoped self-retrieval and integrity checks, not clinical validation or
 an independent semantic-quality benchmark. A preview index must never be used
@@ -90,49 +90,63 @@ def inspect_index(path: Path, expected_keys: set[str], purpose: str) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reviewed", type=Path, default=ROOT / "backend/rag.db")
-    parser.add_argument("--preview", type=Path, required=True)
+    parser.add_argument("--preview", type=Path)
     parser.add_argument("--out", type=Path,
                         default=ROOT / "data/safety/final_card_index_validation_20261201.json")
     args = parser.parse_args()
-    if args.reviewed.resolve() == args.preview.resolve():
+    if args.preview and args.reviewed.resolve() == args.preview.resolve():
         parser.error("Reviewed and preview paths must be distinct")
-    if args.out.resolve() in {args.reviewed.resolve(), args.preview.resolve()}:
+    index_paths = {args.reviewed.resolve()}
+    if args.preview:
+        index_paths.add(args.preview.resolve())
+    if args.out.resolve() in index_paths:
         parser.error("--out must not overwrite an index")
     reviewed = load_cards(ROOT / "data/knowledge_cards")
     all_cards = load_cards(ROOT / "data/knowledge_cards", allow_unreviewed=True)
     assert not reviewed.errors and not all_cards.errors
     reviewed_keys = {chunk.ingredient_key for chunk in reviewed.chunks}
     all_keys = {chunk.ingredient_key for chunk in all_cards.chunks}
-    assert len(all_keys) > len(reviewed_keys), "No separate draft expansion to validate"
     report = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "reviewed": inspect_index(args.reviewed.resolve(), reviewed_keys, "REVIEWED_CONTENT"),
-        "draft_preview": inspect_index(args.preview.resolve(), all_keys, "DRAFT_PREVIEW"),
         "draft_ingredient_keys": sorted(all_keys - reviewed_keys),
         "reviewed_loader_skipped_drafts": reviewed.skipped_unreviewed,
         "validation_limit": (
             "Self-retrieval and isolation smoke only; not clinical review or semantic-quality evaluation."
         ),
     }
-    preview_settings = Settings(
-        _env_file=None, env="development", llm_enabled=False, llm_api_key=None,
-        rag_db_path=str(args.preview.resolve()), rag_embedder="hash", allow_unreviewed_rules=False)
-    assert build_retriever(preview_settings) is None
-    try:
-        build_retriever(preview_settings.model_copy(update={"env": "production", "allow_unreviewed_rules": True}))
-    except RuntimeError:
-        report["preview_rejected_in_production"] = True
-    else:
-        raise AssertionError("Draft index was not rejected in production")
-    report["preview_disabled_without_explicit_development_opt_in"] = True
+    production_settings = Settings(
+        _env_file=None, env="production", llm_enabled=False, llm_api_key=None,
+        rag_db_path=str(args.reviewed.resolve()), rag_embedder="hash", allow_unreviewed_rules=False)
+    retriever = build_retriever(production_settings)
+    assert retriever is not None, "Reviewed index is unavailable in production"
+    retriever.store.conn.close()
+    report["reviewed_available_in_production"] = True
+    if args.preview:
+        assert all_keys - reviewed_keys, "No separate draft expansion to validate"
+        report["draft_preview"] = inspect_index(args.preview.resolve(), all_keys, "DRAFT_PREVIEW")
+        preview_settings = production_settings.model_copy(update={
+            "env": "development", "rag_db_path": str(args.preview.resolve()),
+        })
+        assert build_retriever(preview_settings) is None
+        try:
+            build_retriever(preview_settings.model_copy(update={"env": "production", "allow_unreviewed_rules": True}))
+        except RuntimeError:
+            report["preview_rejected_in_production"] = True
+        else:
+            raise AssertionError("Draft index was not rejected in production")
+        report["preview_disabled_without_explicit_development_opt_in"] = True
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     actual = json.loads(args.out.read_text(encoding="utf-8"))
     print(json.dumps({"reviewed_ingredients": actual["reviewed"]["ingredient_keys"],
                       "reviewed_chunks": actual["reviewed"]["chunks"],
-                      "preview_ingredients": actual["draft_preview"]["ingredient_keys"],
-                      "preview_chunks": actual["draft_preview"]["chunks"],
-                      "production_rejects_drafts": actual["preview_rejected_in_production"]}))
+                      "draft_ingredients": len(actual["draft_ingredient_keys"]),
+                      "reviewed_available_in_production": actual["reviewed_available_in_production"],
+                      **({"preview_ingredients": actual["draft_preview"]["ingredient_keys"],
+                          "preview_chunks": actual["draft_preview"]["chunks"],
+                          "production_rejects_drafts": actual["preview_rejected_in_production"]}
+                         if args.preview else {})}))
     return 0
 
 

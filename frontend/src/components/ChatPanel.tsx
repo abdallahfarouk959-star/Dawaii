@@ -13,6 +13,7 @@ import {
   WifiOff,
 } from "lucide-react";
 import { DrugCard } from "./DrugCard.tsx";
+import { ScreeningQuestionGroup } from "./ScreeningQuestionGroup.tsx";
 import { MAX_CHAT_MESSAGE_LENGTH, useChat } from "../context/ChatContext.tsx";
 import type { HealthProfile } from "../types/api.ts";
 
@@ -47,6 +48,7 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
     demoMode,
     submitMessage,
     handleOptionSelect,
+    handleScreeningGroup,
     handleNewChat,
     healthProfileDraft,
     confirmedHealthProfile,
@@ -344,7 +346,13 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
               {/* Normal / Symptom Guide / Search / Alternatives / Drug Info */}
               {!isEmergency && !isCrisis && !isRefusal && (
                 <div className="rounded-2xl border border-sage bg-card p-4 sm:p-5">
-                  {res.next_question !== null ? (
+                  {(res.question_group?.length ?? 0) > 1 ? (
+                    <ScreeningQuestionGroup
+                      questions={res.question_group ?? []}
+                      disabled={questionAnswered || loading}
+                      onConfirm={(selectedYes, mode) => handleScreeningGroup(msg.id, selectedYes, mode)}
+                    />
+                  ) : res.next_question !== null ? (
                     <div>
                       <p className="text-sm font-bold leading-7 text-pine">
                         {res.next_question.text_ar}

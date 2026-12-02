@@ -1,6 +1,6 @@
 schema_version: 1
 clinical_status: PHARMACIST_REVIEWED
-runtime_status: PRODUCTION_READY_SAFE_HANDOFF_ONLY
+runtime_status: FULL_PRODUCTION_OTC_ENABLED
 accessed_at: '2026-12-01'
 allowed_answers:
 - 'yes'
@@ -20,7 +20,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_fever
     name: NHS - High temperature (fever) in adults
@@ -44,7 +44,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_pregnancy
     name: NHS - Medicines in pregnancy
@@ -76,7 +76,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_decongestants
     name: NHS - Decongestants
@@ -100,7 +100,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_anaphylaxis
     name: NHS - Anaphylaxis
@@ -125,7 +125,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_headaches
     name: NHS - Headaches
@@ -147,7 +147,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_headaches
     name: NHS - Headaches
@@ -169,7 +169,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_headaches
     name: NHS - Headaches
@@ -191,7 +191,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_headaches
     name: NHS - Headaches
@@ -213,7 +213,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_fever
     name: NHS - High temperature (fever) in adults
@@ -235,7 +235,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_reflux
     name: NHS - Heartburn and acid reflux
@@ -257,7 +257,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_reflux
     name: NHS - Heartburn and acid reflux
@@ -279,7 +279,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_reflux
     name: NHS - Heartburn and acid reflux
@@ -302,7 +302,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_diarrhoea
     name: NHS - Diarrhoea and vomiting
@@ -324,7 +324,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_diarrhoea
     name: NHS - Diarrhoea and vomiting
@@ -346,7 +346,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_diarrhoea
     name: NHS - Diarrhoea and vomiting
@@ -368,7 +368,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_constipation
     name: NHS - Constipation
@@ -390,7 +390,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_constipation
     name: NHS - Constipation
@@ -412,7 +412,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_constipation
     name: NHS - Constipation
@@ -435,7 +435,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_abdominal
     name: NHS - Stomach ache
@@ -459,7 +459,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_abdominal
     name: NHS - Stomach ache
@@ -481,7 +481,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_rhinitis
     name: NHS - Allergic rhinitis
@@ -503,7 +503,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_rhinitis
     name: NHS - Allergic rhinitis
@@ -525,7 +525,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_rhinitis
     name: NHS - Allergic rhinitis
@@ -547,7 +547,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_eye
     name: NHS - Red eye
@@ -570,7 +570,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_eye
     name: NHS - Red eye
@@ -593,7 +593,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_cough
     name: NHS - Cough
@@ -616,7 +616,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_cough
     name: NHS - Cough
@@ -639,7 +639,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_cough
     name: NHS - Cough
@@ -661,7 +661,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_cough
     name: NHS - Cough
@@ -688,7 +688,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_sinusitis
     name: NHS - Sinusitis (sinus infection)
@@ -710,7 +710,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_sinusitis
     name: NHS - Sinusitis (sinus infection)
@@ -732,7 +732,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_sinusitis
     name: NHS - Sinusitis (sinus infection)
@@ -754,7 +754,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_sprains
     name: NHS - Sprains and strains
@@ -776,7 +776,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_sprains
     name: NHS - Sprains and strains
@@ -798,7 +798,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_sprains
     name: NHS - Sprains and strains
@@ -820,7 +820,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_sprains
     name: NHS - Sprains and strains
@@ -844,7 +844,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_joint
     name: NHS - Joint pain
@@ -866,7 +866,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_joint
     name: NHS - Joint pain
@@ -888,7 +888,7 @@ questions:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_joint
     name: NHS - Joint pain
@@ -898,3 +898,137 @@ questions:
     - 'Non-urgent advice: See a GP if:'
     accessed_at: '2026-12-01'
     http_status: 200
+- id: q_nsaid_risk
+  text_ar: هل سبق حصلت قرحة أو نزيف بالمعدة، أو مشكلة بالكلى أو القلب، أو ربو أو حساسية مع المسكنات، أو
+    في جفاف دلوقتي؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  unknown_action: HANDOFF
+  symptom_ids:
+  - muscle_pain
+  - joint_pain
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_sprains
+    name: NHS - Sprains and strains
+    url: https://www.nhs.uk/conditions/sprains-and-strains/
+    section: 'Sprains and strains; Urgent advice: Get help from NHS 111 if:; Non-urgent advice: See a
+      GP if:'
+    section_locators:
+    - Sprains and strains
+    - 'Urgent advice: Get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_diarrhoea_otc_exclusions
+  text_ar: هل الإسهال مستمر أكتر من يومين، أو معاه سخونية أو انتفاخ شديد، أو بدأ بعد مضاد حيوي، أو عندك
+    التهاب بالأمعاء؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  unknown_action: HANDOFF
+  symptom_ids:
+  - diarrhoea
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_diarrhoea
+    name: NHS - Diarrhoea and vomiting
+    url: https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/
+    section: 'Diarrhoea and vomiting; Urgent advice: Call 111 now if:'
+    section_locators:
+    - Diarrhoea and vomiting
+    - 'Urgent advice: Call 111 now if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_abdomen_gas
+  text_ar: هل الوجع بسيط ومرتبط بانتفاخ وغازات، وبيتحسن بعد خروج الغازات؟
+  gate: false
+  handoff_if:
+  - 'no'
+  unknown_action: HANDOFF
+  symptom_ids:
+  - abdominal_pain
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_abdominal
+    name: NHS - Stomach ache
+    url: https://www.nhs.uk/symptoms/stomach-ache/
+    section: 'Stomach ache; Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:;
+      Non-urgent advice: See a GP if:'
+    section_locators:
+    - Stomach ache
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_eye_allergy_pattern
+  text_ar: هل في حكة ودموع بالعينين مع بعض، ومعاهم عطس أو رشح أو حكة بالأنف بسبب حساسية معروفة، من غير
+    ألم أو تغير في النظر؟
+  gate: false
+  handoff_if:
+  - 'no'
+  unknown_action: HANDOFF
+  symptom_ids:
+  - allergic_eyes
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_eye
+    name: NHS - Red eye
+    url: https://www.nhs.uk/symptoms/red-eye/
+    section: 'Red eye; Urgent advice: Ask for an urgent appointment with a GP or optician, or get help
+      from NHS 111 if:; Non-urgent advice: See a GP or optician if:'
+    section_locators:
+    - Red eye
+    - 'Urgent advice: Ask for an urgent appointment with a GP or optician, or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP or optician if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  - source_id: nhs_rhinitis
+    name: NHS - Allergic rhinitis
+    url: https://www.nhs.uk/conditions/allergic-rhinitis/
+    section: 'Allergic rhinitis; Non-urgent advice: See a GP if:'
+    section_locators:
+    - Allergic rhinitis
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_nasal_otc_duration
+  text_ar: هل استخدمت بخاخ أو نقط مزيلة لاحتقان الأنف لمدة طويلة، أو الأعراض رجعت بعد إيقافها؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  unknown_action: HANDOFF
+  symptom_ids:
+  - nasal_congestion
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_sinusitis
+    name: NHS - Sinusitis (sinus infection)
+    url: https://www.nhs.uk/conditions/sinusitis-sinus-infection/
+    section: 'Sinusitis (sinus infection); Urgent advice: Ask for an urgent GP appointment or get help
+      from NHS 111 if:; Non-urgent advice: See a pharmacist if:'
+    section_locators:
+    - Sinusitis (sinus infection)
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a pharmacist if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+review:
+  reviewed_by: Ahmed Mostafa
+  reviewed_at: '2026-12-02'

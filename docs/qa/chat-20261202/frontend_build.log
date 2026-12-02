@@ -1,0 +1,26 @@
+
+> dawai-landing@1.0.0 build
+> tsc -b && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 2039 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                  1.41 kB │ gzip:  0.65 kB
+dist/assets/NearbyPharmaciesPage-7PsSOa5G.css   17.39 kB │ gzip:  6.98 kB
+dist/assets/index-DbJswXTO.css                  28.72 kB │ gzip:  6.26 kB
+dist/assets/ChatPage-QbYoRrMi.js                 1.34 kB │ gzip:  0.73 kB
+dist/assets/icons-vendor-CkA-Mtiu.js             7.26 kB │ gzip:  2.95 kB
+dist/assets/AboutPage-C0R0cy2S.js                8.72 kB │ gzip:  2.75 kB
+dist/assets/ScanRxPage-TWr9WEM8.js               8.98 kB │ gzip:  3.08 kB
+dist/assets/SearchPage-CwaeiJsG.js               9.85 kB │ gzip:  3.58 kB
+dist/assets/DrugDetailsPage-B2GelR3c.js         16.02 kB │ gzip:  4.82 kB
+dist/assets/lenis-vendor-DpR_Btwg.js            22.35 kB │ gzip:  6.32 kB
+dist/assets/CategoriesPage-CZ9rg8Kw.js          24.69 kB │ gzip:  7.45 kB
+dist/assets/gsap-vendor-BiKpgMyt.js            114.55 kB │ gzip: 45.32 kB
+dist/assets/index-OvT1lp_r.js                  128.27 kB │ gzip: 42.43 kB
+dist/assets/motion-vendor-DBzv2nXg.js          128.84 kB │ gzip: 42.39 kB
+dist/assets/NearbyPharmaciesPage-zuZ5AGtG.js   173.01 kB │ gzip: 50.87 kB
+dist/assets/react-vendor-BCacOENi.js           221.84 kB │ gzip: 69.03 kB
+✓ built in 6.81s

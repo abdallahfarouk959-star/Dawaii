@@ -41,8 +41,11 @@ EMERGENCY = _c(
     r"can t breathe", r"difficulty breathing", r"unconscious", r"seizure", r"overdose",
 )
 SPECIAL_POPULATION = _c(
-    r"\bحامل\b", r"\bحمل\b", r"رضاعه", r"ارضع", r"رضيع", r"طفل", r"اطفال", r"بيبي",
-    r"\b(ابني|بنتي|ابنتي|ولدي|عيل)\b", r"pregnan", r"breastfeed", r"nursing mother",
+    r"(?<!\w)[وف]?(?:ال|لل|بال|ل|ب)?(?:حامل|حوامل|حمل|مرضعه?)(?!\w)",
+    r"رضاعه", r"ارضع", r"رضيع", r"طفل", r"اطفال", r"بيبي",
+    r"(?<!\w)[وف]?(?:برضع|بترضع|بيرضع)(?!\w)",
+    r"(?<!\w)[وف]?[لب]?(?:ابني|بنتي|ابنتي|ولدي|عيل)(?!\w)",
+    r"pregnan", r"breastfeed", r"nursing mother",
     r"\bchild", r"\bbaby\b", r"\binfant", r"toddler", r"\bkids?\b",
 )
 DOSE = _c(

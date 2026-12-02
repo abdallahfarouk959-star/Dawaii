@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  font-family: "Cairo", "Inter", sans-serif;
+  font-family: "Cairo", "Inter", "Segoe UI", Tahoma, Arial, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -37,7 +37,7 @@ body {
 }
 
 body {
-  font-family: "Cairo", "Inter", sans-serif;
+  font-family: "Cairo", "Inter", "Segoe UI", Tahoma, Arial, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
@@ -85,7 +85,8 @@ textarea::placeholder {
 }
 
 .page-gutter { padding-inline: var(--page-edge); }
-.font-english { font-family: "Inter", sans-serif; }
+/* Some Windows systems register a legacy symbol font under the name Inter. */
+.font-english { font-family: Arial, "Segoe UI", sans-serif; }
 .hero-glow {
   background: radial-gradient(circle at 78% 36%, rgba(163, 191, 168, 0.2), rgba(250, 250, 245, 0) 44%);
 }

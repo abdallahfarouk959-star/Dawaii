@@ -491,6 +491,7 @@ class ChatResponse(BaseModel):
     refused: bool = False
     refusal_reason: str | None = None
     next_question: NextQuestion | None = None
+    question_group: list[NextQuestion] = Field(default_factory=list)
     state: ChatState | None = None
     sources: list[SourceRef] = []
     disclaimer: Disclaimer = Disclaimer()

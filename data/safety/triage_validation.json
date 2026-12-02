@@ -2,22 +2,23 @@
   "passed": true,
   "errors": [],
   "counts": {
-    "questions": 39,
+    "questions": 44,
     "red_flags": 22,
     "symptoms": 13,
-    "screening_rules": 38
+    "screening_rules": 43,
+    "ingredient_rules": 12,
+    "product_context_bindings": 33
   },
   "sources": 17,
-  "review_pack_rows": 112,
+  "review_pack_rows": 167,
   "default_runtime_available": true,
   "preview_runtime_available": true,
-  "live_candidates": 0,
-  "product_recommendations_enabled": false,
+  "live_candidates": 19,
+  "product_recommendations_enabled": true,
   "whitelist_unchanged": true,
   "clinical_approval": true,
-  "runtime_status": "PRODUCTION_READY_SAFE_HANDOFF_ONLY",
+  "runtime_status": "FULL_PRODUCTION_OTC_ENABLED",
   "limitations": [
-    "Product-level OTC bindings and candidate rules remain empty; symptom recommendations stay disabled.",
-    "The saved-context API contract still requires a separate backend/frontend change."
+    "Structural validation complements the separate live catalog smoke and reviewed product/link audit."
   ]
 }

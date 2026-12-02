@@ -5,7 +5,9 @@
 ## 1) الأساسيات
 
 - الـ base: `/api/v1`
-- في التطوير: الباك على `http://localhost:8000`، والفرونت على `5173`، وVite عامل proxy لـ `/api`.
+- في التطوير: الباك على `http://127.0.0.1:8000`، والفرونت على المنفذ الذي يطبعه Vite (مثل `5173` أو `5174`)، وVite يمرر `/api` للباك. عميل الواجهة يستخدم `/api/v1` افتراضيًا، لذلك لا يتعطل الاتصال عند تغير منفذ Vite.
+- `VITE_API_BASE_URL` إعداد اختياري في `frontend/.env.local`. اتركه غير محدد أو اجعله `/api/v1` للتطوير المحلي. العنوان المطلق يتجاوز proxy ويحتاج سماح CORS للمنفذ الفعلي. في الإنتاج يلزم reverse proxy لمسار `/api` أو عنوان API عام مع CORS مضبوط.
+- على Windows، إذا مُنع مشغّل `uvicorn.exe` فاستخدم من مجلد `backend`: `..\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000`، وهو الأمر الذي نجح في سجل التشغيل. لا يلزم تعطيل Application Control أو تغيير سياسة الجهاز.
 - Swagger: `http://localhost:8000/docs`
 - الجاهز في المشروع: `src/lib/api.ts` (الـ client) و`src/types/api.ts` (الأنواع). استخدموهم.
 - مفيش تسجيل دخول.

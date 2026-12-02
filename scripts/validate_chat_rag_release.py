@@ -12,9 +12,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SAFETY = ROOT / "data/safety"
+OUTPUT = ROOT / "docs/qa/chat-20261202"
 PYTHON = ROOT / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-REPORT = SAFETY / "final_chat_rag_checks_20261201.json"
+REPORT = OUTPUT / "backend-final-checks.json"
 
 
 def commands() -> list[tuple[str, Path, list[str]]]:
@@ -24,7 +24,7 @@ def commands() -> list[tuple[str, Path, list[str]]]:
         ("pytest", ROOT / "backend", [
             python, "-B", "-m", "pytest", "tests", "scripts/test_otc_product_gate.py",
             "scripts/test_rag_release_guards.py", "-p", "no:cacheprovider",
-            "--junitxml=../data/safety/final_chat_rag_pytest_20261201.xml",
+            "--junitxml=../docs/qa/chat-20261202/backend-pytest.xml",
         ]),
         ("ruff_backend", ROOT / "backend", [python, "-B", "-m", "ruff", "check", "."]),
         ("ruff_root_scripts", ROOT, [
@@ -32,18 +32,24 @@ def commands() -> list[tuple[str, Path, list[str]]]:
             "scripts/audit_rag_catalog.py", "scripts/validate_chat_rag_release.py",
         ]),
         ("types", ROOT / "backend", [python, "-B", "-m", "scripts.check_types_sync"]),
-        ("profile_storage", ROOT / "frontend", [
+        ("frontend_tests", ROOT / "frontend", [
             "node", "--experimental-strip-types", "--test", "--test-reporter=tap",
-            "tests/healthProfile.test.mjs",
+            "tests/healthProfile.test.mjs", "tests/triageGroup.test.mjs",
         ]),
         ("frontend_build", ROOT / "frontend", npm),
         ("card_indexes", ROOT / "backend", [
-            python, "-B", "-m", "scripts.validate_card_indexes", "--preview",
-            str(ROOT / "tmp/rag-expanded-preview-20261201.db"),
+            python, "-B", "-m", "scripts.validate_card_indexes", "--out",
+            str(OUTPUT / "card-index-validation.json"),
+        ]),
+        ("triage", ROOT / "backend", [python, "-B", "-m", "scripts.validate_triage"]),
+        ("otc_readiness", ROOT, [
+            python, "-B", "backend/scripts/audit_otc_readiness.py",
+            "--json", str(OUTPUT / "otc-readiness.json"),
+            "--csv", str(OUTPUT / "otc-readiness.csv"),
         ]),
         ("smoke", ROOT, [
             python, "-B", "backend/scripts/smoke_catalog_rag.py", "--output",
-            "data/safety/final_chat_rag_smoke_20261201.json",
+            str(OUTPUT / "catalog-rag-smoke.json"),
         ]),
     ]
 
@@ -54,7 +60,7 @@ def main() -> int:
     args = parser.parse_args()
     if not PYTHON.is_file() or Path(sys.executable).resolve() != PYTHON.resolve():
         parser.error(f"Run this script with the repository-root virtual environment: {PYTHON}")
-    SAFETY.mkdir(parents=True, exist_ok=True)
+    OUTPUT.mkdir(parents=True, exist_ok=True)
     env = os.environ.copy()
     env["DAWAI_LLM_ENABLED"] = "false"
     env.pop("DAWAI_LLM_API_KEY", None)
@@ -65,7 +71,7 @@ def main() -> int:
     for name, cwd, argv in commands():
         if args.only and name not in args.only:
             continue
-        log_path = SAFETY / f"final_chat_rag_{name}_20261201.log"
+        log_path = OUTPUT / ("backend-pytest.log" if name == "pytest" else f"{name}.log")
         started = time.monotonic()
         print(f"Running {name}", flush=True)
         try:

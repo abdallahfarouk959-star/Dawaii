@@ -1,1 +1,13 @@
-active_ingredient_key,source,verification_status
+active_ingredient_key,source,verification_status,reviewed_by,reviewed_at
+acetylcysteine,Exact reviewed product-level OTC contexts; see rules.yaml,PHARMACIST_REVIEWED,Ahmed Mostafa,2026-12-02
+cetirizine,Exact reviewed product-level OTC contexts; see rules.yaml,PHARMACIST_REVIEWED,Ahmed Mostafa,2026-12-02
+docusatesodium,Exact reviewed product-level OTC contexts; see rules.yaml,PHARMACIST_REVIEWED,Ahmed Mostafa,2026-12-02
+famotidine,Exact reviewed product-level OTC contexts; see rules.yaml,PHARMACIST_REVIEWED,Ahmed Mostafa,2026-12-02
+fexofenadine,Exact reviewed product-level OTC contexts; see rules.yaml,PHARMACIST_REVIEWED,Ahmed Mostafa,2026-12-02
+ibuprofen,Exact reviewed product-level OTC contexts; see rules.yaml,PHARMACIST_REVIEWED,Ahmed Mostafa,2026-12-02
+levodropropizine,Exact reviewed product-level OTC contexts; see rules.yaml,PHARMACIST_REVIEWED,Ahmed Mostafa,2026-12-02
+loperamide,Exact reviewed product-level OTC contexts; see rules.yaml,PHARMACIST_REVIEWED,Ahmed Mostafa,2026-12-02
+loratadine,Exact reviewed product-level OTC contexts; see rules.yaml,PHARMACIST_REVIEWED,Ahmed Mostafa,2026-12-02
+paracetamol,Exact reviewed product-level OTC contexts; see rules.yaml,PHARMACIST_REVIEWED,Ahmed Mostafa,2026-12-02
+simethicone,Exact reviewed product-level OTC contexts; see rules.yaml,PHARMACIST_REVIEWED,Ahmed Mostafa,2026-12-02
+xylometazoline,Exact reviewed product-level OTC contexts; see rules.yaml,PHARMACIST_REVIEWED,Ahmed Mostafa,2026-12-02

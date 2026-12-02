@@ -1,9 +1,12 @@
 from dataclasses import replace
 from datetime import date
 
-from app.chat.triage.kb import Question
+import pytest
+
+from app.chat.triage.kb import Question, load_kb
 from app.chat.triage.otc_identity import identity_digest
 from app.chat.triage.products import ReviewedProductContext
+from app.config import Settings
 from app.models import Drug, OtcLink, OtcProduct
 
 
@@ -77,6 +80,48 @@ def test_chat_drug_info_and_alternatives(client):
     assert "قارن السعر" in alts["answer"]  # stale/missing prices never become "savings"
 
 
+def test_chat_combined_price_and_alternatives_uses_clean_product_query(client):
+    response = chat(client, "سعر BrandA 500 وبدائله")
+    assert response["intent"] == "ALTERNATIVES"
+    assert response["drug_ids"] == [1]
+    assert "BrandA 500: السعر 32 جنيه" in response["answer"]
+    assert "BrandB 500" in response["answer"]
+
+
+def test_unknown_skin_rash_stays_in_symptom_guidance_without_catalog_search(client, monkeypatch):
+    def never_search(*_args, **_kwargs):
+        raise AssertionError("An unknown symptom must not become a drug-name search.")
+
+    monkeypatch.setattr(client.app.state.matcher, "search", never_search)
+    response = chat(client, "عندي طفح جلدي")
+    assert response["intent"] == "SYMPTOM_GUIDE"
+    assert response["drug_ids"] == []
+    assert response["next_question"] is None
+    assert "الأعراض المتاحة" in response["answer"]
+
+
+@pytest.mark.parametrize("message,symptom_id", [
+    ("عندي حساسية في الأنف", "allergic_rhinitis"),
+    ("عندي حكة في العين", "allergic_eyes"),
+    ("عندي انسداد في الأنف", "nasal_congestion"),
+    ("عندي ألم في العضلات", "muscle_pain"),
+    ("عندي ألم في المفاصل", "joint_pain"),
+])
+def test_shipped_symptom_routes_accept_common_connective_phrasing(client, monkeypatch, message, symptom_id):
+    settings = Settings(_env_file=None)
+    client.app.state.triage_kb = load_kb(settings.triage_dir, settings.otc_whitelist_path)
+
+    def never_search(*_args, **_kwargs):
+        raise AssertionError("A known symptom must not become a drug-name search.")
+
+    monkeypatch.setattr(client.app.state.matcher, "search", never_search)
+    response = chat(client, message)
+    assert response["intent"] == "SYMPTOM_GUIDE"
+    assert response["state"]["symptom_id"] == symptom_id
+    assert response["next_question"] is not None
+    assert response["drug_ids"] == []
+
+
 def test_chat_refuses_and_escalates(client):
     assert chat(client, "كام حباية BrandA")["refusal_reason"] == "DOSE"
     assert chat(client, "عندي ألم في الصدر")["intent"] == "EMERGENCY"
@@ -91,15 +136,20 @@ def test_chat_symptom_flow_end_to_end(client, db):
     )
     kb.adult_question_id = "q_adult"
     context = ReviewedProductContext(
-        otc_id="test-otc-ingredient-x", ingredient_key="ingredient_x", dosage_form="TABLET",
+        otc_id="test-otc-paracetamol", ingredient_key="paracetamol", dosage_form="TABLET",
         route="ORAL", release_type="IMMEDIATE", max_duration_days=7,
         reviewed_by="test reviewer", reviewed_at=date(2026, 1, 1), source="test source",
         clinical_status="PHARMACIST_REVIEWED", symptom_id="test_symptom",
     )
-    kb.rules["ingredient_x"] = replace(kb.rules["ingredient_x"], product_contexts=(context,))
+    kb.rules["paracetamol"] = replace(
+        kb.rules.pop("ingredient_x"), ingredient="paracetamol", product_contexts=(context,),
+    )
+    kb.symptoms["test_symptom"] = replace(kb.symptoms["test_symptom"], candidates=("paracetamol",))
     drug = db.get(Drug, 12)
+    drug.active_ingredient_key = "paracetamol"
+    drug.active_ingredients = ["paracetamol"]
     db.add(OtcProduct(
-        otc_id=context.otc_id, trade_name="Test OTC ingredient_x", ingredient_names="ingredient_x",
+        otc_id=context.otc_id, trade_name="Test OTC paracetamol", ingredient_names="paracetamol",
         form_group="TABLET", release_hint="IMMEDIATE_OR_UNSPECIFIED", strength_raw="500 mg",
         adult_ok=True, pediatric_only=False, min_age_years=18, as_in_leaflet=False,
         needs_review=False, source="test source", verification_status="PHARMACIST_REVIEWED",

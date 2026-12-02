@@ -9,9 +9,20 @@ This repository is an architecture scaffold. Every Python, TypeScript, and TSX f
 1. Read [ARCHITECTURE.md](ARCHITECTURE.md) for boundaries, decisions, data semantics, and the shared contract registry.
 2. Read [TEAM_OWNERSHIP.md](TEAM_OWNERSHIP.md) for file ownership, review responsibilities, and implementation order.
 3. Read [data/raw/README.md](data/raw/README.md) before supplying licensed and attributable datasets.
-4. **للفريق بالكامل (الباك اند / الفرونت اند / الداتا / الـ RAG):** اقرأ الدليل العربي الكامل في [scripts/dwaprices/README.md](scripts/dwaprices/README.md) و[data/DATA_MANAGEMENT_GUIDE.md](data/DATA_MANAGEMENT_GUIDE.md) وشغّل `python scripts/dwaprices/unpack_data.py --force` لفك قاعدة البيانات الموحّدة (`data/dawai.db`) وملف الـ RAG الموحّد (`data/processed/rag_documents.jsonl`) فورًا.
+4. **للفريق بالكامل (الباك اند / الفرونت اند / الداتا / الـ RAG):** اقرأ [دليل الداتا](scripts/dwaprices/README.md) و[دليل الإدارة](data/DATA_MANAGEMENT_GUIDE.md)، وفك الكتالوج ثم طبّق اعتماد OTC كما في الأوامر التالية؛ `data/dawai.db` المحلي غير متتبّع في Git.
 5. Read the blueprint in each assigned source file before implementing it.
 6. Agree on the contract and clinical review questions below before replacing blueprints with implementation.
+
+```powershell
+# من جذر المشروع، بعد تجهيز البيئة الافتراضية ومتطلبات backend/requirements-dev.txt:
+.\.venv\Scripts\python.exe -B scripts/dwaprices/unpack_data.py --force
+Push-Location backend
+..\.venv\Scripts\python.exe -B -m scripts.activate_reviewed_otc --apply
+..\.venv\Scripts\python.exe -B -m scripts.validate_triage
+Pop-Location
+```
+
+`FULL_PRODUCTION_OTC_ENABLED` يحمل اعتماد `Ahmed Mostafa` بتاريخ `2026-12-02`. يجب تطبيق أمر الاعتماد بعد كل فك جديد للكتالوج؛ يحفظ نسخة احتياطية، ويتحقق من البصمات والمراجعات والمسارات الثلاثة عشر قبل التفعيل. [تفاصيل حواجز OTC ومدخلات المراجعة](data/triage/README.md).
 
 ## Directory map
 

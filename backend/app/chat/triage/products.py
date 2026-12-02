@@ -18,6 +18,7 @@ from sqlalchemy.orm import Session
 
 from ...models import Drug
 from .otc_identity import identity_digest, ingredient_identity, strength_identity
+from .otc_scope import approved_otc_scope
 
 _SHA256 = re.compile(r"[a-f0-9]{64}\Z")
 _RELEASES = {"IMMEDIATE_OR_UNSPECIFIED": {"IMMEDIATE"}, "EXTENDED": {"EXTENDED"}}
@@ -98,6 +99,8 @@ def _adult_metadata(product, context: ReviewedProductContext) -> bool:
 
 
 def _catalog_matches(product, link, drug: Drug, context: ReviewedProductContext) -> bool:
+    if not approved_otc_scope(drug.active_ingredient_key, drug.route):
+        return False
     if (drug.in_core is not True or drug.product_type != "MEDICINE" or drug.equivalence_status != "OK"
             or drug.needs_review is not False or drug.possible_duplicate is not False
             or drug.unavailable is not False or drug.release_assumed is not False or drug.release_risk is not False):

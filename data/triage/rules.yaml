@@ -1,13 +1,1263 @@
 schema_version: 1
 clinical_status: PHARMACIST_REVIEWED
-runtime_status: PRODUCTION_READY_SAFE_HANDOFF_ONLY
+runtime_status: FULL_PRODUCTION_OTC_ENABLED
 accessed_at: '2026-12-01'
 allowed_answers:
 - 'yes'
 - 'no'
 - unknown
 unknown_action: HANDOFF
-rules: []
+rules:
+- ingredient: paracetamol
+  requires:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  exclude_if:
+  - fact: q_adult
+    value: 'no'
+  - fact: q_pregnancy_breastfeeding
+    value: 'yes'
+  - fact: q_chronic_conditions_medicines
+    value: 'yes'
+  - fact: q_medicine_allergy
+    value: 'yes'
+  reason_ar: المادة غير مناسبة للإجابات الحالية؛ راجع الصيدلي.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  dispensing_scope: OTC
+  sources:
+  - source_id: nhs_headaches
+    name: NHS - Headaches
+    url: https://www.nhs.uk/symptoms/headaches/
+    section: 'Headaches; Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:;
+      Non-urgent advice: See a GP if:'
+    section_locators:
+    - Headaches
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  product_contexts:
+  - otc_id: bb2e284d436f
+    symptom_id: headache
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/symptoms/headaches/'
+    sources:
+    - source_id: nhs_headaches
+      name: NHS - Headaches
+      url: https://www.nhs.uk/symptoms/headaches/
+      section: 'Headaches; Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:;
+        Non-urgent advice: See a GP if:'
+      section_locators:
+      - Headaches
+      - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+      - 'Non-urgent advice: See a GP if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+  - otc_id: bb2e284d436f
+    symptom_id: fever
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/symptoms/fever-in-adults/'
+    sources:
+    - source_id: nhs_fever
+      name: NHS - High temperature (fever) in adults
+      url: https://www.nhs.uk/symptoms/fever-in-adults/
+      section: 'High temperature (fever) in adults; Urgent advice: Ask for an urgent GP appointment or
+        get help from NHS 111 if you have:'
+      section_locators:
+      - High temperature (fever) in adults
+      - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if you have:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+  - otc_id: bb2e284d436f
+    symptom_id: muscle_pain
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/conditions/sprains-and-strains/'
+    sources:
+    - source_id: nhs_sprains
+      name: NHS - Sprains and strains
+      url: https://www.nhs.uk/conditions/sprains-and-strains/
+      section: 'Sprains and strains; Urgent advice: Get help from NHS 111 if:; Non-urgent advice: See
+        a GP if:'
+      section_locators:
+      - Sprains and strains
+      - 'Urgent advice: Get help from NHS 111 if:'
+      - 'Non-urgent advice: See a GP if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+  - otc_id: bb2e284d436f
+    symptom_id: joint_pain
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/symptoms/joint-pain/'
+    sources:
+    - source_id: nhs_joint
+      name: NHS - Joint pain
+      url: https://www.nhs.uk/symptoms/joint-pain/
+      section: 'Joint pain; Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:;
+        Non-urgent advice: See a GP if:'
+      section_locators:
+      - Joint pain
+      - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+      - 'Non-urgent advice: See a GP if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+- ingredient: ibuprofen
+  requires:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  - q_nsaid_risk
+  exclude_if:
+  - fact: q_adult
+    value: 'no'
+  - fact: q_pregnancy_breastfeeding
+    value: 'yes'
+  - fact: q_chronic_conditions_medicines
+    value: 'yes'
+  - fact: q_medicine_allergy
+    value: 'yes'
+  - fact: q_nsaid_risk
+    value: 'yes'
+  reason_ar: المادة غير مناسبة للإجابات الحالية؛ راجع الصيدلي.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  dispensing_scope: OTC
+  sources:
+  - source_id: nhs_sprains
+    name: NHS - Sprains and strains
+    url: https://www.nhs.uk/conditions/sprains-and-strains/
+    section: 'Sprains and strains; Urgent advice: Get help from NHS 111 if:; Non-urgent advice: See a
+      GP if:'
+    section_locators:
+    - Sprains and strains
+    - 'Urgent advice: Get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  product_contexts:
+  - otc_id: a3a56ecbcb5b
+    symptom_id: muscle_pain
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 2
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/conditions/sprains-and-strains/'
+    sources:
+    - source_id: nhs_sprains
+      name: NHS - Sprains and strains
+      url: https://www.nhs.uk/conditions/sprains-and-strains/
+      section: 'Sprains and strains; Urgent advice: Get help from NHS 111 if:; Non-urgent advice: See
+        a GP if:'
+      section_locators:
+      - Sprains and strains
+      - 'Urgent advice: Get help from NHS 111 if:'
+      - 'Non-urgent advice: See a GP if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+  - otc_id: 4ce6e8877f3e
+    symptom_id: muscle_pain
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 2
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/conditions/sprains-and-strains/'
+    sources:
+    - source_id: nhs_sprains
+      name: NHS - Sprains and strains
+      url: https://www.nhs.uk/conditions/sprains-and-strains/
+      section: 'Sprains and strains; Urgent advice: Get help from NHS 111 if:; Non-urgent advice: See
+        a GP if:'
+      section_locators:
+      - Sprains and strains
+      - 'Urgent advice: Get help from NHS 111 if:'
+      - 'Non-urgent advice: See a GP if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+  - otc_id: a3a56ecbcb5b
+    symptom_id: joint_pain
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 2
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/symptoms/joint-pain/'
+    sources:
+    - source_id: nhs_joint
+      name: NHS - Joint pain
+      url: https://www.nhs.uk/symptoms/joint-pain/
+      section: 'Joint pain; Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:;
+        Non-urgent advice: See a GP if:'
+      section_locators:
+      - Joint pain
+      - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+      - 'Non-urgent advice: See a GP if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+  - otc_id: 4ce6e8877f3e
+    symptom_id: joint_pain
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 2
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/symptoms/joint-pain/'
+    sources:
+    - source_id: nhs_joint
+      name: NHS - Joint pain
+      url: https://www.nhs.uk/symptoms/joint-pain/
+      section: 'Joint pain; Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:;
+        Non-urgent advice: See a GP if:'
+      section_locators:
+      - Joint pain
+      - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+      - 'Non-urgent advice: See a GP if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+- ingredient: cetirizine
+  requires:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  exclude_if:
+  - fact: q_adult
+    value: 'no'
+  - fact: q_pregnancy_breastfeeding
+    value: 'yes'
+  - fact: q_chronic_conditions_medicines
+    value: 'yes'
+  - fact: q_medicine_allergy
+    value: 'yes'
+  reason_ar: المادة غير مناسبة للإجابات الحالية؛ راجع الصيدلي.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  dispensing_scope: OTC
+  sources:
+  - source_id: nhs_rhinitis
+    name: NHS - Allergic rhinitis
+    url: https://www.nhs.uk/conditions/allergic-rhinitis/
+    section: 'Allergic rhinitis; Non-urgent advice: See a GP if:'
+    section_locators:
+    - Allergic rhinitis
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  product_contexts:
+  - otc_id: 400f5935e97e
+    symptom_id: allergic_rhinitis
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/conditions/allergic-rhinitis/'
+    sources:
+    - source_id: nhs_rhinitis
+      name: NHS - Allergic rhinitis
+      url: https://www.nhs.uk/conditions/allergic-rhinitis/
+      section: 'Allergic rhinitis; Non-urgent advice: See a GP if:'
+      section_locators:
+      - Allergic rhinitis
+      - 'Non-urgent advice: See a GP if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+  - otc_id: 2c71c6f52b4e
+    symptom_id: allergic_rhinitis
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/conditions/allergic-rhinitis/'
+    sources:
+    - source_id: nhs_rhinitis
+      name: NHS - Allergic rhinitis
+      url: https://www.nhs.uk/conditions/allergic-rhinitis/
+      section: 'Allergic rhinitis; Non-urgent advice: See a GP if:'
+      section_locators:
+      - Allergic rhinitis
+      - 'Non-urgent advice: See a GP if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+  - otc_id: 400f5935e97e
+    symptom_id: allergic_eyes
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/symptoms/red-eye/;
+      https://www.nhs.uk/conditions/allergic-rhinitis/'
+    sources:
+    - source_id: nhs_eye
+      name: NHS - Red eye
+      url: https://www.nhs.uk/symptoms/red-eye/
+      section: 'Red eye; Urgent advice: Ask for an urgent appointment with a GP or optician, or get help
+        from NHS 111 if:; Non-urgent advice: See a GP or optician if:'
+      section_locators:
+      - Red eye
+      - 'Urgent advice: Ask for an urgent appointment with a GP or optician, or get help from NHS 111
+        if:'
+      - 'Non-urgent advice: See a GP or optician if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    - &id001
+      source_id: nhs_rhinitis
+      name: NHS - Allergic rhinitis
+      url: https://www.nhs.uk/conditions/allergic-rhinitis/
+      section: 'Allergic rhinitis; Non-urgent advice: See a GP if:'
+      section_locators:
+      - Allergic rhinitis
+      - 'Non-urgent advice: See a GP if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+  - otc_id: 2c71c6f52b4e
+    symptom_id: allergic_eyes
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/symptoms/red-eye/;
+      https://www.nhs.uk/conditions/allergic-rhinitis/'
+    sources:
+    - source_id: nhs_eye
+      name: NHS - Red eye
+      url: https://www.nhs.uk/symptoms/red-eye/
+      section: 'Red eye; Urgent advice: Ask for an urgent appointment with a GP or optician, or get help
+        from NHS 111 if:; Non-urgent advice: See a GP or optician if:'
+      section_locators:
+      - Red eye
+      - 'Urgent advice: Ask for an urgent appointment with a GP or optician, or get help from NHS 111
+        if:'
+      - 'Non-urgent advice: See a GP or optician if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    - *id001
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+- ingredient: loratadine
+  requires:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  exclude_if:
+  - fact: q_adult
+    value: 'no'
+  - fact: q_pregnancy_breastfeeding
+    value: 'yes'
+  - fact: q_chronic_conditions_medicines
+    value: 'yes'
+  - fact: q_medicine_allergy
+    value: 'yes'
+  reason_ar: المادة غير مناسبة للإجابات الحالية؛ راجع الصيدلي.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  dispensing_scope: OTC
+  sources:
+  - source_id: nhs_rhinitis
+    name: NHS - Allergic rhinitis
+    url: https://www.nhs.uk/conditions/allergic-rhinitis/
+    section: 'Allergic rhinitis; Non-urgent advice: See a GP if:'
+    section_locators:
+    - Allergic rhinitis
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  product_contexts:
+  - otc_id: 85266ff47b52
+    symptom_id: allergic_rhinitis
+    dosage_form: SYRUP
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/conditions/allergic-rhinitis/'
+    sources:
+    - source_id: nhs_rhinitis
+      name: NHS - Allergic rhinitis
+      url: https://www.nhs.uk/conditions/allergic-rhinitis/
+      section: 'Allergic rhinitis; Non-urgent advice: See a GP if:'
+      section_locators:
+      - Allergic rhinitis
+      - 'Non-urgent advice: See a GP if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+  - otc_id: eedb8f7bb950
+    symptom_id: allergic_rhinitis
+    dosage_form: SYRUP
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/conditions/allergic-rhinitis/'
+    sources:
+    - source_id: nhs_rhinitis
+      name: NHS - Allergic rhinitis
+      url: https://www.nhs.uk/conditions/allergic-rhinitis/
+      section: 'Allergic rhinitis; Non-urgent advice: See a GP if:'
+      section_locators:
+      - Allergic rhinitis
+      - 'Non-urgent advice: See a GP if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+  - otc_id: 85266ff47b52
+    symptom_id: allergic_eyes
+    dosage_form: SYRUP
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/symptoms/red-eye/;
+      https://www.nhs.uk/conditions/allergic-rhinitis/'
+    sources:
+    - source_id: nhs_eye
+      name: NHS - Red eye
+      url: https://www.nhs.uk/symptoms/red-eye/
+      section: 'Red eye; Urgent advice: Ask for an urgent appointment with a GP or optician, or get help
+        from NHS 111 if:; Non-urgent advice: See a GP or optician if:'
+      section_locators:
+      - Red eye
+      - 'Urgent advice: Ask for an urgent appointment with a GP or optician, or get help from NHS 111
+        if:'
+      - 'Non-urgent advice: See a GP or optician if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    - *id001
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+  - otc_id: eedb8f7bb950
+    symptom_id: allergic_eyes
+    dosage_form: SYRUP
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/symptoms/red-eye/;
+      https://www.nhs.uk/conditions/allergic-rhinitis/'
+    sources:
+    - source_id: nhs_eye
+      name: NHS - Red eye
+      url: https://www.nhs.uk/symptoms/red-eye/
+      section: 'Red eye; Urgent advice: Ask for an urgent appointment with a GP or optician, or get help
+        from NHS 111 if:; Non-urgent advice: See a GP or optician if:'
+      section_locators:
+      - Red eye
+      - 'Urgent advice: Ask for an urgent appointment with a GP or optician, or get help from NHS 111
+        if:'
+      - 'Non-urgent advice: See a GP or optician if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    - *id001
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+- ingredient: fexofenadine
+  requires:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  exclude_if:
+  - fact: q_adult
+    value: 'no'
+  - fact: q_pregnancy_breastfeeding
+    value: 'yes'
+  - fact: q_chronic_conditions_medicines
+    value: 'yes'
+  - fact: q_medicine_allergy
+    value: 'yes'
+  reason_ar: المادة غير مناسبة للإجابات الحالية؛ راجع الصيدلي.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  dispensing_scope: OTC
+  sources:
+  - source_id: nhs_rhinitis
+    name: NHS - Allergic rhinitis
+    url: https://www.nhs.uk/conditions/allergic-rhinitis/
+    section: 'Allergic rhinitis; Non-urgent advice: See a GP if:'
+    section_locators:
+    - Allergic rhinitis
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  product_contexts:
+  - otc_id: 0de8616f7116
+    symptom_id: allergic_rhinitis
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/conditions/allergic-rhinitis/'
+    sources:
+    - source_id: nhs_rhinitis
+      name: NHS - Allergic rhinitis
+      url: https://www.nhs.uk/conditions/allergic-rhinitis/
+      section: 'Allergic rhinitis; Non-urgent advice: See a GP if:'
+      section_locators:
+      - Allergic rhinitis
+      - 'Non-urgent advice: See a GP if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+  - otc_id: 59b01bda87be
+    symptom_id: allergic_rhinitis
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/conditions/allergic-rhinitis/'
+    sources:
+    - source_id: nhs_rhinitis
+      name: NHS - Allergic rhinitis
+      url: https://www.nhs.uk/conditions/allergic-rhinitis/
+      section: 'Allergic rhinitis; Non-urgent advice: See a GP if:'
+      section_locators:
+      - Allergic rhinitis
+      - 'Non-urgent advice: See a GP if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+  - otc_id: 000e239b738a
+    symptom_id: allergic_rhinitis
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/conditions/allergic-rhinitis/'
+    sources:
+    - source_id: nhs_rhinitis
+      name: NHS - Allergic rhinitis
+      url: https://www.nhs.uk/conditions/allergic-rhinitis/
+      section: 'Allergic rhinitis; Non-urgent advice: See a GP if:'
+      section_locators:
+      - Allergic rhinitis
+      - 'Non-urgent advice: See a GP if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+  - otc_id: cce2a2583a96
+    symptom_id: allergic_rhinitis
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/conditions/allergic-rhinitis/'
+    sources:
+    - source_id: nhs_rhinitis
+      name: NHS - Allergic rhinitis
+      url: https://www.nhs.uk/conditions/allergic-rhinitis/
+      section: 'Allergic rhinitis; Non-urgent advice: See a GP if:'
+      section_locators:
+      - Allergic rhinitis
+      - 'Non-urgent advice: See a GP if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+  - otc_id: b75e24b8614d
+    symptom_id: allergic_rhinitis
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/conditions/allergic-rhinitis/'
+    sources:
+    - source_id: nhs_rhinitis
+      name: NHS - Allergic rhinitis
+      url: https://www.nhs.uk/conditions/allergic-rhinitis/
+      section: 'Allergic rhinitis; Non-urgent advice: See a GP if:'
+      section_locators:
+      - Allergic rhinitis
+      - 'Non-urgent advice: See a GP if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+  - otc_id: 0de8616f7116
+    symptom_id: allergic_eyes
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/symptoms/red-eye/;
+      https://www.nhs.uk/conditions/allergic-rhinitis/'
+    sources:
+    - source_id: nhs_eye
+      name: NHS - Red eye
+      url: https://www.nhs.uk/symptoms/red-eye/
+      section: 'Red eye; Urgent advice: Ask for an urgent appointment with a GP or optician, or get help
+        from NHS 111 if:; Non-urgent advice: See a GP or optician if:'
+      section_locators:
+      - Red eye
+      - 'Urgent advice: Ask for an urgent appointment with a GP or optician, or get help from NHS 111
+        if:'
+      - 'Non-urgent advice: See a GP or optician if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    - *id001
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+  - otc_id: 59b01bda87be
+    symptom_id: allergic_eyes
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/symptoms/red-eye/;
+      https://www.nhs.uk/conditions/allergic-rhinitis/'
+    sources:
+    - source_id: nhs_eye
+      name: NHS - Red eye
+      url: https://www.nhs.uk/symptoms/red-eye/
+      section: 'Red eye; Urgent advice: Ask for an urgent appointment with a GP or optician, or get help
+        from NHS 111 if:; Non-urgent advice: See a GP or optician if:'
+      section_locators:
+      - Red eye
+      - 'Urgent advice: Ask for an urgent appointment with a GP or optician, or get help from NHS 111
+        if:'
+      - 'Non-urgent advice: See a GP or optician if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    - *id001
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+  - otc_id: 000e239b738a
+    symptom_id: allergic_eyes
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/symptoms/red-eye/;
+      https://www.nhs.uk/conditions/allergic-rhinitis/'
+    sources:
+    - source_id: nhs_eye
+      name: NHS - Red eye
+      url: https://www.nhs.uk/symptoms/red-eye/
+      section: 'Red eye; Urgent advice: Ask for an urgent appointment with a GP or optician, or get help
+        from NHS 111 if:; Non-urgent advice: See a GP or optician if:'
+      section_locators:
+      - Red eye
+      - 'Urgent advice: Ask for an urgent appointment with a GP or optician, or get help from NHS 111
+        if:'
+      - 'Non-urgent advice: See a GP or optician if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    - *id001
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+  - otc_id: cce2a2583a96
+    symptom_id: allergic_eyes
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/symptoms/red-eye/;
+      https://www.nhs.uk/conditions/allergic-rhinitis/'
+    sources:
+    - source_id: nhs_eye
+      name: NHS - Red eye
+      url: https://www.nhs.uk/symptoms/red-eye/
+      section: 'Red eye; Urgent advice: Ask for an urgent appointment with a GP or optician, or get help
+        from NHS 111 if:; Non-urgent advice: See a GP or optician if:'
+      section_locators:
+      - Red eye
+      - 'Urgent advice: Ask for an urgent appointment with a GP or optician, or get help from NHS 111
+        if:'
+      - 'Non-urgent advice: See a GP or optician if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    - *id001
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+  - otc_id: b75e24b8614d
+    symptom_id: allergic_eyes
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/symptoms/red-eye/;
+      https://www.nhs.uk/conditions/allergic-rhinitis/'
+    sources:
+    - source_id: nhs_eye
+      name: NHS - Red eye
+      url: https://www.nhs.uk/symptoms/red-eye/
+      section: 'Red eye; Urgent advice: Ask for an urgent appointment with a GP or optician, or get help
+        from NHS 111 if:; Non-urgent advice: See a GP or optician if:'
+      section_locators:
+      - Red eye
+      - 'Urgent advice: Ask for an urgent appointment with a GP or optician, or get help from NHS 111
+        if:'
+      - 'Non-urgent advice: See a GP or optician if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    - *id001
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+- ingredient: famotidine
+  requires:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  exclude_if:
+  - fact: q_adult
+    value: 'no'
+  - fact: q_pregnancy_breastfeeding
+    value: 'yes'
+  - fact: q_chronic_conditions_medicines
+    value: 'yes'
+  - fact: q_medicine_allergy
+    value: 'yes'
+  reason_ar: المادة غير مناسبة للإجابات الحالية؛ راجع الصيدلي.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  dispensing_scope: OTC
+  sources:
+  - source_id: nhs_reflux
+    name: NHS - Heartburn and acid reflux
+    url: https://www.nhs.uk/conditions/heartburn-and-acid-reflux/
+    section: 'Heartburn and acid reflux; Non-urgent advice: See a GP if:'
+    section_locators:
+    - Heartburn and acid reflux
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  product_contexts:
+  - otc_id: 3f919d18afc9
+    symptom_id: reflux
+    dosage_form: SACHET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/conditions/heartburn-and-acid-reflux/'
+    sources:
+    - source_id: nhs_reflux
+      name: NHS - Heartburn and acid reflux
+      url: https://www.nhs.uk/conditions/heartburn-and-acid-reflux/
+      section: 'Heartburn and acid reflux; Non-urgent advice: See a GP if:'
+      section_locators:
+      - Heartburn and acid reflux
+      - 'Non-urgent advice: See a GP if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+- ingredient: docusatesodium
+  requires:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  exclude_if:
+  - fact: q_adult
+    value: 'no'
+  - fact: q_pregnancy_breastfeeding
+    value: 'yes'
+  - fact: q_chronic_conditions_medicines
+    value: 'yes'
+  - fact: q_medicine_allergy
+    value: 'yes'
+  reason_ar: المادة غير مناسبة للإجابات الحالية؛ راجع الصيدلي.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  dispensing_scope: OTC
+  sources:
+  - source_id: nhs_constipation
+    name: NHS - Constipation
+    url: https://www.nhs.uk/conditions/constipation/
+    section: 'Constipation; Non-urgent advice: See a GP if you:'
+    section_locators:
+    - Constipation
+    - 'Non-urgent advice: See a GP if you:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  product_contexts:
+  - otc_id: 2314ff366385
+    symptom_id: constipation
+    dosage_form: SYRUP
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/conditions/constipation/'
+    sources:
+    - source_id: nhs_constipation
+      name: NHS - Constipation
+      url: https://www.nhs.uk/conditions/constipation/
+      section: 'Constipation; Non-urgent advice: See a GP if you:'
+      section_locators:
+      - Constipation
+      - 'Non-urgent advice: See a GP if you:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+- ingredient: simethicone
+  requires:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  - q_abdomen_gas
+  exclude_if:
+  - fact: q_adult
+    value: 'no'
+  - fact: q_pregnancy_breastfeeding
+    value: 'yes'
+  - fact: q_chronic_conditions_medicines
+    value: 'yes'
+  - fact: q_medicine_allergy
+    value: 'yes'
+  - fact: q_abdomen_gas
+    value: 'no'
+  reason_ar: المادة غير مناسبة للإجابات الحالية؛ راجع الصيدلي.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  dispensing_scope: OTC
+  sources:
+  - source_id: nhs_abdominal
+    name: NHS - Stomach ache
+    url: https://www.nhs.uk/symptoms/stomach-ache/
+    section: 'Stomach ache; Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:;
+      Non-urgent advice: See a GP if:'
+    section_locators:
+    - Stomach ache
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  product_contexts:
+  - otc_id: 077fcdd266b7
+    symptom_id: abdominal_pain
+    dosage_form: FILM
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/symptoms/stomach-ache/'
+    sources:
+    - source_id: nhs_abdominal
+      name: NHS - Stomach ache
+      url: https://www.nhs.uk/symptoms/stomach-ache/
+      section: 'Stomach ache; Urgent advice: Ask for an urgent GP appointment or get help from NHS 111
+        if:; Non-urgent advice: See a GP if:'
+      section_locators:
+      - Stomach ache
+      - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+      - 'Non-urgent advice: See a GP if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+- ingredient: loperamide
+  requires:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  - q_diarrhoea_otc_exclusions
+  exclude_if:
+  - fact: q_adult
+    value: 'no'
+  - fact: q_pregnancy_breastfeeding
+    value: 'yes'
+  - fact: q_chronic_conditions_medicines
+    value: 'yes'
+  - fact: q_medicine_allergy
+    value: 'yes'
+  - fact: q_diarrhoea_otc_exclusions
+    value: 'yes'
+  reason_ar: المادة غير مناسبة للإجابات الحالية؛ راجع الصيدلي.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  dispensing_scope: OTC
+  sources:
+  - source_id: nhs_diarrhoea
+    name: NHS - Diarrhoea and vomiting
+    url: https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/
+    section: 'Diarrhoea and vomiting; Urgent advice: Call 111 now if:'
+    section_locators:
+    - Diarrhoea and vomiting
+    - 'Urgent advice: Call 111 now if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  product_contexts:
+  - otc_id: daf9a78048f8
+    symptom_id: diarrhoea
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 2
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/'
+    sources:
+    - source_id: nhs_diarrhoea
+      name: NHS - Diarrhoea and vomiting
+      url: https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/
+      section: 'Diarrhoea and vomiting; Urgent advice: Call 111 now if:'
+      section_locators:
+      - Diarrhoea and vomiting
+      - 'Urgent advice: Call 111 now if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+- ingredient: acetylcysteine
+  requires:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  - q_cough_phlegm
+  exclude_if:
+  - fact: q_adult
+    value: 'no'
+  - fact: q_pregnancy_breastfeeding
+    value: 'yes'
+  - fact: q_chronic_conditions_medicines
+    value: 'yes'
+  - fact: q_medicine_allergy
+    value: 'yes'
+  - fact: q_cough_phlegm
+    value: 'no'
+  reason_ar: المادة غير مناسبة للإجابات الحالية؛ راجع الصيدلي.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  dispensing_scope: OTC
+  sources:
+  - source_id: nhs_cough
+    name: NHS - Cough
+    url: https://www.nhs.uk/symptoms/cough/
+    section: 'Cough; Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:; Non-urgent
+      advice: See a GP if:'
+    section_locators:
+    - Cough
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  product_contexts:
+  - otc_id: ddaed170dd09
+    symptom_id: productive_cough
+    dosage_form: SACHET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/symptoms/cough/'
+    sources:
+    - source_id: nhs_cough
+      name: NHS - Cough
+      url: https://www.nhs.uk/symptoms/cough/
+      section: 'Cough; Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:; Non-urgent
+        advice: See a GP if:'
+      section_locators:
+      - Cough
+      - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+      - 'Non-urgent advice: See a GP if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+- ingredient: levodropropizine
+  requires:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  - q_cough_phlegm
+  exclude_if:
+  - fact: q_adult
+    value: 'no'
+  - fact: q_pregnancy_breastfeeding
+    value: 'yes'
+  - fact: q_chronic_conditions_medicines
+    value: 'yes'
+  - fact: q_medicine_allergy
+    value: 'yes'
+  - fact: q_cough_phlegm
+    value: 'yes'
+  reason_ar: المادة غير مناسبة للإجابات الحالية؛ راجع الصيدلي.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  dispensing_scope: OTC
+  sources:
+  - source_id: nhs_cough
+    name: NHS - Cough
+    url: https://www.nhs.uk/symptoms/cough/
+    section: 'Cough; Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:; Non-urgent
+      advice: See a GP if:'
+    section_locators:
+    - Cough
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  product_contexts:
+  - otc_id: a47f27c5498a
+    symptom_id: dry_cough
+    dosage_form: TABLET
+    route: ORAL
+    release_type: IMMEDIATE
+    max_duration_days: 3
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/symptoms/cough/'
+    sources:
+    - source_id: nhs_cough
+      name: NHS - Cough
+      url: https://www.nhs.uk/symptoms/cough/
+      section: 'Cough; Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:; Non-urgent
+        advice: See a GP if:'
+      section_locators:
+      - Cough
+      - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+      - 'Non-urgent advice: See a GP if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
+- ingredient: xylometazoline
+  requires:
+  - q_adult
+  - q_pregnancy_breastfeeding
+  - q_chronic_conditions_medicines
+  - q_medicine_allergy
+  - q_nasal_otc_duration
+  exclude_if:
+  - fact: q_adult
+    value: 'no'
+  - fact: q_pregnancy_breastfeeding
+    value: 'yes'
+  - fact: q_chronic_conditions_medicines
+    value: 'yes'
+  - fact: q_medicine_allergy
+    value: 'yes'
+  - fact: q_nasal_otc_duration
+    value: 'yes'
+  reason_ar: المادة غير مناسبة للإجابات الحالية؛ راجع الصيدلي.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  dispensing_scope: OTC
+  sources:
+  - source_id: nhs_sinusitis
+    name: NHS - Sinusitis (sinus infection)
+    url: https://www.nhs.uk/conditions/sinusitis-sinus-infection/
+    section: 'Sinusitis (sinus infection); Urgent advice: Ask for an urgent GP appointment or get help
+      from NHS 111 if:; Non-urgent advice: See a pharmacist if:'
+    section_locators:
+    - Sinusitis (sinus infection)
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a pharmacist if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  product_contexts:
+  - otc_id: 05f3495eeb5f
+    symptom_id: nasal_congestion
+    dosage_form: DROPS
+    route: NASAL
+    release_type: IMMEDIATE
+    max_duration_days: 2
+    clinical_status: PHARMACIST_REVIEWED
+    review:
+      reviewed_by: Ahmed Mostafa
+      reviewed_at: '2026-12-02'
+    source: 'EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001); https://www.nhs.uk/conditions/sinusitis-sinus-infection/'
+    sources:
+    - source_id: nhs_sinusitis
+      name: NHS - Sinusitis (sinus infection)
+      url: https://www.nhs.uk/conditions/sinusitis-sinus-infection/
+      section: 'Sinusitis (sinus infection); Urgent advice: Ask for an urgent GP appointment or get help
+        from NHS 111 if:; Non-urgent advice: See a pharmacist if:'
+      section_locators:
+      - Sinusitis (sinus infection)
+      - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+      - 'Non-urgent advice: See a pharmacist if:'
+      accessed_at: '2026-12-01'
+      http_status: 200
+    review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+      2026-12-02.
 symptoms:
 - id: headache
   name_ar: الصداع
@@ -15,11 +1265,12 @@ symptoms:
   - صداع
   - وجع راس
   - وجع الرأس
-  candidates: []
+  candidates:
+  - paracetamol
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_headaches
     name: NHS - Headaches
@@ -60,20 +1311,21 @@ symptoms:
   - screen_headache_vomit_vision
   - screen_headache_triggers
   - screen_headache_persistent
-  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
-  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
-    loader.
+  terminal_action: REVIEWED_PRODUCT_LEVEL_OTC_AFTER_ALL_SAFETY_GATES
+  runtime_note: Exact reviewed OTC products only; all red flags, adult, contraindication and symptom-specific
+    checks must pass.
 - id: fever
   name_ar: السخونية
   synonyms_ar:
   - سخونية
   - حمى
   - حرارتي عالية
-  candidates: []
+  candidates:
+  - paracetamol
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_fever
     name: NHS - High temperature (fever) in adults
@@ -106,20 +1358,21 @@ symptoms:
   - screen_chronic_conditions_medicines
   - screen_medicine_allergy
   - screen_fever_not_improving
-  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
-  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
-    loader.
+  terminal_action: REVIEWED_PRODUCT_LEVEL_OTC_AFTER_ALL_SAFETY_GATES
+  runtime_note: Exact reviewed OTC products only; all red flags, adult, contraindication and symptom-specific
+    checks must pass.
 - id: reflux
   name_ar: الحموضة وارتجاع الحمض
   synonyms_ar:
   - حموضة
   - حرقان المعدة
   - ارتجاع
-  candidates: []
+  candidates:
+  - famotidine
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_reflux
     name: NHS - Heartburn and acid reflux
@@ -154,20 +1407,21 @@ symptoms:
   - screen_reflux_most_days
   - screen_reflux_alarm
   - screen_reflux_no_improvement
-  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
-  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
-    loader.
+  terminal_action: REVIEWED_PRODUCT_LEVEL_OTC_AFTER_ALL_SAFETY_GATES
+  runtime_note: Exact reviewed OTC products only; all red flags, adult, contraindication and symptom-specific
+    checks must pass.
 - id: diarrhoea
   name_ar: الإسهال
   synonyms_ar:
   - إسهال
   - اسهال
   - بطني سايبة
-  candidates: []
+  candidates:
+  - loperamide
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_diarrhoea
     name: NHS - Diarrhoea and vomiting
@@ -186,6 +1440,7 @@ symptoms:
   - q_diarrhoea_fluids
   - q_diarrhoea_blood
   - q_diarrhoea_duration
+  - q_diarrhoea_otc_exclusions
   red_flag_ids:
   - rf_airway_swelling
   - rf_severe_breathing
@@ -203,20 +1458,22 @@ symptoms:
   - screen_diarrhoea_fluids
   - screen_diarrhoea_blood
   - screen_diarrhoea_duration
-  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
-  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
-    loader.
+  - screen_diarrhoea_otc_exclusions
+  terminal_action: REVIEWED_PRODUCT_LEVEL_OTC_AFTER_ALL_SAFETY_GATES
+  runtime_note: Exact reviewed OTC products only; all red flags, adult, contraindication and symptom-specific
+    checks must pass.
 - id: constipation
   name_ar: الإمساك
   synonyms_ar:
   - إمساك
   - امساك
   - صعوبة التبرز
-  candidates: []
+  candidates:
+  - docusatesodium
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_constipation
     name: NHS - Constipation
@@ -251,20 +1508,21 @@ symptoms:
   - screen_constipation_alarm
   - screen_constipation_persistent
   - screen_constipation_medicine
-  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
-  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
-    loader.
+  terminal_action: REVIEWED_PRODUCT_LEVEL_OTC_AFTER_ALL_SAFETY_GATES
+  runtime_note: Exact reviewed OTC products only; all red flags, adult, contraindication and symptom-specific
+    checks must pass.
 - id: abdominal_pain
   name_ar: ألم أو مغص البطن
   synonyms_ar:
   - مغص
   - وجع بطن
   - ألم البطن
-  candidates: []
+  candidates:
+  - simethicone
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_abdominal
     name: NHS - Stomach ache
@@ -284,6 +1542,7 @@ symptoms:
   - q_medicine_allergy
   - q_abdomen_worsening
   - q_abdomen_associated
+  - q_abdomen_gas
   red_flag_ids:
   - rf_airway_swelling
   - rf_severe_breathing
@@ -301,30 +1560,26 @@ symptoms:
   - screen_medicine_allergy
   - screen_abdomen_worsening
   - screen_abdomen_associated
-  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
-  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
-    loader.
+  - screen_abdomen_gas
+  terminal_action: REVIEWED_PRODUCT_LEVEL_OTC_AFTER_ALL_SAFETY_GATES
+  runtime_note: Exact reviewed OTC products only; all red flags, adult, contraindication and symptom-specific
+    checks must pass.
 - id: allergic_rhinitis
   name_ar: أعراض حساسية الأنف
   synonyms_ar:
   - حساسية الأنف
   - عطس
   - رشح وحكة
-  candidates: []
+  candidates:
+  - cetirizine
+  - loratadine
+  - fexofenadine
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
-  - source_id: nhs_rhinitis
-    name: NHS - Allergic rhinitis
-    url: https://www.nhs.uk/conditions/allergic-rhinitis/
-    section: 'Allergic rhinitis; Non-urgent advice: See a GP if:'
-    section_locators:
-    - Allergic rhinitis
-    - 'Non-urgent advice: See a GP if:'
-    accessed_at: '2026-12-01'
-    http_status: 200
+  - *id001
   required_question_ids:
   - q_adult
   - q_pregnancy_breastfeeding
@@ -346,20 +1601,23 @@ symptoms:
   - screen_rhinitis_asthma
   - screen_rhinitis_daily_life
   - screen_rhinitis_unclear
-  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
-  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
-    loader.
+  terminal_action: REVIEWED_PRODUCT_LEVEL_OTC_AFTER_ALL_SAFETY_GATES
+  runtime_note: Exact reviewed OTC products only; all red flags, adult, contraindication and symptom-specific
+    checks must pass.
 - id: allergic_eyes
   name_ar: حكة أو احمرار العين
   synonyms_ar:
   - حساسية العين
   - حكة العين
   - عين حمرا
-  candidates: []
+  candidates:
+  - cetirizine
+  - loratadine
+  - fexofenadine
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_eye
     name: NHS - Red eye
@@ -379,6 +1637,7 @@ symptoms:
   - q_medicine_allergy
   - q_eye_pain_contact_lens
   - q_eye_persistent_discharge
+  - q_eye_allergy_pattern
   red_flag_ids:
   - rf_airway_swelling
   - rf_severe_breathing
@@ -395,20 +1654,22 @@ symptoms:
   - screen_medicine_allergy
   - screen_eye_pain_contact_lens
   - screen_eye_persistent_discharge
-  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
-  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
-    loader.
+  - screen_eye_allergy_pattern
+  terminal_action: REVIEWED_PRODUCT_LEVEL_OTC_AFTER_ALL_SAFETY_GATES
+  runtime_note: Exact reviewed OTC products only; all red flags, adult, contraindication and symptom-specific
+    checks must pass.
 - id: dry_cough
   name_ar: الكحة الجافة
   synonyms_ar:
   - كحة جافة
   - كحة ناشفة
   - سعال جاف
-  candidates: []
+  candidates:
+  - levodropropizine
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_cough
     name: NHS - Cough
@@ -443,20 +1704,21 @@ symptoms:
   - screen_cough_urgent
   - screen_cough_duration
   - screen_cough_weight_immunity
-  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
-  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
-    loader.
+  terminal_action: REVIEWED_PRODUCT_LEVEL_OTC_AFTER_ALL_SAFETY_GATES
+  runtime_note: Exact reviewed OTC products only; all red flags, adult, contraindication and symptom-specific
+    checks must pass.
 - id: productive_cough
   name_ar: الكحة المصحوبة ببلغم
   synonyms_ar:
   - كحة ببلغم
   - سعال ببلغم
   - كحة مع بلغم
-  candidates: []
+  candidates:
+  - acetylcysteine
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_cough
     name: NHS - Cough
@@ -491,9 +1753,9 @@ symptoms:
   - screen_cough_urgent
   - screen_cough_duration
   - screen_cough_weight_immunity
-  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
-  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
-    loader.
+  terminal_action: REVIEWED_PRODUCT_LEVEL_OTC_AFTER_ALL_SAFETY_GATES
+  runtime_note: Exact reviewed OTC products only; all red flags, adult, contraindication and symptom-specific
+    checks must pass.
 - id: nasal_congestion
   name_ar: انسداد الأنف
   synonyms_ar:
@@ -501,11 +1763,12 @@ symptoms:
   - أنفي مسدود
   - مناخيري مسدودة
   - احتقان الأنف
-  candidates: []
+  candidates:
+  - xylometazoline
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_sinusitis
     name: NHS - Sinusitis (sinus infection)
@@ -526,6 +1789,7 @@ symptoms:
   - q_nasal_severe
   - q_nasal_duration
   - q_nasal_recurring
+  - q_nasal_otc_duration
   red_flag_ids:
   - rf_airway_swelling
   - rf_severe_breathing
@@ -539,20 +1803,23 @@ symptoms:
   - screen_nasal_severe
   - screen_nasal_duration
   - screen_nasal_recurring
-  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
-  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
-    loader.
+  - screen_nasal_otc_duration
+  terminal_action: REVIEWED_PRODUCT_LEVEL_OTC_AFTER_ALL_SAFETY_GATES
+  runtime_note: Exact reviewed OTC products only; all red flags, adult, contraindication and symptom-specific
+    checks must pass.
 - id: muscle_pain
   name_ar: ألم العضلات
   synonyms_ar:
   - ألم عضلات
   - وجع عضلات
   - شد عضلي
-  candidates: []
+  candidates:
+  - paracetamol
+  - ibuprofen
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_sprains
     name: NHS - Sprains and strains
@@ -574,6 +1841,7 @@ symptoms:
   - q_muscle_function
   - q_muscle_fever
   - q_muscle_unclear
+  - q_nsaid_risk
   red_flag_ids:
   - rf_airway_swelling
   - rf_severe_breathing
@@ -590,20 +1858,23 @@ symptoms:
   - screen_muscle_function
   - screen_muscle_fever
   - screen_muscle_unclear
-  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
-  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
-    loader.
+  - screen_nsaid_risk
+  terminal_action: REVIEWED_PRODUCT_LEVEL_OTC_AFTER_ALL_SAFETY_GATES
+  runtime_note: Exact reviewed OTC products only; all red flags, adult, contraindication and symptom-specific
+    checks must pass.
 - id: joint_pain
   name_ar: ألم المفاصل
   synonyms_ar:
   - ألم مفاصل
   - وجع المفاصل
   - مفصلي بيوجعني
-  candidates: []
+  candidates:
+  - paracetamol
+  - ibuprofen
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_joint
     name: NHS - Joint pain
@@ -624,6 +1895,7 @@ symptoms:
   - q_joint_hot_fever
   - q_joint_persistent
   - q_joint_morning_stiffness
+  - q_nsaid_risk
   red_flag_ids:
   - rf_airway_swelling
   - rf_severe_breathing
@@ -641,9 +1913,10 @@ symptoms:
   - screen_joint_hot_fever
   - screen_joint_persistent
   - screen_joint_morning_stiffness
-  terminal_action: PHARMACIST_HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
-  runtime_note: Descriptor only. Empty candidates intentionally keep the symptom unavailable in the current
-    loader.
+  - screen_nsaid_risk
+  terminal_action: REVIEWED_PRODUCT_LEVEL_OTC_AFTER_ALL_SAFETY_GATES
+  runtime_note: Exact reviewed OTC products only; all red flags, adult, contraindication and symptom-specific
+    checks must pass.
 screening_rules:
 - id: screen_adult
   fact: q_adult
@@ -657,7 +1930,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_fever
     name: NHS - High temperature (fever) in adults
@@ -667,7 +1940,8 @@ screening_rules:
     - High temperature (fever) in adults
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_pregnancy_breastfeeding
   fact: q_pregnancy_breastfeeding
   symptom_ids:
@@ -680,7 +1954,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_pregnancy
     name: NHS - Medicines in pregnancy
@@ -698,7 +1972,8 @@ screening_rules:
     - Breastfeeding and medicines
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_chronic_conditions_medicines
   fact: q_chronic_conditions_medicines
   symptom_ids:
@@ -711,7 +1986,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_decongestants
     name: NHS - Decongestants
@@ -721,7 +1996,8 @@ screening_rules:
     - Who can and cannot use decongestants
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_medicine_allergy
   fact: q_medicine_allergy
   symptom_ids:
@@ -734,7 +2010,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_anaphylaxis
     name: NHS - Anaphylaxis
@@ -745,7 +2021,8 @@ screening_rules:
     - Things you can do to help prevent anaphylaxis
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_headache_jaw_scalp
   fact: q_headache_jaw_scalp
   symptom_ids:
@@ -758,7 +2035,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_headaches
     name: NHS - Headaches
@@ -768,7 +2045,8 @@ screening_rules:
     - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_headache_vomit_vision
   fact: q_headache_vomit_vision
   symptom_ids:
@@ -781,7 +2059,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_headaches
     name: NHS - Headaches
@@ -791,7 +2069,8 @@ screening_rules:
     - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_headache_triggers
   fact: q_headache_triggers
   symptom_ids:
@@ -804,7 +2083,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_headaches
     name: NHS - Headaches
@@ -814,7 +2093,8 @@ screening_rules:
     - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_headache_persistent
   fact: q_headache_persistent
   symptom_ids:
@@ -827,7 +2107,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_headaches
     name: NHS - Headaches
@@ -837,7 +2117,8 @@ screening_rules:
     - 'Non-urgent advice: See a GP if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_fever_not_improving
   fact: q_fever_not_improving
   symptom_ids:
@@ -850,7 +2131,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_fever
     name: NHS - High temperature (fever) in adults
@@ -860,7 +2141,8 @@ screening_rules:
     - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if you have:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_reflux_most_days
   fact: q_reflux_most_days
   symptom_ids:
@@ -873,7 +2155,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_reflux
     name: NHS - Heartburn and acid reflux
@@ -883,7 +2165,8 @@ screening_rules:
     - 'Non-urgent advice: See a GP if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_reflux_alarm
   fact: q_reflux_alarm
   symptom_ids:
@@ -896,7 +2179,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_reflux
     name: NHS - Heartburn and acid reflux
@@ -906,7 +2189,8 @@ screening_rules:
     - 'Non-urgent advice: See a GP if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_reflux_no_improvement
   fact: q_reflux_no_improvement
   symptom_ids:
@@ -919,7 +2203,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_reflux
     name: NHS - Heartburn and acid reflux
@@ -930,7 +2214,8 @@ screening_rules:
     - Treatment for heartburn and acid reflux from a GP
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_diarrhoea_fluids
   fact: q_diarrhoea_fluids
   symptom_ids:
@@ -943,7 +2228,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_diarrhoea
     name: NHS - Diarrhoea and vomiting
@@ -953,7 +2238,8 @@ screening_rules:
     - 'Urgent advice: Call 111 now if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_diarrhoea_blood
   fact: q_diarrhoea_blood
   symptom_ids:
@@ -966,7 +2252,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_diarrhoea
     name: NHS - Diarrhoea and vomiting
@@ -976,7 +2262,8 @@ screening_rules:
     - 'Urgent advice: Call 111 now if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_diarrhoea_duration
   fact: q_diarrhoea_duration
   symptom_ids:
@@ -989,7 +2276,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_diarrhoea
     name: NHS - Diarrhoea and vomiting
@@ -999,7 +2286,8 @@ screening_rules:
     - 'Urgent advice: Call 111 now if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_constipation_alarm
   fact: q_constipation_alarm
   symptom_ids:
@@ -1012,7 +2300,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_constipation
     name: NHS - Constipation
@@ -1022,7 +2310,8 @@ screening_rules:
     - 'Non-urgent advice: See a GP if you:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_constipation_persistent
   fact: q_constipation_persistent
   symptom_ids:
@@ -1035,7 +2324,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_constipation
     name: NHS - Constipation
@@ -1045,7 +2334,8 @@ screening_rules:
     - 'Non-urgent advice: See a GP if you:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_constipation_medicine
   fact: q_constipation_medicine
   symptom_ids:
@@ -1058,7 +2348,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_constipation
     name: NHS - Constipation
@@ -1069,7 +2359,8 @@ screening_rules:
     - What causes constipation
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_abdomen_worsening
   fact: q_abdomen_worsening
   symptom_ids:
@@ -1082,7 +2373,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_abdominal
     name: NHS - Stomach ache
@@ -1094,7 +2385,8 @@ screening_rules:
     - 'Non-urgent advice: See a GP if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_abdomen_associated
   fact: q_abdomen_associated
   symptom_ids:
@@ -1107,7 +2399,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_abdominal
     name: NHS - Stomach ache
@@ -1117,7 +2409,8 @@ screening_rules:
     - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_rhinitis_asthma
   fact: q_rhinitis_asthma
   symptom_ids:
@@ -1130,7 +2423,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_rhinitis
     name: NHS - Allergic rhinitis
@@ -1140,7 +2433,8 @@ screening_rules:
     - 'Non-urgent advice: See a GP if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_rhinitis_daily_life
   fact: q_rhinitis_daily_life
   symptom_ids:
@@ -1153,7 +2447,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_rhinitis
     name: NHS - Allergic rhinitis
@@ -1163,7 +2457,8 @@ screening_rules:
     - 'Non-urgent advice: See a GP if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_rhinitis_unclear
   fact: q_rhinitis_unclear
   symptom_ids:
@@ -1176,7 +2471,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_rhinitis
     name: NHS - Allergic rhinitis
@@ -1186,7 +2481,8 @@ screening_rules:
     - 'Non-urgent advice: See a GP if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_eye_pain_contact_lens
   fact: q_eye_pain_contact_lens
   symptom_ids:
@@ -1199,7 +2495,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_eye
     name: NHS - Red eye
@@ -1210,7 +2506,8 @@ screening_rules:
     - 'Urgent advice: Ask for an urgent appointment with a GP or optician, or get help from NHS 111 if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_eye_persistent_discharge
   fact: q_eye_persistent_discharge
   symptom_ids:
@@ -1223,7 +2520,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_eye
     name: NHS - Red eye
@@ -1233,7 +2530,8 @@ screening_rules:
     - 'Non-urgent advice: See a GP or optician if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_cough_urgent
   fact: q_cough_urgent
   symptom_ids:
@@ -1247,7 +2545,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_cough
     name: NHS - Cough
@@ -1257,7 +2555,8 @@ screening_rules:
     - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_cough_duration
   fact: q_cough_duration
   symptom_ids:
@@ -1271,7 +2570,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_cough
     name: NHS - Cough
@@ -1281,7 +2580,8 @@ screening_rules:
     - 'Non-urgent advice: See a GP if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_cough_weight_immunity
   fact: q_cough_weight_immunity
   symptom_ids:
@@ -1295,7 +2595,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_cough
     name: NHS - Cough
@@ -1305,7 +2605,8 @@ screening_rules:
     - 'Non-urgent advice: See a GP if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_nasal_severe
   fact: q_nasal_severe
   symptom_ids:
@@ -1318,7 +2619,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_sinusitis
     name: NHS - Sinusitis (sinus infection)
@@ -1328,7 +2629,8 @@ screening_rules:
     - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_nasal_duration
   fact: q_nasal_duration
   symptom_ids:
@@ -1341,7 +2643,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_sinusitis
     name: NHS - Sinusitis (sinus infection)
@@ -1351,7 +2653,8 @@ screening_rules:
     - 'Non-urgent advice: See a pharmacist if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_nasal_recurring
   fact: q_nasal_recurring
   symptom_ids:
@@ -1364,7 +2667,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_sinusitis
     name: NHS - Sinusitis (sinus infection)
@@ -1374,7 +2677,8 @@ screening_rules:
     - 'Non-urgent advice: See a pharmacist if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_muscle_worsening
   fact: q_muscle_worsening
   symptom_ids:
@@ -1387,7 +2691,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_sprains
     name: NHS - Sprains and strains
@@ -1397,7 +2701,8 @@ screening_rules:
     - 'Urgent advice: Get help from NHS 111 if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_muscle_function
   fact: q_muscle_function
   symptom_ids:
@@ -1410,7 +2715,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_sprains
     name: NHS - Sprains and strains
@@ -1420,7 +2725,8 @@ screening_rules:
     - 'Urgent advice: Get help from NHS 111 if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_muscle_fever
   fact: q_muscle_fever
   symptom_ids:
@@ -1433,7 +2739,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_sprains
     name: NHS - Sprains and strains
@@ -1443,7 +2749,8 @@ screening_rules:
     - 'Urgent advice: Get help from NHS 111 if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_muscle_unclear
   fact: q_muscle_unclear
   symptom_ids:
@@ -1456,7 +2763,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_sprains
     name: NHS - Sprains and strains
@@ -1466,7 +2773,8 @@ screening_rules:
     - 'Urgent advice: Get help from NHS 111 if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_joint_hot_fever
   fact: q_joint_hot_fever
   symptom_ids:
@@ -1479,7 +2787,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_joint
     name: NHS - Joint pain
@@ -1489,7 +2797,8 @@ screening_rules:
     - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_joint_persistent
   fact: q_joint_persistent
   symptom_ids:
@@ -1502,7 +2811,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_joint
     name: NHS - Joint pain
@@ -1512,7 +2821,8 @@ screening_rules:
     - 'Non-urgent advice: See a GP if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
 - id: screen_joint_morning_stiffness
   fact: q_joint_morning_stiffness
   symptom_ids:
@@ -1525,7 +2835,7 @@ screening_rules:
   clinical_status: PHARMACIST_REVIEWED
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_joint
     name: NHS - Joint pain
@@ -1535,7 +2845,132 @@ screening_rules:
     - 'Non-urgent advice: See a GP if:'
     accessed_at: '2026-12-01'
     http_status: 200
-  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level OTC bindings are independently reviewed.
+  runtime_note: Pharmacist-reviewed screening metadata; candidate rules remain empty until product-level
+    OTC bindings are independently reviewed.
+- id: screen_nsaid_risk
+  fact: q_nsaid_risk
+  symptom_ids:
+  - muscle_pain
+  - joint_pain
+  action: HANDOFF
+  handoff_if:
+  - 'yes'
+  priority: PROMPT
+  reason_ar: راجع الصيدلي لتقييم ملاءمة العلاج للحالة قبل اختيار أي منتج.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_sprains
+    name: NHS - Sprains and strains
+    url: https://www.nhs.uk/conditions/sprains-and-strains/
+    section: 'Sprains and strains; Urgent advice: Get help from NHS 111 if:; Non-urgent advice: See a
+      GP if:'
+    section_locators:
+    - Sprains and strains
+    - 'Urgent advice: Get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: screen_diarrhoea_otc_exclusions
+  fact: q_diarrhoea_otc_exclusions
+  symptom_ids:
+  - diarrhoea
+  action: HANDOFF
+  handoff_if:
+  - 'yes'
+  priority: PROMPT
+  reason_ar: راجع الصيدلي لتقييم ملاءمة العلاج للحالة قبل اختيار أي منتج.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_diarrhoea
+    name: NHS - Diarrhoea and vomiting
+    url: https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/
+    section: 'Diarrhoea and vomiting; Urgent advice: Call 111 now if:'
+    section_locators:
+    - Diarrhoea and vomiting
+    - 'Urgent advice: Call 111 now if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: screen_abdomen_gas
+  fact: q_abdomen_gas
+  symptom_ids:
+  - abdominal_pain
+  action: HANDOFF
+  handoff_if:
+  - 'no'
+  priority: PROMPT
+  reason_ar: راجع الصيدلي لتقييم ملاءمة العلاج للحالة قبل اختيار أي منتج.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_abdominal
+    name: NHS - Stomach ache
+    url: https://www.nhs.uk/symptoms/stomach-ache/
+    section: 'Stomach ache; Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:;
+      Non-urgent advice: See a GP if:'
+    section_locators:
+    - Stomach ache
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: screen_eye_allergy_pattern
+  fact: q_eye_allergy_pattern
+  symptom_ids:
+  - allergic_eyes
+  action: HANDOFF
+  handoff_if:
+  - 'no'
+  priority: PROMPT
+  reason_ar: راجع الصيدلي لتقييم ملاءمة العلاج للحالة قبل اختيار أي منتج.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_eye
+    name: NHS - Red eye
+    url: https://www.nhs.uk/symptoms/red-eye/
+    section: 'Red eye; Urgent advice: Ask for an urgent appointment with a GP or optician, or get help
+      from NHS 111 if:; Non-urgent advice: See a GP or optician if:'
+    section_locators:
+    - Red eye
+    - 'Urgent advice: Ask for an urgent appointment with a GP or optician, or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP or optician if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: screen_nasal_otc_duration
+  fact: q_nasal_otc_duration
+  symptom_ids:
+  - nasal_congestion
+  action: HANDOFF
+  handoff_if:
+  - 'yes'
+  priority: PROMPT
+  reason_ar: راجع الصيدلي لتقييم ملاءمة العلاج للحالة قبل اختيار أي منتج.
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_sinusitis
+    name: NHS - Sinusitis (sinus infection)
+    url: https://www.nhs.uk/conditions/sinusitis-sinus-infection/
+    section: 'Sinusitis (sinus infection); Urgent advice: Ask for an urgent GP appointment or get help
+      from NHS 111 if:; Non-urgent advice: See a pharmacist if:'
+    section_locators:
+    - Sinusitis (sinus infection)
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a pharmacist if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
 proposed_question_tree:
   order:
   - relevant_immediate_red_flags
@@ -1547,3 +2982,8 @@ proposed_question_tree:
   all_clear: HANDOFF_PENDING_REVIEW_AND_PRODUCT_LEVEL_OTC
   product_recommendation_enabled: false
   runtime_note: Proposed metadata only; the current FSM does not execute this tree or screening_rules.
+review_attestation: Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa;
+  2026-12-02.
+review:
+  reviewed_by: Ahmed Mostafa
+  reviewed_at: '2026-12-02'

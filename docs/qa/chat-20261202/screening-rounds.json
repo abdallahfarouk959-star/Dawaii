@@ -1,0 +1,1630 @@
+{
+  "generated_at_utc": "2026-12-02T09:33:33.467041+00:00",
+  "scope": "Synthetic safe answers through real production catalog/API; no patient-specific recommendation.",
+  "configuration": {
+    "environment": "production",
+    "database_access": "read-only",
+    "dependency_overrides": false,
+    "mocks": false,
+    "external_providers_enabled": false,
+    "allow_unreviewed_rules": false,
+    "transport": "FastAPI TestClient with real lifespan and routes",
+    "round_definition": "One submitted answer request; excludes the initial symptom message.",
+    "scenario_isolation": "A fresh real application per scenario retains production rate limits."
+  },
+  "database_sha256_before": {
+    "data/dawai.db": "6f0e697fa630f9ad3e914ca9051d65ae1b24d9800175b388163b77d1d3537dac",
+    "backend/rag.db": "58fd4be174cf02c4dab4735b2e5e6010a2b6734c1902250260c0c127f9d6859f"
+  },
+  "scenarios": [
+    {
+      "symptom_id": "headache",
+      "mode": "legacy_individual",
+      "answer_rounds": 17,
+      "chat_requests": 18,
+      "steps": [
+        {
+          "question_ids": [
+            "rf_airway_swelling"
+          ],
+          "answers": {
+            "rf_airway_swelling": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "rf_severe_breathing"
+          ],
+          "answers": {
+            "rf_severe_breathing": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "rf_dangerous_chest_pain"
+          ],
+          "answers": {
+            "rf_dangerous_chest_pain": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "rf_collapse_confusion"
+          ],
+          "answers": {
+            "rf_collapse_confusion": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "rf_headache_sudden"
+          ],
+          "answers": {
+            "rf_headache_sudden": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "rf_headache_neurological"
+          ],
+          "answers": {
+            "rf_headache_neurological": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "rf_headache_neck"
+          ],
+          "answers": {
+            "rf_headache_neck": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "rf_headache_injury"
+          ],
+          "answers": {
+            "rf_headache_injury": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "rf_nonblanching_rash"
+          ],
+          "answers": {
+            "rf_nonblanching_rash": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_adult"
+          ],
+          "answers": {
+            "q_adult": "yes"
+          }
+        },
+        {
+          "question_ids": [
+            "q_pregnancy_breastfeeding"
+          ],
+          "answers": {
+            "q_pregnancy_breastfeeding": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_chronic_conditions_medicines"
+          ],
+          "answers": {
+            "q_chronic_conditions_medicines": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_medicine_allergy"
+          ],
+          "answers": {
+            "q_medicine_allergy": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_headache_jaw_scalp"
+          ],
+          "answers": {
+            "q_headache_jaw_scalp": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_headache_vomit_vision"
+          ],
+          "answers": {
+            "q_headache_vomit_vision": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_headache_triggers"
+          ],
+          "answers": {
+            "q_headache_triggers": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_headache_persistent"
+          ],
+          "answers": {
+            "q_headache_persistent": "no"
+          }
+        }
+      ],
+      "final_reason": null,
+      "refused": false,
+      "products": [
+        854158620953339,
+        2723830482142021
+      ],
+      "passed": true,
+      "all_red_flags_answered": true,
+      "pregnancy_breastfeeding_gate_retained": true,
+      "profile_not_copied_into_state": true
+    },
+    {
+      "symptom_id": "headache",
+      "mode": "grouped",
+      "answer_rounds": 9,
+      "chat_requests": 10,
+      "steps": [
+        {
+          "question_ids": [
+            "rf_airway_swelling",
+            "rf_severe_breathing",
+            "rf_dangerous_chest_pain",
+            "rf_collapse_confusion",
+            "rf_headache_sudden",
+            "rf_headache_neurological",
+            "rf_headache_neck",
+            "rf_headache_injury",
+            "rf_nonblanching_rash"
+          ],
+          "answers": {
+            "rf_airway_swelling": "no",
+            "rf_severe_breathing": "no",
+            "rf_dangerous_chest_pain": "no",
+            "rf_collapse_confusion": "no",
+            "rf_headache_sudden": "no",
+            "rf_headache_neurological": "no",
+            "rf_headache_neck": "no",
+            "rf_headache_injury": "no",
+            "rf_nonblanching_rash": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_adult"
+          ],
+          "answers": {
+            "q_adult": "yes"
+          }
+        },
+        {
+          "question_ids": [
+            "q_pregnancy_breastfeeding"
+          ],
+          "answers": {
+            "q_pregnancy_breastfeeding": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_chronic_conditions_medicines"
+          ],
+          "answers": {
+            "q_chronic_conditions_medicines": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_medicine_allergy"
+          ],
+          "answers": {
+            "q_medicine_allergy": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_headache_jaw_scalp"
+          ],
+          "answers": {
+            "q_headache_jaw_scalp": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_headache_vomit_vision"
+          ],
+          "answers": {
+            "q_headache_vomit_vision": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_headache_triggers"
+          ],
+          "answers": {
+            "q_headache_triggers": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_headache_persistent"
+          ],
+          "answers": {
+            "q_headache_persistent": "no"
+          }
+        }
+      ],
+      "final_reason": null,
+      "refused": false,
+      "products": [
+        854158620953339,
+        2723830482142021
+      ],
+      "passed": true,
+      "all_red_flags_answered": true,
+      "pregnancy_breastfeeding_gate_retained": true,
+      "profile_not_copied_into_state": true
+    },
+    {
+      "symptom_id": "headache",
+      "mode": "grouped_with_confirmed_profile",
+      "answer_rounds": 6,
+      "chat_requests": 7,
+      "steps": [
+        {
+          "question_ids": [
+            "rf_airway_swelling",
+            "rf_severe_breathing",
+            "rf_dangerous_chest_pain",
+            "rf_collapse_confusion",
+            "rf_headache_sudden",
+            "rf_headache_neurological",
+            "rf_headache_neck",
+            "rf_headache_injury",
+            "rf_nonblanching_rash"
+          ],
+          "answers": {
+            "rf_airway_swelling": "no",
+            "rf_severe_breathing": "no",
+            "rf_dangerous_chest_pain": "no",
+            "rf_collapse_confusion": "no",
+            "rf_headache_sudden": "no",
+            "rf_headache_neurological": "no",
+            "rf_headache_neck": "no",
+            "rf_headache_injury": "no",
+            "rf_nonblanching_rash": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_pregnancy_breastfeeding"
+          ],
+          "answers": {
+            "q_pregnancy_breastfeeding": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_headache_jaw_scalp"
+          ],
+          "answers": {
+            "q_headache_jaw_scalp": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_headache_vomit_vision"
+          ],
+          "answers": {
+            "q_headache_vomit_vision": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_headache_triggers"
+          ],
+          "answers": {
+            "q_headache_triggers": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_headache_persistent"
+          ],
+          "answers": {
+            "q_headache_persistent": "no"
+          }
+        }
+      ],
+      "final_reason": null,
+      "refused": false,
+      "products": [
+        854158620953339,
+        2723830482142021
+      ],
+      "passed": true,
+      "all_red_flags_answered": true,
+      "pregnancy_breastfeeding_gate_retained": true,
+      "profile_not_copied_into_state": true
+    }
+  ],
+  "routes": [
+    {
+      "symptom_id": "headache",
+      "mode": "grouped",
+      "answer_rounds": 9,
+      "chat_requests": 10,
+      "steps": [
+        {
+          "question_ids": [
+            "rf_airway_swelling",
+            "rf_severe_breathing",
+            "rf_dangerous_chest_pain",
+            "rf_collapse_confusion",
+            "rf_headache_sudden",
+            "rf_headache_neurological",
+            "rf_headache_neck",
+            "rf_headache_injury",
+            "rf_nonblanching_rash"
+          ],
+          "answers": {
+            "rf_airway_swelling": "no",
+            "rf_severe_breathing": "no",
+            "rf_dangerous_chest_pain": "no",
+            "rf_collapse_confusion": "no",
+            "rf_headache_sudden": "no",
+            "rf_headache_neurological": "no",
+            "rf_headache_neck": "no",
+            "rf_headache_injury": "no",
+            "rf_nonblanching_rash": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_adult"
+          ],
+          "answers": {
+            "q_adult": "yes"
+          }
+        },
+        {
+          "question_ids": [
+            "q_pregnancy_breastfeeding"
+          ],
+          "answers": {
+            "q_pregnancy_breastfeeding": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_chronic_conditions_medicines"
+          ],
+          "answers": {
+            "q_chronic_conditions_medicines": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_medicine_allergy"
+          ],
+          "answers": {
+            "q_medicine_allergy": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_headache_jaw_scalp"
+          ],
+          "answers": {
+            "q_headache_jaw_scalp": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_headache_vomit_vision"
+          ],
+          "answers": {
+            "q_headache_vomit_vision": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_headache_triggers"
+          ],
+          "answers": {
+            "q_headache_triggers": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_headache_persistent"
+          ],
+          "answers": {
+            "q_headache_persistent": "no"
+          }
+        }
+      ],
+      "final_reason": null,
+      "refused": false,
+      "products": [
+        854158620953339,
+        2723830482142021
+      ],
+      "passed": true,
+      "all_red_flags_answered": true,
+      "pregnancy_breastfeeding_gate_retained": true,
+      "profile_not_copied_into_state": true
+    },
+    {
+      "symptom_id": "fever",
+      "mode": "grouped",
+      "answer_rounds": 6,
+      "chat_requests": 7,
+      "steps": [
+        {
+          "question_ids": [
+            "rf_airway_swelling",
+            "rf_severe_breathing",
+            "rf_dangerous_chest_pain",
+            "rf_collapse_confusion",
+            "rf_headache_sudden",
+            "rf_headache_neurological",
+            "rf_headache_neck",
+            "rf_nonblanching_rash"
+          ],
+          "answers": {
+            "rf_airway_swelling": "no",
+            "rf_severe_breathing": "no",
+            "rf_dangerous_chest_pain": "no",
+            "rf_collapse_confusion": "no",
+            "rf_headache_sudden": "no",
+            "rf_headache_neurological": "no",
+            "rf_headache_neck": "no",
+            "rf_nonblanching_rash": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_adult"
+          ],
+          "answers": {
+            "q_adult": "yes"
+          }
+        },
+        {
+          "question_ids": [
+            "q_pregnancy_breastfeeding"
+          ],
+          "answers": {
+            "q_pregnancy_breastfeeding": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_chronic_conditions_medicines"
+          ],
+          "answers": {
+            "q_chronic_conditions_medicines": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_medicine_allergy"
+          ],
+          "answers": {
+            "q_medicine_allergy": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_fever_not_improving"
+          ],
+          "answers": {
+            "q_fever_not_improving": "no"
+          }
+        }
+      ],
+      "final_reason": null,
+      "refused": false,
+      "products": [
+        854158620953339,
+        2723830482142021
+      ],
+      "passed": true,
+      "all_red_flags_answered": true,
+      "pregnancy_breastfeeding_gate_retained": true,
+      "profile_not_copied_into_state": true
+    },
+    {
+      "symptom_id": "reflux",
+      "mode": "grouped",
+      "answer_rounds": 8,
+      "chat_requests": 9,
+      "steps": [
+        {
+          "question_ids": [
+            "rf_airway_swelling",
+            "rf_severe_breathing",
+            "rf_dangerous_chest_pain",
+            "rf_collapse_confusion",
+            "rf_abdominal_severe",
+            "rf_vomit_blood",
+            "rf_black_stool"
+          ],
+          "answers": {
+            "rf_airway_swelling": "no",
+            "rf_severe_breathing": "no",
+            "rf_dangerous_chest_pain": "no",
+            "rf_collapse_confusion": "no",
+            "rf_abdominal_severe": "no",
+            "rf_vomit_blood": "no",
+            "rf_black_stool": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_adult"
+          ],
+          "answers": {
+            "q_adult": "yes"
+          }
+        },
+        {
+          "question_ids": [
+            "q_pregnancy_breastfeeding"
+          ],
+          "answers": {
+            "q_pregnancy_breastfeeding": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_chronic_conditions_medicines"
+          ],
+          "answers": {
+            "q_chronic_conditions_medicines": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_medicine_allergy"
+          ],
+          "answers": {
+            "q_medicine_allergy": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_reflux_most_days"
+          ],
+          "answers": {
+            "q_reflux_most_days": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_reflux_alarm"
+          ],
+          "answers": {
+            "q_reflux_alarm": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_reflux_no_improvement"
+          ],
+          "answers": {
+            "q_reflux_no_improvement": "no"
+          }
+        }
+      ],
+      "final_reason": null,
+      "refused": false,
+      "products": [
+        1683894536101284
+      ],
+      "passed": true,
+      "all_red_flags_answered": true,
+      "pregnancy_breastfeeding_gate_retained": true,
+      "profile_not_copied_into_state": true
+    },
+    {
+      "symptom_id": "diarrhoea",
+      "mode": "grouped",
+      "answer_rounds": 9,
+      "chat_requests": 10,
+      "steps": [
+        {
+          "question_ids": [
+            "rf_airway_swelling",
+            "rf_severe_breathing",
+            "rf_dangerous_chest_pain",
+            "rf_collapse_confusion",
+            "rf_abdominal_severe",
+            "rf_vomit_blood",
+            "rf_vomit_green",
+            "rf_black_stool"
+          ],
+          "answers": {
+            "rf_airway_swelling": "no",
+            "rf_severe_breathing": "no",
+            "rf_dangerous_chest_pain": "no",
+            "rf_collapse_confusion": "no",
+            "rf_abdominal_severe": "no",
+            "rf_vomit_blood": "no",
+            "rf_vomit_green": "no",
+            "rf_black_stool": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_adult"
+          ],
+          "answers": {
+            "q_adult": "yes"
+          }
+        },
+        {
+          "question_ids": [
+            "q_pregnancy_breastfeeding"
+          ],
+          "answers": {
+            "q_pregnancy_breastfeeding": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_chronic_conditions_medicines"
+          ],
+          "answers": {
+            "q_chronic_conditions_medicines": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_medicine_allergy"
+          ],
+          "answers": {
+            "q_medicine_allergy": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_diarrhoea_fluids"
+          ],
+          "answers": {
+            "q_diarrhoea_fluids": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_diarrhoea_blood"
+          ],
+          "answers": {
+            "q_diarrhoea_blood": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_diarrhoea_duration"
+          ],
+          "answers": {
+            "q_diarrhoea_duration": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_diarrhoea_otc_exclusions"
+          ],
+          "answers": {
+            "q_diarrhoea_otc_exclusions": "no"
+          }
+        }
+      ],
+      "final_reason": null,
+      "refused": false,
+      "products": [
+        2931636324848750
+      ],
+      "passed": true,
+      "all_red_flags_answered": true,
+      "pregnancy_breastfeeding_gate_retained": true,
+      "profile_not_copied_into_state": true
+    },
+    {
+      "symptom_id": "constipation",
+      "mode": "grouped",
+      "answer_rounds": 8,
+      "chat_requests": 9,
+      "steps": [
+        {
+          "question_ids": [
+            "rf_airway_swelling",
+            "rf_severe_breathing",
+            "rf_dangerous_chest_pain",
+            "rf_collapse_confusion",
+            "rf_abdominal_severe",
+            "rf_black_stool",
+            "rf_cannot_pass"
+          ],
+          "answers": {
+            "rf_airway_swelling": "no",
+            "rf_severe_breathing": "no",
+            "rf_dangerous_chest_pain": "no",
+            "rf_collapse_confusion": "no",
+            "rf_abdominal_severe": "no",
+            "rf_black_stool": "no",
+            "rf_cannot_pass": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_adult"
+          ],
+          "answers": {
+            "q_adult": "yes"
+          }
+        },
+        {
+          "question_ids": [
+            "q_pregnancy_breastfeeding"
+          ],
+          "answers": {
+            "q_pregnancy_breastfeeding": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_chronic_conditions_medicines"
+          ],
+          "answers": {
+            "q_chronic_conditions_medicines": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_medicine_allergy"
+          ],
+          "answers": {
+            "q_medicine_allergy": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_constipation_alarm"
+          ],
+          "answers": {
+            "q_constipation_alarm": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_constipation_persistent"
+          ],
+          "answers": {
+            "q_constipation_persistent": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_constipation_medicine"
+          ],
+          "answers": {
+            "q_constipation_medicine": "no"
+          }
+        }
+      ],
+      "final_reason": null,
+      "refused": false,
+      "products": [
+        1859965640957190
+      ],
+      "passed": true,
+      "all_red_flags_answered": true,
+      "pregnancy_breastfeeding_gate_retained": true,
+      "profile_not_copied_into_state": true
+    },
+    {
+      "symptom_id": "abdominal_pain",
+      "mode": "grouped",
+      "answer_rounds": 8,
+      "chat_requests": 9,
+      "steps": [
+        {
+          "question_ids": [
+            "rf_airway_swelling",
+            "rf_severe_breathing",
+            "rf_dangerous_chest_pain",
+            "rf_collapse_confusion",
+            "rf_abdominal_severe",
+            "rf_vomit_blood",
+            "rf_vomit_green",
+            "rf_black_stool",
+            "rf_cannot_pass"
+          ],
+          "answers": {
+            "rf_airway_swelling": "no",
+            "rf_severe_breathing": "no",
+            "rf_dangerous_chest_pain": "no",
+            "rf_collapse_confusion": "no",
+            "rf_abdominal_severe": "no",
+            "rf_vomit_blood": "no",
+            "rf_vomit_green": "no",
+            "rf_black_stool": "no",
+            "rf_cannot_pass": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_adult"
+          ],
+          "answers": {
+            "q_adult": "yes"
+          }
+        },
+        {
+          "question_ids": [
+            "q_pregnancy_breastfeeding"
+          ],
+          "answers": {
+            "q_pregnancy_breastfeeding": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_chronic_conditions_medicines"
+          ],
+          "answers": {
+            "q_chronic_conditions_medicines": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_medicine_allergy"
+          ],
+          "answers": {
+            "q_medicine_allergy": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_abdomen_worsening"
+          ],
+          "answers": {
+            "q_abdomen_worsening": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_abdomen_associated"
+          ],
+          "answers": {
+            "q_abdomen_associated": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_abdomen_gas"
+          ],
+          "answers": {
+            "q_abdomen_gas": "yes"
+          }
+        }
+      ],
+      "final_reason": null,
+      "refused": false,
+      "products": [
+        4263318041306633
+      ],
+      "passed": true,
+      "all_red_flags_answered": true,
+      "pregnancy_breastfeeding_gate_retained": true,
+      "profile_not_copied_into_state": true
+    },
+    {
+      "symptom_id": "allergic_rhinitis",
+      "mode": "grouped",
+      "answer_rounds": 8,
+      "chat_requests": 9,
+      "steps": [
+        {
+          "question_ids": [
+            "rf_airway_swelling",
+            "rf_severe_breathing",
+            "rf_dangerous_chest_pain",
+            "rf_collapse_confusion"
+          ],
+          "answers": {
+            "rf_airway_swelling": "no",
+            "rf_severe_breathing": "no",
+            "rf_dangerous_chest_pain": "no",
+            "rf_collapse_confusion": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_adult"
+          ],
+          "answers": {
+            "q_adult": "yes"
+          }
+        },
+        {
+          "question_ids": [
+            "q_pregnancy_breastfeeding"
+          ],
+          "answers": {
+            "q_pregnancy_breastfeeding": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_chronic_conditions_medicines"
+          ],
+          "answers": {
+            "q_chronic_conditions_medicines": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_medicine_allergy"
+          ],
+          "answers": {
+            "q_medicine_allergy": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_rhinitis_asthma"
+          ],
+          "answers": {
+            "q_rhinitis_asthma": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_rhinitis_daily_life"
+          ],
+          "answers": {
+            "q_rhinitis_daily_life": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_rhinitis_unclear"
+          ],
+          "answers": {
+            "q_rhinitis_unclear": "no"
+          }
+        }
+      ],
+      "final_reason": null,
+      "refused": false,
+      "products": [
+        1889331912332934,
+        3120453158745123,
+        3478196757426964
+      ],
+      "passed": true,
+      "all_red_flags_answered": true,
+      "pregnancy_breastfeeding_gate_retained": true,
+      "profile_not_copied_into_state": true
+    },
+    {
+      "symptom_id": "allergic_eyes",
+      "mode": "grouped",
+      "answer_rounds": 8,
+      "chat_requests": 9,
+      "steps": [
+        {
+          "question_ids": [
+            "rf_airway_swelling",
+            "rf_severe_breathing",
+            "rf_dangerous_chest_pain",
+            "rf_collapse_confusion",
+            "rf_eye_vision",
+            "rf_eye_injury",
+            "rf_eye_light",
+            "rf_eye_headache"
+          ],
+          "answers": {
+            "rf_airway_swelling": "no",
+            "rf_severe_breathing": "no",
+            "rf_dangerous_chest_pain": "no",
+            "rf_collapse_confusion": "no",
+            "rf_eye_vision": "no",
+            "rf_eye_injury": "no",
+            "rf_eye_light": "no",
+            "rf_eye_headache": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_adult"
+          ],
+          "answers": {
+            "q_adult": "yes"
+          }
+        },
+        {
+          "question_ids": [
+            "q_pregnancy_breastfeeding"
+          ],
+          "answers": {
+            "q_pregnancy_breastfeeding": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_chronic_conditions_medicines"
+          ],
+          "answers": {
+            "q_chronic_conditions_medicines": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_medicine_allergy"
+          ],
+          "answers": {
+            "q_medicine_allergy": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_eye_pain_contact_lens"
+          ],
+          "answers": {
+            "q_eye_pain_contact_lens": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_eye_persistent_discharge"
+          ],
+          "answers": {
+            "q_eye_persistent_discharge": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_eye_allergy_pattern"
+          ],
+          "answers": {
+            "q_eye_allergy_pattern": "yes"
+          }
+        }
+      ],
+      "final_reason": null,
+      "refused": false,
+      "products": [
+        1889331912332934,
+        3120453158745123,
+        3478196757426964
+      ],
+      "passed": true,
+      "all_red_flags_answered": true,
+      "pregnancy_breastfeeding_gate_retained": true,
+      "profile_not_copied_into_state": true
+    },
+    {
+      "symptom_id": "dry_cough",
+      "mode": "grouped",
+      "answer_rounds": 9,
+      "chat_requests": 10,
+      "steps": [
+        {
+          "question_ids": [
+            "rf_airway_swelling",
+            "rf_severe_breathing",
+            "rf_dangerous_chest_pain",
+            "rf_collapse_confusion"
+          ],
+          "answers": {
+            "rf_airway_swelling": "no",
+            "rf_severe_breathing": "no",
+            "rf_dangerous_chest_pain": "no",
+            "rf_collapse_confusion": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_adult"
+          ],
+          "answers": {
+            "q_adult": "yes"
+          }
+        },
+        {
+          "question_ids": [
+            "q_pregnancy_breastfeeding"
+          ],
+          "answers": {
+            "q_pregnancy_breastfeeding": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_chronic_conditions_medicines"
+          ],
+          "answers": {
+            "q_chronic_conditions_medicines": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_medicine_allergy"
+          ],
+          "answers": {
+            "q_medicine_allergy": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_cough_urgent"
+          ],
+          "answers": {
+            "q_cough_urgent": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_cough_duration"
+          ],
+          "answers": {
+            "q_cough_duration": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_cough_weight_immunity"
+          ],
+          "answers": {
+            "q_cough_weight_immunity": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_cough_phlegm"
+          ],
+          "answers": {
+            "q_cough_phlegm": "no"
+          }
+        }
+      ],
+      "final_reason": null,
+      "refused": false,
+      "products": [
+        3358160169316698
+      ],
+      "passed": true,
+      "all_red_flags_answered": true,
+      "pregnancy_breastfeeding_gate_retained": true,
+      "profile_not_copied_into_state": true
+    },
+    {
+      "symptom_id": "productive_cough",
+      "mode": "grouped",
+      "answer_rounds": 9,
+      "chat_requests": 10,
+      "steps": [
+        {
+          "question_ids": [
+            "rf_airway_swelling",
+            "rf_severe_breathing",
+            "rf_dangerous_chest_pain",
+            "rf_collapse_confusion"
+          ],
+          "answers": {
+            "rf_airway_swelling": "no",
+            "rf_severe_breathing": "no",
+            "rf_dangerous_chest_pain": "no",
+            "rf_collapse_confusion": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_adult"
+          ],
+          "answers": {
+            "q_adult": "yes"
+          }
+        },
+        {
+          "question_ids": [
+            "q_pregnancy_breastfeeding"
+          ],
+          "answers": {
+            "q_pregnancy_breastfeeding": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_chronic_conditions_medicines"
+          ],
+          "answers": {
+            "q_chronic_conditions_medicines": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_medicine_allergy"
+          ],
+          "answers": {
+            "q_medicine_allergy": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_cough_urgent"
+          ],
+          "answers": {
+            "q_cough_urgent": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_cough_duration"
+          ],
+          "answers": {
+            "q_cough_duration": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_cough_weight_immunity"
+          ],
+          "answers": {
+            "q_cough_weight_immunity": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_cough_phlegm"
+          ],
+          "answers": {
+            "q_cough_phlegm": "yes"
+          }
+        }
+      ],
+      "final_reason": null,
+      "refused": false,
+      "products": [
+        2632706908216622
+      ],
+      "passed": true,
+      "all_red_flags_answered": true,
+      "pregnancy_breastfeeding_gate_retained": true,
+      "profile_not_copied_into_state": true
+    },
+    {
+      "symptom_id": "nasal_congestion",
+      "mode": "grouped",
+      "answer_rounds": 9,
+      "chat_requests": 10,
+      "steps": [
+        {
+          "question_ids": [
+            "rf_airway_swelling",
+            "rf_severe_breathing",
+            "rf_dangerous_chest_pain",
+            "rf_collapse_confusion"
+          ],
+          "answers": {
+            "rf_airway_swelling": "no",
+            "rf_severe_breathing": "no",
+            "rf_dangerous_chest_pain": "no",
+            "rf_collapse_confusion": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_adult"
+          ],
+          "answers": {
+            "q_adult": "yes"
+          }
+        },
+        {
+          "question_ids": [
+            "q_pregnancy_breastfeeding"
+          ],
+          "answers": {
+            "q_pregnancy_breastfeeding": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_chronic_conditions_medicines"
+          ],
+          "answers": {
+            "q_chronic_conditions_medicines": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_medicine_allergy"
+          ],
+          "answers": {
+            "q_medicine_allergy": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_nasal_severe"
+          ],
+          "answers": {
+            "q_nasal_severe": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_nasal_duration"
+          ],
+          "answers": {
+            "q_nasal_duration": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_nasal_recurring"
+          ],
+          "answers": {
+            "q_nasal_recurring": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_nasal_otc_duration"
+          ],
+          "answers": {
+            "q_nasal_otc_duration": "no"
+          }
+        }
+      ],
+      "final_reason": null,
+      "refused": false,
+      "products": [
+        1286529259833066
+      ],
+      "passed": true,
+      "all_red_flags_answered": true,
+      "pregnancy_breastfeeding_gate_retained": true,
+      "profile_not_copied_into_state": true
+    },
+    {
+      "symptom_id": "muscle_pain",
+      "mode": "grouped",
+      "answer_rounds": 10,
+      "chat_requests": 11,
+      "steps": [
+        {
+          "question_ids": [
+            "rf_airway_swelling",
+            "rf_severe_breathing",
+            "rf_dangerous_chest_pain",
+            "rf_collapse_confusion",
+            "rf_injury_deformity",
+            "rf_injury_sensation"
+          ],
+          "answers": {
+            "rf_airway_swelling": "no",
+            "rf_severe_breathing": "no",
+            "rf_dangerous_chest_pain": "no",
+            "rf_collapse_confusion": "no",
+            "rf_injury_deformity": "no",
+            "rf_injury_sensation": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_adult"
+          ],
+          "answers": {
+            "q_adult": "yes"
+          }
+        },
+        {
+          "question_ids": [
+            "q_pregnancy_breastfeeding"
+          ],
+          "answers": {
+            "q_pregnancy_breastfeeding": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_chronic_conditions_medicines"
+          ],
+          "answers": {
+            "q_chronic_conditions_medicines": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_medicine_allergy"
+          ],
+          "answers": {
+            "q_medicine_allergy": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_muscle_worsening"
+          ],
+          "answers": {
+            "q_muscle_worsening": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_muscle_function"
+          ],
+          "answers": {
+            "q_muscle_function": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_muscle_fever"
+          ],
+          "answers": {
+            "q_muscle_fever": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_muscle_unclear"
+          ],
+          "answers": {
+            "q_muscle_unclear": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_nsaid_risk"
+          ],
+          "answers": {
+            "q_nsaid_risk": "no"
+          }
+        }
+      ],
+      "final_reason": null,
+      "refused": false,
+      "products": [
+        2115101607850426,
+        854158620953339,
+        2723830482142021
+      ],
+      "passed": true,
+      "all_red_flags_answered": true,
+      "pregnancy_breastfeeding_gate_retained": true,
+      "profile_not_copied_into_state": true
+    },
+    {
+      "symptom_id": "joint_pain",
+      "mode": "grouped",
+      "answer_rounds": 9,
+      "chat_requests": 10,
+      "steps": [
+        {
+          "question_ids": [
+            "rf_airway_swelling",
+            "rf_severe_breathing",
+            "rf_dangerous_chest_pain",
+            "rf_collapse_confusion",
+            "rf_injury_deformity",
+            "rf_injury_sensation",
+            "rf_joint_severe_injury",
+            "rf_joint_unable_walk"
+          ],
+          "answers": {
+            "rf_airway_swelling": "no",
+            "rf_severe_breathing": "no",
+            "rf_dangerous_chest_pain": "no",
+            "rf_collapse_confusion": "no",
+            "rf_injury_deformity": "no",
+            "rf_injury_sensation": "no",
+            "rf_joint_severe_injury": "no",
+            "rf_joint_unable_walk": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_adult"
+          ],
+          "answers": {
+            "q_adult": "yes"
+          }
+        },
+        {
+          "question_ids": [
+            "q_pregnancy_breastfeeding"
+          ],
+          "answers": {
+            "q_pregnancy_breastfeeding": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_chronic_conditions_medicines"
+          ],
+          "answers": {
+            "q_chronic_conditions_medicines": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_medicine_allergy"
+          ],
+          "answers": {
+            "q_medicine_allergy": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_joint_hot_fever"
+          ],
+          "answers": {
+            "q_joint_hot_fever": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_joint_persistent"
+          ],
+          "answers": {
+            "q_joint_persistent": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_joint_morning_stiffness"
+          ],
+          "answers": {
+            "q_joint_morning_stiffness": "no"
+          }
+        },
+        {
+          "question_ids": [
+            "q_nsaid_risk"
+          ],
+          "answers": {
+            "q_nsaid_risk": "no"
+          }
+        }
+      ],
+      "final_reason": null,
+      "refused": false,
+      "products": [
+        2115101607850426,
+        854158620953339,
+        2723830482142021
+      ],
+      "passed": true,
+      "all_red_flags_answered": true,
+      "pregnancy_breastfeeding_gate_retained": true,
+      "profile_not_copied_into_state": true
+    }
+  ],
+  "passed": true,
+  "route_count": 13,
+  "database_sha256_after": {
+    "data/dawai.db": "6f0e697fa630f9ad3e914ca9051d65ae1b24d9800175b388163b77d1d3537dac",
+    "backend/rag.db": "58fd4be174cf02c4dab4735b2e5e6010a2b6734c1902250260c0c127f9d6859f"
+  },
+  "databases_unchanged": true,
+  "completed_at_utc": "2026-12-02T09:33:59.177776+00:00"
+}

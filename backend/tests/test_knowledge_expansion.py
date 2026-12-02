@@ -65,10 +65,17 @@ def test_expansion_manifest_covers_each_input_key_once_and_preserves_reviewed_ca
         assert actual == expected
 
 
-def test_emitted_drafts_match_current_definitions_and_verified_source_evidence():
+def test_approved_expansion_matches_researched_content_and_explicit_approval():
     _document, sources, definitions = expansion.load_definitions()
     manifest = json.loads(expansion.MANIFEST.read_text(encoding="utf-8"))
     evidence = json.loads(expansion.SOURCE_EVIDENCE.read_text(encoding="utf-8"))
+    approval = json.loads((expansion.SAFETY / "knowledge_expansion_approval_20261202.json").read_text(encoding="utf-8"))
+    assert approval["reviewed_by"] == "Ahmed Mostafa"
+    assert approval["reviewed_at"] == "2026-12-02"
+    assert approval["approved_expansion_cards"] == 63
+    assert approval["clinical_card_bodies_unchanged"] is True
+    assert approval["symptom_recommendation_eligibility_granted"] is False
+    approved_by_key = {row["ingredient_key"]: row for row in approval["cards"]}
     by_source = {row["source_id"]: row for row in evidence["sources"]}
     rows = [row for row in manifest["rows"] if row["decision"] == "DRAFT_PENDING_PHARMACIST_REVIEW"]
     assert rows and len(rows) == manifest["new_draft_cards"]
@@ -78,7 +85,22 @@ def test_emitted_drafts_match_current_definitions_and_verified_source_evidence()
         source = sources[card["source_id"]]
         assert expansion.verified_source_matches(source, by_source[card["source_id"]])
         actual = (expansion.CARDS / f"{row['ingredient_key']}.md").read_text(encoding="utf-8")
-        assert actual == expansion.render_card(card, source)
+        generated = expansion.render_card(card, source)
+        front, body = actual.split("---\n", 2)[1:]
+        metadata = yaml.safe_load(front)
+        assert body == generated.split("---\n", 2)[2]
+        assert metadata["status"] == "PHARMACIST_REVIEWED"
+        assert metadata["reviewed_by"] == approval["reviewed_by"]
+        assert metadata["reviewed_at"] == approval["reviewed_at"]
+        assert metadata["information_scope"] == "NAME_ONLY_INFORMATION"
+        assert metadata["symptom_recommendation_allowed"] is False
+        assert metadata["egypt_otc_status"] == "NOT_ESTABLISHED"
+        assert not lint_text(body)
+        approved = approved_by_key[row["ingredient_key"]]
+        assert hashlib.sha256(actual.encode("utf-8")).hexdigest() == approved["after_sha256"]
+        assert hashlib.sha256(body.encode("utf-8")).hexdigest() == approved["body_sha256"]
+        chunks, errors, skipped = parse_card(expansion.CARDS / f"{row['ingredient_key']}.md")
+        assert chunks and not errors and not skipped
 
 
 def test_nonofficial_or_insecure_sources_are_rejected():

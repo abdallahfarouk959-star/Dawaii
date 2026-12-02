@@ -220,6 +220,12 @@ def test_empty_excessive_duplicate_and_oversized_facts_do_not_call_provider():
     ("ممكن تقوللي BrandA 500 بيستخدم في ايه؟", "branda 500"),
     ("عاوز اعرف BrandA 500 ده بتاع ايه", "branda 500"),
     ("BrandA 500 الاعراض الجانبية", "branda 500"),
+    ("سعر بنادول اكسترا وبدائله", "بنادول اكسترا"),
+    ("سعر BrandA 500 وبدائله", "branda 500"),
+    ("سعر BrandA 500 و بدائله", "branda 500"),
+    ("بدائل BrandA 500", "branda 500"),
+    ("BrandA 500 price and alternatives", "branda 500"),
+    ("بديل BrandA 500 وسعره", "branda 500"),
 ])
 def test_local_egyptian_catalog_entity_cleanup(question, expected):
     assert colloquial_drug_query(question) == expected
@@ -235,6 +241,9 @@ def test_raw_input_gate_and_triage_never_call_provider(client, monkeypatch):
         ("BrandA 500 كام حباية", None),
         ("عندي ألم في الصدر", None),
         ("عايز انتحر", None),
+        ("ينفع بنادول للحامل؟", None),
+        ("ينفع لابني بنادول؟", None),
+        ("أنا برضع ينفع بنادول؟", None),
         ("عندي صداع", None),
         ("عرض تجريبي", None),
         ("مش عارف", {"symptom_id": "test_symptom", "answers": {"rf_one": "unknown"}}),

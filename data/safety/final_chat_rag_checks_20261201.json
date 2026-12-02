@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-01T21:08:43.733743+00:00",
+  "generated_at_utc": "2026-12-01T21:52:40.483522+00:00",
   "python": "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
   "llm_disabled_for_checks": true,
   "live_provider_called": false,
@@ -35,20 +35,20 @@
     "frontend_build": {
       "exit_code": 0,
       "passed": true,
-      "elapsed_seconds": 18.218,
+      "elapsed_seconds": 15.812,
       "cwd": "frontend",
       "argv": [
-        "C:\\Program Files\\nodejs\\npm.cmd",
-        "run",
-        "build"
+        "cmd.exe",
+        "/d",
+        "/c",
+        "npm.cmd run build"
       ],
-      "log": "data/safety/final_delivery_frontend_build_20261201.log",
-      "evidence_source": "data/safety/final_delivery_static_checks_20261201.json"
+      "log": "data\\safety\\final_chat_rag_frontend_build_20261201.log"
     },
     "ruff_backend": {
       "exit_code": 0,
       "passed": true,
-      "elapsed_seconds": 0.156,
+      "elapsed_seconds": 0.172,
       "cwd": "backend",
       "argv": [
         "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
@@ -58,8 +58,7 @@
         "check",
         "."
       ],
-      "log": "data/safety/final_delivery_ruff_backend_full_20261201.log",
-      "evidence_source": "data/safety/final_delivery_static_checks_20261201.json"
+      "log": "data\\safety\\final_chat_rag_ruff_backend_20261201.log"
     },
     "ruff_root_scripts": {
       "exit_code": 0,
@@ -83,7 +82,7 @@
     "pytest": {
       "exit_code": 0,
       "passed": true,
-      "elapsed_seconds": 32.031,
+      "elapsed_seconds": 30.578,
       "cwd": "backend",
       "argv": [
         "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
@@ -117,7 +116,7 @@
     "smoke": {
       "exit_code": 0,
       "passed": true,
-      "elapsed_seconds": 9.297,
+      "elapsed_seconds": 8.594,
       "cwd": ".",
       "argv": [
         "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",

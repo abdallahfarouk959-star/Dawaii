@@ -1,0 +1,161 @@
+{
+  "generated_at_utc": "2026-12-02T09:44:25.799220+00:00",
+  "python": "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
+  "llm_disabled_for_checks": true,
+  "live_provider_called": false,
+  "checks": {
+    "pytest": {
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 42.469,
+      "cwd": "backend",
+      "argv": [
+        "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "tests",
+        "scripts/test_otc_product_gate.py",
+        "scripts/test_rag_release_guards.py",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=../docs/qa/chat-20261202/backend-pytest.xml"
+      ],
+      "log": "docs\\qa\\chat-20261202\\backend-pytest.log"
+    },
+    "ruff_backend": {
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.203,
+      "cwd": "backend",
+      "argv": [
+        "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "log": "docs\\qa\\chat-20261202\\ruff_backend.log"
+    },
+    "ruff_root_scripts": {
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.141,
+      "cwd": ".",
+      "argv": [
+        "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "ruff",
+        "check",
+        "--config",
+        "backend/pyproject.toml",
+        "scripts/audit_rag_catalog.py",
+        "scripts/validate_chat_rag_release.py"
+      ],
+      "log": "docs\\qa\\chat-20261202\\ruff_root_scripts.log"
+    },
+    "types": {
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.781,
+      "cwd": "backend",
+      "argv": [
+        "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "scripts.check_types_sync"
+      ],
+      "log": "docs\\qa\\chat-20261202\\types.log"
+    },
+    "frontend_tests": {
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.344,
+      "cwd": "frontend",
+      "argv": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-reporter=tap",
+        "tests/healthProfile.test.mjs",
+        "tests/triageGroup.test.mjs"
+      ],
+      "log": "docs\\qa\\chat-20261202\\frontend_tests.log"
+    },
+    "frontend_build": {
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 13.265,
+      "cwd": "frontend",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "npm.cmd run build"
+      ],
+      "log": "docs\\qa\\chat-20261202\\frontend_build.log"
+    },
+    "card_indexes": {
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 2.125,
+      "cwd": "backend",
+      "argv": [
+        "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "scripts.validate_card_indexes",
+        "--out",
+        "D:\\Coding\\Dawaii\\docs\\qa\\chat-20261202\\card-index-validation.json"
+      ],
+      "log": "docs\\qa\\chat-20261202\\card_indexes.log"
+    },
+    "triage": {
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 2.329,
+      "cwd": "backend",
+      "argv": [
+        "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "scripts.validate_triage"
+      ],
+      "log": "docs\\qa\\chat-20261202\\triage.log"
+    },
+    "otc_readiness": {
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 3.313,
+      "cwd": ".",
+      "argv": [
+        "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
+        "-B",
+        "backend/scripts/audit_otc_readiness.py",
+        "--json",
+        "D:\\Coding\\Dawaii\\docs\\qa\\chat-20261202\\otc-readiness.json",
+        "--csv",
+        "D:\\Coding\\Dawaii\\docs\\qa\\chat-20261202\\otc-readiness.csv"
+      ],
+      "log": "docs\\qa\\chat-20261202\\otc_readiness.log"
+    },
+    "smoke": {
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 9.078,
+      "cwd": ".",
+      "argv": [
+        "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
+        "-B",
+        "backend/scripts/smoke_catalog_rag.py",
+        "--output",
+        "D:\\Coding\\Dawaii\\docs\\qa\\chat-20261202\\catalog-rag-smoke.json"
+      ],
+      "log": "docs\\qa\\chat-20261202\\smoke.log"
+    }
+  },
+  "all_checks_present": true,
+  "passed": true
+}

@@ -48,8 +48,8 @@ def _engine(url="sqlite://"):
 def _drug():
     return make_drug(
         901, "Synthetic product 500 tablet", product_id="synthetic-product",
-        active_ingredient_key="syntheticingredient", active_ingredients=["syntheticingredient"],
-        equivalence_key="syntheticingredient|500mg|TABLET|IMMEDIATE|ORAL",
+        active_ingredient_key="paracetamol", active_ingredients=["paracetamol"],
+        equivalence_key="paracetamol|500mg|TABLET|IMMEDIATE|ORAL",
         release_assumed=False, release_risk=False, possible_duplicate=False, needs_review=False,
         dispensing_status="OTC",
     )
@@ -57,7 +57,7 @@ def _drug():
 
 def _parent():
     return OtcProduct(
-        otc_id="synthetic-otc", trade_name="Synthetic product", ingredient_names="syntheticingredient",
+        otc_id="synthetic-otc", trade_name="Synthetic product", ingredient_names="paracetamol",
         form_group="TABLET", release_hint="IMMEDIATE_OR_UNSPECIFIED", strength_raw="500 mg",
         adult_ok=True, pediatric_only=False, min_age_years=18, as_in_leaflet=False,
         needs_review=False, source="synthetic test evidence", verification_status="PHARMACIST_REVIEWED",
@@ -67,7 +67,7 @@ def _parent():
 
 def _context():
     return ReviewedProductContext(
-        otc_id="synthetic-otc", ingredient_key="syntheticingredient", dosage_form="TABLET", route="ORAL",
+        otc_id="synthetic-otc", ingredient_key="paracetamol", dosage_form="TABLET", route="ORAL",
         release_type="IMMEDIATE", max_duration_days=2, reviewed_by="synthetic reviewer", reviewed_at=STAMP,
         source="synthetic context evidence", clinical_status="PHARMACIST_REVIEWED", symptom_id="synthetic_symptom",
     )
@@ -98,7 +98,7 @@ def _recommend(approved, **overrides):
         "adult_confirmed": True, "symptom_id": "synthetic_symptom", "context": (approved.context,),
     }
     arguments.update(overrides)
-    return approved_products(approved.db, ["syntheticingredient"], **arguments)
+    return approved_products(approved.db, ["paracetamol"], **arguments)
 
 
 def test_reviewed_exact_product_and_symptom_binding_positive_control(approved):
@@ -140,7 +140,7 @@ def test_missing_scope_context_and_conflicting_bindings_fail_closed(approved):
     ("parent", "min_age_years", None), ("parent", "min_age_years", 21),
     ("parent", "max_age_years", 65), ("parent", "weight_min_kg", 40),
     ("parent", "sex_restriction", "restricted"), ("parent", "as_in_leaflet", True),
-    ("parent", "max_duration_days", 1), ("parent", "ingredient_names", "syntheticingredient+another"),
+    ("parent", "max_duration_days", 1), ("parent", "ingredient_names", "paracetamol+another"),
     ("parent", "strength_raw", "250 mg"), ("parent", "form_group", "CAPSULE"),
     ("link", "reviewed_by", " "), ("link", "source", ""), ("link", "needs_review", True),
     ("link", "catalog_identity_sha256", "0" * 64), ("link", "validated_catalog_sha256", "bad"),
@@ -169,7 +169,7 @@ def test_missing_otc_tables_do_not_fall_back_to_ingredient_lookup():
         db.add(_drug())
         db.commit()
         assert approved_products(
-            db, ["syntheticingredient"], adult_confirmed=True,
+            db, ["paracetamol"], adult_confirmed=True,
             symptom_id="synthetic_symptom", context=(_context(),),
         ) == []
     engine.dispose()
@@ -205,7 +205,7 @@ def _publication_fixture(tmp_path):
     with Session(engine) as db:
         db.add(_drug())
         db.add(SafetyFlag(
-            flag_type="NTI", match_ingredient_key="syntheticingredient", severity="CAUTION",
+            flag_type="NTI", match_ingredient_key="paracetamol", severity="CAUTION",
             message_ar="Synthetic test only", message_en="Synthetic test only", source="synthetic fixture",
             verification_status="PHARMACIST_REVIEWED", reviewed_at=STAMP,
         ))
@@ -217,7 +217,7 @@ def _publication_fixture(tmp_path):
     engine.dispose()
     product = dict.fromkeys(PRODUCT_COLUMNS, "")
     product.update({
-        "otc_id": "synthetic-otc", "trade_name": "Synthetic product", "ingredient_names": "syntheticingredient",
+        "otc_id": "synthetic-otc", "trade_name": "Synthetic product", "ingredient_names": "paracetamol",
         "form_group": "TABLET", "release_hint": "IMMEDIATE_OR_UNSPECIFIED", "strength_raw": "500 mg",
         "adult_ok": "true", "pediatric_only": "false", "min_age_years": "18", "as_in_leaflet": "false",
         "needs_review": "false", "source": "synthetic source", "verification_status": "PHARMACIST_REVIEWED",
@@ -226,7 +226,7 @@ def _publication_fixture(tmp_path):
     link = dict.fromkeys(LINK_COLUMNS, "")
     link.update({
         "otc_id": "synthetic-otc", "product_id": "synthetic-product", "otc_trade_name": "Synthetic product",
-        "db_name": "Synthetic product 500 tablet", "db_ingredient_key": "syntheticingredient",
+        "db_name": "Synthetic product 500 tablet", "db_ingredient_key": "paracetamol",
         "db_strength": "500 mg", "db_form": "TABLET", "otc_form_group": "TABLET", "match_class": "STRONG",
         "strength_relation": "EQUAL", "form_relation": "OK", "in_core": "true", "needs_review": "false",
         "source": "synthetic link source", "verification_status": "PHARMACIST_REVIEWED",
@@ -339,7 +339,7 @@ def _knowledge_documents():
         "rules": {
             "clinical_status": "REVIEWED",
             "rules": [_reviewed(
-                ingredient="syntheticingredient", requires=["q_exclusion"],
+                ingredient="paracetamol", requires=["q_exclusion"],
                 exclude_if=[{"fact": "q_exclusion", "value": "yes"}],
                 reason_ar="Synthetic exclusion reason", product_contexts=[binding],
             )],
@@ -349,7 +349,7 @@ def _knowledge_documents():
             )],
             "symptoms": [_reviewed(
                 id="synthetic_symptom", name_ar="Synthetic symptom", synonyms_ar=["synthetic symptom"],
-                candidates=["syntheticingredient"], required_question_ids=["q_adult", "q_referral", "q_exclusion"],
+                candidates=["paracetamol"], required_question_ids=["q_adult", "q_referral", "q_exclusion"],
             )],
         },
     }
@@ -375,7 +375,7 @@ def test_reviewed_product_context_loads_without_ingredient_whitelist(tmp_path):
     assert next_step(kb, "synthetic_symptom", {"rf_test": "no"}).question.id == "q_adult"
     step = next_step(kb, "synthetic_symptom", _answers())
     assert step.kind == "RESULT" and step.adult_confirmed
-    assert step.eligible == ["syntheticingredient"] and len(step.product_contexts) == 1
+    assert step.eligible == ["paracetamol"] and len(step.product_contexts) == 1
 
 
 def test_reviewed_screening_only_symptom_never_returns_medicine_candidates(tmp_path):

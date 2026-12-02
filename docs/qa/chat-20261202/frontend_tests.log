@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: a new optional profile contains only unknown answers
+ok 1 - a new optional profile contains only unknown answers
+  ---
+  duration_ms: 2.5792
+  type: 'test'
+  ...
+# Subtest: only the four structured enum fields are accepted
+ok 2 - only the four structured enum fields are accepted
+  ---
+  duration_ms: 0.5394
+  type: 'test'
+  ...
+# Subtest: saving needs explicit true consent and does not alter unrelated data
+ok 3 - saving needs explicit true consent and does not alter unrelated data
+  ---
+  duration_ms: 0.4957
+  type: 'test'
+  ...
+# Subtest: loading returns an independent copy without saving or sending anything
+ok 4 - loading returns an independent copy without saving or sending anything
+  ---
+  duration_ms: 0.4206
+  type: 'test'
+  ...
+# Subtest: expired and future-dated profiles are discarded
+ok 5 - expired and future-dated profiles are discarded
+  ---
+  duration_ms: 0.4305
+  type: 'test'
+  ...
+# Subtest: corrupt, unknown-version, overlong and unexpected payloads are removed narrowly
+ok 6 - corrupt, unknown-version, overlong and unexpected payloads are removed narrowly
+  ---
+  duration_ms: 0.4991
+  type: 'test'
+  ...
+# Subtest: storage denial and quota errors never interrupt the chat caller
+ok 7 - storage denial and quota errors never interrupt the chat caller
+  ---
+  duration_ms: 0.3466
+  type: 'test'
+  ...
+# Subtest: browser storage access is safe outside the browser or when blocked
+ok 8 - browser storage access is safe outside the browser or when blocked
+  ---
+  duration_ms: 0.2979
+  type: 'test'
+  ...
+# Subtest: deletion removes only this profile key
+ok 9 - deletion removes only this profile key
+  ---
+  duration_ms: 1.6265
+  type: 'test'
+  ...
+# Subtest: an explicit none-of-these confirmation records every displayed flag as no
+ok 10 - an explicit none-of-these confirmation records every displayed flag as no
+  ---
+  duration_ms: 2.4816
+  type: 'test'
+  ...
+# Subtest: a selected flag is not fabricated for other flags
+ok 11 - a selected flag is not fabricated for other flags
+  ---
+  duration_ms: 0.2867
+  type: 'test'
+  ...
+# Subtest: uncertain answers never become a negative screening result
+ok 12 - uncertain answers never become a negative screening result
+  ---
+  duration_ms: 0.2162
+  type: 'test'
+  ...
+# Subtest: uncertainty about other flags preserves a known positive flag
+ok 13 - uncertainty about other flags preserves a known positive flag
+  ---
+  duration_ms: 0.2255
+  type: 'test'
+  ...
+# Subtest: no confirmation, an empty selection, and contradictory confirmations are rejected
+ok 14 - no confirmation, an empty selection, and contradictory confirmations are rejected
+  ---
+  duration_ms: 0.3093
+  type: 'test'
+  ...
+# Subtest: missing, duplicate, empty and unrelated question identifiers are rejected
+ok 15 - missing, duplicate, empty and unrelated question identifiers are rejected
+  ---
+  duration_ms: 0.2114
+  type: 'test'
+  ...
+# Subtest: building an answer patch does not mutate the question or selection arrays
+ok 16 - building an answer patch does not mutate the question or selection arrays
+  ---
+  duration_ms: 0.2491
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 236.7014

@@ -27,6 +27,7 @@ import {
   saveHealthProfile,
   validatedHealthProfile,
 } from "../lib/healthProfile.ts";
+import { groupedRedFlagAnswers, type ScreeningGroupMode } from "../lib/triageGroup.ts";
 
 export interface ChatMessage {
   id: string;
@@ -67,6 +68,7 @@ interface ChatContextValue {
     optionLabel: string,
     msgState: ChatState | null,
   ) => void;
+  handleScreeningGroup: (msgId: string, selectedYes: string[], mode: ScreeningGroupMode) => void;
   handleNewChat: () => void;
 }
 
@@ -269,6 +271,36 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     [activeQuestionMessageId, chatState, submitMessage],
   );
 
+  const handleScreeningGroup = useCallback(
+    (msgId: string, selectedYes: string[], mode: ScreeningGroupMode) => {
+      if (msgId !== activeQuestionMessageId || busyRef.current || latestAssistant?.id !== msgId) return;
+      const response = latestAssistant.response;
+      const questionId = response?.next_question?.id;
+      const ids = (response?.question_group ?? []).map((question) => question.id);
+      const patch = groupedRedFlagAnswers(ids, selectedYes, mode);
+      if (!patch || !questionId) return;
+      const baseState = response?.state ?? chatState ?? { symptom_id: null, answers: {} };
+      // A stale group must never overwrite an answer already recorded.
+      if (ids.some((id) => baseState.answers[id] !== undefined)) return;
+      const updatedState: ChatState = {
+        symptom_id: baseState.symptom_id,
+        answers: { ...baseState.answers, ...patch },
+      };
+      const label = mode === "none"
+        ? "قرأت القائمة ولا توجد أي من هذه العلامات"
+        : mode === "selected"
+          ? "أكدت العلامات المحددة وعدم وجود الباقي"
+          : "مش متأكد من الإجابة عن باقي العلامات";
+      void submitMessage(label, updatedState).then((succeeded) => {
+        if (!succeeded) return;
+        setMessages((previous) => previous.map((message) =>
+          message.id === msgId ? { ...message, answeredQuestionId: questionId } : message,
+        ));
+      });
+    },
+    [activeQuestionMessageId, chatState, latestAssistant, submitMessage],
+  );
+
   const handleNewChat = useCallback(() => {
     abortRef.current?.abort();
     abortRef.current = null;
@@ -310,6 +342,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         activeQuestionMessageId,
         submitMessage,
         handleOptionSelect,
+        handleScreeningGroup,
         handleNewChat,
       }}
     >

@@ -6,6 +6,7 @@ reported in kb.warnings. With allow_unreviewed=True (development only) unreviewe
 load too, and kb.has_unreviewed is set. See docs/SAFETY.md."""
 
 import csv
+import re
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -14,6 +15,15 @@ import yaml
 
 from ...engines.text_norm import normalize
 from .products import ReviewedProductContext
+
+_COLLOQUIAL_HEADACHE = re.compile(
+    r"(?<!\w)(?:مصدع(?:ه)?|(?:دماغي|راسي)\s+(?:بتوجعني|وجعاني))(?!\w)"
+)
+
+
+def _symptom_match_text(text: str) -> str:
+    """Fold articles and the optional linking preposition, without adding symptoms."""
+    return " ".join(token for token in normalize(text).split() if token != "في")
 
 
 @dataclass(frozen=True)
@@ -89,6 +99,14 @@ class TriageKB:
             for syn in sym.synonyms:
                 if f" {syn} " in t or syn in t:
                     return sym
+        linked = f" {_symptom_match_text(text)} "
+        for sym in self.symptoms.values():
+            for syn in sym.synonyms:
+                folded = _symptom_match_text(syn)
+                if folded and f" {folded} " in linked:
+                    return sym
+        if _COLLOQUIAL_HEADACHE.search(linked):
+            return self.symptoms.get("headache")
         return None
 
 

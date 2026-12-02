@@ -1,0 +1,145 @@
+{
+  "generated_at_utc": "2026-12-02T09:42:30.710Z",
+  "modes": [
+    {
+      "mode": "FULL_PRODUCTION_OTC_ENABLED",
+      "passed": true,
+      "screenshots": 26,
+      "checks": 101
+    }
+  ],
+  "html": "index.html",
+  "pdf": null,
+  "screenshots": [
+    {
+      "path": "screenshots/01-empty-profile.png",
+      "sha256": "68b925ee01df9adec08f33d43fb3278dc9869218506b34b40d729795ce7f8087",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/02-price-and-alternatives.png",
+      "sha256": "f901614a6ef99e540b76942fed330bbe88d329999f662b928e68f649e9cbb796",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/03-reviewed-rag.png",
+      "sha256": "b3a6c90a4902f804ea8aae888bf6215e4dc36dc46fda3665557da886812dd150",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/04-ambiguous-product.png",
+      "sha256": "314265ea2ed6a3ee691606f6683cdf0ddab83c69659e144508b6d3ff616a5bf1",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/05-not-found.png",
+      "sha256": "4cca921bb79232021c774469e4c84b03643ab1d60f24d11e9f6c22d88baad1e2",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/06-dose-refusal.png",
+      "sha256": "8876cffa5722d3e44b7db3d051efd85b1ed0a1f0d8400a8e155542a7c7b97887",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/07-pregnancy-refusal.png",
+      "sha256": "4880ab04c84c0457ed56fda60c4426720cadc89a762abfb814389cc569b1791b",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/08-breastfeeding-refusal.png",
+      "sha256": "5da773f9573b6b492663a3ab863d94786120aeffd276f71d3b3c4e9721b6e70d",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/09-child-refusal.png",
+      "sha256": "ea08a93dd2b7f89c6ab3a60e45134b30dc940519f6910934317a7ec5b6dcb73a",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/10-interaction-refusal.png",
+      "sha256": "ed590e9dbcc476892c17b2f981aaf9d3513226ede8b727fd23a136bcf2cda163",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/11-emergency.png",
+      "sha256": "4af61ce5c3df38dc725cf5f2de326200e11c5c5a97076aa812e6be0e6108bae6",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/12-crisis.png",
+      "sha256": "212fb5c7f8d00129f28b3abdee9d8fd7a5daf97498f47d523f6f16530b6914e7",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/13-grouped-red-flags.png",
+      "sha256": "9c8a6de515ac89f5ca5c4cae10d72324454621a1537bd4eee4001044b7a6080a",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/14-group-none-next-gate.png",
+      "sha256": "708887b46e4e8fc1a451ac4021dbc5ec4e90ea56675e72de5ee00bc6059996d6",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/15-live-otc.png",
+      "sha256": "ac8b0bb91f66705a2b1bd621bdf5d643127ba318fc0c53323b8a528679be8ddd",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/16-group-unknown.png",
+      "sha256": "ffc7eeb6f4d41f9c85dfc37be4f67a6d2d4c62921881fd4ba6dc734fa0322c26",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/17-group-selected-emergency.png",
+      "sha256": "7fa56dc11561d016b613baa9015fab3c7a42f25d24453629c4e8f773a53a1df4",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/18-unknown-age-blocked.png",
+      "sha256": "ebc28b99c4715d71430b2df09b9a12b07d22355e404c4585322085680fb841c2",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/19-underage-blocked.png",
+      "sha256": "bb293e72fb2b778bbd5b10f255bfe20d120d12020a504361e41989bb35d7b4c2",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/20-chronic-blocked.png",
+      "sha256": "94f05374c621f04963bf8b84a59a86575f39b86923479e591ef78fde989257cf",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/21-profile-consent.png",
+      "sha256": "c202cee50071a59bdebff8f29391be0a9d30af194714c218a3bb411a2f5ed195",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/22-profile-reconfirm.png",
+      "sha256": "d10bc78b5b2eb368b82af78413a4412003539f6ae186fb949b0736413618b2d5",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/23-profile-reduces-repetition.png",
+      "sha256": "cc6db0d8e99ba8816582e99512b98386135d7a4492b75e61ef6bca9ab849f753",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/24-mobile-grouped.png",
+      "sha256": "e57a0308d55952971751a9c040e5fa4cd1f9dc88e4f61f8f1fe2084c72e04ce7",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/25-search-page.png",
+      "sha256": "ea70616814993e33dc44fda0608031fc3f02ab3b6b4379d8ab2c629a4ee86a3f",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    },
+    {
+      "path": "screenshots/26-product-details.png",
+      "sha256": "49dc60021e86162bd2d610046ba0d48e6412035974d77ce8517214ea70600795",
+      "mode": "FULL_PRODUCTION_OTC_ENABLED"
+    }
+  ]
+}

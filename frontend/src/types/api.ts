@@ -267,6 +267,7 @@ export interface ChatResponse {
   refused: boolean;
   refusal_reason: string | null;
   next_question: NextQuestion | null;
+  question_group?: NextQuestion[];
   state: ChatState | null;
   sources: SourceRef[];
   disclaimer: Disclaimer;

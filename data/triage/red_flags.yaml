@@ -1,6 +1,6 @@
 schema_version: 1
 clinical_status: PHARMACIST_REVIEWED
-runtime_status: PRODUCTION_READY_SAFE_HANDOFF_ONLY
+runtime_status: FULL_PRODUCTION_OTC_ENABLED
 accessed_at: '2026-12-01'
 allowed_answers:
 - 'yes'
@@ -18,7 +18,7 @@ red_flags:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_anaphylaxis
     name: NHS - Anaphylaxis
@@ -38,7 +38,7 @@ red_flags:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_breathing
     name: NHS - Shortness of breath
@@ -58,7 +58,7 @@ red_flags:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_breathing
     name: NHS - Shortness of breath
@@ -78,7 +78,7 @@ red_flags:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_anaphylaxis
     name: NHS - Anaphylaxis
@@ -99,7 +99,7 @@ red_flags:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_headaches
     name: NHS - Headaches
@@ -120,7 +120,7 @@ red_flags:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_headaches
     name: NHS - Headaches
@@ -141,7 +141,7 @@ red_flags:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_headaches
     name: NHS - Headaches
@@ -161,7 +161,7 @@ red_flags:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_headaches
     name: NHS - Headaches
@@ -182,7 +182,7 @@ red_flags:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_headaches
     name: NHS - Headaches
@@ -205,7 +205,7 @@ red_flags:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_abdominal
     name: NHS - Stomach ache
@@ -227,7 +227,7 @@ red_flags:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_diarrhoea
     name: NHS - Diarrhoea and vomiting
@@ -248,7 +248,7 @@ red_flags:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_diarrhoea
     name: NHS - Diarrhoea and vomiting
@@ -271,7 +271,7 @@ red_flags:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_abdominal
     name: NHS - Stomach ache
@@ -292,7 +292,7 @@ red_flags:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_abdominal
     name: NHS - Stomach ache
@@ -312,7 +312,7 @@ red_flags:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_eye
     name: NHS - Red eye
@@ -332,7 +332,7 @@ red_flags:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_eye
     name: NHS - Red eye
@@ -352,7 +352,7 @@ red_flags:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_eye
     name: NHS - Red eye
@@ -372,7 +372,7 @@ red_flags:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_eye
     name: NHS - Red eye
@@ -393,7 +393,7 @@ red_flags:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_sprains
     name: NHS - Sprains and strains
@@ -414,7 +414,7 @@ red_flags:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_sprains
     name: NHS - Sprains and strains
@@ -434,7 +434,7 @@ red_flags:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_joint
     name: NHS - Joint pain
@@ -454,7 +454,7 @@ red_flags:
   unknown_action: HANDOFF
   review:
     reviewed_by: Ahmed Mostafa
-    reviewed_at: '2026-12-01'
+    reviewed_at: '2026-12-02'
   sources:
   - source_id: nhs_joint
     name: NHS - Joint pain
@@ -464,3 +464,6 @@ red_flags:
     - 'Immediate action required: Go to A&E or call 999 if:'
     accessed_at: '2026-12-01'
     http_status: 200
+review:
+  reviewed_by: Ahmed Mostafa
+  reviewed_at: '2026-12-02'
