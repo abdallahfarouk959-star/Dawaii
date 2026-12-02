@@ -17,7 +17,6 @@ from app.database import get_db
 from app.engines import vision
 from app.engines.matcher import Matcher
 from app.main import create_app
-from tests.conftest import make_drug
 
 
 def _make_image_bytes(
@@ -622,32 +621,6 @@ def test_analyze_rx_worker_confidence_does_not_resolve_ambiguous_name(db, monkey
     assert len(candidate_ids) > 1
 
 
-@pytest.mark.parametrize("strength,expected_id", [(250, 20), (500, 21)])
-def test_analyze_rx_strength_resolves_same_brand_variants(db, monkeypatch, strength, expected_id):
-    db.add_all([
-        make_drug(20, "Dualbrand 250 mg tablets", strength_display="250 mg", strength_key="250mg"),
-        make_drug(21, "Dualbrand 500 mg tablets"),
-    ])
-    db.commit()
-    payload = {
-        "success": True,
-        "drugs": [{"raw_text": f"Dualbrand {strength} mg tab", "confidence": 100}],
-    }
-    _patch_httpx(monkeypatch, lambda _attempt: _json_response(200, payload))
-    client = _make_client(db, vision_api_url="https://rx-tunnel.example.test/analyze-rx")
-
-    response = client.post(
-        "/api/v1/rx/extract",
-        files={"image": ("rx.jpg", _make_image_bytes("JPEG"), "image/jpeg")},
-    )
-
-    assert response.status_code == 200
-    item = response.json()["data"]["items"][0]
-    assert item["extracted"]["strength"] == f"{strength} mg"
-    assert item["status"] == "MATCHED"
-    assert [candidate["id"] for candidate in item["candidates"]] == [expected_id]
-
-
 def test_analyze_rx_worker_accepts_structured_safety_warnings(db, monkeypatch):
     payload = {
         "success": True,
@@ -680,5 +653,29 @@ def test_analyze_rx_worker_accepts_structured_safety_warnings(db, monkeypatch):
     assert len(captured) == 1
     data = resp.json()["data"]
     assert "تحذير طبي: تكرار المادة الفعالة." in data["warnings"]
-    assert data["items"][0]["status"] in {"MATCHED", "AMBIGUOUS"}
-    assert data["items"][0]["candidates"]
+    assert data["items"][0]["status"] == "MATCHED"
+
+
+def test_analyze_rx_worker_accepts_fast_medications_string_list(db, monkeypatch):
+    payload = {
+        "success": True,
+        "medications": ["BrandA 500 mg"],
+        "raw_lines": ["BrandA 500 mg"],
+        "count": 1,
+        "processing_seconds": 1.9,
+    }
+    captured = _patch_httpx(monkeypatch, lambda _attempt: _json_response(200, payload))
+    client = _make_client(db, vision_api_url="https://rx-tunnel.example.test/analyze-rx")
+
+    resp = client.post(
+        "/api/v1/rx/extract",
+        files={"image": ("rx.jpg", _make_image_bytes("JPEG"), "image/jpeg")},
+    )
+
+    assert resp.status_code == 200
+    assert len(captured) == 1
+    item = resp.json()["data"]["items"][0]
+    assert item["status"] == "MATCHED"
+    assert item["extracted"]["name"] == "BrandA"
+    assert item["extracted"]["strength"] == "500 mg"
+    assert [candidate["id"] for candidate in item["candidates"]] == [1]

@@ -323,6 +323,7 @@ class _WorkerResponse(BaseModel):
     message: str | None = None
     items: list[_WorkerItem] | None = None
     drugs: list[_WorkerItem] | None = None
+    medications: list[str | _WorkerItem] | None = None
     lab_tests: list[str] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
     safety_warnings: list[str] = Field(default_factory=list)
@@ -352,8 +353,16 @@ class _WorkerResponse(BaseModel):
             self.ok = bool(self.success) if self.success is not None else True
         if self.items is None and self.drugs is not None:
             self.items = self.drugs
+        if self.items is None and self.medications is not None:
+            converted: list[_WorkerItem] = []
+            for entry in self.medications:
+                if isinstance(entry, _WorkerItem):
+                    converted.append(entry)
+                elif isinstance(entry, str) and entry.strip():
+                    converted.append(_WorkerItem(raw_text=entry.strip(), confidence=0.85))
+            self.items = converted
         if self.ok and self.items is None:
-            raise ValueError("Worker response with ok=true must include 'items' or 'drugs'.")
+            raise ValueError("Worker response with ok=true must include 'items', 'drugs', or 'medications'.")
         return self
 
 
