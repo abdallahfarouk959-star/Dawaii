@@ -18,7 +18,7 @@ export function LandingPage() {
           <HeroAmbientField />
           <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center px-6 text-center">
             <h1 className="text-3xl font-bold leading-[1.35] text-pine sm:text-5xl">
-              <ArabicWordReveal text="دواؤك بسعره الرسمي ومثيله المطابق بأمان تام" immediate />
+              <ArabicWordReveal text="دواؤك بسعره الرسمي ومثيله المطابق بأمان تام" />
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-pine/80 sm:text-lg">
               نقارن الأدوية في السوق المصري بناء على تطابق المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق  من اسم الدواء أو صورة الروشتة بدون تخمين.
