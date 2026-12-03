@@ -90,14 +90,14 @@ export default function SplashScreen() {
         <DawaiLogoMark size={92} dark={isDark} showWordmark wordmarkSize={42} />
       </Animated.View>
 
-      <Animated.Text
-        style={[
-          styles.tagline,
-          { color: colors.onSurfaceVariant, opacity: taglineOpacity },
-        ]}
-      >
-        دليلك الآمن للدواء والبدائل في مصر
-      </Animated.Text>
+      <Animated.View style={[styles.taglineWrap, { opacity: taglineOpacity }]}>
+        <Text
+          style={[styles.tagline, { color: colors.onSurfaceVariant }]}
+          textBreakStrategy="simple"
+        >
+          دليلك الآمن للدواء والبدائل في مصر
+        </Text>
+      </Animated.View>
     </View>
   );
 }
@@ -119,11 +119,19 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  tagline: {
+  taglineWrap: {
     position: "absolute",
+    left: 20,
+    right: 20,
     bottom: 56,
+    alignItems: "center",
+  },
+  tagline: {
+    width: "100%",
     fontFamily: FONTS.arSemiBold,
     fontSize: 15,
+    lineHeight: 26,
     textAlign: "center",
+    paddingHorizontal: 8,
   },
 });

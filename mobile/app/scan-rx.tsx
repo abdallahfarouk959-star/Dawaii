@@ -11,19 +11,47 @@ import {
 import { useRouter } from "expo-router";
 import * as ImagePicker from "expo-image-picker";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { ArrowRight, Camera, Image as ImageIcon, ShieldCheck } from "lucide-react-native";
+import { ArrowRight, Camera, Image as ImageIcon, RefreshCw, ShieldCheck } from "lucide-react-native";
 import { dawaiApi, DawaiApiError } from "../src/api/dawaiClient";
 import type { RxExtractResponse } from "../src/api/types";
+import { DrugCard } from "../src/components/DrugCard";
 import { useTheme } from "../src/theme/ThemeContext";
 import { FONTS, RADII, SPACING } from "../src/theme/tokens";
+
+const STATUS_AR: Record<string, string> = {
+  MATCHED: "تمت المطابقة ✓",
+  AMBIGUOUS: "اختر الدواء المطابق",
+  NOT_FOUND: "لم يُعثر عليه بالقاعدة",
+};
 
 export default function ScanRxScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const [imageUri, setImageUri] = useState<string | null>(null);
+  const [lastMime, setLastMime] = useState<string>("image/jpeg");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<RxExtractResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  const analyzeUri = async (uri: string, mimeType: string) => {
+    setError(null);
+    setResult(null);
+    setLoading(true);
+    try {
+      const data = await dawaiApi.extractPrescription(uri, mimeType);
+      setResult(data);
+    } catch (err) {
+      if (err instanceof DawaiApiError && err.status === 503) {
+        setError(
+          "خدمة قراءة الروشتة بالذكاء الاصطناعي متوقفة مؤقتاً حالياً. يمكنك البحث باسم الدواء مباشرة من شاشة البحث."
+        );
+      } else {
+        setError(err instanceof Error ? err.message : "تعذر قراءة الصورة.");
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const pickImage = async (fromCamera: boolean) => {
     setError(null);
@@ -47,25 +75,10 @@ export default function ScanRxScreen() {
     });
     if (picked.canceled || !picked.assets[0]) return;
     const asset = picked.assets[0];
+    const mime = asset.mimeType ?? "image/jpeg";
     setImageUri(asset.uri);
-    setLoading(true);
-    try {
-      const data = await dawaiApi.extractPrescription(
-        asset.uri,
-        asset.mimeType ?? "image/jpeg"
-      );
-      setResult(data);
-    } catch (err) {
-      if (err instanceof DawaiApiError && err.status === 503) {
-        setError(
-          "خدمة قراءة الروشتة بالذكاء الاصطناعي متوقفة مؤقتاً حالياً. يمكنك البحث باسم الدواء مباشرة من شاشة البحث."
-        );
-      } else {
-        setError(err instanceof Error ? err.message : "تعذر قراءة الصورة.");
-      }
-    } finally {
-      setLoading(false);
-    }
+    setLastMime(mime);
+    await analyzeUri(asset.uri, mime);
   };
 
   return (
@@ -137,6 +150,30 @@ export default function ScanRxScreen() {
             <Text style={[styles.errText, { color: colors.isDark ? colors.onSurface : colors.onAmber }]}>
               {error}
             </Text>
+            {imageUri ? (
+              <Pressable
+                onPress={() => analyzeUri(imageUri, lastMime)}
+                style={[styles.retryBtn, { backgroundColor: colors.primary }]}
+              >
+                <RefreshCw size={15} color={colors.onPrimary} />
+                <Text style={[styles.retryBtnText, { color: colors.onPrimary }]}>
+                  إعادة المحاولة
+                </Text>
+              </Pressable>
+            ) : null}
+          </View>
+        ) : null}
+
+        {result?.warnings && result.warnings.length > 0 ? (
+          <View style={[styles.errCard, { backgroundColor: colors.amberTint, borderColor: colors.amber }]}>
+            {result.warnings.map((w, idx) => (
+              <Text
+                key={idx}
+                style={[styles.errText, { color: colors.isDark ? colors.onSurface : colors.onAmber }]}
+              >
+                • {w}
+              </Text>
+            ))}
           </View>
         ) : null}
 
@@ -145,23 +182,42 @@ export default function ScanRxScreen() {
             key={idx}
             style={[styles.resCard, { backgroundColor: colors.card, borderColor: colors.outline }]}
           >
-            <Text style={[styles.resTitle, { color: colors.onSurface }]}>
-              {item.extracted.name}
-            </Text>
+            <View style={styles.resHeaderRow}>
+              <Text style={[styles.resTitle, { color: colors.onSurface }]}>
+                {item.extracted.name}
+                {item.extracted.strength ? ` · ${item.extracted.strength}` : ""}
+              </Text>
+              <View style={[styles.statusPill, { backgroundColor: colors.surfaceLow }]}>
+                <Text style={[styles.statusPillText, { color: colors.primary }]} numberOfLines={1}>
+                  {STATUS_AR[item.status] ?? item.status}
+                </Text>
+              </View>
+            </View>
             <Text style={[styles.resMeta, { color: colors.onSurfaceVariant }]}>
-              الثقة: {Math.round(item.confidence * 100)}% · الحالة: {item.status}
+              الثقة: {Math.round(item.confidence * 100)}% · النص المقروء: {item.raw_text}
             </Text>
-            {item.candidates.slice(0, 2).map((cand) => (
+            {item.candidates.length > 0 ? (
+              <View style={{ gap: SPACING.sm, marginTop: 6 }}>
+                {item.candidates.slice(0, 3).map((cand) => (
+                  <DrugCard
+                    key={cand.id}
+                    drug={cand}
+                    onPress={() => router.push(`/drugs/${cand.id}`)}
+                  />
+                ))}
+              </View>
+            ) : (
               <Pressable
-                key={cand.id}
-                onPress={() => router.push(`/drugs/${cand.id}`)}
+                onPress={() =>
+                  router.push({ pathname: "/(tabs)/search", params: { q: item.extracted.name } })
+                }
                 style={[styles.candBtn, { backgroundColor: colors.surfaceLow }]}
               >
                 <Text style={[styles.candText, { color: colors.primary }]}>
-                  {cand.name_ar || cand.name_en} ←
+                  ابحث يدوياً عن «{item.extracted.name}» ←
                 </Text>
               </Pressable>
-            ))}
+            )}
           </View>
         ))}
       </ScrollView>
@@ -226,9 +282,33 @@ const styles = StyleSheet.create({
   },
   outlineBtnText: { fontFamily: FONTS.arBold, fontSize: 14 },
   center: { alignItems: "center", gap: 8, paddingVertical: 16 },
-  errCard: { borderWidth: 1, borderRadius: RADII.lg, padding: SPACING.md },
+  errCard: { borderWidth: 1, borderRadius: RADII.lg, padding: SPACING.md, gap: SPACING.sm },
   errText: { fontFamily: FONTS.arSemiBold, fontSize: 13, lineHeight: 21, textAlign: "left" },
+  retryBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+    alignSelf: "flex-start",
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: RADII.full,
+  },
+  retryBtnText: { fontFamily: FONTS.arBold, fontSize: 12 },
   resCard: { borderWidth: 1, borderRadius: RADII.card, padding: SPACING.lg, gap: 6 },
+  resHeaderRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+    flexWrap: "wrap",
+  },
+  statusPill: {
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: RADII.full,
+  },
+  statusPillText: { fontFamily: FONTS.arBold, fontSize: 11 },
   resTitle: { fontFamily: FONTS.enBold, fontSize: 15, writingDirection: "ltr", textAlign: "left" },
   resMeta: { fontFamily: FONTS.arRegular, fontSize: 12, textAlign: "left" },
   candBtn: { padding: 10, borderRadius: RADII.md, marginTop: 4 },

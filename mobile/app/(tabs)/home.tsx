@@ -7,6 +7,7 @@ import {
   View,
 } from "react-native";
 import { useRouter } from "expo-router";
+import { useQuery } from "@tanstack/react-query";
 import { SafeAreaView } from "react-native-safe-area-context";
 import {
   CalendarCheck,
@@ -24,11 +25,13 @@ import {
   ShieldAlert,
   Sun,
 } from "lucide-react-native";
+import { dawaiApi } from "../../src/api/dawaiClient";
 import { DawaiLogoMark } from "../../src/components/DawaiLogoMark";
 import { useAuth } from "../../src/context/AuthContext";
 import { useMedications } from "../../src/context/MedicationsContext";
 import { useTheme } from "../../src/theme/ThemeContext";
 import { FONTS, RADII, SPACING } from "../../src/theme/tokens";
+import { getCategoryVisual } from "../../src/utils/categoryVisuals";
 import { formatCairoDate, formatTime12hAr, MEAL_AR } from "../../src/utils/drugDisplay";
 
 const POPULAR_SEARCHES = [
@@ -46,6 +49,10 @@ export default function HomeScreen() {
   const { colors, isDark, toggleTheme } = useTheme();
   const { displayName, googleProviderToken } = useAuth();
   const { medications, doseLogs, logDose } = useMedications();
+  const { data: categories } = useQuery({
+    queryKey: ["categories"],
+    queryFn: () => dawaiApi.getCategories(),
+  });
 
   const nextDose = useMemo(() => {
     const todayStr = formatCairoDate();
@@ -323,6 +330,67 @@ export default function HomeScreen() {
           ))}
         </View>
 
+        {/* Categories Visual Strip */}
+        <View style={styles.sectionHeader}>
+          <Text style={[styles.sectionTitle, { color: colors.onSurface, marginTop: 0 }]}>
+            تصنيفات الأدوية
+          </Text>
+          <Pressable
+            onPress={() => router.push("/categories")}
+            style={styles.seeAllBtn}
+            hitSlop={8}
+          >
+            <Text style={[styles.seeAllText, { color: colors.primary }]}>
+              عرض الكل ({categories?.length ?? 16})
+            </Text>
+            <ChevronLeft size={16} color={colors.primary} />
+          </Pressable>
+        </View>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.catStrip}
+        >
+          {(categories ?? []).map((cat) => {
+            const visual = getCategoryVisual(cat.slug);
+            const Icon = visual.icon;
+            const iconColor = isDark ? visual.darkColor : visual.color;
+            const iconBg = isDark ? visual.darkBg : visual.lightBg;
+            return (
+              <Pressable
+                key={cat.slug}
+                onPress={() =>
+                  router.push({
+                    pathname: "/categories/[slug]",
+                    params: { slug: cat.slug, nameAr: cat.name_ar },
+                  })
+                }
+                style={({ pressed }) => [
+                  styles.catChipCard,
+                  {
+                    backgroundColor: colors.card,
+                    borderColor: colors.outline,
+                    opacity: pressed ? 0.9 : 1,
+                  },
+                ]}
+              >
+                <View style={[styles.catIconWrap, { backgroundColor: iconBg }]}>
+                  <Icon size={20} color={iconColor} />
+                </View>
+                <Text
+                  style={[styles.catChipTitle, { color: colors.onSurface }]}
+                  numberOfLines={2}
+                >
+                  {visual.shortLabel}
+                </Text>
+                <Text style={[styles.catChipCount, { color: colors.onSurfaceVariant }]}>
+                  {cat.total_count.toLocaleString()} صنف
+                </Text>
+              </Pressable>
+            );
+          })}
+        </ScrollView>
+
         {/* Popular Searches */}
         <Text style={[styles.sectionTitle, { color: colors.onSurface }]}>
           الأكثر بحثاً في مصر
@@ -529,6 +597,51 @@ const styles = StyleSheet.create({
   },
   actionTitle: { fontFamily: FONTS.arBold, fontSize: 15, textAlign: "left" },
   actionSub: { fontFamily: FONTS.arRegular, fontSize: 12, textAlign: "left" },
+  sectionHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginTop: 4,
+  },
+  seeAllBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 2,
+  },
+  seeAllText: {
+    fontFamily: FONTS.arBold,
+    fontSize: 13,
+  },
+  catStrip: {
+    gap: SPACING.sm,
+    paddingVertical: 2,
+  },
+  catChipCard: {
+    width: 118,
+    borderWidth: 1,
+    borderRadius: RADII.lg,
+    padding: SPACING.md,
+    gap: 6,
+    alignItems: "flex-start",
+  },
+  catIconWrap: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  catChipTitle: {
+    fontFamily: FONTS.arBold,
+    fontSize: 12.5,
+    lineHeight: 18,
+    textAlign: "left",
+  },
+  catChipCount: {
+    fontFamily: FONTS.arRegular,
+    fontSize: 11,
+    textAlign: "left",
+  },
   popularRow: { gap: SPACING.sm, paddingVertical: 2 },
   popularChip: {
     borderWidth: 1,

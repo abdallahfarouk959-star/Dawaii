@@ -168,21 +168,81 @@ export const dawaiApi = {
   },
 
   async extractPrescription(imageUri: string, mimeType = "image/jpeg"): Promise<RxExtractResponse> {
+    const cleanMime = mimeType?.trim() || "image/jpeg";
+    const ext = cleanMime.includes("png")
+      ? "png"
+      : cleanMime.includes("webp")
+        ? "webp"
+        : "jpg";
+
     const form = new FormData();
     form.append("image", {
       uri: imageUri,
-      name: "prescription.jpg",
-      type: mimeType,
+      name: `prescription.${ext}`,
+      type: cleanMime,
     } as unknown as Blob);
 
-    return requestJson<RxExtractResponse>(
-      "/rx/extract",
-      {
-        method: "POST",
-        body: form,
-      },
-      120000
-    );
+    // Use native XMLHttpRequest instead of Expo Winter's fetch polyfill,
+    // because expo/winter/fetch throws "Unsupported FormDataPart implementation"
+    // on React Native { uri, name, type } multipart file parts on Android.
+    return new Promise<RxExtractResponse>((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", `${API_BASE_URL}/rx/extract`);
+      xhr.timeout = 120000;
+      xhr.setRequestHeader("Accept", "application/json");
+
+      xhr.ontimeout = () => {
+        reject(
+          new DawaiApiError(
+            0,
+            "TIMEOUT",
+            "استغرق تحليل الروشتة وقتاً طويلاً. تأكد من الإنترنت وحاول مجدداً."
+          )
+        );
+      };
+
+      xhr.onerror = () => {
+        reject(
+          new DawaiApiError(
+            0,
+            "NETWORK_ERROR",
+            "تعذر الاتصال بالسيرفر. تحقق من اتصالك بالإنترنت وحاول مرة أخرى."
+          )
+        );
+      };
+
+      xhr.onload = () => {
+        let payload: Envelope<RxExtractResponse> | ErrorEnvelope | null = null;
+        try {
+          payload = JSON.parse(xhr.responseText) as Envelope<RxExtractResponse> | ErrorEnvelope;
+        } catch {
+          reject(
+            new DawaiApiError(
+              xhr.status,
+              "INVALID_RESPONSE",
+              "تعذر قراءة استجابة السيرفر. حاول مرة أخرى."
+            )
+          );
+          return;
+        }
+
+        if (xhr.status < 200 || xhr.status >= 300 || !payload || !payload.success) {
+          const err = payload && !payload.success ? payload.error : null;
+          reject(
+            new DawaiApiError(
+              xhr.status,
+              err?.code ?? "API_ERROR",
+              err?.message ?? "حدث خطأ أثناء قراءة الروشتة."
+            )
+          );
+          return;
+        }
+
+        resolve(payload.data);
+      };
+
+      xhr.send(form);
+    });
   },
 
   sendChatMessage(payload: ChatRequest): Promise<ChatResponse> {

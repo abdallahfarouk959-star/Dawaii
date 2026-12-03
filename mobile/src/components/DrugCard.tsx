@@ -93,8 +93,12 @@ export function DrugCard({ drug, onPress, onAddPress }: Props) {
           </Text>
           {drug.price_stale ? (
             <View style={[styles.staleBadge, { backgroundColor: colors.amberTint }]}>
-              <Text style={[styles.staleText, { color: colors.amber }]}>
-                تأكد من السعر
+              <Text
+                style={[styles.staleText, { color: colors.amber }]}
+                numberOfLines={1}
+                textBreakStrategy="simple"
+              >
+                {"تأكد\u00A0من\u00A0السعر"}
               </Text>
             </View>
           ) : drug.price_updated_at ? (
@@ -207,13 +211,19 @@ const styles = StyleSheet.create({
     fontSize: 17,
   },
   staleBadge: {
-    paddingHorizontal: 8,
-    paddingVertical: 2,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
     borderRadius: RADII.full,
+    flexShrink: 0,
+    alignItems: "center",
+    justifyContent: "center",
   },
   staleText: {
     fontFamily: FONTS.arSemiBold,
     fontSize: 11,
+    lineHeight: 17,
+    paddingHorizontal: 2,
+    includeFontPadding: false,
   },
   updatedText: {
     fontFamily: FONTS.arRegular,
