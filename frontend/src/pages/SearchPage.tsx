@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link, useSearchParams, useNavigate } from "react-router-dom";
-import { Camera } from "lucide-react";
+import { Camera, ChevronDown } from "lucide-react";
 import { Navbar } from "../components/Navbar.tsx";
 import { SearchBar } from "../components/SearchBar.tsx";
 import { DrugCard } from "../components/DrugCard.tsx";
@@ -191,15 +191,21 @@ export default function SearchPage() {
           <form onSubmit={handleApplyFilters} className="grid gap-4 border-t border-sage/40 px-4 py-4 sm:grid-cols-3">
             <label className="grid content-start gap-1.5 text-xs text-forest">
               الشكل الصيدلي
-              <select
-                name="dosage_form"
-                value={filterDraft.dosageForm}
-                onChange={(event) => setFilterDraft((current) => ({ ...current, dosageForm: event.target.value }))}
-                className="min-h-10 rounded-lg border border-sage/60 bg-base px-3 py-2 text-sm text-pine"
-              >
-                <option value="">كل الأشكال الصيدلية</option>
-                {DOSAGE_FORMS.map((form) => <option key={form} value={form}>{displayForm(form)}</option>)}
-              </select>
+              <div className="relative">
+                <select
+                  name="dosage_form"
+                  value={filterDraft.dosageForm}
+                  onChange={(event) => setFilterDraft((current) => ({ ...current, dosageForm: event.target.value }))}
+                  className="min-h-10 w-full cursor-pointer rounded-lg border border-forest/55 bg-base py-2 pe-9 ps-3 text-sm font-medium text-pine transition-colors hover:border-forest hover:bg-card/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                >
+                  <option value="">كل الأشكال الصيدلية</option>
+                  {DOSAGE_FORMS.map((form) => <option key={form} value={form}>{displayForm(form)}</option>)}
+                </select>
+                <ChevronDown
+                  className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-forest"
+                  aria-hidden="true"
+                />
+              </div>
             </label>
             <label className="grid content-start gap-1.5 text-xs text-forest">
               الحد الأقصى للسعر بالجنيه

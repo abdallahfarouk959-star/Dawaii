@@ -11,13 +11,13 @@ type SearchLocation = {
   lat: number;
   lon: number;
   label: string;
-  kind: "default" | "gps" | "custom";
+  kind: "gps" | "custom";
 };
 type NearbyPharmacy = MapPharmacy;
 type LookupResult = { key: string; data: NearbyPharmaciesResponse };
 type LookupError = { key: string; message: string };
 
-const DEFAULT_LOCATION: SearchLocation = { lat: 24.0889, lon: 32.8998, label: "وسط أسوان", kind: "default" };
+const ASWAN_MAP_CENTER = { lat: 24.0889, lon: 32.8998 };
 const RADII = [
   { value: 1000, label: "1 كم" },
   { value: 3000, label: "3 كم" },
@@ -141,7 +141,7 @@ function PharmacyCard({ pharmacy, selected, onSelect, referenceLabel }: {
 export default function NearbyPharmaciesPage() {
   const [params] = useSearchParams();
   const drugName = params.get("drug")?.trim() ?? "";
-  const [location, setLocation] = useState<SearchLocation>(DEFAULT_LOCATION);
+  const [location, setLocation] = useState<SearchLocation | null>(null);
   const [radius, setRadius] = useState<number | null>(3000);
   const [only24Hours, setOnly24Hours] = useState(false);
   const [onlyDelivery, setOnlyDelivery] = useState(false);
@@ -156,18 +156,18 @@ export default function NearbyPharmaciesPage() {
   const mounted = useRef(false);
   const gpsRequest = useRef(0);
   const apiRadius = radius ?? 10000;
-  const queryKey = `${location.lat}:${location.lon}:${apiRadius}:${only24Hours}:${onlyDelivery}`;
-  const currentResult = result?.key === queryKey ? result.data : null;
-  const currentError = error?.key === queryKey ? error.message : null;
-  const pending = loading || (currentResult === null && currentError === null);
+  const queryKey = location ? `${location.lat}:${location.lon}:${apiRadius}:${only24Hours}:${onlyDelivery}` : null;
+  const currentResult = queryKey !== null && result?.key === queryKey ? result.data : null;
+  const currentError = queryKey !== null && error?.key === queryKey ? error.message : null;
+  const pending = location !== null && (loading || (currentResult === null && currentError === null));
   const pharmacies = useMemo(() => toMapPharmacies(currentResult?.items ?? []), [currentResult]);
-  const resultsError = !pending && pharmacies.length === 0
+  const resultsError = location !== null && !pending && pharmacies.length === 0
     ? currentError || (currentResult?.warnings.length
       ? "تعذر تحديث نتائج الخرائط، ولا توجد صيدليات محلية مطابقة ضمن النطاق والفلاتر الحالية. حاول مرة أخرى أو غيّر النطاق والفلاتر."
       : null)
     : null;
-  const referenceLabel = location.kind === "gps" ? "من موقعك"
-    : location.kind === "custom" ? "من النقطة المحددة" : `من منطقة: ${location.label}`;
+  const referenceLabel = location?.kind === "gps" ? "من موقعك"
+    : location?.kind === "custom" ? "من النقطة المحددة" : "من نقطة البحث";
   const safeSelectedId = pharmacies.some((pharmacy) => pharmacy.id === selectedId) ? selectedId : null;
 
   useEffect(() => {
@@ -181,6 +181,13 @@ export default function NearbyPharmaciesPage() {
   useEffect(() => setCopyStatus("idle"), [drugName]);
 
   useEffect(() => {
+    if (!location || queryKey === null) {
+      setResult(null);
+      setError(null);
+      setLoading(false);
+      return;
+    }
+
     const controller = new AbortController();
     setResult(null);
     setError(null);
@@ -199,7 +206,7 @@ export default function NearbyPharmaciesPage() {
       if (!controller.signal.aborted) setLoading(false);
     });
     return () => controller.abort();
-  }, [location.lat, location.lon, apiRadius, only24Hours, onlyDelivery, queryKey, retry]);
+  }, [location?.lat, location?.lon, apiRadius, only24Hours, onlyDelivery, queryKey, retry]);
 
   const chooseLocation = (next: SearchLocation) => {
     gpsRequest.current += 1;
@@ -289,7 +296,7 @@ export default function NearbyPharmaciesPage() {
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <button type="button" onClick={locate} disabled={locating} aria-busy={locating} className="inline-flex items-center gap-2 rounded-xl bg-pine px-5 py-3 text-sm font-bold text-base transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60">
               {locating ? <RefreshCw className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Navigation className="h-4 w-4" aria-hidden="true" />}
-              {locating ? "جارٍ تحديد موقعك…" : "استخدم موقعي"}
+              {locating ? "جارٍ تحديد موقعك…" : "تحديد موقعي الحالي"}
             </button>
             <span className="text-xs text-forest/85">أو اضغط على الخريطة لتحديد نقطة البحث</span>
           </div>
@@ -324,15 +331,21 @@ export default function NearbyPharmaciesPage() {
               </label>
             </div>
           </div>
-          <p className="mb-0 mt-4 break-words text-sm leading-7 text-forest/95 [overflow-wrap:anywhere]" role="status"><span className="font-bold">المسافات مرتبة {referenceLabel}</span></p>
+          {location && <p className="mb-0 mt-4 break-words text-sm leading-7 text-forest/95 [overflow-wrap:anywhere]" role="status"><span className="font-bold">المسافات مرتبة {referenceLabel}</span></p>}
           {onlyDelivery && <p className="mb-0 mt-2 text-xs leading-6 text-forest/85">يشمل العرض الصيدليات التي لم تُسجّل لديها معلومات التوصيل؛ يُرجى الاتصال للتأكد.</p>}
           {radius === null && <p className="mb-0 mt-2 text-xs leading-6 text-forest/85">«الكل» يعرض النتائج المتاحة ضمن الحد الأقصى لنطاق البحث: 10 كم حول النقطة المختارة.</p>}
         </section>
 
         <div className="mt-6 grid items-start gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-          <section id="nearby-pharmacy-map" aria-labelledby="nearby-pharmacy-map-heading" className="min-w-0 rounded-2xl border border-sage/60 bg-card p-3 sm:p-4">
+          <section id="nearby-pharmacy-map" aria-labelledby="nearby-pharmacy-map-heading" className={`nearby-pharmacies-map min-w-0 rounded-2xl border border-sage/60 bg-card p-3 sm:p-4 ${location === null ? "nearby-pharmacies-map--awaiting-location" : ""}`}>
+            <style>{`
+              .nearby-pharmacies-map--awaiting-location .leaflet-overlay-pane { display: none; }
+              @media (prefers-reduced-motion: no-preference) {
+                .nearby-pharmacies-map:not(.nearby-pharmacies-map--awaiting-location) .leaflet-map-pane { transition: transform 500ms ease-out; }
+              }
+            `}</style>
             <h2 id="nearby-pharmacy-map-heading" className="mb-3 mt-0 px-1 text-base font-bold text-pine">خريطة الصيدليات</h2>
-            <PharmacyMap center={location} radius={radius} pharmacies={pharmacies} selectedId={safeSelectedId} onSelect={setSelectedId} referenceLabel={referenceLabel} onMapClick={(point) => {
+            <PharmacyMap center={location ?? ASWAN_MAP_CENTER} radius={location ? radius : null} pharmacies={location ? pharmacies : []} selectedId={safeSelectedId} onSelect={setSelectedId} referenceLabel={referenceLabel} onMapClick={(point) => {
               chooseLocation({ lat: point.lat, lon: point.lng, label: "النقطة المحددة", kind: "custom" });
             }} />
             <p className="mb-0 mt-3 px-1 text-xs leading-6 text-forest/85">اضغط على مكان فارغ بالخريطة لتحديد نقطة البحث. اختر صيدلية من القائمة أو علامتها لعرض تفاصيلها.</p>
@@ -341,14 +354,24 @@ export default function NearbyPharmaciesPage() {
           <section aria-labelledby="nearby-pharmacy-results-heading" aria-busy={pending} className="min-w-0">
             <h2 id="nearby-pharmacy-results-heading" className="mb-3 mt-0 text-lg font-bold">الصيدليات القريبة ({count(pharmacies.length)})</h2>
             <div aria-live="polite">
-              {pending && <p className="mb-3 mt-0 flex items-center gap-2 rounded-2xl border border-sage/60 bg-card p-5 text-sm leading-8" role="status"><RefreshCw className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" /> جارٍ تحميل الصيدليات القريبة…</p>}
-              {resultsError && (
+              {location === null && (
+                <div className="rounded-2xl border-2 border-forest/70 bg-card p-5 shadow-sm sm:p-6" role="status">
+                  <h3 className="m-0 text-base font-bold text-pine">حدّد موقعك لعرض الصيدليات القريبة</h3>
+                  <p className="mb-0 mt-2 text-sm leading-7 text-forest/90">يمكنك تحديد موقعك الحالي عبر GPS، أو الضغط مباشرةً على الخريطة لاختيار نقطة البحث.</p>
+                  <button type="button" onClick={locate} disabled={locating} aria-busy={locating} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-pine px-5 py-3 text-sm font-bold text-base transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60">
+                    {locating ? <RefreshCw className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Navigation className="h-4 w-4" aria-hidden="true" />}
+                    {locating ? "جارٍ تحديد موقعك…" : "تحديد موقعي الحالي"}
+                  </button>
+                </div>
+              )}
+              {location !== null && pending && <p className="mb-3 mt-0 flex items-center gap-2 rounded-2xl border border-sage/60 bg-card p-5 text-sm leading-8" role="status"><RefreshCw className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" /> جارٍ تحميل الصيدليات القريبة…</p>}
+              {location !== null && resultsError && (
                 <div className="mb-3 rounded-2xl border border-sage/60 bg-card p-5" role="alert">
                   <p className="m-0 text-sm leading-8">{resultsError}</p>
                   <button type="button" onClick={() => setRetry((value) => value + 1)} className="mt-3 rounded-xl border border-forest/50 bg-base px-4 py-2.5 text-sm font-bold">إعادة المحاولة</button>
                 </div>
               )}
-              {!pending && !resultsError && pharmacies.length === 0 && (
+              {location !== null && !pending && !resultsError && pharmacies.length === 0 && (
                 <div className="rounded-2xl border border-sage/60 bg-card p-5">
                   <p className="m-0 text-sm leading-8">لا توجد صيدليات ضمن النطاق والفلاتر الحالية. يمكنك توسيع النطاق أو إلغاء الفلاتر أو اختيار نقطة قريبة.</p>
                   {apiRadius < 10000 && (
