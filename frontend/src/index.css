@@ -18,7 +18,7 @@
   --error-border: #b91c1c;
   --error-text: #7f1d1d;
   --error-heading: #991b1b;
-  font-family: "Cairo", "Inter", sans-serif;
+  font-family: "IBM Plex Sans Arabic", "Cairo", "Inter", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -69,8 +69,14 @@ body {
 }
 
 body {
-  font-family: "Cairo", "Inter", sans-serif;
+  font-family: "IBM Plex Sans Arabic", "Cairo", "Inter", sans-serif;
   font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Cairo", "Inter", sans-serif;
 }
 
 body::selection {
@@ -150,6 +156,51 @@ textarea::placeholder {
 
 .page-gutter { padding-inline: var(--page-edge); }
 .font-english { font-family: "Inter", sans-serif; }
+
+:where(:root:not(.dark)) [class~="text-forest/65"],
+:where(:root:not(.dark)) [class~="text-forest/70"],
+:where(:root:not(.dark)) [class~="text-forest/75"],
+:where(:root:not(.dark)) [class~="text-forest/80"] {
+  color: #2c3a32;
+}
+
+:where(:root:not(.dark)) [class~="text-forest/85"],
+:where(:root:not(.dark)) [class~="text-forest/90"],
+:where(:root:not(.dark)) [class~="text-forest/95"] {
+  color: #2c3a32;
+}
+
+:where(:root:not(.dark)) [class~="text-pine/80"] {
+  color: #2c3a32;
+}
+
+:where(:root:not(.dark)) [class~="text-pine/85"],
+:where(:root:not(.dark)) [class~="text-pine/90"] {
+  color: #2c3a32;
+}
+
+:where(:root:not(.dark)) [class~="placeholder:text-forest/65"]::placeholder,
+:where(:root:not(.dark)) [class~="placeholder:text-pine/60"]::placeholder {
+  color: #2c3a32;
+  opacity: 1;
+}
+
+:is(p, div, span, small, li, dt, dd, ul, dl, label)[class~="text-xs"]:not([class~="rounded-full"]) {
+  font-size: 0.875rem;
+}
+
+:is(p, div, span, small, li, dt, dd, ul, dl, label)[class~="text-sm"]:not([class~="rounded-full"]) {
+  font-size: 1rem;
+}
+
+a[class~="text-xs"][class*="text-forest/"]:not([class~="rounded-full"]) {
+  font-size: 0.875rem;
+}
+
+footer a[class~="text-sm"] {
+  font-size: 1rem;
+}
+
 .hero-glow {
   background: radial-gradient(circle at 78% 36%, color-mix(in srgb, var(--color-sage) 20%, transparent), transparent 44%);
 }

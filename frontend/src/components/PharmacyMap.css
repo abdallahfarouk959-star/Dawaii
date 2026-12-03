@@ -15,7 +15,7 @@
   height: 30rem;
   min-height: 22rem;
   background: var(--color-card);
-  font-family: "Cairo", "Inter", sans-serif;
+  font-family: "IBM Plex Sans Arabic", "Cairo", "Inter", sans-serif;
 }
 
 .pharmacy-map-frame .leaflet-control-zoom a {
@@ -132,7 +132,7 @@
   max-width: 16rem;
   color: var(--color-pine);
   direction: rtl;
-  font-family: "Cairo", "Inter", sans-serif;
+  font-family: "IBM Plex Sans Arabic", "Cairo", "Inter", sans-serif;
   overflow-wrap: anywhere;
   text-align: right;
 }

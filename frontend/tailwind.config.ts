@@ -20,7 +20,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Cairo", "Inter", "sans-serif"],
+        sans: ["IBM Plex Sans Arabic", "Cairo", "Inter", "sans-serif"],
         inter: ["Inter", "sans-serif"],
       },
       letterSpacing: { ledger: "0.13em" },

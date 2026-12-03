@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { createPortal } from "react-dom";
 import { LogIn, LogOut, Menu, Moon, Sun, UserRound, X } from "lucide-react";
 import { DawaiiLogo } from "./DawaiiLogo.tsx";
 import { useTheme } from "../context/ThemeContext.tsx";
@@ -64,7 +65,7 @@ export function Navbar() {
               key={to}
               to={to}
               aria-current={pathname === to ? "page" : undefined}
-              className={`inline-flex min-h-11 items-center whitespace-nowrap text-xs transition-colors hover:text-forest xl:text-sm ${pathname === to ? "font-bold text-forest" : "text-pine/80"}`}
+              className={`inline-flex min-h-11 items-center whitespace-nowrap text-[15px] font-medium transition-colors hover:text-forest ${pathname === to ? "font-bold text-forest" : "text-pine/80"}`}
             >
               {label}
             </Link>
@@ -75,7 +76,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-sage/50 text-pine transition-colors hover:bg-card"
+            className={`${menuOpen ? "hidden lg:inline-flex" : "inline-flex"} min-h-11 min-w-11 items-center justify-center rounded-xl border border-sage/50 text-pine transition-colors hover:bg-card`}
             aria-label={theme === "dark" ? "التبديل إلى الوضع الفاتح" : "التبديل إلى الوضع الداكن"}
             title={theme === "dark" ? "التبديل إلى الوضع الفاتح" : "التبديل إلى الوضع الداكن"}
           >
@@ -127,58 +128,72 @@ export function Navbar() {
         </div>
       </div>
 
-      {menuOpen && (
-        <div className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-hidden bg-pine/25 backdrop-blur-[1px] lg:hidden" data-lenis-prevent onMouseDown={(event) => {
+      {menuOpen && createPortal(
+        <div className="fixed inset-x-0 bottom-0 top-16 z-[70] overflow-hidden bg-pine/25 backdrop-blur-[1px] lg:hidden" data-lenis-prevent onMouseDown={(event) => {
           if (event.target === event.currentTarget) setMenuOpen(false);
         }}>
-        <nav id="mobile-navigation" aria-label="التنقل الرئيسي" className="absolute inset-x-0 top-0 flex max-h-full flex-col overflow-y-auto overscroll-contain border-b border-sage/50 bg-base px-4 py-2 sm:px-6" data-lenis-prevent onMouseDown={(event) => event.stopPropagation()}>
-          {links.map(({ to, label }) => (
-            <Link
-              key={to}
-              to={to}
-              aria-current={pathname === to ? "page" : undefined}
-              onClick={() => setMenuOpen(false)}
-              className={`flex min-h-11 w-full items-center border-b border-sage/50 py-3 text-sm ${pathname === to ? "font-bold text-forest" : "text-pine/80"}`}
-            >
-              {label}
-            </Link>
-          ))}
-          <div className="mt-3 flex items-center gap-2 border-t border-sage/50 pt-3">
-            {user ? (
-              <>
-                <Link
-                  to="/profile"
-                  aria-current={pathname === "/profile" ? "page" : undefined}
-                  onClick={() => setMenuOpen(false)}
-                  className="inline-flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-xl border border-sage/50 bg-card px-4 text-sm font-semibold text-pine"
-                >
-                  <UserRound className="h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
-                  <span className="truncate">{profile?.full_name || "بروفايلي"}</span>
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => void handleSignOut()}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-sage/50 px-3 text-sm font-semibold text-forest transition-colors hover:bg-card"
-                  title="تسجيل الخروج"
-                  aria-label="تسجيل الخروج"
-                >
-                  <LogOut className="h-4 w-4" aria-hidden="true" />
-                  <span>تسجيل الخروج</span>
-                </button>
-              </>
-            ) : (
+          <nav id="mobile-navigation" aria-label="التنقل الرئيسي" className="absolute inset-x-0 top-0 flex max-h-full flex-col overflow-y-auto overscroll-contain border-b border-sage/50 bg-base px-4 py-2 sm:px-6" data-lenis-prevent onMouseDown={(event) => event.stopPropagation()}>
+            {links.map(({ to, label }) => (
               <Link
-                to="/auth"
+                key={to}
+                to={to}
+                aria-current={pathname === to ? "page" : undefined}
                 onClick={() => setMenuOpen(false)}
-                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-pine px-4 text-sm font-bold text-base transition-opacity hover:opacity-90"
+                className={`flex min-h-11 w-full items-center border-b border-sage/50 py-3 text-base font-medium ${pathname === to ? "font-bold text-forest" : "text-pine/80"}`}
               >
-                <LogIn className="h-4 w-4" aria-hidden="true" />
-                تسجيل الدخول
+                {label}
               </Link>
-            )}
-          </div>
-        </nav>
-        </div>
+            ))}
+            <div className="mt-3 flex items-center justify-between gap-3 border-t border-sage/50 pt-3">
+              <span className="text-sm font-medium text-pine">المظهر</span>
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-sage/50 bg-card px-4 text-sm font-semibold text-pine transition-colors hover:bg-base"
+                aria-label={theme === "dark" ? "التبديل إلى الوضع الفاتح" : "التبديل إلى الوضع الداكن"}
+                title={theme === "dark" ? "التبديل إلى الوضع الفاتح" : "التبديل إلى الوضع الداكن"}
+              >
+                {theme === "dark" ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
+                {theme === "dark" ? "الوضع الفاتح" : "الوضع الداكن"}
+              </button>
+            </div>
+            <div className="mt-3 flex items-center gap-2 border-t border-sage/50 pt-3">
+              {user ? (
+                <>
+                  <Link
+                    to="/profile"
+                    aria-current={pathname === "/profile" ? "page" : undefined}
+                    onClick={() => setMenuOpen(false)}
+                    className="inline-flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-xl border border-sage/50 bg-card px-4 text-sm font-semibold text-pine"
+                  >
+                    <UserRound className="h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
+                    <span className="truncate">{profile?.full_name || "بروفايلي"}</span>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => void handleSignOut()}
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-sage/50 px-3 text-sm font-semibold text-forest transition-colors hover:bg-card"
+                    title="تسجيل الخروج"
+                    aria-label="تسجيل الخروج"
+                  >
+                    <LogOut className="h-4 w-4" aria-hidden="true" />
+                    <span>تسجيل الخروج</span>
+                  </button>
+                </>
+              ) : (
+                <Link
+                  to="/auth"
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-pine px-4 text-sm font-bold text-base transition-opacity hover:opacity-90"
+                >
+                  <LogIn className="h-4 w-4" aria-hidden="true" />
+                  تسجيل الدخول
+                </Link>
+              )}
+            </div>
+          </nav>
+        </div>,
+        document.body,
       )}
     </header>
   );

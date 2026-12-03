@@ -9,7 +9,6 @@ const links = [
   { to: "/pharmacies", label: "أقرب صيدلية" },
   { to: "/scan-rx", label: "مسح الروشتة" },
   { to: "/chat", label: "اسأل دوائي" },
-  { to: "/#how-it-works", label: "كيف يعمل دوائي" },
   { to: "/about", label: "عن دوائي" },
 ];
 
