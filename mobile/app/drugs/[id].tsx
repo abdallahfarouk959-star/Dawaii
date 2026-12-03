@@ -26,6 +26,7 @@ import { DisclaimerBanner } from "../../src/components/DisclaimerBanner";
 import { useMedications } from "../../src/context/MedicationsContext";
 import { useTheme } from "../../src/theme/ThemeContext";
 import { FONTS, RADII, SPACING } from "../../src/theme/tokens";
+import { matchDrugAllergies } from "../../src/utils/allergyMatcher";
 import {
   FLAG_TITLE_AR,
   formatFormAr,
@@ -57,15 +58,10 @@ export default function DrugDetailsScreen() {
     (altData?.related_options.length ?? 0) +
     (altData?.therapeutic_alternatives.length ?? 0);
 
-  const allergyMatch = useMemo(() => {
-    if (!drug || profile.allergies.length === 0) return null;
-    const lowerIngs = drug.active_ingredients.map((x) => x.toLowerCase());
-    const lowerAll = `${drug.name_en} ${drug.name_ar ?? ""} ${lowerIngs.join(" ")}`.toLowerCase();
-    return (
-      profile.allergies.find((a) => a.trim() && lowerAll.includes(a.trim().toLowerCase())) ??
-      null
-    );
-  }, [drug, profile.allergies]);
+  const allergyMatch = useMemo(
+    () => matchDrugAllergies(drug, profile.allergies),
+    [drug, profile.allergies]
+  );
 
   const leafletSections = useMemo(() => {
     if (!drug) return [];
@@ -222,10 +218,10 @@ export default function DrugDetailsScreen() {
             <AlertTriangle size={20} color={colors.coral} />
             <View style={{ flex: 1 }}>
               <Text style={[styles.alertTitle, { color: colors.coral }]}>
-                تنبيه حساسية مسجلة ({allergyMatch})
+                تنبيه حساسية مسجلة ({allergyMatch.allergyLabel})
               </Text>
               <Text style={[styles.alertBody, { color: colors.onSurface }]}>
-                هذا الدواء قد يتعارض مع الحساسية المسجلة في ملفك الطبي. راجع الطبيب أو الصيدلي فوراً قبل الاستخدام.
+                يحتوي هذا الدواء على «{allergyMatch.matchedTerm}» الذي قد يتعارض مع الحساسية المسجلة في ملفك الطبي. راجع الطبيب أو الصيدلي فوراً قبل الاستخدام.
               </Text>
             </View>
           </View>

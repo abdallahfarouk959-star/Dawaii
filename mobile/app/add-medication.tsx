@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -12,12 +12,13 @@ import {
 } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { CalendarCheck, Search, X } from "lucide-react-native";
+import { AlertTriangle, CalendarCheck, Search, X } from "lucide-react-native";
 import { dawaiApi } from "../src/api/dawaiClient";
 import type { MealRelation, SearchItem } from "../src/api/types";
 import { useMedications } from "../src/context/MedicationsContext";
 import { useTheme } from "../src/theme/ThemeContext";
 import { FONTS, RADII, SPACING } from "../src/theme/tokens";
+import { matchDrugAllergies } from "../src/utils/allergyMatcher";
 import { formatCairoDate, formatTime12hAr, MEAL_AR } from "../src/utils/drugDisplay";
 
 const FREQUENCY_PRESETS = [
@@ -46,7 +47,7 @@ export default function AddMedicationScreen() {
   }>();
 
   const { colors } = useTheme();
-  const { addMedication } = useMedications();
+  const { addMedication, profile } = useMedications();
 
   const [selectedDrug, setSelectedDrug] = useState<{
     id: number | null;
@@ -80,6 +81,21 @@ export default function AddMedicationScreen() {
   const [durationKey, setDurationKey] = useState("7");
   const [syncCalendar, setSyncCalendar] = useState(true);
   const [saving, setSaving] = useState(false);
+
+  const allergyWarning = useMemo(
+    () =>
+      selectedDrug
+        ? matchDrugAllergies(
+            {
+              name_en: selectedDrug.nameEn,
+              name_ar: selectedDrug.nameAr,
+              active_ingredients: selectedDrug.ingredients,
+            },
+            profile.allergies
+          )
+        : null,
+    [selectedDrug, profile.allergies]
+  );
 
   useEffect(() => {
     if (selectedDrug || searchQ.trim().length < 2) {
@@ -231,6 +247,25 @@ export default function AddMedicationScreen() {
             ))}
           </View>
         )}
+
+        {allergyWarning ? (
+          <View
+            style={[
+              styles.allergyWarnCard,
+              { backgroundColor: colors.coralTint, borderColor: colors.coral },
+            ]}
+          >
+            <AlertTriangle size={20} color={colors.coral} />
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.allergyWarnTitle, { color: colors.coral }]}>
+                تحذير حساسية مسجلة ({allergyWarning.allergyLabel})
+              </Text>
+              <Text style={[styles.allergyWarnBody, { color: colors.onSurface }]}>
+                هذا الدواء يحتوي على «{allergyWarning.matchedTerm}» ويتعارض مع ملف حساسيتك. راجع الطبيب أو الصيدلي قبل إضافته أو تناوله.
+              </Text>
+            </View>
+          </View>
+        ) : null}
 
         {/* Dose Instruction */}
         <Text style={[styles.label, { color: colors.onSurface }]}>2. مقدار الجرعة</Text>
@@ -439,6 +474,16 @@ const styles = StyleSheet.create({
   },
   hitAr: { fontFamily: FONTS.arBold, fontSize: 14, textAlign: "left" },
   hitEn: { fontFamily: FONTS.enSemiBold, fontSize: 12, writingDirection: "ltr", textAlign: "left" },
+  allergyWarnCard: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: SPACING.sm,
+    borderWidth: 1.5,
+    borderRadius: RADII.lg,
+    padding: SPACING.md,
+  },
+  allergyWarnTitle: { fontFamily: FONTS.arBold, fontSize: 13.5, textAlign: "left" },
+  allergyWarnBody: { fontFamily: FONTS.arRegular, fontSize: 12.5, lineHeight: 19, textAlign: "left", marginTop: 2 },
   chipsWrap: { flexDirection: "row", flexWrap: "wrap", gap: SPACING.sm },
   chip: {
     borderWidth: 1,

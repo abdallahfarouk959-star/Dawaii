@@ -25,6 +25,7 @@ import { useAuth } from "../../src/context/AuthContext";
 import { useMedications } from "../../src/context/MedicationsContext";
 import { useTheme } from "../../src/theme/ThemeContext";
 import { FONTS, RADII, SPACING } from "../../src/theme/tokens";
+import { matchDrugAllergies } from "../../src/utils/allergyMatcher";
 import { formatCairoDate, formatTime12hAr, MEAL_AR } from "../../src/utils/drugDisplay";
 
 const DAY_NAMES_AR = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"];
@@ -33,7 +34,30 @@ export default function MyMedicationsScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const { googleProviderToken } = useAuth();
-  const { medications, doseLogs, logDose, removeMedication } = useMedications();
+  const { medications, doseLogs, profile, logDose, removeMedication } = useMedications();
+
+  const allergyConflicts = useMemo(() => {
+    if (profile.allergies.length === 0) return [];
+    const list: { medName: string; allergyLabel: string; matchedTerm: string }[] = [];
+    for (const med of medications) {
+      const hit = matchDrugAllergies(
+        {
+          name_en: med.drug_name_en,
+          name_ar: med.drug_name_ar,
+          active_ingredients: med.active_ingredients,
+        },
+        profile.allergies
+      );
+      if (hit) {
+        list.push({
+          medName: med.drug_name_ar || med.drug_name_en,
+          allergyLabel: hit.allergyLabel,
+          matchedTerm: hit.matchedTerm,
+        });
+      }
+    }
+    return list;
+  }, [medications, profile.allergies]);
 
   const days = useMemo(() => {
     const out: { dateStr: string; dayNum: number; label: string }[] = [];
@@ -191,6 +215,33 @@ export default function MyMedicationsScreen() {
       </ScrollView>
 
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+        {/* Automatic Allergy Conflict Alert */}
+        {allergyConflicts.length > 0 ? (
+          <View
+            style={[
+              styles.interAlert,
+              { backgroundColor: colors.coralTint, borderColor: colors.coral },
+            ]}
+          >
+            <View style={styles.interHeader}>
+              <AlertTriangle size={20} color={colors.coral} />
+              <Text style={[styles.interTitle, { color: colors.coral }]}>
+                تنبيه حساسية في أدويتك ({allergyConflicts.length})
+              </Text>
+            </View>
+            {allergyConflicts.map((c, idx) => (
+              <View key={idx} style={styles.interItem}>
+                <Text style={[styles.interPair, { color: colors.onSurface }]}>
+                  {c.medName}
+                </Text>
+                <Text style={[styles.interMsg, { color: colors.onSurfaceVariant }]}>
+                  يحتوي على «{c.matchedTerm}» ويتعارض مع حساسية {c.allergyLabel} المسجلة في حسابك — راجع الطبيب أو الصيدلي فوراً.
+                </Text>
+              </View>
+            ))}
+          </View>
+        ) : null}
+
         {/* Automatic Drug-to-Drug Interaction Alert */}
         {interactionsData && interactionsData.total_interactions > 0 ? (
           <View

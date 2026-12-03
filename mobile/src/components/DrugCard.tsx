@@ -1,9 +1,11 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
-import { Pill, Plus } from "lucide-react-native";
+import { AlertTriangle, Pill, Plus } from "lucide-react-native";
 import type { DrugSummary } from "../api/types";
+import { useMedications } from "../context/MedicationsContext";
 import { useTheme } from "../theme/ThemeContext";
 import { FONTS, RADII, SPACING } from "../theme/tokens";
+import { matchDrugAllergies } from "../utils/allergyMatcher";
 import { formatFormAr, formatPriceEgp } from "../utils/drugDisplay";
 
 interface Props {
@@ -14,11 +16,16 @@ interface Props {
 
 export function DrugCard({ drug, onPress, onAddPress }: Props) {
   const { colors } = useTheme();
+  const { profile } = useMedications();
   const [imgFailed, setImgFailed] = useState(false);
 
   const showImage = Boolean(drug.image_url) && !imgFailed;
   const primaryTitle = drug.name_ar?.trim() || drug.name_en;
   const ingredientsText = drug.active_ingredients.slice(0, 2).join(" + ");
+  const allergyHit = useMemo(
+    () => matchDrugAllergies(drug, profile.allergies),
+    [drug, profile.allergies]
+  );
 
   return (
     <Pressable
@@ -27,11 +34,20 @@ export function DrugCard({ drug, onPress, onAddPress }: Props) {
         styles.card,
         {
           backgroundColor: colors.card,
-          borderColor: colors.outline,
+          borderColor: allergyHit ? colors.coral : colors.outline,
+          borderWidth: allergyHit ? 1.5 : 1,
           opacity: pressed ? 0.92 : 1,
         },
       ]}
     >
+      {allergyHit ? (
+        <View style={[styles.allergyBanner, { backgroundColor: colors.coralTint }]}>
+          <AlertTriangle size={15} color={colors.coral} />
+          <Text style={[styles.allergyBannerText, { color: colors.coral }]}>
+            تحذير حساسية ({allergyHit.allergyLabel}): يحتوي على {allergyHit.matchedTerm}
+          </Text>
+        </View>
+      ) : null}
       <View style={styles.topRow}>
         <View
           style={[
@@ -132,6 +148,21 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     padding: SPACING.lg,
     gap: SPACING.md,
+  },
+  allergyBanner: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 7,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    borderRadius: RADII.md,
+  },
+  allergyBannerText: {
+    flex: 1,
+    fontFamily: FONTS.arBold,
+    fontSize: 12,
+    lineHeight: 18,
+    textAlign: "left",
   },
   topRow: {
     flexDirection: "row",
