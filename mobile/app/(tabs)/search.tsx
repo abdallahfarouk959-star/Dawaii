@@ -55,7 +55,7 @@ export default function SearchScreen() {
     const timer = setTimeout(() => {
       setDebouncedQuery(query.trim());
       setPage(1);
-    }, 320);
+    }, 220);
     return () => clearTimeout(timer);
   }, [query]);
 
@@ -218,7 +218,12 @@ export default function SearchScreen() {
         <FlatList
           data={items}
           keyExtractor={(item) => String(item.id)}
-          contentContainerStyle={styles.listContent}
+          contentContainerStyle={[styles.listContent, { paddingBottom: 98 }]}
+          initialNumToRender={8}
+          maxToRenderPerBatch={8}
+          windowSize={7}
+          removeClippedSubviews
+          keyboardShouldPersistTaps="handled"
           ItemSeparatorComponent={() => <View style={{ height: SPACING.md }} />}
           renderItem={({ item }) => (
             <DrugCard

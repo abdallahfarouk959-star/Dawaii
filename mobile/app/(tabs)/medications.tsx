@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import {
   Alert,
+  Image,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -12,11 +13,16 @@ import { useQuery } from "@tanstack/react-query";
 import { SafeAreaView } from "react-native-safe-area-context";
 import {
   AlertTriangle,
-  Bell,
   CalendarCheck,
   Check,
+  CheckCircle2,
+  Clock,
+  CloudSun,
+  Moon,
   Pill,
   Plus,
+  Sparkles,
+  Sun,
   Trash2,
 } from "lucide-react-native";
 import { dawaiApi } from "../../src/api/dawaiClient";
@@ -30,11 +36,57 @@ import { formatCairoDate, formatTime12hAr, MEAL_AR } from "../../src/utils/drugD
 
 const DAY_NAMES_AR = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"];
 
+function getTimePeriodStyle(minutes: number, isDark: boolean) {
+  if (minutes >= 300 && minutes < 720) {
+    return {
+      label: "الصباح",
+      icon: Sun,
+      accent: isDark ? "#FBBF24" : "#D97706",
+      tint: isDark ? "#3B2D14" : "#FEF3C7",
+    };
+  }
+  if (minutes >= 720 && minutes < 1020) {
+    return {
+      label: "الظهيرة",
+      icon: CloudSun,
+      accent: isDark ? "#60A5FA" : "#0284C7",
+      tint: isDark ? "#172E45" : "#E0F2FE",
+    };
+  }
+  return {
+    label: "المساء",
+    icon: Moon,
+    accent: isDark ? "#C4B5FD" : "#6D28D9",
+    tint: isDark ? "#291E47" : "#EDE9FE",
+  };
+}
+
 export default function MyMedicationsScreen() {
   const router = useRouter();
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const { googleProviderToken } = useAuth();
   const { medications, doseLogs, profile, logDose, removeMedication } = useMedications();
+
+  const todayStr = useMemo(() => formatCairoDate(), []);
+
+  const days = useMemo(() => {
+    const out: { dateStr: string; dayNum: number; label: string; isToday: boolean }[] = [];
+    const base = new Date();
+    for (let i = -2; i <= 4; i++) {
+      const d = new Date(base);
+      d.setDate(base.getDate() + i);
+      const dateStr = formatCairoDate(d);
+      out.push({
+        dateStr,
+        dayNum: d.getDate(),
+        label: DAY_NAMES_AR[d.getDay()],
+        isToday: dateStr === todayStr,
+      });
+    }
+    return out;
+  }, [todayStr]);
+
+  const [selectedDate, setSelectedDate] = useState(todayStr);
 
   const allergyConflicts = useMemo(() => {
     if (profile.allergies.length === 0) return [];
@@ -59,23 +111,6 @@ export default function MyMedicationsScreen() {
     return list;
   }, [medications, profile.allergies]);
 
-  const days = useMemo(() => {
-    const out: { dateStr: string; dayNum: number; label: string }[] = [];
-    const base = new Date();
-    for (let i = -2; i <= 4; i++) {
-      const d = new Date(base);
-      d.setDate(base.getDate() + i);
-      out.push({
-        dateStr: formatCairoDate(d),
-        dayNum: d.getDate(),
-        label: DAY_NAMES_AR[d.getDay()],
-      });
-    }
-    return out;
-  }, []);
-
-  const [selectedDate, setSelectedDate] = useState(() => formatCairoDate());
-
   const catalogDrugIds = useMemo(
     () =>
       Array.from(
@@ -88,7 +123,6 @@ export default function MyMedicationsScreen() {
     [medications]
   );
 
-  // Automatic Drug-to-Drug Interaction Check powered by live Azure API
   const { data: interactionsData } = useQuery({
     queryKey: ["cabinet-interactions", catalogDrugIds.join(",")],
     queryFn: () => dawaiApi.checkInteractions(catalogDrugIds),
@@ -129,6 +163,31 @@ export default function MyMedicationsScreen() {
     return list;
   }, [medications, doseLogs, selectedDate]);
 
+  const stats = useMemo(() => {
+    const total = timelineSlots.length;
+    const taken = timelineSlots.filter((s) => s.taken).length;
+    const remaining = Math.max(0, total - taken);
+    const pct = total > 0 ? Math.round((taken / total) * 100) : 0;
+
+    let moodTitle = "يوم جديد بصحة أفضل ☀️";
+    let moodSub = "أضف جرعاتك وابدأ روتينك الصحي بسهولة";
+    if (total > 0 && pct === 100) {
+      moodTitle = "أحسنت! أتممت كل جرعاتك اليوم 🎉";
+      moodSub = "التزامك اليومي رائع — صحتك أولاً دائماً";
+    } else if (total > 0 && pct >= 50) {
+      moodTitle = "ممتاز! أنت في منتصف الطريق 💪";
+      moodSub = `تبقّى لك ${remaining} ${remaining === 1 ? "جرعة واحدة" : "جرعات"} فقط اليوم`;
+    } else if (total > 0 && taken > 0) {
+      moodTitle = "بداية رائعة اليوم ✨";
+      moodSub = `أخذت ${taken} من ${total} — كمّل باقي مواعيدك`;
+    } else if (total > 0) {
+      moodTitle = "جدولك الصحي جاهز اليوم 🌿";
+      moodSub = `لديك ${total} ${total === 1 ? "جرعة مجدولة" : "جرعات مجدولة"} — بالتوفيق!`;
+    }
+
+    return { total, taken, remaining, pct, moodTitle, moodSub };
+  }, [timelineSlots]);
+
   const confirmDelete = (id: string, name: string) => {
     Alert.alert("حذف الدواء", `هل تريد حذف «${name}» وإيقاف تنبيهاته؟`, [
       { text: "إلغاء", style: "cancel" },
@@ -144,7 +203,7 @@ export default function MyMedicationsScreen() {
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.surface }]} edges={["top"]}>
       {/* Header */}
       <View style={styles.header}>
-        <View>
+        <View style={{ flex: 1 }}>
           <Text style={[styles.title, { color: colors.onSurface }]}>أدويتي اليوم</Text>
           <View style={styles.syncRow}>
             <CalendarCheck
@@ -156,65 +215,145 @@ export default function MyMedicationsScreen() {
                 styles.syncText,
                 { color: googleProviderToken ? colors.emerald : colors.onSurfaceVariant },
               ]}
+              numberOfLines={1}
             >
               {googleProviderToken
                 ? "متصل بتقويم جوجل ✓"
-                : "التنبيه المحلي مفعّل (اربط جوجل من حسابي)"}
+                : "التنبيه المحلي مفعّل · اربط جوجل من حسابي"}
             </Text>
           </View>
         </View>
 
         <Pressable
           onPress={() => router.push("/add-medication")}
-          style={[styles.addBtn, { backgroundColor: colors.primary }]}
+          style={({ pressed }) => [
+            styles.addBtn,
+            { backgroundColor: colors.primary, opacity: pressed ? 0.9 : 1 },
+          ]}
         >
           <Plus size={18} color={colors.onPrimary} />
-          <Text style={[styles.addBtnText, { color: colors.onPrimary }]}>إضافة</Text>
+          <Text style={[styles.addBtnText, { color: colors.onPrimary }]}>دواء جديد</Text>
         </Pressable>
       </View>
 
       {/* 7-Day Calendar Strip */}
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.daysRow}
-      >
-        {days.map((d) => {
-          const active = d.dateStr === selectedDate;
-          return (
-            <Pressable
-              key={d.dateStr}
-              onPress={() => setSelectedDate(d.dateStr)}
-              style={[
-                styles.dayPill,
-                {
-                  backgroundColor: active ? colors.primary : colors.card,
-                  borderColor: active ? colors.primary : colors.outline,
-                },
-              ]}
-            >
-              <Text
+      <View>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.daysRow}
+        >
+          {days.map((d) => {
+            const active = d.dateStr === selectedDate;
+            return (
+              <Pressable
+                key={d.dateStr}
+                onPress={() => setSelectedDate(d.dateStr)}
                 style={[
-                  styles.dayLabel,
-                  { color: active ? colors.onPrimary : colors.onSurfaceVariant },
+                  styles.dayPill,
+                  {
+                    backgroundColor: active
+                      ? isDark
+                        ? "#2E7D52"
+                        : "#1E4635"
+                      : colors.card,
+                    borderColor: active
+                      ? isDark
+                        ? "#6EE7B7"
+                        : "#1E4635"
+                      : d.isToday
+                        ? colors.emerald
+                        : colors.outline,
+                  },
                 ]}
               >
-                {d.label}
-              </Text>
-              <Text
-                style={[
-                  styles.dayNum,
-                  { color: active ? colors.onPrimary : colors.onSurface },
-                ]}
-              >
-                {d.dayNum}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </ScrollView>
+                <Text
+                  style={[
+                    styles.dayLabel,
+                    { color: active ? "#DDF5E5" : colors.onSurfaceVariant },
+                  ]}
+                >
+                  {d.isToday ? "اليوم" : d.label}
+                </Text>
+                <Text
+                  style={[
+                    styles.dayNum,
+                    { color: active ? "#FFFFFF" : colors.onSurface },
+                  ]}
+                >
+                  {d.dayNum}
+                </Text>
+                {d.isToday ? (
+                  <View
+                    style={[
+                      styles.todayDot,
+                      { backgroundColor: active ? "#6EE7B7" : colors.emerald },
+                    ]}
+                  />
+                ) : null}
+              </Pressable>
+            );
+          })}
+        </ScrollView>
+      </View>
 
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+        {/* Joyful Progress Celebration Hero Card */}
+        {timelineSlots.length > 0 ? (
+          <View
+            style={[
+              styles.progressHero,
+              {
+                backgroundColor:
+                  stats.pct === 100
+                    ? isDark
+                      ? "#1D4D37"
+                      : "#1E6F46"
+                    : isDark
+                      ? "#223F30"
+                      : "#1E4635",
+              },
+            ]}
+          >
+            <View style={styles.heroTopRow}>
+              <View style={{ flex: 1, gap: 3 }}>
+                <View style={styles.heroBadge}>
+                  <Sparkles size={13} color="#A7F3D0" />
+                  <Text style={styles.heroBadgeText}>متابعة التزامك اليومي</Text>
+                </View>
+                <Text style={styles.heroMoodTitle}>{stats.moodTitle}</Text>
+                <Text style={styles.heroMoodSub}>{stats.moodSub}</Text>
+              </View>
+
+              <View style={styles.pctCircle}>
+                <Text style={styles.pctValue}>{stats.pct}%</Text>
+                <Text style={styles.pctLabel}>إنجاز</Text>
+              </View>
+            </View>
+
+            {/* Progress Bar */}
+            <View style={styles.barTrack}>
+              <View style={[styles.barFill, { width: `${Math.max(stats.pct, 4)}%` }]} />
+            </View>
+
+            {/* Quick Stat Pills */}
+            <View style={styles.statPillsRow}>
+              <View style={styles.statPill}>
+                <CheckCircle2 size={14} color="#6EE7B7" />
+                <Text style={styles.statPillText}>تم أخذها: {stats.taken}</Text>
+              </View>
+              <View style={styles.statPill}>
+                <Clock size={14} color="#FDE68A" />
+                <Text style={styles.statPillText}>متبقي: {stats.remaining}</Text>
+              </View>
+              <View style={styles.statPill}>
+                <Pill size={14} color="#BAE6FD" />
+                <Text style={styles.statPillText}>أدويتك: {medications.length}</Text>
+              </View>
+            </View>
+          </View>
+        ) : null}
+
         {/* Automatic Allergy Conflict Alert */}
         {allergyConflicts.length > 0 ? (
           <View
@@ -276,87 +415,161 @@ export default function MyMedicationsScreen() {
               { backgroundColor: colors.card, borderColor: colors.outline },
             ]}
           >
-            <Pill size={42} color={colors.sageAccent} />
+            <View style={[styles.emptyHalo, { backgroundColor: colors.emeraldTint }]}>
+              <View style={[styles.emptyIconCircle, { backgroundColor: colors.primary }]}>
+                <Pill size={30} color={colors.onPrimary} />
+              </View>
+            </View>
             <Text style={[styles.emptyTitle, { color: colors.onSurface }]}>
-              مفيش أدوية مجدولة لسه
+              ابدأ جدولك الصحي بكل سهولة ✨
             </Text>
             <Text style={[styles.emptySub, { color: colors.onSurfaceVariant }]}>
-              أضف أدويتك عشان نفكّرك بكل جرعة على موبايلك وتقويم جوجل ونفحص التداخلات بينها تلقائياً.
+              أضف أدويتك عشان نفكّرك بكل جرعة في ميعادها على الموبايل وتقويم جوجل، ونفحص التداخلات والحساسيات تلقائياً.
             </Text>
             <Pressable
               onPress={() => router.push("/add-medication")}
-              style={[styles.emptyCta, { backgroundColor: colors.primary }]}
+              style={({ pressed }) => [
+                styles.emptyCta,
+                { backgroundColor: colors.primary, opacity: pressed ? 0.9 : 1 },
+              ]}
             >
               <Plus size={18} color={colors.onPrimary} />
               <Text style={[styles.addBtnText, { color: colors.onPrimary }]}>
-                إضافة أول دواء
+                إضافة أول دواء الآن
               </Text>
             </Pressable>
           </View>
         ) : (
-          timelineSlots.map((slot) => (
-            <View
-              key={slot.key}
-              style={[
-                styles.doseCard,
-                { backgroundColor: colors.card, borderColor: colors.outline },
-              ]}
-            >
-              <View style={styles.doseTop}>
-                <View style={[styles.timeTag, { backgroundColor: colors.surfaceLow }]}>
-                  <Bell size={13} color={colors.primary} />
-                  <Text style={[styles.timeTagText, { color: colors.primary }]}>
-                    {formatTime12hAr(slot.time)}
-                  </Text>
-                </View>
+          timelineSlots.map((slot) => {
+            const period = getTimePeriodStyle(slot.minutes, isDark);
+            const PeriodIcon = period.icon;
+            const stripeColor = slot.taken ? colors.emerald : period.accent;
 
-                <Pressable
-                  onPress={() =>
-                    confirmDelete(
-                      slot.med.id,
-                      slot.med.drug_name_ar || slot.med.drug_name_en
-                    )
-                  }
-                  hitSlop={10}
-                >
-                  <Trash2 size={16} color={colors.onSurfaceVariant} />
-                </Pressable>
-              </View>
-
-              <Text style={[styles.medName, { color: colors.onSurface }]}>
-                {slot.med.drug_name_ar || slot.med.drug_name_en}
-              </Text>
-              <Text style={[styles.medSub, { color: colors.onSurfaceVariant }]}>
-                {slot.med.dose_instruction || "جرعة واحدة"} ·{" "}
-                {MEAL_AR[slot.med.meal_relation]}
-                {slot.med.sync_google_calendar ? " · تقويم جوجل 🔔" : ""}
-              </Text>
-
-              <Pressable
-                onPress={() => logDose(slot.med.id, slot.scheduledIso, "taken")}
-                disabled={slot.taken}
+            return (
+              <View
+                key={slot.key}
                 style={[
-                  styles.checkBtn,
+                  styles.doseCard,
                   {
-                    backgroundColor: slot.taken ? colors.emeraldTint : colors.primary,
+                    backgroundColor: slot.taken
+                      ? isDark
+                        ? "#1A3326"
+                        : "#F3FBF6"
+                      : colors.card,
+                    borderColor: slot.taken ? colors.emerald : colors.outline,
                   },
                 ]}
               >
-                <Check
-                  size={16}
-                  color={slot.taken ? colors.emerald : colors.onPrimary}
-                />
-                <Text
-                  style={[
-                    styles.checkBtnText,
-                    { color: slot.taken ? colors.emerald : colors.onPrimary },
-                  ]}
-                >
-                  {slot.taken ? "تم أخذ الجرعة ✓" : "تسجيل الجرعة"}
-                </Text>
-              </Pressable>
-            </View>
-          ))
+                {/* Colored Vertical Accent Stripe */}
+                <View style={[styles.accentStripe, { backgroundColor: stripeColor }]} />
+
+                <View style={styles.doseBody}>
+                  <View style={styles.doseTop}>
+                    <View style={styles.doseBadges}>
+                      <View style={[styles.timeTag, { backgroundColor: period.tint }]}>
+                        <PeriodIcon size={13} color={period.accent} />
+                        <Text
+                          style={[styles.timeTagText, { color: period.accent }]}
+                          numberOfLines={1}
+                          textBreakStrategy="simple"
+                        >
+                          {`${period.label} · ${formatTime12hAr(slot.time)}`}
+                        </Text>
+                      </View>
+                      {slot.taken ? (
+                        <View style={[styles.doneTag, { backgroundColor: colors.emeraldTint }]}>
+                          <Check size={12} color={colors.emerald} />
+                          <Text style={[styles.doneTagText, { color: colors.emerald }]}>
+                            مكتملة
+                          </Text>
+                        </View>
+                      ) : null}
+                    </View>
+
+                    <Pressable
+                      onPress={() =>
+                        confirmDelete(
+                          slot.med.id,
+                          slot.med.drug_name_ar || slot.med.drug_name_en
+                        )
+                      }
+                      hitSlop={10}
+                      style={[styles.trashBtn, { backgroundColor: colors.surface }]}
+                    >
+                      <Trash2 size={15} color={colors.onSurfaceVariant} />
+                    </Pressable>
+                  </View>
+
+                  <Pressable
+                    onPress={() =>
+                      slot.med.drug_id ? router.push(`/drugs/${slot.med.drug_id}`) : undefined
+                    }
+                    style={styles.medRow}
+                  >
+                    <View
+                      style={[
+                        styles.medThumb,
+                        { backgroundColor: period.tint, borderColor: colors.outline },
+                      ]}
+                    >
+                      {slot.med.image_url ? (
+                        <Image
+                          source={{ uri: slot.med.image_url }}
+                          style={styles.medImg}
+                          resizeMode="contain"
+                        />
+                      ) : (
+                        <Pill size={22} color={period.accent} />
+                      )}
+                    </View>
+                    <View style={{ flex: 1, gap: 2 }}>
+                      <Text
+                        style={[styles.medName, { color: colors.onSurface }]}
+                        numberOfLines={1}
+                      >
+                        {slot.med.drug_name_ar || slot.med.drug_name_en}
+                      </Text>
+                      <Text
+                        style={[styles.medSub, { color: colors.onSurfaceVariant }]}
+                        numberOfLines={2}
+                      >
+                        {slot.med.dose_instruction || "جرعة واحدة"} ·{" "}
+                        {MEAL_AR[slot.med.meal_relation]}
+                        {slot.med.sync_google_calendar ? " · تقويم جوجل 🔔" : ""}
+                      </Text>
+                    </View>
+                  </Pressable>
+
+                  <Pressable
+                    onPress={() => logDose(slot.med.id, slot.scheduledIso, "taken")}
+                    disabled={slot.taken}
+                    style={({ pressed }) => [
+                      styles.checkBtn,
+                      {
+                        backgroundColor: slot.taken
+                          ? colors.emeraldTint
+                          : colors.emerald,
+                        opacity: pressed ? 0.9 : 1,
+                      },
+                    ]}
+                  >
+                    <Check
+                      size={16}
+                      color={slot.taken ? colors.emerald : "#FFFFFF"}
+                    />
+                    <Text
+                      style={[
+                        styles.checkBtnText,
+                        { color: slot.taken ? colors.emerald : "#FFFFFF" },
+                      ]}
+                    >
+                      {slot.taken ? "تم أخذ الجرعة بنجاح ✓" : "أخذت الجرعة الآن"}
+                    </Text>
+                  </Pressable>
+                </View>
+              </View>
+            );
+          })
         )}
 
         <DisclaimerBanner />
@@ -371,17 +584,18 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
+    gap: SPACING.md,
     paddingHorizontal: SPACING.xxl,
     paddingTop: SPACING.md,
     paddingBottom: SPACING.sm,
   },
-  title: { fontFamily: FONTS.arExtraBold, fontSize: 22, textAlign: "left" },
+  title: { fontFamily: FONTS.arExtraBold, fontSize: 23, textAlign: "left" },
   syncRow: { flexDirection: "row", alignItems: "center", gap: 5, marginTop: 2 },
-  syncText: { fontFamily: FONTS.arSemiBold, fontSize: 11 },
+  syncText: { fontFamily: FONTS.arSemiBold, fontSize: 11.5 },
   addBtn: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
+    gap: 5,
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderRadius: RADII.full,
@@ -394,21 +608,111 @@ const styles = StyleSheet.create({
     gap: SPACING.sm,
   },
   dayPill: {
-    width: 56,
-    height: 68,
+    width: 58,
+    height: 70,
     borderRadius: RADII.lg,
-    borderWidth: 1,
+    borderWidth: 1.2,
     alignItems: "center",
     justifyContent: "center",
     gap: 2,
   },
   dayLabel: { fontFamily: FONTS.arSemiBold, fontSize: 11 },
   dayNum: { fontFamily: FONTS.enBold, fontSize: 16 },
+  todayDot: { width: 5, height: 5, borderRadius: 2.5, marginTop: 1 },
   scroll: {
     paddingHorizontal: SPACING.xxl,
     paddingTop: SPACING.sm,
-    paddingBottom: 32,
+    paddingBottom: 98,
     gap: SPACING.md,
+  },
+  progressHero: {
+    borderRadius: RADII.card,
+    padding: SPACING.xl,
+    gap: SPACING.md,
+  },
+  heroTopRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: SPACING.md,
+  },
+  heroBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    alignSelf: "flex-start",
+    backgroundColor: "rgba(255,255,255,0.14)",
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: RADII.full,
+  },
+  heroBadgeText: {
+    fontFamily: FONTS.arSemiBold,
+    fontSize: 11,
+    color: "#E2F7EB",
+  },
+  heroMoodTitle: {
+    fontFamily: FONTS.arExtraBold,
+    fontSize: 16.5,
+    lineHeight: 24,
+    color: "#FFFFFF",
+    textAlign: "left",
+    marginTop: 2,
+  },
+  heroMoodSub: {
+    fontFamily: FONTS.arRegular,
+    fontSize: 12.5,
+    color: "#D5EADF",
+    textAlign: "left",
+  },
+  pctCircle: {
+    width: 66,
+    height: 66,
+    borderRadius: 33,
+    backgroundColor: "rgba(255,255,255,0.15)",
+    borderWidth: 2,
+    borderColor: "#6EE7B7",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  pctValue: {
+    fontFamily: FONTS.enBold,
+    fontSize: 17,
+    color: "#FFFFFF",
+  },
+  pctLabel: {
+    fontFamily: FONTS.arSemiBold,
+    fontSize: 10,
+    color: "#C6F3DA",
+  },
+  barTrack: {
+    height: 8,
+    borderRadius: RADII.full,
+    backgroundColor: "rgba(255,255,255,0.18)",
+    overflow: "hidden",
+  },
+  barFill: {
+    height: "100%",
+    borderRadius: RADII.full,
+    backgroundColor: "#6EE7B7",
+  },
+  statPillsRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 8,
+  },
+  statPill: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    backgroundColor: "rgba(255,255,255,0.12)",
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: RADII.full,
+  },
+  statPillText: {
+    fontFamily: FONTS.arSemiBold,
+    fontSize: 11.5,
+    color: "#FFFFFF",
   },
   interAlert: {
     borderWidth: 1,
@@ -427,28 +731,59 @@ const styles = StyleSheet.create({
     padding: SPACING.xxl,
     alignItems: "center",
     gap: SPACING.md,
-    marginTop: SPACING.md,
+    marginTop: SPACING.sm,
   },
-  emptyTitle: { fontFamily: FONTS.arBold, fontSize: 18 },
-  emptySub: { fontFamily: FONTS.arRegular, fontSize: 14, textAlign: "center", lineHeight: 22 },
+  emptyHalo: {
+    width: 88,
+    height: 88,
+    borderRadius: 44,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  emptyIconCircle: {
+    width: 62,
+    height: 62,
+    borderRadius: 31,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  emptyTitle: { fontFamily: FONTS.arExtraBold, fontSize: 18, textAlign: "center" },
+  emptySub: { fontFamily: FONTS.arRegular, fontSize: 13.5, lineHeight: 22, textAlign: "center" },
   emptyCta: {
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
-    paddingHorizontal: 20,
-    paddingVertical: 12,
+    paddingHorizontal: 22,
+    paddingVertical: 13,
     borderRadius: RADII.full,
+    marginTop: 4,
   },
   doseCard: {
+    flexDirection: "row",
     borderWidth: 1,
     borderRadius: RADII.card,
+    overflow: "hidden",
+  },
+  accentStripe: {
+    width: 5,
+  },
+  doseBody: {
+    flex: 1,
     padding: SPACING.lg,
-    gap: 6,
+    gap: SPACING.md,
   },
   doseTop: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
+    gap: 8,
+  },
+  doseBadges: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    flexWrap: "wrap",
+    flex: 1,
   },
   timeTag: {
     flexDirection: "row",
@@ -458,11 +793,54 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     borderRadius: RADII.full,
   },
-  timeTagText: { fontFamily: FONTS.arBold, fontSize: 12 },
+  timeTagText: {
+    fontFamily: FONTS.arBold,
+    fontSize: 11.5,
+    lineHeight: 16,
+    includeFontPadding: false,
+  },
+  doneTag: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 3,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+    borderRadius: RADII.full,
+  },
+  doneTagText: {
+    fontFamily: FONTS.arBold,
+    fontSize: 11,
+    lineHeight: 15,
+    includeFontPadding: false,
+  },
+  trashBtn: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  medRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: SPACING.md,
+  },
+  medThumb: {
+    width: 50,
+    height: 50,
+    borderRadius: 15,
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    overflow: "hidden",
+  },
+  medImg: {
+    width: 42,
+    height: 42,
+  },
   medName: { fontFamily: FONTS.arBold, fontSize: 16, textAlign: "left" },
-  medSub: { fontFamily: FONTS.arRegular, fontSize: 13, textAlign: "left" },
+  medSub: { fontFamily: FONTS.arRegular, fontSize: 12.5, lineHeight: 19, textAlign: "left" },
   checkBtn: {
-    marginTop: SPACING.sm,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
@@ -470,5 +848,5 @@ const styles = StyleSheet.create({
     minHeight: 44,
     borderRadius: RADII.input,
   },
-  checkBtnText: { fontFamily: FONTS.arBold, fontSize: 14 },
+  checkBtnText: { fontFamily: FONTS.arBold, fontSize: 13.5 },
 });

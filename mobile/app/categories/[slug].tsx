@@ -58,6 +58,10 @@ export default function CategoryDrugsScreen() {
           data={data?.items ?? []}
           keyExtractor={(item) => String(item.id)}
           contentContainerStyle={styles.list}
+          initialNumToRender={8}
+          maxToRenderPerBatch={8}
+          windowSize={7}
+          removeClippedSubviews
           ItemSeparatorComponent={() => <View style={{ height: SPACING.md }} />}
           renderItem={({ item }) => (
             <DrugCard

@@ -14,7 +14,7 @@ interface Props {
   onAddPress?: () => void;
 }
 
-export function DrugCard({ drug, onPress, onAddPress }: Props) {
+export const DrugCard = React.memo(function DrugCard({ drug, onPress, onAddPress }: Props) {
   const { colors } = useTheme();
   const { profile } = useMedications();
   const [imgFailed, setImgFailed] = useState(false);
@@ -140,7 +140,7 @@ export function DrugCard({ drug, onPress, onAddPress }: Props) {
       </View>
     </Pressable>
   );
-}
+});
 
 const styles = StyleSheet.create({
   card: {

@@ -17,6 +17,7 @@ import {
   useFonts as useInterFonts,
 } from "@expo-google-fonts/inter";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { dawaiApi } from "../src/api/dawaiClient";
 import { AuthProvider } from "../src/context/AuthContext";
 import { MedicationsProvider } from "../src/context/MedicationsContext";
 import { ThemeProvider, useTheme } from "../src/theme/ThemeContext";
@@ -29,8 +30,11 @@ if (!I18nManager.isRTL) {
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 1000 * 60 * 3,
+      staleTime: 1000 * 60 * 10,
+      gcTime: 1000 * 60 * 30,
       retry: 1,
+      refetchOnWindowFocus: false,
+      refetchOnReconnect: false,
     },
   },
 });
@@ -45,6 +49,7 @@ function RootNavigator() {
           headerShown: false,
           contentStyle: { backgroundColor: colors.surface },
           animation: "slide_from_left",
+          animationDuration: 180,
         }}
       >
         <Stack.Screen name="index" />
@@ -81,6 +86,11 @@ export default function RootLayout() {
   useEffect(() => {
     I18nManager.allowRTL(true);
     I18nManager.forceRTL(true);
+    // Warm the 16 drug categories in cache immediately on startup so Home & Categories open instantly
+    void queryClient.prefetchQuery({
+      queryKey: ["categories"],
+      queryFn: () => dawaiApi.getCategories(),
+    });
   }, []);
 
   if (!cairoLoaded || !interLoaded) {

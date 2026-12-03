@@ -21,33 +21,33 @@ export default function SplashScreen() {
     Animated.parallel([
       Animated.timing(opacityAnim, {
         toValue: 1,
-        duration: 650,
+        duration: 380,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: true,
       }),
       Animated.spring(scaleAnim, {
         toValue: 1,
-        friction: 6,
-        tension: 48,
+        friction: 7,
+        tension: 65,
         useNativeDriver: true,
       }),
       Animated.timing(glowScale, {
-        toValue: 1.5,
-        duration: 1400,
+        toValue: 1.45,
+        duration: 850,
         easing: Easing.out(Easing.quad),
         useNativeDriver: true,
       }),
       Animated.timing(glowOpacity, {
         toValue: 0,
-        duration: 1400,
+        duration: 850,
         easing: Easing.out(Easing.quad),
         useNativeDriver: true,
       }),
       Animated.sequence([
-        Animated.delay(550),
+        Animated.delay(250),
         Animated.timing(taglineOpacity, {
           toValue: 1,
-          duration: 500,
+          duration: 320,
           useNativeDriver: true,
         }),
       ]),
@@ -62,7 +62,7 @@ export default function SplashScreen() {
       } else {
         router.replace("/(auth)/welcome");
       }
-    }, 1850);
+    }, 900);
     return () => clearTimeout(timer);
   }, [isGuest, isLoading, router, user]);
 

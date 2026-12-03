@@ -69,7 +69,9 @@ interface FloatingProps {
   bottomOffset: number;
 }
 
-export function AskDawaiFloatingMascot({ bottomOffset }: FloatingProps) {
+export const AskDawaiFloatingMascot = React.memo(function AskDawaiFloatingMascot({
+  bottomOffset,
+}: FloatingProps) {
   const router = useRouter();
   const { isDark } = useTheme();
 
@@ -192,7 +194,7 @@ export function AskDawaiFloatingMascot({ bottomOffset }: FloatingProps) {
       </Pressable>
     </Animated.View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   wrapper: {
