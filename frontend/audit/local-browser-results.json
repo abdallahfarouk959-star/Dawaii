@@ -1,0 +1,1471 @@
+{
+  "base_url": "http://127.0.0.1:4173",
+  "checked_at_utc": "2026-12-01T17:54:44Z",
+  "browser_version": "158.0.8127.37",
+  "preview_cors_bypass": true,
+  "tap_target_measurement": "Native checkbox and radio inputs use their associated clickable label hitbox",
+  "pages": [
+    {
+      "width": 360,
+      "route": "/",
+      "body_text_excerpt": "دوائي\nDawai\nدواؤك بسعره الرسمي ومثيله المطابق بأمان تام\n\nنقارن الأدوية في السوق المصري بناء على تطابق المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق من اسم الدواء أو صورة الروشتة بدون تخمين.\n\nابحث عن دواء\nتصنيفات الأدوية\nأقرب صيدلية\nامسح الروشتة\nلكل تطابق قاعدة واضحة\n\nاستكشف كيف نفرّق بين المثيل المطابق، والاختلاف الذي يحتاج مراجعة، وما لا يجوز خلطه.\n\nمثيل مطابق (A)\n\nنفس المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق مرتب من الأرخص.\n\nتركيز ",
+      "body_width": 360,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 360,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 360,
+      "screenshot": "D:\\Temp\\dawaii-prelaunch-screenshots\\landing-360.png",
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 360,
+      "route": "/search",
+      "body_text_excerpt": "دوائي\nDawai\nابحث عن دواء\n\nابحث بالاسم العربي أو الإنجليزي أو المادة الفعالة أو الباركود\n\nأو امسح الروشتة\nابحث\n\nفلاتر البحث\nدوائي\nDawaii\n\nمساعدة المريض المصري في معرفة بيانات الأدوية والأسعار والبدائل المحتملة بوضوح وشفافية.\n\nتطوير فريق Dawaii / AO Nexus.\n\nتواصل مع الفريق وأبلغ عن مشكلة\nروابط سريعة\nالرئيسية\nبحث الأدوية والباركود\nتصنيفات الأدوية\nفحص التداخلات الدوائية\nأقرب صيدلية\nمسح الروشتة\nاسأل دوائي\nكيف يعمل دوائي\nعن دوائي\nتنبيه طبي\n\nالمعلومات ت",
+      "body_width": 360,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 360,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "ابحث عن دواء"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [
+        {
+          "class": "min-h-10 min-w-0 flex-1 px-2 py-2 text-sm text-pine outline-none ",
+          "font_size": 14,
+          "tag": "INPUT",
+          "text": "البحث عن دواء"
+        },
+        {
+          "class": "min-h-10 rounded-lg border border-sage/60 bg-base px-3 py-2 text-sm text-pine",
+          "font_size": 14,
+          "tag": "SELECT",
+          "text": ""
+        },
+        {
+          "class": "min-h-10 rounded-lg border border-sage/60 bg-base px-3 py-2 text-sm text-pine",
+          "font_size": 14,
+          "tag": "INPUT",
+          "text": ""
+        },
+        {
+          "class": "min-h-10 rounded-lg border border-sage/60 bg-base px-3 py-2 text-sm text-pine",
+          "font_size": 14,
+          "tag": "INPUT",
+          "text": ""
+        }
+      ],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 360,
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 360,
+      "route": "/categories",
+      "body_text_excerpt": "دوائي\nDawai\nتصنيفات الأدوية\n\nاستكشف الأدوية والمنتجات حسب التصنيف، واعرف المادة الفعالة والسعر المسجل.\n\nجارٍ تحميل التصنيفات…\n\nاختر تصنيفاً لاستعراض الأدوية\nالأدوية المسجلة فقط\nدوائي\nDawaii\n\nمساعدة المريض المصري في معرفة بيانات الأدوية والأسعار والبدائل المحتملة بوضوح وشفافية.\n\nتطوير فريق Dawaii / AO Nexus.\n\nتواصل مع الفريق وأبلغ عن مشكلة\nروابط سريعة\nالرئيسية\nبحث الأدوية والباركود\nتصنيفات الأدوية\nفحص التداخلات الدوائية\nأقرب صيدلية\nمسح الروشتة\nاسأ",
+      "body_width": 360,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 360,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "تصنيفات الأدوية"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 360,
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 360,
+      "route": "/pharmacies",
+      "body_text_excerpt": "دوائي\nDawai\nأقرب صيدلية\n\nحدّد موقعك أو اختر منطقة داخل مصر لاستعراض الصيدليات المسجّلة حولك والتواصل معها.\n\nيتم عرض الصيدليات القريبة من خرائط OpenStreetMap — يُرجى الاتصال بالصيدلية للتأكد من توفر الدواء قبل التوجه إليها\n\nاختر موقع البحث\nتحديد موقعي الحالي\nأو حدّد المدينة أو المنطقة يدوياً\nالمدينة\nاختر مدينة\nأسوان\nالقاهرة\nالجيزة\nالإسكندرية\nالمنصورة\nطنطا\nأسيوط\nيبدأ البحث من وسط المدينة. ابحث باسم حيّك لنتائج أقرب.\nابحث عن مدينة أو حيّ داخل مصر\nبح",
+      "body_width": 360,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 360,
+      "functional_leaflet_hash_controls": [
+        {
+          "class": "leaflet-control-zoom-in",
+          "tag": "A",
+          "text": "+"
+        },
+        {
+          "class": "leaflet-control-zoom-out",
+          "tag": "A",
+          "text": "−"
+        }
+      ],
+      "headings": [
+        "أقرب صيدلية"
+      ],
+      "horizontal_overflow": false,
+      "images": [
+        {
+          "alt": "",
+          "complete": false,
+          "loading": "auto",
+          "natural_width": 0,
+          "src": "https://tile.openstreetmap.org/6/37/26.png"
+        },
+        {
+          "alt": "",
+          "complete": false,
+          "loading": "auto",
+          "natural_width": 0,
+          "src": "https://tile.openstreetmap.org/6/37/27.png"
+        },
+        {
+          "alt": "",
+          "complete": false,
+          "loading": "auto",
+          "natural_width": 0,
+          "src": "https://tile.openstreetmap.org/6/36/26.png"
+        },
+        {
+          "alt": "",
+          "complete": false,
+          "loading": "auto",
+          "natural_width": 0,
+          "src": "https://tile.openstreetmap.org/6/38/26.png"
+        },
+        {
+          "alt": "",
+          "complete": false,
+          "loading": "auto",
+          "natural_width": 0,
+          "src": "https://tile.openstreetmap.org/6/36/27.png"
+        },
+        {
+          "alt": "",
+          "complete": false,
+          "loading": "auto",
+          "natural_width": 0,
+          "src": "https://tile.openstreetmap.org/6/38/27.png"
+        }
+      ],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [
+        {
+          "class": "min-w-0 flex-1 rounded-xl border border-sage/70 bg-base px-3 py-3 text-sm text-pine disabled:opacity-60",
+          "font_size": 14,
+          "tag": "INPUT",
+          "text": "مثال: مدينة نصر، القاهرة"
+        }
+      ],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [
+        {
+          "class": "h-4 w-4 appearance-auto accent-forest",
+          "height": 22,
+          "tag": "INPUT",
+          "text": "",
+          "width": 155
+        }
+      ],
+      "viewport": 360,
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 360,
+      "route": "/scan-rx",
+      "body_text_excerpt": "دوائي\nDawai\nاقرأ روشتتك\n\nصوّر الروشتة وسنستخرج أسماء الأدوية تلقائيًا لمقارنتها وإيجاد البدائل.\n\nأو ابحث باسم الدواء\n\nالصور مؤقتة ولا يتم تخزينها. تُعالج الصورة لاستخراج النص فقط ثم تُحذف فورًا.\n\nاختر صورة الروشتة\nJPEG أو PNG أو WebP · أقل من ٨ ميجابايت\nدوائي\nDawaii\n\nمساعدة المريض المصري في معرفة بيانات الأدوية والأسعار والبدائل المحتملة بوضوح وشفافية.\n\nتطوير فريق Dawaii / AO Nexus.\n\nتواصل مع الفريق وأبلغ عن مشكلة\nروابط سريعة\nالرئيسية\nبحث الأدوية",
+      "body_width": 360,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 360,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "اقرأ روشتتك"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 360,
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 360,
+      "route": "/chat",
+      "body_text_excerpt": "دوائي\nDawai\nاسأل دوائي\n\nاسأل عن سعر الدواء أو بدائله أو معلومات عن دواء محدد.\n\nابدأ محادثة جديدة\n\nاكتب سؤالك بالأسفل (من ١ إلى ٥٠٠ حرف) أو جرّب أحد الأمثلة التالية:\n\nسعر كونكور 5\nبديل باراسيتامول 500\nعندي صداع\nإرسال\nاضغط مفتاح الإدخال للإرسال\n0 / 500\nدوائي\nDawaii\n\nمساعدة المريض المصري في معرفة بيانات الأدوية والأسعار والبدائل المحتملة بوضوح وشفافية.\n\nتطوير فريق Dawaii / AO Nexus.\n\nتواصل مع الفريق وأبلغ عن مشكلة\nروابط سريعة\nالرئيسية\nبحث الأدوية وا",
+      "body_width": 360,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 360,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "اسأل دوائي"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [
+        {
+          "class": "max-h-28 min-h-[2.5rem] min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-sm text-pine placeholder:text-pine/60 focus:outline-none disabled:opacity-60",
+          "font_size": 14,
+          "tag": "TEXTAREA",
+          "text": "رسالتك إلى دوائي"
+        }
+      ],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 360,
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 360,
+      "route": "/about",
+      "body_text_excerpt": "دوائي\nDawai\nعن دوائي\n\nرسالة دوائي (Dawaii) هي تمكين المرضى والأسر في مصر من البحث عن الأدوية بسهولة، وفهم المواد الفعالة والأسعار الرسمية المعلنة، واستكشاف البدائل المحتملة، ومسح الروشتات بوضوح ومسؤولية دون تخمين أو معلومات مضللة.\n\nمميزات المنصة\n\nأدوات واضحة مصممة لمساعدتك على قراءة بيانات الدواء ومقارنة الخيارات المتاحة بشفافية.\n\nبحث الأدوية وتفاصيلها\n\nابحث باسم الدواء العربي أو الإنجليزي أو بالمادة الفعالة للاطلاع على السعر الرسمي، الشركة المصن",
+      "body_width": 360,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 360,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "عن دوائي"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 360,
+      "screenshot": "D:\\Temp\\dawaii-prelaunch-screenshots\\about-360.png",
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 360,
+      "route": "/drugs/1040779810799507",
+      "body_text_excerpt": "دوائي\nDawai\nرجوع\nابحث في أقرب صيدلية\nبحث الأدوية\nمسح الروشتة\nبانادول جوينت للمفاصل اي ار 24 قرص\n\npanadol joint 24 er tabs\n\nAlexandria > glaxo smithkline\n\nالسعر المسجل\n\n96.00 EGP\n\nآخر تحديث: 2026-10-08\n\nالمواد الفعالة\nparacetamol\nالباركود\n6222010611319\nالتركيز\nغير محدد\nالشكل الصيدلي\nقرص\nنوع الإطلاق\nممتد المفعول\nالفئة\nالمسكنات والصداع وخافضات الحرارة\nالاستخدامات العلاجية\nالمسكنات\nالسخونة\nعن الدواء\nيُستخدم كخافض للحرارة ومسكن فعال للألم في الحالات ا",
+      "body_width": 360,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 360,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "بانادول جوينت للمفاصل اي ار 24 قرص"
+      ],
+      "horizontal_overflow": false,
+      "images": [
+        {
+          "alt": "بانادول جوينت للمفاصل اي ار 24 قرص",
+          "complete": true,
+          "loading": "lazy",
+          "natural_width": 500,
+          "src": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/panadol-joint-24-er-tabs.webp"
+        }
+      ],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/pharmacies?drug=panadol%20joint%2024%20er%20tabs",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 360,
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 360,
+      "route": "/interactions",
+      "body_text_excerpt": "دوائي\nDawai\nفحص التداخلات الدوائية\n\nابحث عن الأدوية وأضف من دواءين إلى ١٠ أدوية لفحص التداخلات المسجلة في قاعدة البيانات.\n\nالفحص تعليمي ولا يغطي جميع التداخلات المحتملة. عدم ظهور تداخل لا يعني أن الجمع بين الأدوية آمن. استشر الطبيب أو الصيدلي قبل أي تغيير.\n\nابحث لإضافة دواء\nابحث\nالأدوية المختارة (٠ / ١٠)\n\nابحث عن أول دواء لإضافته إلى قائمة الفحص.\n\nافحص التداخلات\nالعودة لبحث الأدوية\nدوائي\nDawaii\n\nمساعدة المريض المصري في معرفة بيانات الأدوية والأسع",
+      "body_width": 360,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 360,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "فحص التداخلات الدوائية"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 360,
+      "screenshot": "D:\\Temp\\dawaii-prelaunch-screenshots\\interactions-360.png",
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 360,
+      "route": "/does-not-exist",
+      "body_text_excerpt": "دوائي\nDawai\n\n404\n\nالصفحة غير موجودة\n\nقد يكون الرابط غير صحيح أو تغيّر عنوان الصفحة. يمكنك العودة للرئيسية أو البحث عن دواء.\n\nالصفحة الرئيسية\nبحث الأدوية\nدوائي\nDawaii\n\nمساعدة المريض المصري في معرفة بيانات الأدوية والأسعار والبدائل المحتملة بوضوح وشفافية.\n\nتطوير فريق Dawaii / AO Nexus.\n\nتواصل مع الفريق وأبلغ عن مشكلة\nروابط سريعة\nالرئيسية\nبحث الأدوية والباركود\nتصنيفات الأدوية\nفحص التداخلات الدوائية\nأقرب صيدلية\nمسح الروشتة\nاسأل دوائي\nكيف يعمل دوائي\nع",
+      "body_width": 360,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 360,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "الصفحة غير موجودة"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 360,
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "body_text_excerpt": "دوائي\nDawai\nدواؤك بسعره الرسمي ومثيله المطابق بأمان تام\n\nنقارن الأدوية في السوق المصري بناء على تطابق المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق من اسم الدواء أو صورة الروشتة بدون تخمين.\n\nابحث عن دواء\nتصنيفات الأدوية\nأقرب صيدلية\nامسح الروشتة\nلكل تطابق قاعدة واضحة\n\nاستكشف كيف نفرّق بين المثيل المطابق، والاختلاف الذي يحتاج مراجعة، وما لا يجوز خلطه.\n\nمثيل مطابق (A)\n\nنفس المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق مرتب من الأرخص.\n\nتركيز ",
+      "body_width": 390,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 390,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 390,
+      "screenshot": "D:\\Temp\\dawaii-prelaunch-screenshots\\landing-390.png",
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 390,
+      "route": "/search",
+      "body_text_excerpt": "دوائي\nDawai\nابحث عن دواء\n\nابحث بالاسم العربي أو الإنجليزي أو المادة الفعالة أو الباركود\n\nأو امسح الروشتة\nابحث\n\nفلاتر البحث\nدوائي\nDawaii\n\nمساعدة المريض المصري في معرفة بيانات الأدوية والأسعار والبدائل المحتملة بوضوح وشفافية.\n\nتطوير فريق Dawaii / AO Nexus.\n\nتواصل مع الفريق وأبلغ عن مشكلة\nروابط سريعة\nالرئيسية\nبحث الأدوية والباركود\nتصنيفات الأدوية\nفحص التداخلات الدوائية\nأقرب صيدلية\nمسح الروشتة\nاسأل دوائي\nكيف يعمل دوائي\nعن دوائي\nتنبيه طبي\n\nالمعلومات ت",
+      "body_width": 390,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 390,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "ابحث عن دواء"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [
+        {
+          "class": "min-h-10 min-w-0 flex-1 px-2 py-2 text-sm text-pine outline-none ",
+          "font_size": 14,
+          "tag": "INPUT",
+          "text": "البحث عن دواء"
+        },
+        {
+          "class": "min-h-10 rounded-lg border border-sage/60 bg-base px-3 py-2 text-sm text-pine",
+          "font_size": 14,
+          "tag": "SELECT",
+          "text": ""
+        },
+        {
+          "class": "min-h-10 rounded-lg border border-sage/60 bg-base px-3 py-2 text-sm text-pine",
+          "font_size": 14,
+          "tag": "INPUT",
+          "text": ""
+        },
+        {
+          "class": "min-h-10 rounded-lg border border-sage/60 bg-base px-3 py-2 text-sm text-pine",
+          "font_size": 14,
+          "tag": "INPUT",
+          "text": ""
+        }
+      ],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 390,
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 390,
+      "route": "/categories",
+      "body_text_excerpt": "دوائي\nDawai\nتصنيفات الأدوية\n\nاستكشف الأدوية والمنتجات حسب التصنيف، واعرف المادة الفعالة والسعر المسجل.\n\nالمسكنات والصداع وخافضات الحرارة\n\n١٬٥١٩ دواء / منتج\n\nالبرد والإنفلونزا والكحة\n\n١٬٠٤٤ دواء / منتج\n\nالمضادات الحيوية ومضادات العدوى\n\n٢٬٩٠٠ دواء / منتج\n\nالجهاز الهضمي والمعدة والقولون\n\n١٬٤٦٥ دواء / منتج\n\nالحساسية والجيوب الأنفية\n\n٣٤١ دواء / منتج\n\nالفيتامينات والمكملات الغذائية\n\n٤٬١٦٠ دواء / منتج\n\nالقلب والضغط والدهون والسيولة\n\n١٬٨٠٩ دواء / منتج\n\nا",
+      "body_width": 390,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 390,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "تصنيفات الأدوية"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 390,
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 390,
+      "route": "/pharmacies",
+      "body_text_excerpt": "دوائي\nDawai\nأقرب صيدلية\n\nحدّد موقعك أو اختر منطقة داخل مصر لاستعراض الصيدليات المسجّلة حولك والتواصل معها.\n\nيتم عرض الصيدليات القريبة من خرائط OpenStreetMap — يُرجى الاتصال بالصيدلية للتأكد من توفر الدواء قبل التوجه إليها\n\nاختر موقع البحث\nتحديد موقعي الحالي\nأو حدّد المدينة أو المنطقة يدوياً\nالمدينة\nاختر مدينة\nأسوان\nالقاهرة\nالجيزة\nالإسكندرية\nالمنصورة\nطنطا\nأسيوط\nيبدأ البحث من وسط المدينة. ابحث باسم حيّك لنتائج أقرب.\nابحث عن مدينة أو حيّ داخل مصر\nبح",
+      "body_width": 390,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 390,
+      "functional_leaflet_hash_controls": [
+        {
+          "class": "leaflet-control-zoom-in",
+          "tag": "A",
+          "text": "+"
+        },
+        {
+          "class": "leaflet-control-zoom-out",
+          "tag": "A",
+          "text": "−"
+        }
+      ],
+      "headings": [
+        "أقرب صيدلية"
+      ],
+      "horizontal_overflow": false,
+      "images": [
+        {
+          "alt": "",
+          "complete": true,
+          "loading": "auto",
+          "natural_width": 256,
+          "src": "https://tile.openstreetmap.org/6/37/26.png"
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "loading": "auto",
+          "natural_width": 256,
+          "src": "https://tile.openstreetmap.org/6/37/27.png"
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "loading": "auto",
+          "natural_width": 256,
+          "src": "https://tile.openstreetmap.org/6/36/26.png"
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "loading": "auto",
+          "natural_width": 256,
+          "src": "https://tile.openstreetmap.org/6/38/26.png"
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "loading": "auto",
+          "natural_width": 256,
+          "src": "https://tile.openstreetmap.org/6/36/27.png"
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "loading": "auto",
+          "natural_width": 256,
+          "src": "https://tile.openstreetmap.org/6/38/27.png"
+        }
+      ],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [
+        {
+          "class": "leaflet-tile leaflet-tile-loaded",
+          "tag": "IMG",
+          "text": ""
+        },
+        {
+          "class": "leaflet-tile leaflet-tile-loaded",
+          "tag": "IMG",
+          "text": ""
+        },
+        {
+          "class": "leaflet-tile leaflet-tile-loaded",
+          "tag": "IMG",
+          "text": ""
+        },
+        {
+          "class": "leaflet-tile leaflet-tile-loaded",
+          "tag": "IMG",
+          "text": ""
+        }
+      ],
+      "small_mobile_text_inputs": [
+        {
+          "class": "min-w-0 flex-1 rounded-xl border border-sage/70 bg-base px-3 py-3 text-sm text-pine disabled:opacity-60",
+          "font_size": 14,
+          "tag": "INPUT",
+          "text": "مثال: مدينة نصر، القاهرة"
+        }
+      ],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [
+        {
+          "class": "h-4 w-4 appearance-auto accent-forest",
+          "height": 22,
+          "tag": "INPUT",
+          "text": "",
+          "width": 155
+        }
+      ],
+      "viewport": 390,
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 390,
+      "route": "/scan-rx",
+      "body_text_excerpt": "دوائي\nDawai\nاقرأ روشتتك\n\nصوّر الروشتة وسنستخرج أسماء الأدوية تلقائيًا لمقارنتها وإيجاد البدائل.\n\nأو ابحث باسم الدواء\n\nالصور مؤقتة ولا يتم تخزينها. تُعالج الصورة لاستخراج النص فقط ثم تُحذف فورًا.\n\nاختر صورة الروشتة\nJPEG أو PNG أو WebP · أقل من ٨ ميجابايت\nدوائي\nDawaii\n\nمساعدة المريض المصري في معرفة بيانات الأدوية والأسعار والبدائل المحتملة بوضوح وشفافية.\n\nتطوير فريق Dawaii / AO Nexus.\n\nتواصل مع الفريق وأبلغ عن مشكلة\nروابط سريعة\nالرئيسية\nبحث الأدوية",
+      "body_width": 390,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 390,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "اقرأ روشتتك"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 390,
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 390,
+      "route": "/chat",
+      "body_text_excerpt": "دوائي\nDawai\nاسأل دوائي\n\nاسأل عن سعر الدواء أو بدائله أو معلومات عن دواء محدد.\n\nابدأ محادثة جديدة\n\nاكتب سؤالك بالأسفل (من ١ إلى ٥٠٠ حرف) أو جرّب أحد الأمثلة التالية:\n\nسعر كونكور 5\nبديل باراسيتامول 500\nعندي صداع\nإرسال\nاضغط مفتاح الإدخال للإرسال\n0 / 500\nدوائي\nDawaii\n\nمساعدة المريض المصري في معرفة بيانات الأدوية والأسعار والبدائل المحتملة بوضوح وشفافية.\n\nتطوير فريق Dawaii / AO Nexus.\n\nتواصل مع الفريق وأبلغ عن مشكلة\nروابط سريعة\nالرئيسية\nبحث الأدوية وا",
+      "body_width": 390,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 390,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "اسأل دوائي"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [
+        {
+          "class": "max-h-28 min-h-[2.5rem] min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-sm text-pine placeholder:text-pine/60 focus:outline-none disabled:opacity-60",
+          "font_size": 14,
+          "tag": "TEXTAREA",
+          "text": "رسالتك إلى دوائي"
+        }
+      ],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 390,
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 390,
+      "route": "/about",
+      "body_text_excerpt": "دوائي\nDawai\nعن دوائي\n\nرسالة دوائي (Dawaii) هي تمكين المرضى والأسر في مصر من البحث عن الأدوية بسهولة، وفهم المواد الفعالة والأسعار الرسمية المعلنة، واستكشاف البدائل المحتملة، ومسح الروشتات بوضوح ومسؤولية دون تخمين أو معلومات مضللة.\n\nمميزات المنصة\n\nأدوات واضحة مصممة لمساعدتك على قراءة بيانات الدواء ومقارنة الخيارات المتاحة بشفافية.\n\nبحث الأدوية وتفاصيلها\n\nابحث باسم الدواء العربي أو الإنجليزي أو بالمادة الفعالة للاطلاع على السعر الرسمي، الشركة المصن",
+      "body_width": 390,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 390,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "عن دوائي"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 390,
+      "screenshot": "D:\\Temp\\dawaii-prelaunch-screenshots\\about-390.png",
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 390,
+      "route": "/drugs/1040779810799507",
+      "body_text_excerpt": "دوائي\nDawai\nرجوع\nابحث في أقرب صيدلية\nبحث الأدوية\nمسح الروشتة\nبانادول جوينت للمفاصل اي ار 24 قرص\n\npanadol joint 24 er tabs\n\nAlexandria > glaxo smithkline\n\nالسعر المسجل\n\n96.00 EGP\n\nآخر تحديث: 2026-10-08\n\nالمواد الفعالة\nparacetamol\nالباركود\n6222010611319\nالتركيز\nغير محدد\nالشكل الصيدلي\nقرص\nنوع الإطلاق\nممتد المفعول\nالفئة\nالمسكنات والصداع وخافضات الحرارة\nالاستخدامات العلاجية\nالمسكنات\nالسخونة\nعن الدواء\nيُستخدم كخافض للحرارة ومسكن فعال للألم في الحالات ا",
+      "body_width": 390,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 390,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "بانادول جوينت للمفاصل اي ار 24 قرص"
+      ],
+      "horizontal_overflow": false,
+      "images": [
+        {
+          "alt": "بانادول جوينت للمفاصل اي ار 24 قرص",
+          "complete": true,
+          "loading": "lazy",
+          "natural_width": 500,
+          "src": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/panadol-joint-24-er-tabs.webp"
+        }
+      ],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/pharmacies?drug=panadol%20joint%2024%20er%20tabs",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 390,
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 390,
+      "route": "/interactions",
+      "body_text_excerpt": "دوائي\nDawai\nفحص التداخلات الدوائية\n\nابحث عن الأدوية وأضف من دواءين إلى ١٠ أدوية لفحص التداخلات المسجلة في قاعدة البيانات.\n\nالفحص تعليمي ولا يغطي جميع التداخلات المحتملة. عدم ظهور تداخل لا يعني أن الجمع بين الأدوية آمن. استشر الطبيب أو الصيدلي قبل أي تغيير.\n\nابحث لإضافة دواء\nابحث\nالأدوية المختارة (٠ / ١٠)\n\nابحث عن أول دواء لإضافته إلى قائمة الفحص.\n\nافحص التداخلات\nالعودة لبحث الأدوية\nدوائي\nDawaii\n\nمساعدة المريض المصري في معرفة بيانات الأدوية والأسع",
+      "body_width": 390,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 390,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "فحص التداخلات الدوائية"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 390,
+      "screenshot": "D:\\Temp\\dawaii-prelaunch-screenshots\\interactions-390.png",
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 390,
+      "route": "/does-not-exist",
+      "body_text_excerpt": "دوائي\nDawai\n\n404\n\nالصفحة غير موجودة\n\nقد يكون الرابط غير صحيح أو تغيّر عنوان الصفحة. يمكنك العودة للرئيسية أو البحث عن دواء.\n\nالصفحة الرئيسية\nبحث الأدوية\nدوائي\nDawaii\n\nمساعدة المريض المصري في معرفة بيانات الأدوية والأسعار والبدائل المحتملة بوضوح وشفافية.\n\nتطوير فريق Dawaii / AO Nexus.\n\nتواصل مع الفريق وأبلغ عن مشكلة\nروابط سريعة\nالرئيسية\nبحث الأدوية والباركود\nتصنيفات الأدوية\nفحص التداخلات الدوائية\nأقرب صيدلية\nمسح الروشتة\nاسأل دوائي\nكيف يعمل دوائي\nع",
+      "body_width": 390,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 390,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "الصفحة غير موجودة"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 390,
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 430,
+      "route": "/",
+      "body_text_excerpt": "دوائي\nDawai\nدواؤك بسعره الرسمي ومثيله المطابق بأمان تام\n\nنقارن الأدوية في السوق المصري بناء على تطابق المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق من اسم الدواء أو صورة الروشتة بدون تخمين.\n\nابحث عن دواء\nتصنيفات الأدوية\nأقرب صيدلية\nامسح الروشتة\nلكل تطابق قاعدة واضحة\n\nاستكشف كيف نفرّق بين المثيل المطابق، والاختلاف الذي يحتاج مراجعة، وما لا يجوز خلطه.\n\nمثيل مطابق (A)\n\nنفس المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق مرتب من الأرخص.\n\nتركيز ",
+      "body_width": 430,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 430,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 430,
+      "screenshot": "D:\\Temp\\dawaii-prelaunch-screenshots\\landing-430.png",
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 430,
+      "route": "/search",
+      "body_text_excerpt": "دوائي\nDawai\nابحث عن دواء\n\nابحث بالاسم العربي أو الإنجليزي أو المادة الفعالة أو الباركود\n\nأو امسح الروشتة\nابحث\n\nفلاتر البحث\nدوائي\nDawaii\n\nمساعدة المريض المصري في معرفة بيانات الأدوية والأسعار والبدائل المحتملة بوضوح وشفافية.\n\nتطوير فريق Dawaii / AO Nexus.\n\nتواصل مع الفريق وأبلغ عن مشكلة\nروابط سريعة\nالرئيسية\nبحث الأدوية والباركود\nتصنيفات الأدوية\nفحص التداخلات الدوائية\nأقرب صيدلية\nمسح الروشتة\nاسأل دوائي\nكيف يعمل دوائي\nعن دوائي\nتنبيه طبي\n\nالمعلومات ت",
+      "body_width": 430,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 430,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "ابحث عن دواء"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [
+        {
+          "class": "min-h-10 min-w-0 flex-1 px-2 py-2 text-sm text-pine outline-none ",
+          "font_size": 14,
+          "tag": "INPUT",
+          "text": "البحث عن دواء"
+        },
+        {
+          "class": "min-h-10 rounded-lg border border-sage/60 bg-base px-3 py-2 text-sm text-pine",
+          "font_size": 14,
+          "tag": "SELECT",
+          "text": ""
+        },
+        {
+          "class": "min-h-10 rounded-lg border border-sage/60 bg-base px-3 py-2 text-sm text-pine",
+          "font_size": 14,
+          "tag": "INPUT",
+          "text": ""
+        },
+        {
+          "class": "min-h-10 rounded-lg border border-sage/60 bg-base px-3 py-2 text-sm text-pine",
+          "font_size": 14,
+          "tag": "INPUT",
+          "text": ""
+        }
+      ],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 430,
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 430,
+      "route": "/categories",
+      "body_text_excerpt": "دوائي\nDawai\nتصنيفات الأدوية\n\nاستكشف الأدوية والمنتجات حسب التصنيف، واعرف المادة الفعالة والسعر المسجل.\n\nالمسكنات والصداع وخافضات الحرارة\n\n١٬٥١٩ دواء / منتج\n\nالبرد والإنفلونزا والكحة\n\n١٬٠٤٤ دواء / منتج\n\nالمضادات الحيوية ومضادات العدوى\n\n٢٬٩٠٠ دواء / منتج\n\nالجهاز الهضمي والمعدة والقولون\n\n١٬٤٦٥ دواء / منتج\n\nالحساسية والجيوب الأنفية\n\n٣٤١ دواء / منتج\n\nالفيتامينات والمكملات الغذائية\n\n٤٬١٦٠ دواء / منتج\n\nالقلب والضغط والدهون والسيولة\n\n١٬٨٠٩ دواء / منتج\n\nا",
+      "body_width": 430,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 430,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "تصنيفات الأدوية"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 430,
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 430,
+      "route": "/pharmacies",
+      "body_text_excerpt": "دوائي\nDawai\nأقرب صيدلية\n\nحدّد موقعك أو اختر منطقة داخل مصر لاستعراض الصيدليات المسجّلة حولك والتواصل معها.\n\nيتم عرض الصيدليات القريبة من خرائط OpenStreetMap — يُرجى الاتصال بالصيدلية للتأكد من توفر الدواء قبل التوجه إليها\n\nاختر موقع البحث\nتحديد موقعي الحالي\nأو حدّد المدينة أو المنطقة يدوياً\nالمدينة\nاختر مدينة\nأسوان\nالقاهرة\nالجيزة\nالإسكندرية\nالمنصورة\nطنطا\nأسيوط\nيبدأ البحث من وسط المدينة. ابحث باسم حيّك لنتائج أقرب.\nابحث عن مدينة أو حيّ داخل مصر\nبح",
+      "body_width": 430,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 430,
+      "functional_leaflet_hash_controls": [
+        {
+          "class": "leaflet-control-zoom-in",
+          "tag": "A",
+          "text": "+"
+        },
+        {
+          "class": "leaflet-control-zoom-out",
+          "tag": "A",
+          "text": "−"
+        }
+      ],
+      "headings": [
+        "أقرب صيدلية"
+      ],
+      "horizontal_overflow": false,
+      "images": [
+        {
+          "alt": "",
+          "complete": true,
+          "loading": "auto",
+          "natural_width": 256,
+          "src": "https://tile.openstreetmap.org/6/37/26.png"
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "loading": "auto",
+          "natural_width": 256,
+          "src": "https://tile.openstreetmap.org/6/37/27.png"
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "loading": "auto",
+          "natural_width": 256,
+          "src": "https://tile.openstreetmap.org/6/36/26.png"
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "loading": "auto",
+          "natural_width": 256,
+          "src": "https://tile.openstreetmap.org/6/38/26.png"
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "loading": "auto",
+          "natural_width": 256,
+          "src": "https://tile.openstreetmap.org/6/36/27.png"
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "loading": "auto",
+          "natural_width": 256,
+          "src": "https://tile.openstreetmap.org/6/38/27.png"
+        }
+      ],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [
+        {
+          "class": "leaflet-tile leaflet-tile-loaded",
+          "tag": "IMG",
+          "text": ""
+        },
+        {
+          "class": "leaflet-tile leaflet-tile-loaded",
+          "tag": "IMG",
+          "text": ""
+        },
+        {
+          "class": "leaflet-tile leaflet-tile-loaded",
+          "tag": "IMG",
+          "text": ""
+        },
+        {
+          "class": "leaflet-tile leaflet-tile-loaded",
+          "tag": "IMG",
+          "text": ""
+        }
+      ],
+      "small_mobile_text_inputs": [
+        {
+          "class": "min-w-0 flex-1 rounded-xl border border-sage/70 bg-base px-3 py-3 text-sm text-pine disabled:opacity-60",
+          "font_size": 14,
+          "tag": "INPUT",
+          "text": "مثال: مدينة نصر، القاهرة"
+        }
+      ],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [
+        {
+          "class": "h-4 w-4 appearance-auto accent-forest",
+          "height": 22,
+          "tag": "INPUT",
+          "text": "",
+          "width": 155
+        }
+      ],
+      "viewport": 430,
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 430,
+      "route": "/scan-rx",
+      "body_text_excerpt": "دوائي\nDawai\nاقرأ روشتتك\n\nصوّر الروشتة وسنستخرج أسماء الأدوية تلقائيًا لمقارنتها وإيجاد البدائل.\n\nأو ابحث باسم الدواء\n\nالصور مؤقتة ولا يتم تخزينها. تُعالج الصورة لاستخراج النص فقط ثم تُحذف فورًا.\n\nاختر صورة الروشتة\nJPEG أو PNG أو WebP · أقل من ٨ ميجابايت\nدوائي\nDawaii\n\nمساعدة المريض المصري في معرفة بيانات الأدوية والأسعار والبدائل المحتملة بوضوح وشفافية.\n\nتطوير فريق Dawaii / AO Nexus.\n\nتواصل مع الفريق وأبلغ عن مشكلة\nروابط سريعة\nالرئيسية\nبحث الأدوية",
+      "body_width": 430,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 430,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "اقرأ روشتتك"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 430,
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 430,
+      "route": "/chat",
+      "body_text_excerpt": "دوائي\nDawai\nاسأل دوائي\n\nاسأل عن سعر الدواء أو بدائله أو معلومات عن دواء محدد.\n\nابدأ محادثة جديدة\n\nاكتب سؤالك بالأسفل (من ١ إلى ٥٠٠ حرف) أو جرّب أحد الأمثلة التالية:\n\nسعر كونكور 5\nبديل باراسيتامول 500\nعندي صداع\nإرسال\nاضغط مفتاح الإدخال للإرسال\n0 / 500\nدوائي\nDawaii\n\nمساعدة المريض المصري في معرفة بيانات الأدوية والأسعار والبدائل المحتملة بوضوح وشفافية.\n\nتطوير فريق Dawaii / AO Nexus.\n\nتواصل مع الفريق وأبلغ عن مشكلة\nروابط سريعة\nالرئيسية\nبحث الأدوية وا",
+      "body_width": 430,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 430,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "اسأل دوائي"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [
+        {
+          "class": "max-h-28 min-h-[2.5rem] min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-sm text-pine placeholder:text-pine/60 focus:outline-none disabled:opacity-60",
+          "font_size": 14,
+          "tag": "TEXTAREA",
+          "text": "رسالتك إلى دوائي"
+        }
+      ],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 430,
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 430,
+      "route": "/about",
+      "body_text_excerpt": "دوائي\nDawai\nعن دوائي\n\nرسالة دوائي (Dawaii) هي تمكين المرضى والأسر في مصر من البحث عن الأدوية بسهولة، وفهم المواد الفعالة والأسعار الرسمية المعلنة، واستكشاف البدائل المحتملة، ومسح الروشتات بوضوح ومسؤولية دون تخمين أو معلومات مضللة.\n\nمميزات المنصة\n\nأدوات واضحة مصممة لمساعدتك على قراءة بيانات الدواء ومقارنة الخيارات المتاحة بشفافية.\n\nبحث الأدوية وتفاصيلها\n\nابحث باسم الدواء العربي أو الإنجليزي أو بالمادة الفعالة للاطلاع على السعر الرسمي، الشركة المصن",
+      "body_width": 430,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 430,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "عن دوائي"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 430,
+      "screenshot": "D:\\Temp\\dawaii-prelaunch-screenshots\\about-430.png",
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 430,
+      "route": "/drugs/1040779810799507",
+      "body_text_excerpt": "دوائي\nDawai\nرجوع\nابحث في أقرب صيدلية\nبحث الأدوية\nمسح الروشتة\nبانادول جوينت للمفاصل اي ار 24 قرص\n\npanadol joint 24 er tabs\n\nAlexandria > glaxo smithkline\n\nالسعر المسجل\n\n96.00 EGP\n\nآخر تحديث: 2026-10-08\n\nالمواد الفعالة\nparacetamol\nالباركود\n6222010611319\nالتركيز\nغير محدد\nالشكل الصيدلي\nقرص\nنوع الإطلاق\nممتد المفعول\nالفئة\nالمسكنات والصداع وخافضات الحرارة\nالاستخدامات العلاجية\nالمسكنات\nالسخونة\nعن الدواء\nيُستخدم كخافض للحرارة ومسكن فعال للألم في الحالات ا",
+      "body_width": 430,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 430,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "بانادول جوينت للمفاصل اي ار 24 قرص"
+      ],
+      "horizontal_overflow": false,
+      "images": [
+        {
+          "alt": "بانادول جوينت للمفاصل اي ار 24 قرص",
+          "complete": true,
+          "loading": "lazy",
+          "natural_width": 500,
+          "src": "https://pub-843223ddc562452ba36cfb7886363622.r2.dev/drugs/panadol-joint-24-er-tabs.webp"
+        }
+      ],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/pharmacies?drug=panadol%20joint%2024%20er%20tabs",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 430,
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 430,
+      "route": "/interactions",
+      "body_text_excerpt": "دوائي\nDawai\nفحص التداخلات الدوائية\n\nابحث عن الأدوية وأضف من دواءين إلى ١٠ أدوية لفحص التداخلات المسجلة في قاعدة البيانات.\n\nالفحص تعليمي ولا يغطي جميع التداخلات المحتملة. عدم ظهور تداخل لا يعني أن الجمع بين الأدوية آمن. استشر الطبيب أو الصيدلي قبل أي تغيير.\n\nابحث لإضافة دواء\nابحث\nالأدوية المختارة (٠ / ١٠)\n\nابحث عن أول دواء لإضافته إلى قائمة الفحص.\n\nافحص التداخلات\nالعودة لبحث الأدوية\nدوائي\nDawaii\n\nمساعدة المريض المصري في معرفة بيانات الأدوية والأسع",
+      "body_width": 430,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 430,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "فحص التداخلات الدوائية"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 430,
+      "screenshot": "D:\\Temp\\dawaii-prelaunch-screenshots\\interactions-430.png",
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 430,
+      "route": "/does-not-exist",
+      "body_text_excerpt": "دوائي\nDawai\n\n404\n\nالصفحة غير موجودة\n\nقد يكون الرابط غير صحيح أو تغيّر عنوان الصفحة. يمكنك العودة للرئيسية أو البحث عن دواء.\n\nالصفحة الرئيسية\nبحث الأدوية\nدوائي\nDawaii\n\nمساعدة المريض المصري في معرفة بيانات الأدوية والأسعار والبدائل المحتملة بوضوح وشفافية.\n\nتطوير فريق Dawaii / AO Nexus.\n\nتواصل مع الفريق وأبلغ عن مشكلة\nروابط سريعة\nالرئيسية\nبحث الأدوية والباركود\nتصنيفات الأدوية\nفحص التداخلات الدوائية\nأقرب صيدلية\nمسح الروشتة\nاسأل دوائي\nكيف يعمل دوائي\nع",
+      "body_width": 430,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 430,
+      "functional_leaflet_hash_controls": [],
+      "headings": [
+        "الصفحة غير موجودة"
+      ],
+      "horizontal_overflow": false,
+      "images": [],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 430,
+      "console_errors": [],
+      "network_errors": []
+    }
+  ],
+  "targeted_followup": "local-pharmacy-final-results.json supersedes the 24-hour checkbox hitbox finding after min-h-10 fix; no other page or layout changes required"
+}

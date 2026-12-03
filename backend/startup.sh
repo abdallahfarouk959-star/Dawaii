@@ -9,6 +9,16 @@ set -euo pipefail
 PORT="${PORT:-${WEBSITES_PORT:-8000}}"
 DB_TARGET="/tmp/dawai.db"
 
+# The flat App Service bundle keeps reviewed data beside app/, whereas the
+# source checkout keeps it above backend/. Preserve explicitly configured paths.
+APP_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+if [[ -d "$APP_DIR/data/triage" ]]; then
+  export DAWAI_TRIAGE_DIR="${DAWAI_TRIAGE_DIR:-$APP_DIR/data/triage}"
+fi
+if [[ -f "$APP_DIR/data/safety/otc_ingredients.csv" ]]; then
+  export DAWAI_OTC_WHITELIST_PATH="${DAWAI_OTC_WHITELIST_PATH:-$APP_DIR/data/safety/otc_ingredients.csv}"
+fi
+
 if [[ "${DAWAI_DATABASE_URL:-}" == postgresql* || "${DAWAI_DATABASE_URL:-}" == postgres* ]]; then
   echo "[dawai] Using external PostgreSQL database."
 else

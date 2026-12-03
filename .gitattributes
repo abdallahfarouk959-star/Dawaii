@@ -1,3 +1,6 @@
 # Ensure shell scripts always keep LF line endings for Linux containers / Azure App Service
 *.sh text eol=lf
 Dockerfile text eol=lf
+
+# Reviewed card hashes must remain identical on Windows and Linux checkouts.
+data/knowledge_cards/*.md text eol=lf

@@ -1,0 +1,345 @@
+{
+  "base_url": "http://127.0.0.1:4173",
+  "checked_at_utc": "2026-12-01T18:00:14Z",
+  "browser_version": "158.0.8127.37",
+  "preview_cors_bypass": true,
+  "tap_target_measurement": "Native checkbox and radio inputs use their associated clickable label hitbox",
+  "pages": [
+    {
+      "width": 360,
+      "route": "/pharmacies",
+      "body_text_excerpt": "دوائي\nDawai\nأقرب صيدلية\n\nحدّد موقعك أو اختر منطقة داخل مصر لاستعراض الصيدليات المسجّلة حولك والتواصل معها.\n\nيتم عرض الصيدليات القريبة من خرائط OpenStreetMap — يُرجى الاتصال بالصيدلية للتأكد من توفر الدواء قبل التوجه إليها\n\nاختر موقع البحث\nتحديد موقعي الحالي\nأو حدّد المدينة أو المنطقة يدوياً\nالمدينة\nاختر مدينة\nأسوان\nالقاهرة\nالجيزة\nالإسكندرية\nالمنصورة\nطنطا\nأسيوط\nيبدأ البحث من وسط المدينة. ابحث باسم حيّك لنتائج أقرب.\nابحث عن مدينة أو حيّ داخل مصر\nبح",
+      "body_width": 360,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 360,
+      "functional_leaflet_hash_controls": [
+        {
+          "class": "leaflet-control-zoom-in",
+          "tag": "A",
+          "text": "+"
+        },
+        {
+          "class": "leaflet-control-zoom-out",
+          "tag": "A",
+          "text": "−"
+        }
+      ],
+      "headings": [
+        "أقرب صيدلية"
+      ],
+      "horizontal_overflow": false,
+      "images": [
+        {
+          "alt": "",
+          "complete": false,
+          "loading": "auto",
+          "natural_width": 0,
+          "src": "https://tile.openstreetmap.org/6/37/26.png"
+        },
+        {
+          "alt": "",
+          "complete": false,
+          "loading": "auto",
+          "natural_width": 0,
+          "src": "https://tile.openstreetmap.org/6/37/27.png"
+        },
+        {
+          "alt": "",
+          "complete": false,
+          "loading": "auto",
+          "natural_width": 0,
+          "src": "https://tile.openstreetmap.org/6/36/26.png"
+        },
+        {
+          "alt": "",
+          "complete": false,
+          "loading": "auto",
+          "natural_width": 0,
+          "src": "https://tile.openstreetmap.org/6/38/26.png"
+        },
+        {
+          "alt": "",
+          "complete": false,
+          "loading": "auto",
+          "natural_width": 0,
+          "src": "https://tile.openstreetmap.org/6/36/27.png"
+        },
+        {
+          "alt": "",
+          "complete": false,
+          "loading": "auto",
+          "natural_width": 256,
+          "src": "https://tile.openstreetmap.org/6/38/27.png"
+        }
+      ],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [
+        {
+          "class": "min-w-0 flex-1 rounded-xl border border-sage/70 bg-base px-3 py-3 text-sm text-pine disabled:opacity-60",
+          "font_size": 14,
+          "tag": "INPUT",
+          "text": "مثال: مدينة نصر، القاهرة"
+        }
+      ],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 360,
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 390,
+      "route": "/pharmacies",
+      "body_text_excerpt": "دوائي\nDawai\nأقرب صيدلية\n\nحدّد موقعك أو اختر منطقة داخل مصر لاستعراض الصيدليات المسجّلة حولك والتواصل معها.\n\nيتم عرض الصيدليات القريبة من خرائط OpenStreetMap — يُرجى الاتصال بالصيدلية للتأكد من توفر الدواء قبل التوجه إليها\n\nاختر موقع البحث\nتحديد موقعي الحالي\nأو حدّد المدينة أو المنطقة يدوياً\nالمدينة\nاختر مدينة\nأسوان\nالقاهرة\nالجيزة\nالإسكندرية\nالمنصورة\nطنطا\nأسيوط\nيبدأ البحث من وسط المدينة. ابحث باسم حيّك لنتائج أقرب.\nابحث عن مدينة أو حيّ داخل مصر\nبح",
+      "body_width": 390,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 390,
+      "functional_leaflet_hash_controls": [
+        {
+          "class": "leaflet-control-zoom-in",
+          "tag": "A",
+          "text": "+"
+        },
+        {
+          "class": "leaflet-control-zoom-out",
+          "tag": "A",
+          "text": "−"
+        }
+      ],
+      "headings": [
+        "أقرب صيدلية"
+      ],
+      "horizontal_overflow": false,
+      "images": [
+        {
+          "alt": "",
+          "complete": false,
+          "loading": "auto",
+          "natural_width": 0,
+          "src": "https://tile.openstreetmap.org/6/37/26.png"
+        },
+        {
+          "alt": "",
+          "complete": false,
+          "loading": "auto",
+          "natural_width": 0,
+          "src": "https://tile.openstreetmap.org/6/37/27.png"
+        },
+        {
+          "alt": "",
+          "complete": false,
+          "loading": "auto",
+          "natural_width": 0,
+          "src": "https://tile.openstreetmap.org/6/36/26.png"
+        },
+        {
+          "alt": "",
+          "complete": false,
+          "loading": "auto",
+          "natural_width": 0,
+          "src": "https://tile.openstreetmap.org/6/38/26.png"
+        },
+        {
+          "alt": "",
+          "complete": false,
+          "loading": "auto",
+          "natural_width": 0,
+          "src": "https://tile.openstreetmap.org/6/36/27.png"
+        },
+        {
+          "alt": "",
+          "complete": false,
+          "loading": "auto",
+          "natural_width": 0,
+          "src": "https://tile.openstreetmap.org/6/38/27.png"
+        }
+      ],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [],
+      "small_mobile_text_inputs": [
+        {
+          "class": "min-w-0 flex-1 rounded-xl border border-sage/70 bg-base px-3 py-3 text-sm text-pine disabled:opacity-60",
+          "font_size": 14,
+          "tag": "INPUT",
+          "text": "مثال: مدينة نصر، القاهرة"
+        }
+      ],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 390,
+      "console_errors": [],
+      "network_errors": []
+    },
+    {
+      "width": 430,
+      "route": "/pharmacies",
+      "body_text_excerpt": "دوائي\nDawai\nأقرب صيدلية\n\nحدّد موقعك أو اختر منطقة داخل مصر لاستعراض الصيدليات المسجّلة حولك والتواصل معها.\n\nيتم عرض الصيدليات القريبة من خرائط OpenStreetMap — يُرجى الاتصال بالصيدلية للتأكد من توفر الدواء قبل التوجه إليها\n\nاختر موقع البحث\nتحديد موقعي الحالي\nأو حدّد المدينة أو المنطقة يدوياً\nالمدينة\nاختر مدينة\nأسوان\nالقاهرة\nالجيزة\nالإسكندرية\nالمنصورة\nطنطا\nأسيوط\nيبدأ البحث من وسط المدينة. ابحث باسم حيّك لنتائج أقرب.\nابحث عن مدينة أو حيّ داخل مصر\nبح",
+      "body_width": 430,
+      "broken_hash_links": [],
+      "dead_links": [],
+      "dir": "rtl",
+      "document_width": 430,
+      "functional_leaflet_hash_controls": [
+        {
+          "class": "leaflet-control-zoom-in",
+          "tag": "A",
+          "text": "+"
+        },
+        {
+          "class": "leaflet-control-zoom-out",
+          "tag": "A",
+          "text": "−"
+        }
+      ],
+      "headings": [
+        "أقرب صيدلية"
+      ],
+      "horizontal_overflow": false,
+      "images": [
+        {
+          "alt": "",
+          "complete": true,
+          "loading": "auto",
+          "natural_width": 256,
+          "src": "https://tile.openstreetmap.org/6/37/26.png"
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "loading": "auto",
+          "natural_width": 256,
+          "src": "https://tile.openstreetmap.org/6/37/27.png"
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "loading": "auto",
+          "natural_width": 256,
+          "src": "https://tile.openstreetmap.org/6/36/26.png"
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "loading": "auto",
+          "natural_width": 256,
+          "src": "https://tile.openstreetmap.org/6/38/26.png"
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "loading": "auto",
+          "natural_width": 256,
+          "src": "https://tile.openstreetmap.org/6/36/27.png"
+        },
+        {
+          "alt": "",
+          "complete": true,
+          "loading": "auto",
+          "natural_width": 256,
+          "src": "https://tile.openstreetmap.org/6/38/27.png"
+        }
+      ],
+      "internal_links": [
+        "/",
+        "/search",
+        "/categories",
+        "/interactions",
+        "/pharmacies",
+        "/scan-rx",
+        "/#how-it-works",
+        "/about",
+        "/chat",
+        "/about#privacy"
+      ],
+      "lang": "ar",
+      "overflow_elements": [
+        {
+          "class": "leaflet-tile leaflet-tile-loaded",
+          "tag": "IMG",
+          "text": ""
+        },
+        {
+          "class": "leaflet-tile leaflet-tile-loaded",
+          "tag": "IMG",
+          "text": ""
+        },
+        {
+          "class": "leaflet-tile leaflet-tile-loaded",
+          "tag": "IMG",
+          "text": ""
+        },
+        {
+          "class": "leaflet-tile leaflet-tile-loaded",
+          "tag": "IMG",
+          "text": ""
+        }
+      ],
+      "small_mobile_text_inputs": [
+        {
+          "class": "min-w-0 flex-1 rounded-xl border border-sage/70 bg-base px-3 py-3 text-sm text-pine disabled:opacity-60",
+          "font_size": 14,
+          "tag": "INPUT",
+          "text": "مثال: مدينة نصر، القاهرة"
+        }
+      ],
+      "title": "دوائي — مقارنة دوائية واضحة",
+      "undersized_controls": [],
+      "viewport": 430,
+      "console_errors": [],
+      "network_errors": []
+    }
+  ],
+  "superseded_attempt": {
+    "width": 360,
+    "reason": "Transient local preview server connection refusal during final build/server transition; one targeted retry passed.",
+    "error": {
+      "type": "TimeoutException",
+      "message": "Message: \n"
+    },
+    "network_errors": [
+      {
+        "error": "net::ERR_CONNECTION_REFUSED",
+        "blocked_reason": null
+      },
+      {
+        "error": "net::ERR_CONNECTION_REFUSED",
+        "blocked_reason": null
+      },
+      {
+        "error": "net::ERR_CONNECTION_REFUSED",
+        "blocked_reason": null
+      }
+    ],
+    "retry_evidence": "frontend\\audit\\local-pharmacy-final-360-results.json"
+  },
+  "final_checked_at_utc": "2026-12-01T18:02:58Z"
+}

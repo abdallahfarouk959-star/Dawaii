@@ -11,6 +11,7 @@ from app.config import Settings, get_settings
 from app.database import reset_db_caches
 from app.main import create_app
 from app.rag.service import NOT_AVAILABLE
+from scripts.activate_reviewed_otc import verify_runtime
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / "data/dawai.db"
@@ -34,6 +35,16 @@ def live_client():
     if not CATALOG.is_file() or not RAG.is_file():
         pytest.skip("Real catalog/RAG integration requires the local reviewed databases")
     before = {path: _digest(path) for path in (CATALOG, RAG)}
+    # OTC availability is a reviewed catalog publication, not an environment flag.
+    # Check every reviewed path read-only; never activate or change the real DB here.
+    try:
+        verify_runtime(CATALOG)
+    except ValueError as exc:
+        pytest.fail(
+            f"Reviewed OTC catalog is not ready: {exc}. From backend, run "
+            "python -m scripts.activate_reviewed_otc --apply before these integration tests.",
+            pytrace=False,
+        )
     settings = Settings(
         _env_file=None, env="production", cors_origins="https://qa.dawaii.test",
         database_url="sqlite:///" + CATALOG.as_posix(), rag_db_path=str(RAG),

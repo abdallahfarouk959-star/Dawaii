@@ -1,0 +1,943 @@
+{
+  "base_url": "http://127.0.0.1:4173",
+  "checked_at_utc": "2026-12-01T17:58:10Z",
+  "checks": [
+    {
+      "width": 360,
+      "motion": "no-preference",
+      "status": "PASS",
+      "menu": {
+        "bottom": 439,
+        "document_width": 360,
+        "height": 376,
+        "links": 8,
+        "min_link_height": 44,
+        "viewport_height": 844,
+        "escape_closes_and_restores_focus": true
+      },
+      "safety_rules": [
+        {
+          "document_width": 360,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "A"
+            }
+          ],
+          "right": 336,
+          "selected_title": "مثيل مطابق (A)",
+          "title": "مثيل مطابق (A)"
+        },
+        {
+          "document_width": 360,
+          "height": 198,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "B"
+            }
+          ],
+          "right": 336,
+          "selected_title": "تركيز مختلف (B)",
+          "title": "تركيز مختلف (B)"
+        },
+        {
+          "document_width": 360,
+          "height": 198,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "C"
+            },
+            {
+              "direction": "ltr",
+              "text": "IR"
+            },
+            {
+              "direction": "ltr",
+              "text": "XR"
+            }
+          ],
+          "right": 336,
+          "selected_title": "شكل أو إطلاق مختلف (C)",
+          "title": "شكل أو إطلاق مختلف (C)"
+        },
+        {
+          "document_width": 360,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "D"
+            }
+          ],
+          "right": 336,
+          "selected_title": "بديل علاجي (D)",
+          "title": "بديل علاجي (D)"
+        },
+        {
+          "document_width": 360,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "XR"
+            }
+          ],
+          "right": 336,
+          "selected_title": "ممتد المفعول (XR) · لا يسحق",
+          "title": "ممتد المفعول (XR) · لا يسحق"
+        },
+        {
+          "document_width": 360,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "NTI"
+            }
+          ],
+          "right": 336,
+          "selected_title": "أدوية حساسة (NTI)",
+          "title": "أدوية حساسة (NTI)"
+        },
+        {
+          "document_width": 360,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [],
+          "right": 336,
+          "selected_title": "بيانات غير كافية",
+          "title": "بيانات غير كافية"
+        }
+      ],
+      "chapters": [
+        {
+          "active": "step",
+          "document_width": 360,
+          "step": "01",
+          "title": "تطبيع البحث أو قراءة الروشتة",
+          "visible_titles": [
+            "تطبيع البحث أو قراءة الروشتة"
+          ]
+        },
+        {
+          "active": "step",
+          "document_width": 360,
+          "step": "02",
+          "title": "بوابة الأمان الحتمية",
+          "visible_titles": [
+            "بوابة الأمان الحتمية"
+          ]
+        },
+        {
+          "active": "step",
+          "document_width": 360,
+          "step": "03",
+          "title": "ترتيب المثائل والتوفير الفعلي",
+          "visible_titles": [
+            "ترتيب المثائل والتوفير الفعلي"
+          ]
+        },
+        {
+          "active": "step",
+          "document_width": 360,
+          "step": "04",
+          "title": "بطاقة الدليل وإخلاء المسؤولية",
+          "visible_titles": [
+            "بطاقة الدليل وإخلاء المسؤولية"
+          ]
+        }
+      ],
+      "console_errors": []
+    },
+    {
+      "width": 360,
+      "motion": "reduce",
+      "status": "PASS",
+      "menu": {
+        "bottom": 439,
+        "document_width": 360,
+        "height": 376,
+        "links": 8,
+        "min_link_height": 44,
+        "viewport_height": 844,
+        "escape_closes_and_restores_focus": true
+      },
+      "safety_rules": [
+        {
+          "document_width": 360,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "A"
+            }
+          ],
+          "right": 336,
+          "selected_title": "مثيل مطابق (A)",
+          "title": "مثيل مطابق (A)"
+        },
+        {
+          "document_width": 360,
+          "height": 198,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "B"
+            }
+          ],
+          "right": 336,
+          "selected_title": "تركيز مختلف (B)",
+          "title": "تركيز مختلف (B)"
+        },
+        {
+          "document_width": 360,
+          "height": 198,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "C"
+            },
+            {
+              "direction": "ltr",
+              "text": "IR"
+            },
+            {
+              "direction": "ltr",
+              "text": "XR"
+            }
+          ],
+          "right": 336,
+          "selected_title": "شكل أو إطلاق مختلف (C)",
+          "title": "شكل أو إطلاق مختلف (C)"
+        },
+        {
+          "document_width": 360,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "D"
+            }
+          ],
+          "right": 336,
+          "selected_title": "بديل علاجي (D)",
+          "title": "بديل علاجي (D)"
+        },
+        {
+          "document_width": 360,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "XR"
+            }
+          ],
+          "right": 336,
+          "selected_title": "ممتد المفعول (XR) · لا يسحق",
+          "title": "ممتد المفعول (XR) · لا يسحق"
+        },
+        {
+          "document_width": 360,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "NTI"
+            }
+          ],
+          "right": 336,
+          "selected_title": "أدوية حساسة (NTI)",
+          "title": "أدوية حساسة (NTI)"
+        },
+        {
+          "document_width": 360,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [],
+          "right": 336,
+          "selected_title": "بيانات غير كافية",
+          "title": "بيانات غير كافية"
+        }
+      ],
+      "chapters": [
+        {
+          "active": "step",
+          "document_width": 360,
+          "step": "01",
+          "title": "تطبيع البحث أو قراءة الروشتة",
+          "visible_titles": [
+            "تطبيع البحث أو قراءة الروشتة"
+          ]
+        },
+        {
+          "active": "step",
+          "document_width": 360,
+          "step": "02",
+          "title": "بوابة الأمان الحتمية",
+          "visible_titles": [
+            "بوابة الأمان الحتمية"
+          ]
+        },
+        {
+          "active": "step",
+          "document_width": 360,
+          "step": "03",
+          "title": "ترتيب المثائل والتوفير الفعلي",
+          "visible_titles": [
+            "ترتيب المثائل والتوفير الفعلي"
+          ]
+        },
+        {
+          "active": "step",
+          "document_width": 360,
+          "step": "04",
+          "title": "بطاقة الدليل وإخلاء المسؤولية",
+          "visible_titles": [
+            "بطاقة الدليل وإخلاء المسؤولية"
+          ]
+        }
+      ],
+      "full_page_screenshot": "D:\\Temp\\dawaii-prelaunch-screenshots\\landing-full-360.png",
+      "console_errors": []
+    },
+    {
+      "width": 390,
+      "motion": "no-preference",
+      "status": "PASS",
+      "menu": {
+        "bottom": 439,
+        "document_width": 390,
+        "height": 376,
+        "links": 8,
+        "min_link_height": 44,
+        "viewport_height": 844,
+        "escape_closes_and_restores_focus": true
+      },
+      "safety_rules": [
+        {
+          "document_width": 390,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "A"
+            }
+          ],
+          "right": 366,
+          "selected_title": "مثيل مطابق (A)",
+          "title": "مثيل مطابق (A)"
+        },
+        {
+          "document_width": 390,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "B"
+            }
+          ],
+          "right": 366,
+          "selected_title": "تركيز مختلف (B)",
+          "title": "تركيز مختلف (B)"
+        },
+        {
+          "document_width": 390,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "C"
+            },
+            {
+              "direction": "ltr",
+              "text": "IR"
+            },
+            {
+              "direction": "ltr",
+              "text": "XR"
+            }
+          ],
+          "right": 366,
+          "selected_title": "شكل أو إطلاق مختلف (C)",
+          "title": "شكل أو إطلاق مختلف (C)"
+        },
+        {
+          "document_width": 390,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "D"
+            }
+          ],
+          "right": 366,
+          "selected_title": "بديل علاجي (D)",
+          "title": "بديل علاجي (D)"
+        },
+        {
+          "document_width": 390,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "XR"
+            }
+          ],
+          "right": 366,
+          "selected_title": "ممتد المفعول (XR) · لا يسحق",
+          "title": "ممتد المفعول (XR) · لا يسحق"
+        },
+        {
+          "document_width": 390,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "NTI"
+            }
+          ],
+          "right": 366,
+          "selected_title": "أدوية حساسة (NTI)",
+          "title": "أدوية حساسة (NTI)"
+        },
+        {
+          "document_width": 390,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [],
+          "right": 366,
+          "selected_title": "بيانات غير كافية",
+          "title": "بيانات غير كافية"
+        }
+      ],
+      "chapters": [
+        {
+          "active": "step",
+          "document_width": 390,
+          "step": "01",
+          "title": "تطبيع البحث أو قراءة الروشتة",
+          "visible_titles": [
+            "تطبيع البحث أو قراءة الروشتة"
+          ]
+        },
+        {
+          "active": "step",
+          "document_width": 390,
+          "step": "02",
+          "title": "بوابة الأمان الحتمية",
+          "visible_titles": [
+            "بوابة الأمان الحتمية"
+          ]
+        },
+        {
+          "active": "step",
+          "document_width": 390,
+          "step": "03",
+          "title": "ترتيب المثائل والتوفير الفعلي",
+          "visible_titles": [
+            "ترتيب المثائل والتوفير الفعلي"
+          ]
+        },
+        {
+          "active": "step",
+          "document_width": 390,
+          "step": "04",
+          "title": "بطاقة الدليل وإخلاء المسؤولية",
+          "visible_titles": [
+            "بطاقة الدليل وإخلاء المسؤولية"
+          ]
+        }
+      ],
+      "console_errors": []
+    },
+    {
+      "width": 390,
+      "motion": "reduce",
+      "status": "PASS",
+      "menu": {
+        "bottom": 439,
+        "document_width": 390,
+        "height": 376,
+        "links": 8,
+        "min_link_height": 44,
+        "viewport_height": 844,
+        "escape_closes_and_restores_focus": true
+      },
+      "safety_rules": [
+        {
+          "document_width": 390,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "A"
+            }
+          ],
+          "right": 366,
+          "selected_title": "مثيل مطابق (A)",
+          "title": "مثيل مطابق (A)"
+        },
+        {
+          "document_width": 390,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "B"
+            }
+          ],
+          "right": 366,
+          "selected_title": "تركيز مختلف (B)",
+          "title": "تركيز مختلف (B)"
+        },
+        {
+          "document_width": 390,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "C"
+            },
+            {
+              "direction": "ltr",
+              "text": "IR"
+            },
+            {
+              "direction": "ltr",
+              "text": "XR"
+            }
+          ],
+          "right": 366,
+          "selected_title": "شكل أو إطلاق مختلف (C)",
+          "title": "شكل أو إطلاق مختلف (C)"
+        },
+        {
+          "document_width": 390,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "D"
+            }
+          ],
+          "right": 366,
+          "selected_title": "بديل علاجي (D)",
+          "title": "بديل علاجي (D)"
+        },
+        {
+          "document_width": 390,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "XR"
+            }
+          ],
+          "right": 366,
+          "selected_title": "ممتد المفعول (XR) · لا يسحق",
+          "title": "ممتد المفعول (XR) · لا يسحق"
+        },
+        {
+          "document_width": 390,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "NTI"
+            }
+          ],
+          "right": 366,
+          "selected_title": "أدوية حساسة (NTI)",
+          "title": "أدوية حساسة (NTI)"
+        },
+        {
+          "document_width": 390,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [],
+          "right": 366,
+          "selected_title": "بيانات غير كافية",
+          "title": "بيانات غير كافية"
+        }
+      ],
+      "chapters": [
+        {
+          "active": "step",
+          "document_width": 390,
+          "step": "01",
+          "title": "تطبيع البحث أو قراءة الروشتة",
+          "visible_titles": [
+            "تطبيع البحث أو قراءة الروشتة"
+          ]
+        },
+        {
+          "active": "step",
+          "document_width": 390,
+          "step": "02",
+          "title": "بوابة الأمان الحتمية",
+          "visible_titles": [
+            "بوابة الأمان الحتمية"
+          ]
+        },
+        {
+          "active": "step",
+          "document_width": 390,
+          "step": "03",
+          "title": "ترتيب المثائل والتوفير الفعلي",
+          "visible_titles": [
+            "ترتيب المثائل والتوفير الفعلي"
+          ]
+        },
+        {
+          "active": "step",
+          "document_width": 390,
+          "step": "04",
+          "title": "بطاقة الدليل وإخلاء المسؤولية",
+          "visible_titles": [
+            "بطاقة الدليل وإخلاء المسؤولية"
+          ]
+        }
+      ],
+      "console_errors": []
+    },
+    {
+      "width": 430,
+      "motion": "no-preference",
+      "status": "PASS",
+      "menu": {
+        "bottom": 439,
+        "document_width": 430,
+        "height": 376,
+        "links": 8,
+        "min_link_height": 44,
+        "viewport_height": 844,
+        "escape_closes_and_restores_focus": true
+      },
+      "safety_rules": [
+        {
+          "document_width": 430,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "A"
+            }
+          ],
+          "right": 406,
+          "selected_title": "مثيل مطابق (A)",
+          "title": "مثيل مطابق (A)"
+        },
+        {
+          "document_width": 430,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "B"
+            }
+          ],
+          "right": 406,
+          "selected_title": "تركيز مختلف (B)",
+          "title": "تركيز مختلف (B)"
+        },
+        {
+          "document_width": 430,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "C"
+            },
+            {
+              "direction": "ltr",
+              "text": "IR"
+            },
+            {
+              "direction": "ltr",
+              "text": "XR"
+            }
+          ],
+          "right": 406,
+          "selected_title": "شكل أو إطلاق مختلف (C)",
+          "title": "شكل أو إطلاق مختلف (C)"
+        },
+        {
+          "document_width": 430,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "D"
+            }
+          ],
+          "right": 406,
+          "selected_title": "بديل علاجي (D)",
+          "title": "بديل علاجي (D)"
+        },
+        {
+          "document_width": 430,
+          "height": 142,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "XR"
+            }
+          ],
+          "right": 406,
+          "selected_title": "ممتد المفعول (XR) · لا يسحق",
+          "title": "ممتد المفعول (XR) · لا يسحق"
+        },
+        {
+          "document_width": 430,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "NTI"
+            }
+          ],
+          "right": 406,
+          "selected_title": "أدوية حساسة (NTI)",
+          "title": "أدوية حساسة (NTI)"
+        },
+        {
+          "document_width": 430,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [],
+          "right": 406,
+          "selected_title": "بيانات غير كافية",
+          "title": "بيانات غير كافية"
+        }
+      ],
+      "chapters": [
+        {
+          "active": "step",
+          "document_width": 430,
+          "step": "01",
+          "title": "تطبيع البحث أو قراءة الروشتة",
+          "visible_titles": [
+            "تطبيع البحث أو قراءة الروشتة"
+          ]
+        },
+        {
+          "active": "step",
+          "document_width": 430,
+          "step": "02",
+          "title": "بوابة الأمان الحتمية",
+          "visible_titles": [
+            "بوابة الأمان الحتمية"
+          ]
+        },
+        {
+          "active": "step",
+          "document_width": 430,
+          "step": "03",
+          "title": "ترتيب المثائل والتوفير الفعلي",
+          "visible_titles": [
+            "ترتيب المثائل والتوفير الفعلي"
+          ]
+        },
+        {
+          "active": "step",
+          "document_width": 430,
+          "step": "04",
+          "title": "بطاقة الدليل وإخلاء المسؤولية",
+          "visible_titles": [
+            "بطاقة الدليل وإخلاء المسؤولية"
+          ]
+        }
+      ],
+      "console_errors": []
+    },
+    {
+      "width": 430,
+      "motion": "reduce",
+      "status": "PASS",
+      "menu": {
+        "bottom": 439,
+        "document_width": 430,
+        "height": 376,
+        "links": 8,
+        "min_link_height": 44,
+        "viewport_height": 844,
+        "escape_closes_and_restores_focus": true
+      },
+      "safety_rules": [
+        {
+          "document_width": 430,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "A"
+            }
+          ],
+          "right": 406,
+          "selected_title": "مثيل مطابق (A)",
+          "title": "مثيل مطابق (A)"
+        },
+        {
+          "document_width": 430,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "B"
+            }
+          ],
+          "right": 406,
+          "selected_title": "تركيز مختلف (B)",
+          "title": "تركيز مختلف (B)"
+        },
+        {
+          "document_width": 430,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "C"
+            },
+            {
+              "direction": "ltr",
+              "text": "IR"
+            },
+            {
+              "direction": "ltr",
+              "text": "XR"
+            }
+          ],
+          "right": 406,
+          "selected_title": "شكل أو إطلاق مختلف (C)",
+          "title": "شكل أو إطلاق مختلف (C)"
+        },
+        {
+          "document_width": 430,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "D"
+            }
+          ],
+          "right": 406,
+          "selected_title": "بديل علاجي (D)",
+          "title": "بديل علاجي (D)"
+        },
+        {
+          "document_width": 430,
+          "height": 142,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "XR"
+            }
+          ],
+          "right": 406,
+          "selected_title": "ممتد المفعول (XR) · لا يسحق",
+          "title": "ممتد المفعول (XR) · لا يسحق"
+        },
+        {
+          "document_width": 430,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [
+            {
+              "direction": "ltr",
+              "text": "NTI"
+            }
+          ],
+          "right": 406,
+          "selected_title": "أدوية حساسة (NTI)",
+          "title": "أدوية حساسة (NTI)"
+        },
+        {
+          "document_width": 430,
+          "height": 170,
+          "left": 24,
+          "ltr_tokens": [],
+          "right": 406,
+          "selected_title": "بيانات غير كافية",
+          "title": "بيانات غير كافية"
+        }
+      ],
+      "chapters": [
+        {
+          "active": "step",
+          "document_width": 430,
+          "step": "01",
+          "title": "تطبيع البحث أو قراءة الروشتة",
+          "visible_titles": [
+            "تطبيع البحث أو قراءة الروشتة"
+          ]
+        },
+        {
+          "active": "step",
+          "document_width": 430,
+          "step": "02",
+          "title": "بوابة الأمان الحتمية",
+          "visible_titles": [
+            "بوابة الأمان الحتمية"
+          ]
+        },
+        {
+          "active": "step",
+          "document_width": 430,
+          "step": "03",
+          "title": "ترتيب المثائل والتوفير الفعلي",
+          "visible_titles": [
+            "ترتيب المثائل والتوفير الفعلي"
+          ]
+        },
+        {
+          "active": "step",
+          "document_width": 430,
+          "step": "04",
+          "title": "بطاقة الدليل وإخلاء المسؤولية",
+          "visible_titles": [
+            "بطاقة الدليل وإخلاء المسؤولية"
+          ]
+        }
+      ],
+      "console_errors": []
+    }
+  ]
+}

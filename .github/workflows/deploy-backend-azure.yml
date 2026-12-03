@@ -6,7 +6,9 @@ on:
       - dev
     paths:
       - "backend/**"
-      - "data/processed/dawai.db.gz"
+      - "data/**"
+      - "scripts/dwaprices/unpack_data.py"
+      - ".github/workflows/ci.yml"
       - ".github/workflows/deploy-backend-azure.yml"
   workflow_dispatch:
 
@@ -24,6 +26,17 @@ jobs:
   verify:
     name: Test, Lint & Security Audit (Python 3.12)
     runs-on: ubuntu-latest
+    defaults: {run: {working-directory: backend}}
+    env:
+      DAWAI_ENV: development
+      DAWAI_DATABASE_URL: sqlite:///${{ github.workspace }}/data/dawai.db
+      DAWAI_TRIAGE_DIR: ${{ github.workspace }}/data/triage
+      DAWAI_OTC_WHITELIST_PATH: ${{ github.workspace }}/data/safety/otc_ingredients.csv
+      DAWAI_ALLOW_UNREVIEWED_RULES: "false"
+      DAWAI_RAG_ENABLED: "true"
+      DAWAI_RAG_DB_PATH: ${{ github.workspace }}/backend/rag.db
+      DAWAI_RAG_EMBEDDER: hash
+      DAWAI_LLM_ENABLED: "false"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -35,28 +48,44 @@ jobs:
           cache: "pip"
           cache-dependency-path: "backend/requirements-dev.txt"
 
-      - name: Unpack SQLite catalog
-        run: python scripts/dwaprices/unpack_data.py --force
-
       - name: Install backend dev dependencies
-        working-directory: backend
+        run: pip install -r requirements-dev.txt
+
+      - name: Prepare reviewed catalog and RAG index
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements-dev.txt
+          python ../scripts/dwaprices/unpack_data.py --force
+          python -m scripts.activate_reviewed_otc --apply --report "$RUNNER_TEMP/otc-activation.json"
+          python -m scripts.build_index --cards ../data/knowledge_cards --out rag.db --embedder hash
 
-      - name: Run pytest suite
-        working-directory: backend
-        run: pytest -v
-
-      - name: Run Ruff lint (advisory)
-        working-directory: backend
-        continue-on-error: true
+      - name: Run Ruff lint
         run: ruff check .
 
+      - name: Run pytest suite
+        run: pytest
+
+      - name: Check shared API types
+        run: python -m scripts.check_types_sync
+
       - name: Run Bandit security scan (advisory)
-        working-directory: backend
         continue-on-error: true
         run: bandit -q -r app scripts -ll
+
+      - name: Stage verified runtime data
+        run: |
+          RUNTIME_DATA="$RUNNER_TEMP/backend-runtime"
+          mkdir -p "$RUNTIME_DATA/data/processed" "$RUNTIME_DATA/data/safety"
+          gzip -c ../data/dawai.db > "$RUNTIME_DATA/data/processed/dawai.db.gz"
+          cp rag.db "$RUNTIME_DATA/rag.db"
+          cp -r ../data/triage "$RUNTIME_DATA/data/triage"
+          cp ../data/safety/otc_ingredients.csv "$RUNTIME_DATA/data/safety/otc_ingredients.csv"
+
+      - name: Upload verified runtime data
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-runtime
+          path: ${{ runner.temp }}/backend-runtime
+          if-no-files-found: error
+          retention-days: 1
 
   build-and-deploy:
     name: Package & Deploy to Azure App Service
@@ -75,14 +104,18 @@ jobs:
             exit 1
           fi
 
+      - name: Download verified runtime data
+        uses: actions/download-artifact@v4
+        with:
+          name: backend-runtime
+          path: deploy_pkg
+
       - name: Assemble clean Linux deployment bundle
         run: |
-          mkdir -p deploy_pkg/data/processed
           cp -r backend/app deploy_pkg/app
           cp backend/requirements.txt deploy_pkg/requirements.txt
           cp backend/startup.sh deploy_pkg/startup.sh
           chmod +x deploy_pkg/startup.sh
-          cp data/processed/dawai.db.gz deploy_pkg/data/processed/dawai.db.gz
           find deploy_pkg -name "__pycache__" -type d -exec rm -rf {} +
           (cd deploy_pkg && zip -r ../dawai-backend.zip .)
           ls -lh dawai-backend.zip

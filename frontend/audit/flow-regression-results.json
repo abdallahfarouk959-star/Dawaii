@@ -1,0 +1,304 @@
+{
+  "base_url": "http://127.0.0.1:4173",
+  "scope": "Local production build, 360px mobile Chrome, synthetic intercepted API fixtures. Not live API proof.",
+  "checked_at_utc": "2026-12-01T18:03:01Z",
+  "checks": [
+    {
+      "name": "Drug search submission and loading",
+      "status": "PASS",
+      "evidence": {
+        "loading_announced": true,
+        "form_submitted": true,
+        "requests": [
+          {
+            "kind": "search",
+            "method": "GET",
+            "upload_field": null,
+            "url": "https://dawai-api.azurewebsites.net/api/v1/drugs/search?q=audit&limit=25"
+          }
+        ]
+      },
+      "uncaught_console_errors": [],
+      "seconds": 1.78
+    },
+    {
+      "name": "Drug search empty state",
+      "status": "PASS",
+      "evidence": {
+        "empty_state_visible": true
+      },
+      "uncaught_console_errors": [],
+      "seconds": 0.88
+    },
+    {
+      "name": "Drug search 404 error and retry",
+      "status": "PASS",
+      "evidence": {
+        "arabic_error": "لم يتم العثور على البيانات المطلوبة. راجع البحث أو ارجع لصفحة الأدوية.\nإعادة المحاولة",
+        "retry_succeeded": true
+      },
+      "uncaught_console_errors": [],
+      "seconds": 1.03
+    },
+    {
+      "name": "Drug search 501 error and retry",
+      "status": "PASS",
+      "evidence": {
+        "arabic_error": "هذه الخدمة غير متاحة حاليًا. يمكنك المحاولة لاحقًا.\nإعادة المحاولة",
+        "retry_succeeded": true
+      },
+      "uncaught_console_errors": [],
+      "seconds": 1.42
+    },
+    {
+      "name": "Drug search 503 error and retry",
+      "status": "PASS",
+      "evidence": {
+        "arabic_error": "الخدمة غير متاحة مؤقتًا. يُرجى المحاولة مرة أخرى بعد قليل.\nإعادة المحاولة",
+        "retry_succeeded": true
+      },
+      "uncaught_console_errors": [],
+      "seconds": 1.45
+    },
+    {
+      "name": "Drug search network error and retry",
+      "status": "PASS",
+      "evidence": {
+        "arabic_error": "تعذر الاتصال بالخادم. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.\nإعادة المحاولة",
+        "retry_succeeded": true
+      },
+      "uncaught_console_errors": [],
+      "seconds": 1.3
+    },
+    {
+      "name": "Drug search timeout error and retry",
+      "status": "PASS",
+      "evidence": {
+        "arabic_error": "استغرق الاتصال وقتًا أطول من المعتاد. تحقق من اتصالك وحاول مرة أخرى.\nإعادة المحاولة",
+        "retry_succeeded": true
+      },
+      "uncaught_console_errors": [],
+      "seconds": 11.56
+    },
+    {
+      "name": "Barcode search result and drug navigation",
+      "status": "PASS",
+      "evidence": {
+        "numeric_query_hits_catalog_search": [
+          {
+            "kind": "search",
+            "method": "GET",
+            "upload_field": null,
+            "url": "https://dawai-api.azurewebsites.net/api/v1/drugs/search?q=6221234567890&limit=25"
+          }
+        ],
+        "details_route": "/drugs/101"
+      },
+      "uncaught_console_errors": [],
+      "seconds": 1.28
+    },
+    {
+      "name": "Alternatives empty state",
+      "status": "PASS",
+      "evidence": {
+        "empty_arrays_without_note_have_visible_message": true
+      },
+      "uncaught_console_errors": [],
+      "seconds": 0.95
+    },
+    {
+      "name": "Alternatives 404 error and retry",
+      "status": "PASS",
+      "evidence": {
+        "arabic_error": "لم يتم العثور على البيانات المطلوبة. راجع البحث أو ارجع لصفحة الأدوية.\nإعادة المحاولة",
+        "product_remains_visible": true,
+        "retry_succeeded": true
+      },
+      "uncaught_console_errors": [],
+      "seconds": 1.08
+    },
+    {
+      "name": "Alternatives 501 error and retry",
+      "status": "PASS",
+      "evidence": {
+        "arabic_error": "هذه الخدمة غير متاحة حاليًا. يمكنك المحاولة لاحقًا.\nإعادة المحاولة",
+        "product_remains_visible": true,
+        "retry_succeeded": true
+      },
+      "uncaught_console_errors": [],
+      "seconds": 1.33
+    },
+    {
+      "name": "Alternatives 503 error and retry",
+      "status": "PASS",
+      "evidence": {
+        "arabic_error": "الخدمة غير متاحة مؤقتًا. يُرجى المحاولة مرة أخرى بعد قليل.\nإعادة المحاولة",
+        "product_remains_visible": true,
+        "retry_succeeded": true
+      },
+      "uncaught_console_errors": [],
+      "seconds": 0.89
+    },
+    {
+      "name": "Nearby pharmacies denied geolocation and city empty state",
+      "status": "PASS",
+      "evidence": {
+        "denied_geolocation_has_manual_city_fallback": true,
+        "empty_result_visible": true
+      },
+      "uncaught_console_errors": [],
+      "seconds": 1.41
+    },
+    {
+      "name": "Nearby pharmacy area search loading and selection",
+      "status": "PASS",
+      "evidence": {
+        "loading_announced": true,
+        "selected_area_searched": true,
+        "requests": [
+          {
+            "kind": "nearby",
+            "method": "GET",
+            "upload_field": null,
+            "url": "https://dawai-api.azurewebsites.net/api/v1/pharmacies/nearby?lat=30.0444&lon=31.2357&radius=3000&limit=60"
+          }
+        ]
+      },
+      "uncaught_console_errors": [],
+      "seconds": 1.27
+    },
+    {
+      "name": "Nearby pharmacy area API error and retry",
+      "status": "PASS",
+      "evidence": {
+        "arabic_error": "الخدمة غير متاحة مؤقتًا. يُرجى المحاولة مرة أخرى بعد قليل.",
+        "retry_reached_empty_state": true
+      },
+      "uncaught_console_errors": [],
+      "seconds": 1.7
+    },
+    {
+      "name": "Nearby pharmacy nearby API error and retry",
+      "status": "PASS",
+      "evidence": {
+        "arabic_error": "الخدمة غير متاحة مؤقتًا. يُرجى المحاولة مرة أخرى بعد قليل.\nإعادة المحاولة",
+        "retry_reached_empty_state": true
+      },
+      "uncaught_console_errors": [],
+      "seconds": 0.91
+    },
+    {
+      "name": "Prescription invalid type validation",
+      "status": "PASS",
+      "evidence": {
+        "validation_before_network_request": true
+      },
+      "uncaught_console_errors": [],
+      "seconds": 0.67
+    },
+    {
+      "name": "Prescription empty file validation",
+      "status": "PASS",
+      "evidence": {
+        "validation_before_network_request": true
+      },
+      "uncaught_console_errors": [],
+      "seconds": 0.7
+    },
+    {
+      "name": "Prescription upload 501 error and retry",
+      "status": "PASS",
+      "evidence": {
+        "arabic_error": "هذه الخدمة غير متاحة حاليًا. يمكنك المحاولة لاحقًا.\nإعادة المحاولة",
+        "multipart_field": "image",
+        "retry_reached_empty_state": true
+      },
+      "uncaught_console_errors": [],
+      "seconds": 0.84
+    },
+    {
+      "name": "Prescription upload 503 error and retry",
+      "status": "PASS",
+      "evidence": {
+        "arabic_error": "الخدمة غير متاحة مؤقتًا. يُرجى المحاولة مرة أخرى بعد قليل.\nإعادة المحاولة",
+        "multipart_field": "image",
+        "retry_reached_empty_state": true
+      },
+      "uncaught_console_errors": [],
+      "seconds": 0.8
+    },
+    {
+      "name": "Prescription upload cancellation",
+      "status": "PASS",
+      "evidence": {
+        "request_aborted": true,
+        "no_error_for_user_cancel": true,
+        "uploader_reenabled": true
+      },
+      "uncaught_console_errors": [],
+      "seconds": 0.97
+    },
+    {
+      "name": "Chat 501 fallback or error",
+      "status": "PASS",
+      "evidence": {
+        "limited_fallback_banner": true,
+        "medical_disclaimer": true,
+        "does_not_invent_drug_ids": true
+      },
+      "uncaught_console_errors": [],
+      "seconds": 1.97
+    },
+    {
+      "name": "Chat 503 fallback or error",
+      "status": "PASS",
+      "evidence": {
+        "limited_fallback_banner": true,
+        "medical_disclaimer": true,
+        "does_not_invent_drug_ids": true
+      },
+      "uncaught_console_errors": [],
+      "seconds": 2.84
+    },
+    {
+      "name": "Chat network fallback or error",
+      "status": "PASS",
+      "evidence": {
+        "limited_fallback_banner": true,
+        "medical_disclaimer": true,
+        "does_not_invent_drug_ids": true
+      },
+      "uncaught_console_errors": [],
+      "seconds": 3.41
+    },
+    {
+      "name": "Chat 404 fallback or error",
+      "status": "PASS",
+      "evidence": {
+        "arabic_error": "لم يتم العثور على البيانات المطلوبة. راجع البحث أو ارجع لصفحة الأدوية.",
+        "input_restored_for_retry": true,
+        "requests": [
+          {
+            "kind": "chat",
+            "method": "POST",
+            "upload_field": null,
+            "url": "https://dawai-api.azurewebsites.net/api/v1/chat"
+          }
+        ],
+        "screenshot": "audit\\chat-404-error.png",
+        "rendered_dom": {
+          "alert": "لم يتم العثور على البيانات المطلوبة. راجع البحث أو ارجع لصفحة الأدوية.",
+          "body_width": 360,
+          "entry_assets": [
+            "http://127.0.0.1:4173/assets/index-BjWULjbO.js"
+          ],
+          "restored_input": "audit",
+          "send_disabled": false,
+          "viewport": 360
+        }
+      },
+      "uncaught_console_errors": [],
+      "seconds": 2.94
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "checked_at_utc": "2026-12-01T18:00:46Z",
+  "scope": "Current source and final Azure-configured production build; no secret values captured",
+  "source_scan": [],
+  "dist_scan": [],
+  "library_localhost_sentinels": [
+    {
+      "file": "frontend\\dist\\assets\\index-BjWULjbO.js",
+      "count": 2,
+      "review": "React Router URL parsing constants; neither API configuration nor a network request fallback"
+    }
+  ],
+  "files_scanned": {
+    "frontend/src": 44,
+    "frontend/dist": 18
+  },
+  "asset_scan": [
+    {
+      "path": "frontend/public",
+      "exists": true,
+      "files": [
+        {
+          "file": "frontend\\public\\favicon.svg",
+          "bytes": 384
+        },
+        {
+          "file": "frontend\\public\\og-image.png",
+          "bytes": 28276
+        },
+        {
+          "file": "frontend\\public\\robots.txt",
+          "bytes": 153
+        },
+        {
+          "file": "frontend\\public\\sitemap.xml",
+          "bytes": 359
+        }
+      ],
+      "oversized_files": []
+    },
+    {
+      "path": "frontend/src/assets",
+      "exists": false,
+      "files": [],
+      "oversized_files": []
+    }
+  ],
+  "build_entry": [
+    "/assets/index-BjWULjbO.js"
+  ],
+  "build_html_sha256": "54100fea77534f41c751e17b49844351835583278bf266bacee0c99edd1ff523"
+}

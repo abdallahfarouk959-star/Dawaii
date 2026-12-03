@@ -1,0 +1,228 @@
+{
+  "url": "http://127.0.0.1:5187",
+  "browser": "158.0.8127.37",
+  "captures": [
+    {
+      "appHidden": "true",
+      "bounds": {
+        "bottom": 471,
+        "left": 146,
+        "right": 229,
+        "top": 336.5
+      },
+      "cairoLoaded": true,
+      "canvas": {
+        "bitmapHeight": 1624,
+        "bitmapWidth": 750,
+        "height": 812,
+        "left": 0,
+        "top": 0,
+        "width": 375
+      },
+      "direction": "ltr",
+      "elapsed": 1216.5999999999995,
+      "mappedCenter": {
+        "x": 187.49998664855957,
+        "y": 405.99999345839024
+      },
+      "overflow": "hidden",
+      "overlayChildren": 1,
+      "overlayText": "",
+      "pixelCount": 19649,
+      "target": 1200,
+      "transform": {
+        "a": 0.6199662089347839,
+        "b": 0,
+        "c": 0,
+        "d": 0.6199662089347839,
+        "e": -220.16758728027344,
+        "f": 540.7647705078125
+      },
+      "viewport": {
+        "height": 812,
+        "width": 375
+      },
+      "screenshot": "D:\\Abdallah Projects\\AO Nexus\\DAWAII\\dawai\\frontend\\audit\\intro-splash-centering\\splash-375x812-1200ms.png",
+      "browserErrors": [],
+      "unclipped": true,
+      "centerTransformCorrect": true,
+      "pixelCenterOffsetX": 0.0,
+      "earlyEmblemCentered": true
+    },
+    {
+      "appHidden": "true",
+      "bounds": {
+        "bottom": 471,
+        "left": 45,
+        "right": 330.5,
+        "top": 336.5
+      },
+      "cairoLoaded": true,
+      "canvas": {
+        "bitmapHeight": 1624,
+        "bitmapWidth": 750,
+        "height": 812,
+        "left": 0,
+        "top": 0,
+        "width": 375
+      },
+      "direction": "ltr",
+      "elapsed": 2503.9000000953665,
+      "mappedCenter": {
+        "x": 187.49998664855957,
+        "y": 405.99999345839024
+      },
+      "overflow": "hidden",
+      "overlayChildren": 1,
+      "overlayText": "",
+      "pixelCount": 36741,
+      "target": 2500,
+      "transform": {
+        "a": 0.6199662089347839,
+        "b": 0,
+        "c": 0,
+        "d": 0.6199662089347839,
+        "e": -220.16758728027344,
+        "f": 540.7647705078125
+      },
+      "viewport": {
+        "height": 812,
+        "width": 375
+      },
+      "screenshot": "D:\\Abdallah Projects\\AO Nexus\\DAWAII\\dawai\\frontend\\audit\\intro-splash-centering\\splash-375x812-2500ms.png",
+      "browserErrors": [],
+      "unclipped": true,
+      "centerTransformCorrect": true,
+      "pixelCenterOffsetX": 0.25,
+      "earlyEmblemCentered": true
+    },
+    {
+      "appHidden": "true",
+      "bounds": {
+        "bottom": 600,
+        "left": 624,
+        "right": 816,
+        "top": 289.5
+      },
+      "cairoLoaded": true,
+      "canvas": {
+        "bitmapHeight": 1800,
+        "bitmapWidth": 2880,
+        "height": 900,
+        "left": 0,
+        "top": 0,
+        "width": 1440
+      },
+      "direction": "ltr",
+      "elapsed": 1316.6,
+      "mappedCenter": {
+        "x": 719.9999904632568,
+        "y": 449.99999526143074
+      },
+      "overflow": "hidden",
+      "overlayChildren": 1,
+      "overlayText": "",
+      "pixelCount": 105319,
+      "target": 1200,
+      "transform": {
+        "a": 1.4357112646102905,
+        "b": 0,
+        "c": 0,
+        "d": 1.4357112646102905,
+        "e": 61.717166900634766,
+        "f": 271.8763122558594
+      },
+      "viewport": {
+        "height": 900,
+        "width": 1440
+      },
+      "screenshot": "D:\\Abdallah Projects\\AO Nexus\\DAWAII\\dawai\\frontend\\audit\\intro-splash-centering\\splash-1440x900-1200ms.png",
+      "browserErrors": [],
+      "unclipped": true,
+      "centerTransformCorrect": true,
+      "pixelCenterOffsetX": 0.0,
+      "earlyEmblemCentered": true
+    },
+    {
+      "appHidden": "true",
+      "bounds": {
+        "bottom": 600,
+        "left": 390.5,
+        "right": 1051,
+        "top": 289.5
+      },
+      "cairoLoaded": true,
+      "canvas": {
+        "bitmapHeight": 1800,
+        "bitmapWidth": 2880,
+        "height": 900,
+        "left": 0,
+        "top": 0,
+        "width": 1440
+      },
+      "direction": "ltr",
+      "elapsed": 2670.099999904633,
+      "mappedCenter": {
+        "x": 719.9999904632568,
+        "y": 449.99999526143074
+      },
+      "overflow": "hidden",
+      "overlayChildren": 1,
+      "overlayText": "",
+      "pixelCount": 196243,
+      "target": 2500,
+      "transform": {
+        "a": 1.4357112646102905,
+        "b": 0,
+        "c": 0,
+        "d": 1.4357112646102905,
+        "e": 61.717166900634766,
+        "f": 271.8763122558594
+      },
+      "viewport": {
+        "height": 900,
+        "width": 1440
+      },
+      "screenshot": "D:\\Abdallah Projects\\AO Nexus\\DAWAII\\dawai\\frontend\\audit\\intro-splash-centering\\splash-1440x900-2500ms.png",
+      "browserErrors": [],
+      "unclipped": true,
+      "centerTransformCorrect": true,
+      "pixelCenterOffsetX": 0.75,
+      "earlyEmblemCentered": true
+    }
+  ],
+  "resize": [
+    {
+      "bitmapHeight": 1480,
+      "bitmapWidth": 860,
+      "centerX": 215.00001335144043,
+      "centerY": 370.00000946223736,
+      "height": 740,
+      "width": 430,
+      "correct": true
+    },
+    {
+      "bitmapHeight": 1536,
+      "bitmapWidth": 2048,
+      "centerX": 511.9999885559082,
+      "centerY": 383.99999526143074,
+      "height": 768,
+      "width": 1024,
+      "correct": true
+    }
+  ],
+  "completion": [
+    {
+      "width": 375,
+      "height": 812,
+      "appHidden": "false",
+      "overflow": ""
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "appHidden": "false",
+      "overflow": ""
+    }
+  ]
+}
