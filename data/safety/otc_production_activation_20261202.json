@@ -1,0 +1,610 @@
+{
+  "schema_version": 1,
+  "runtime_status": "FULL_PRODUCTION_OTC_ENABLED",
+  "clinical_status": "PHARMACIST_REVIEWED",
+  "reviewed_by": "Ahmed Mostafa",
+  "reviewed_at": "2026-12-02",
+  "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+  "selected_source_products": 19,
+  "selected_product_links": 22,
+  "symptom_paths": {
+    "headache": [
+      "paracetamol"
+    ],
+    "fever": [
+      "paracetamol"
+    ],
+    "reflux": [
+      "famotidine"
+    ],
+    "diarrhoea": [
+      "loperamide"
+    ],
+    "constipation": [
+      "docusatesodium"
+    ],
+    "abdominal_pain": [
+      "simethicone"
+    ],
+    "allergic_rhinitis": [
+      "cetirizine",
+      "loratadine",
+      "fexofenadine"
+    ],
+    "allergic_eyes": [
+      "cetirizine",
+      "loratadine",
+      "fexofenadine"
+    ],
+    "dry_cough": [
+      "levodropropizine"
+    ],
+    "productive_cough": [
+      "acetylcysteine"
+    ],
+    "nasal_congestion": [
+      "xylometazoline"
+    ],
+    "muscle_pain": [
+      "paracetamol",
+      "ibuprofen"
+    ],
+    "joint_pain": [
+      "paracetamol",
+      "ibuprofen"
+    ]
+  },
+  "catalog_corrections": [
+    {
+      "product_id": "308da4d2f0afb460",
+      "drug_id": 854158620953339,
+      "name": "panadol advance 500 mg 24 f.c.tabs",
+      "otc_id": "bb2e284d436f",
+      "clinical_status": "PHARMACIST_REVIEWED",
+      "reviewed_by": "Ahmed Mostafa",
+      "reviewed_at": "2026-12-02",
+      "source": "EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001)",
+      "source_dosage_form_raw": "Film Coated Tablets",
+      "source_strength_raw": "500 mg",
+      "source_active_raw": "Paracetamol",
+      "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+      "review_resolution": "Explicitly reviewed ordinary immediate-release product identity; parser defaults resolved only for this exact source product. Salt-name normalization is product-specific, not a general salt-equivalence rule.",
+      "catalog_identity_before": "501bf632dd2afca865dcbb1bce3dfd3c3a6ada4f99b0a26691fdde7cc6efbfc3",
+      "catalog_identity_after": "f0a2ac98398e12e287086b4fb7fefc14729584c9536ce0bc02d23a5e8a9dc0f4",
+      "changes": {
+        "release_assumed": {
+          "before": 1,
+          "after": 0
+        }
+      }
+    },
+    {
+      "product_id": "9ad4f34510345eb1",
+      "drug_id": 2723830482142021,
+      "name": "panadol advance 500 mg 48 tablets",
+      "otc_id": "bb2e284d436f",
+      "clinical_status": "PHARMACIST_REVIEWED",
+      "reviewed_by": "Ahmed Mostafa",
+      "reviewed_at": "2026-12-02",
+      "source": "EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001)",
+      "source_dosage_form_raw": "Film Coated Tablets",
+      "source_strength_raw": "500 mg",
+      "source_active_raw": "Paracetamol",
+      "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+      "review_resolution": "Explicitly reviewed ordinary immediate-release product identity; parser defaults resolved only for this exact source product. Salt-name normalization is product-specific, not a general salt-equivalence rule.",
+      "catalog_identity_before": "9bd23d0c3dd2f8e675f40f3c4e8aba9cc6ad12de37be306b3ff7c712170d8418",
+      "catalog_identity_after": "4d0688ace170c2e6572b45d8e8e7a9b22a68b666f65feed1fb05bb5affd39f5d",
+      "changes": {
+        "release_assumed": {
+          "before": 1,
+          "after": 0
+        }
+      }
+    },
+    {
+      "product_id": "783ac77fff1bad72",
+      "drug_id": 2115101607850426,
+      "name": "brufen 200mg 30 tab",
+      "otc_id": "a3a56ecbcb5b",
+      "clinical_status": "PHARMACIST_REVIEWED",
+      "reviewed_by": "Ahmed Mostafa",
+      "reviewed_at": "2026-12-02",
+      "source": "EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001)",
+      "source_dosage_form_raw": "Sugar Coated Tablets",
+      "source_strength_raw": "200 mg",
+      "source_active_raw": "Ibuprofen",
+      "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+      "review_resolution": "Explicitly reviewed ordinary immediate-release product identity; parser defaults resolved only for this exact source product. Salt-name normalization is product-specific, not a general salt-equivalence rule.",
+      "catalog_identity_before": "52133055145eaa229bd5a34f5fc20f16d47158931e68f0b3a85e16210d223289",
+      "catalog_identity_after": "8b9d37f0024ec468ff7f4b228327add366b928548b4fcc6d1c04a88a318f30eb",
+      "changes": {
+        "release_assumed": {
+          "before": 1,
+          "after": 0
+        }
+      }
+    },
+    {
+      "product_id": "dae8f0b6166a9301",
+      "drug_id": 3851104091727529,
+      "name": "brufen 400mg 30 tab",
+      "otc_id": "4ce6e8877f3e",
+      "clinical_status": "PHARMACIST_REVIEWED",
+      "reviewed_by": "Ahmed Mostafa",
+      "reviewed_at": "2026-12-02",
+      "source": "EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001)",
+      "source_dosage_form_raw": "Sugar Coated Tablets",
+      "source_strength_raw": "400 mg",
+      "source_active_raw": "Ibuprofen",
+      "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+      "review_resolution": "Explicitly reviewed ordinary immediate-release product identity; parser defaults resolved only for this exact source product. Salt-name normalization is product-specific, not a general salt-equivalence rule.",
+      "catalog_identity_before": "c216fba52b042f7e7067212bcd493da1b5ebb6ffc57aa4acd54c68e259a3c2d2",
+      "catalog_identity_after": "ec642f5bf91ea96e422fe4e7c069a7f5aef75ff39ae42efb046f57a2b1def143",
+      "changes": {
+        "release_assumed": {
+          "before": 1,
+          "after": 0
+        }
+      }
+    },
+    {
+      "product_id": "1c46f023186efb30",
+      "drug_id": 497456033924847,
+      "name": "histazine-1 10 mg 30 tabs",
+      "otc_id": "400f5935e97e",
+      "clinical_status": "PHARMACIST_REVIEWED",
+      "reviewed_by": "Ahmed Mostafa",
+      "reviewed_at": "2026-12-02",
+      "source": "EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001)",
+      "source_dosage_form_raw": "Tablets",
+      "source_strength_raw": "10 mg",
+      "source_active_raw": "Cetirizine dihydrochloride",
+      "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+      "review_resolution": "Explicitly reviewed ordinary immediate-release product identity; parser defaults resolved only for this exact source product. Salt-name normalization is product-specific, not a general salt-equivalence rule.",
+      "catalog_identity_before": "850a7219f0f5fa1a538b0084020a4a126df844315c6c83e9417dd094d270c6b9",
+      "catalog_identity_after": "98da77f35da11cef408ae5d38e3f13a402a106750021aa8df91b5bdac322e17d",
+      "changes": {
+        "release_assumed": {
+          "before": 1,
+          "after": 0
+        }
+      }
+    },
+    {
+      "product_id": "5885a786f348f470",
+      "drug_id": 1557297032541327,
+      "name": "histazine-1 10mg 20 tab",
+      "otc_id": "400f5935e97e",
+      "clinical_status": "PHARMACIST_REVIEWED",
+      "reviewed_by": "Ahmed Mostafa",
+      "reviewed_at": "2026-12-02",
+      "source": "EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001)",
+      "source_dosage_form_raw": "Tablets",
+      "source_strength_raw": "10 mg",
+      "source_active_raw": "Cetirizine dihydrochloride",
+      "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+      "review_resolution": "Explicitly reviewed ordinary immediate-release product identity; parser defaults resolved only for this exact source product. Salt-name normalization is product-specific, not a general salt-equivalence rule.",
+      "catalog_identity_before": "9f92357ad6dc8541b5c5c542271fefbeb8c31f7b2ae4574fde31861f72597e76",
+      "catalog_identity_after": "a44058527486a7f5eaf15eaae8d2ed35507323c23dd01e16dbe1c235eefe49f8",
+      "changes": {
+        "release_assumed": {
+          "before": 1,
+          "after": 0
+        }
+      }
+    },
+    {
+      "product_id": "65425b981bcfd186",
+      "drug_id": 1781370863074557,
+      "name": "zyrtec 10mg 20 tab",
+      "otc_id": "2c71c6f52b4e",
+      "clinical_status": "PHARMACIST_REVIEWED",
+      "reviewed_by": "Ahmed Mostafa",
+      "reviewed_at": "2026-12-02",
+      "source": "EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001)",
+      "source_dosage_form_raw": "Film Coated Tablets",
+      "source_strength_raw": "10 mg",
+      "source_active_raw": "Cetirizine Dihydrochloride",
+      "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+      "review_resolution": "Explicitly reviewed ordinary immediate-release product identity; parser defaults resolved only for this exact source product. Salt-name normalization is product-specific, not a general salt-equivalence rule.",
+      "catalog_identity_before": "b1249b5189cd2dc7874fed57c03d216dea3408181ea24cdd9f73fe48c219991e",
+      "catalog_identity_after": "f9c79891eeb5545401c31872953907d3bae985625322eb15e04f78228fff50b9",
+      "changes": {
+        "release_assumed": {
+          "before": 1,
+          "after": 0
+        }
+      }
+    },
+    {
+      "product_id": "b16091e10b423698",
+      "drug_id": 3120453158745123,
+      "name": "claritine 1mg/ml syrup 100ml",
+      "otc_id": "85266ff47b52",
+      "clinical_status": "PHARMACIST_REVIEWED",
+      "reviewed_by": "Ahmed Mostafa",
+      "reviewed_at": "2026-12-02",
+      "source": "EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001)",
+      "source_dosage_form_raw": "Syrup",
+      "source_strength_raw": "1 mg/ 1ml",
+      "source_active_raw": "Loratadine",
+      "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+      "review_resolution": "Explicitly reviewed ordinary immediate-release product identity; parser defaults resolved only for this exact source product. Salt-name normalization is product-specific, not a general salt-equivalence rule.",
+      "catalog_identity_before": "bf3726cd7993c27fcc2100fe84ccc51070703d52a80902f1e796fac2928409f3",
+      "catalog_identity_after": "5278603ea0d7138a6845f472ed79e9fc560065584ceacc91daaf192f674ecd1f",
+      "changes": {
+        "release_type": {
+          "before": "UNSPECIFIED",
+          "after": "IMMEDIATE"
+        },
+        "equivalence_key": {
+          "before": "loratadine|1mg|1ml|SYRUP||UNSPECIFIED|ORAL",
+          "after": "loratadine|1mg|1ml|SYRUP||IMMEDIATE|ORAL"
+        }
+      }
+    },
+    {
+      "product_id": "6b6565d7f56863d0",
+      "drug_id": 1889331912332934,
+      "name": "mosedin 5mg/5ml syrup 60ml",
+      "otc_id": "eedb8f7bb950",
+      "clinical_status": "PHARMACIST_REVIEWED",
+      "reviewed_by": "Ahmed Mostafa",
+      "reviewed_at": "2026-12-02",
+      "source": "EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001)",
+      "source_dosage_form_raw": "Oral Syrup",
+      "source_strength_raw": "5 mg/5ml",
+      "source_active_raw": "Loratadine (Micronized)",
+      "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+      "review_resolution": "Explicitly reviewed ordinary immediate-release product identity; parser defaults resolved only for this exact source product. Salt-name normalization is product-specific, not a general salt-equivalence rule.",
+      "catalog_identity_before": "44f23b4762e9440da4d6e025547e79b4d2dde83814c8488f58addd0ddf1ee253",
+      "catalog_identity_after": "5e11e26d652175b5977bb8020627e2bde27f066c177326ba48fb9d9996a60967",
+      "changes": {
+        "release_type": {
+          "before": "UNSPECIFIED",
+          "after": "IMMEDIATE"
+        },
+        "equivalence_key": {
+          "before": "loratadine|5mg|5ml|SYRUP||UNSPECIFIED|ORAL",
+          "after": "loratadine|5mg|5ml|SYRUP||IMMEDIATE|ORAL"
+        }
+      }
+    },
+    {
+      "product_id": "b705242f9eae009f",
+      "drug_id": 3219723357121248,
+      "name": "allerfen 120mg 30 f.c. tabs",
+      "otc_id": "0de8616f7116",
+      "clinical_status": "PHARMACIST_REVIEWED",
+      "reviewed_by": "Ahmed Mostafa",
+      "reviewed_at": "2026-12-02",
+      "source": "EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001)",
+      "source_dosage_form_raw": "Film Coated Tablets",
+      "source_strength_raw": "120 mg",
+      "source_active_raw": "Fexofenadine Hydrochloride",
+      "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+      "review_resolution": "Explicitly reviewed ordinary immediate-release product identity; parser defaults resolved only for this exact source product. Salt-name normalization is product-specific, not a general salt-equivalence rule.",
+      "catalog_identity_before": "9439ca4a8afebf099443d55e770311e75e9639619862a14a7906060daafc1640",
+      "catalog_identity_after": "e40c0e91cc80795de116dcdc6c0e42c9da34ad753bb46ab804ed578cf9d163df",
+      "changes": {
+        "release_assumed": {
+          "before": 1,
+          "after": 0
+        }
+      }
+    },
+    {
+      "product_id": "ffe2f2be9a338bce",
+      "drug_id": 4501603204309816,
+      "name": "allerfen 120mg 20 f.c. tabs",
+      "otc_id": "0de8616f7116",
+      "clinical_status": "PHARMACIST_REVIEWED",
+      "reviewed_by": "Ahmed Mostafa",
+      "reviewed_at": "2026-12-02",
+      "source": "EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001)",
+      "source_dosage_form_raw": "Film Coated Tablets",
+      "source_strength_raw": "120 mg",
+      "source_active_raw": "Fexofenadine Hydrochloride",
+      "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+      "review_resolution": "Explicitly reviewed ordinary immediate-release product identity; parser defaults resolved only for this exact source product. Salt-name normalization is product-specific, not a general salt-equivalence rule.",
+      "catalog_identity_before": "1668459ec88c760992c70e4904873cbdc1bcf886773d335acb7d473027a2dc4e",
+      "catalog_identity_after": "cb36400e5ffc84c181bb9547348ab75b6b7ef1d11fa88911e968f64e27a09529",
+      "changes": {
+        "release_assumed": {
+          "before": 1,
+          "after": 0
+        }
+      }
+    },
+    {
+      "product_id": "c5b66ca2f7314d0d",
+      "drug_id": 3478196757426964,
+      "name": "allerfen 60mg 30 f.c.tab",
+      "otc_id": "59b01bda87be",
+      "clinical_status": "PHARMACIST_REVIEWED",
+      "reviewed_by": "Ahmed Mostafa",
+      "reviewed_at": "2026-12-02",
+      "source": "EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001)",
+      "source_dosage_form_raw": "Film Coated Tablets",
+      "source_strength_raw": "60 mg",
+      "source_active_raw": "Fexofenadine Hydrochloride",
+      "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+      "review_resolution": "Explicitly reviewed ordinary immediate-release product identity; parser defaults resolved only for this exact source product. Salt-name normalization is product-specific, not a general salt-equivalence rule.",
+      "catalog_identity_before": "99d2100964d921861d9708d937619da8afe07b66068198cb0aef915f936ee952",
+      "catalog_identity_after": "50318eecde79989d7d607a3affae4f74f7758819b367eb7761c39ff9790677c5",
+      "changes": {
+        "release_assumed": {
+          "before": 1,
+          "after": 0
+        }
+      }
+    },
+    {
+      "product_id": "b0f0eb2cf5800849",
+      "drug_id": 3112780547708928,
+      "name": "telfast 180mg 20 f.c. tabs",
+      "otc_id": "000e239b738a",
+      "clinical_status": "PHARMACIST_REVIEWED",
+      "reviewed_by": "Ahmed Mostafa",
+      "reviewed_at": "2026-12-02",
+      "source": "EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001)",
+      "source_dosage_form_raw": "Film Coated Tablets",
+      "source_strength_raw": "180 mg",
+      "source_active_raw": "Fexofenadine Hydrochloride",
+      "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+      "review_resolution": "Explicitly reviewed ordinary immediate-release product identity; parser defaults resolved only for this exact source product. Salt-name normalization is product-specific, not a general salt-equivalence rule.",
+      "catalog_identity_before": "98abfc90286ba772e02d009f1b17a06c96ff3bce0c1908c468e56ae30e64c5dc",
+      "catalog_identity_after": "79d26cbd3e7596e194dfdfc1c40ec1efd34a86ae6ceae53d0a806fdb846dfd22",
+      "changes": {
+        "release_assumed": {
+          "before": 1,
+          "after": 0
+        }
+      }
+    },
+    {
+      "product_id": "5a2edef9eafde81e",
+      "drug_id": 1586517694656478,
+      "name": "telfast 120mg 20 f.c. tab",
+      "otc_id": "cce2a2583a96",
+      "clinical_status": "PHARMACIST_REVIEWED",
+      "reviewed_by": "Ahmed Mostafa",
+      "reviewed_at": "2026-12-02",
+      "source": "EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001)",
+      "source_dosage_form_raw": "Film Coated Tablets",
+      "source_strength_raw": "120 mg",
+      "source_active_raw": "Fexofenadine Hydrochloride",
+      "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+      "review_resolution": "Explicitly reviewed ordinary immediate-release product identity; parser defaults resolved only for this exact source product. Salt-name normalization is product-specific, not a general salt-equivalence rule.",
+      "catalog_identity_before": "b901101583fa35173fb09353ec86e4de3d1f8c56c90bc641f7159bd7f45a25a7",
+      "catalog_identity_after": "c2c794f54130bca0a480e8ea91066ba7a6cda82ad69a2d425dce1bbc3c117e93",
+      "changes": {
+        "release_assumed": {
+          "before": 1,
+          "after": 0
+        }
+      }
+    },
+    {
+      "product_id": "4746d2e0359f9961",
+      "drug_id": 1253912179071481,
+      "name": "allerfen 180 mg 20 f.c. tabs",
+      "otc_id": "b75e24b8614d",
+      "clinical_status": "PHARMACIST_REVIEWED",
+      "reviewed_by": "Ahmed Mostafa",
+      "reviewed_at": "2026-12-02",
+      "source": "EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001)",
+      "source_dosage_form_raw": "Film Coated Tablets",
+      "source_strength_raw": "180 mg",
+      "source_active_raw": "Fexofenadine Hydrochloride",
+      "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+      "review_resolution": "Explicitly reviewed ordinary immediate-release product identity; parser defaults resolved only for this exact source product. Salt-name normalization is product-specific, not a general salt-equivalence rule.",
+      "catalog_identity_before": "28952f21b795aa96c28a432816c499d570ba02f94c6fbcd324c2fef3415e0363",
+      "catalog_identity_after": "1a8e38e43b7b93cf8f8c3d041dddb998957f367fb2a9341ce0ba97a87fb1230e",
+      "changes": {
+        "release_assumed": {
+          "before": 1,
+          "after": 0
+        }
+      }
+    },
+    {
+      "product_id": "5fb7e3fa9dda46b0",
+      "drug_id": 1683894536101284,
+      "name": "rani-f 20mg 6 sachets",
+      "otc_id": "3f919d18afc9",
+      "clinical_status": "PHARMACIST_REVIEWED",
+      "reviewed_by": "Ahmed Mostafa",
+      "reviewed_at": "2026-12-02",
+      "source": "EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001)",
+      "source_dosage_form_raw": "Effervescent granules",
+      "source_strength_raw": "0.02 gm",
+      "source_active_raw": "Famotidine",
+      "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+      "review_resolution": "Explicitly reviewed ordinary immediate-release product identity; parser defaults resolved only for this exact source product. Salt-name normalization is product-specific, not a general salt-equivalence rule.",
+      "catalog_identity_before": "9334bc58980703c3ab4b089de042eb2382090bb1f61059ba437b75270631cc7b",
+      "catalog_identity_after": "87b776131d40e501b3accdf6e3da89ed9ef96dc35a1cc21b6de7e7b630d6674a",
+      "changes": {
+        "release_type": {
+          "before": "UNSPECIFIED",
+          "after": "IMMEDIATE"
+        },
+        "equivalence_key": {
+          "before": "famotidine|20mg||SACHET||UNSPECIFIED|ORAL",
+          "after": "famotidine|20mg||SACHET||IMMEDIATE|ORAL"
+        }
+      }
+    },
+    {
+      "product_id": "69ba0ff52dd068f5",
+      "drug_id": 1859965640957190,
+      "name": "egycusate 20 mg/5 ml syrup 100ml",
+      "otc_id": "2314ff366385",
+      "clinical_status": "PHARMACIST_REVIEWED",
+      "reviewed_by": "Ahmed Mostafa",
+      "reviewed_at": "2026-12-02",
+      "source": "EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001)",
+      "source_dosage_form_raw": "Oral Syrup",
+      "source_strength_raw": "20 mg / 5 ml",
+      "source_active_raw": "Docusate Sodium",
+      "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+      "review_resolution": "Explicitly reviewed ordinary immediate-release product identity; parser defaults resolved only for this exact source product. Salt-name normalization is product-specific, not a general salt-equivalence rule.",
+      "catalog_identity_before": "89cac62e920c0ebcb236ce25e6259ea4e603fedf78cd13bcf26f7815c79f2a21",
+      "catalog_identity_after": "d2e8e91f1793525cbc73fa395e4987b05d37472bb01c43d0683ff01e9a0d62c2",
+      "changes": {
+        "release_type": {
+          "before": "UNSPECIFIED",
+          "after": "IMMEDIATE"
+        },
+        "equivalence_key": {
+          "before": "docusatesodium|20mg|5ml|SYRUP||UNSPECIFIED|ORAL",
+          "after": "docusatesodium|20mg|5ml|SYRUP||IMMEDIATE|ORAL"
+        }
+      }
+    },
+    {
+      "product_id": "f2577156aa609fca",
+      "drug_id": 4263318041306633,
+      "name": "flaticon 62.5 mg 30 orodispersible films",
+      "otc_id": "077fcdd266b7",
+      "clinical_status": "PHARMACIST_REVIEWED",
+      "reviewed_by": "Ahmed Mostafa",
+      "reviewed_at": "2026-12-02",
+      "source": "EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001)",
+      "source_dosage_form_raw": "Oral Strip",
+      "source_strength_raw": "62.5 mg",
+      "source_active_raw": "Simethicone",
+      "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+      "review_resolution": "Explicitly reviewed ordinary immediate-release product identity; parser defaults resolved only for this exact source product. Salt-name normalization is product-specific, not a general salt-equivalence rule.",
+      "catalog_identity_before": "e315767c75bfe72e5c9f3832c274b644708f132466dfee57d9682f248c4dea35",
+      "catalog_identity_after": "0dedb321b6f8ca80ab91d2d3deea7b4f6ec17bb93fcd98c55b28d5b46edc9461",
+      "changes": {
+        "dosage_form": {
+          "before": "TABLET",
+          "after": "FILM"
+        },
+        "release_assumed": {
+          "before": 1,
+          "after": 0
+        },
+        "equivalence_key": {
+          "before": "simethicone|62.5mg||TABLET|ORODISPERSIBLE|IMMEDIATE|ORAL",
+          "after": "simethicone|62.5mg||FILM|ORODISPERSIBLE|IMMEDIATE|ORAL"
+        }
+      }
+    },
+    {
+      "product_id": "a6a4ec5c0d46e466",
+      "drug_id": 2931636324848750,
+      "name": "imodium instant 2mg 6 orodispersible tabs",
+      "otc_id": "daf9a78048f8",
+      "clinical_status": "PHARMACIST_REVIEWED",
+      "reviewed_by": "Ahmed Mostafa",
+      "reviewed_at": "2026-12-02",
+      "source": "EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001)",
+      "source_dosage_form_raw": "Oro-dispersible tablets",
+      "source_strength_raw": "2 mg",
+      "source_active_raw": "Loperamide Hydrochloride",
+      "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+      "review_resolution": "Explicitly reviewed ordinary immediate-release product identity; parser defaults resolved only for this exact source product. Salt-name normalization is product-specific, not a general salt-equivalence rule.",
+      "catalog_identity_before": "345111945d861f32ddf5d858e8cf5cf47f7443281bf1f3f6cdaca08784b24c1c",
+      "catalog_identity_after": "12aff3b24e1753117df42680abe5548e0870f0e6d2843493b3275be1238f99d8",
+      "changes": {
+        "release_assumed": {
+          "before": 1,
+          "after": 0
+        }
+      }
+    },
+    {
+      "product_id": "95a6ed80fdd2e741",
+      "drug_id": 2632706908216622,
+      "name": "mucobrave 600 mg 10 sachets",
+      "otc_id": "ddaed170dd09",
+      "clinical_status": "PHARMACIST_REVIEWED",
+      "reviewed_by": "Ahmed Mostafa",
+      "reviewed_at": "2026-12-02",
+      "source": "EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001)",
+      "source_dosage_form_raw": "Granules for Oral Solution",
+      "source_strength_raw": "600 mg",
+      "source_active_raw": "Acetylcysteine",
+      "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+      "review_resolution": "Explicitly reviewed ordinary immediate-release product identity; parser defaults resolved only for this exact source product. Salt-name normalization is product-specific, not a general salt-equivalence rule.",
+      "catalog_identity_before": "3291632decc9742068ac29d80517b5b98305099e58ddbb20c69d0f4a1617b778",
+      "catalog_identity_after": "366d2e8fa4c725c1690ef2dfc916a2c1b31bf0abb0aa1d0ed606dd8537b9ab56",
+      "changes": {
+        "release_type": {
+          "before": "UNSPECIFIED",
+          "after": "IMMEDIATE"
+        },
+        "equivalence_key": {
+          "before": "acetylcysteine|600mg||SACHET||UNSPECIFIED|ORAL",
+          "after": "acetylcysteine|600mg||SACHET||IMMEDIATE|ORAL"
+        }
+      }
+    },
+    {
+      "product_id": "bee3a97fdb15a4c0",
+      "drug_id": 3358160169316698,
+      "name": "tussistop 60 mg 20 tabs",
+      "otc_id": "a47f27c5498a",
+      "clinical_status": "PHARMACIST_REVIEWED",
+      "reviewed_by": "Ahmed Mostafa",
+      "reviewed_at": "2026-12-02",
+      "source": "EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001)",
+      "source_dosage_form_raw": "Tablets",
+      "source_strength_raw": "60 mg",
+      "source_active_raw": "Levodropropizine",
+      "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+      "review_resolution": "Explicitly reviewed ordinary immediate-release product identity; parser defaults resolved only for this exact source product. Salt-name normalization is product-specific, not a general salt-equivalence rule.",
+      "catalog_identity_before": "ce690809016a97fcd208e849997c7aed548427c7acd6a4e26da94d3d23829cf5",
+      "catalog_identity_after": "bed293ab56589a76247492c155c3e1703e0bf1963d7b0ac450804d949d7f9b78",
+      "changes": {
+        "release_assumed": {
+          "before": 1,
+          "after": 0
+        }
+      }
+    },
+    {
+      "product_id": "492176f8686eaf64",
+      "drug_id": 1286529259833066,
+      "name": "otrivin 0.1% adult nasal drops 15 ml",
+      "otc_id": "05f3495eeb5f",
+      "clinical_status": "PHARMACIST_REVIEWED",
+      "reviewed_by": "Ahmed Mostafa",
+      "reviewed_at": "2026-12-02",
+      "source": "EDA Non-Prescription Medication List, June 2026 (EDREX: NDL.CAP.Care.001)",
+      "source_dosage_form_raw": "Nasal drops",
+      "source_strength_raw": "1 mg / ml",
+      "source_active_raw": "Xylometazoline Hydrochloride",
+      "review_attestation": "Formal pharmacist and final clinical approval supplied by the user; Ahmed Mostafa; 2026-12-02.",
+      "review_resolution": "Explicitly reviewed ordinary immediate-release product identity; parser defaults resolved only for this exact source product. Salt-name normalization is product-specific, not a general salt-equivalence rule.",
+      "catalog_identity_before": "b0bb074724beaf105bacd189674e90b808dc45dd7fba5b3e1f4882172c7ea8b8",
+      "catalog_identity_after": "fefc123c770163f045ffb8338bb272a9c7c47df723cf8eeb3b197e71f2f0150e",
+      "changes": {
+        "strength_display": {
+          "before": "0.1%",
+          "after": "1 mg/ml"
+        },
+        "strength_key": {
+          "before": "0.1%",
+          "after": "1mg/ml"
+        },
+        "release_type": {
+          "before": "UNSPECIFIED",
+          "after": "IMMEDIATE"
+        },
+        "equivalence_key": {
+          "before": "xylometazoline|0.1%||DROPS||UNSPECIFIED|NASAL",
+          "after": "xylometazoline|1mg/ml||DROPS||IMMEDIATE|NASAL"
+        }
+      }
+    }
+  ],
+  "excluded_examples": [
+    "Antibiotics, prescription medicines, combination products, modified-release risks and uncertain catalog identities remain excluded.",
+    "Topical diclofenac: source/catalog salt, product-type and unresolved review conflicts remain blocked; no systemic diclofenac candidate exists.",
+    "Unreviewed source rows, pediatric-only products, leaflet-only restrictions, duplicate/unavailable products remain excluded."
+  ]
+}

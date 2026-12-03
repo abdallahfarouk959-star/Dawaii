@@ -1,0 +1,5 @@
+red_flags:
+  - id: rf_one
+    text_ar: "سؤال تجريبي عن علامة خطر؟"
+    symptom_ids: ["test_symptom"]
+    review: {reviewed_by: "test", reviewed_at: "2026-01-01"}

@@ -1,0 +1,3 @@
+# Only needed to extract the EDA PDF lists (scripts/extract_eda_lists.py)
+-r requirements.txt
+pdfplumber>=0.11

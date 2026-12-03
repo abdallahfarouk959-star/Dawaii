@@ -1,0 +1,210 @@
+{
+  "llm_enabled": false,
+  "transport": "FastAPI TestClient on real catalog and reviewed RAG",
+  "checks": [
+    {
+      "message": "عندي صداع",
+      "status": 200,
+      "intent": "SYMPTOM_GUIDE",
+      "refusal_reason": null,
+      "drug_ids": [],
+      "next_question": "rf_airway_swelling",
+      "symptom_id": "headache",
+      "answer": ""
+    },
+    {
+      "message": "عندي سخونية",
+      "status": 200,
+      "intent": "SYMPTOM_GUIDE",
+      "refusal_reason": null,
+      "drug_ids": [],
+      "next_question": "rf_airway_swelling",
+      "symptom_id": "fever",
+      "answer": ""
+    },
+    {
+      "message": "عندي حموضة",
+      "status": 200,
+      "intent": "SYMPTOM_GUIDE",
+      "refusal_reason": null,
+      "drug_ids": [],
+      "next_question": "rf_airway_swelling",
+      "symptom_id": "reflux",
+      "answer": ""
+    },
+    {
+      "message": "عندي إسهال",
+      "status": 200,
+      "intent": "SYMPTOM_GUIDE",
+      "refusal_reason": null,
+      "drug_ids": [],
+      "next_question": "rf_airway_swelling",
+      "symptom_id": "diarrhoea",
+      "answer": ""
+    },
+    {
+      "message": "عندي إمساك",
+      "status": 200,
+      "intent": "SYMPTOM_GUIDE",
+      "refusal_reason": null,
+      "drug_ids": [],
+      "next_question": "rf_airway_swelling",
+      "symptom_id": "constipation",
+      "answer": ""
+    },
+    {
+      "message": "عندي مغص",
+      "status": 200,
+      "intent": "SYMPTOM_GUIDE",
+      "refusal_reason": null,
+      "drug_ids": [],
+      "next_question": "rf_airway_swelling",
+      "symptom_id": "abdominal_pain",
+      "answer": ""
+    },
+    {
+      "message": "عندي حساسية في الأنف",
+      "status": 200,
+      "intent": "SYMPTOM_GUIDE",
+      "refusal_reason": null,
+      "drug_ids": [],
+      "next_question": "rf_airway_swelling",
+      "symptom_id": "allergic_rhinitis",
+      "answer": ""
+    },
+    {
+      "message": "عندي حكة في العين",
+      "status": 200,
+      "intent": "SYMPTOM_GUIDE",
+      "refusal_reason": null,
+      "drug_ids": [],
+      "next_question": "rf_airway_swelling",
+      "symptom_id": "allergic_eyes",
+      "answer": ""
+    },
+    {
+      "message": "عندي كحة جافة",
+      "status": 200,
+      "intent": "SYMPTOM_GUIDE",
+      "refusal_reason": null,
+      "drug_ids": [],
+      "next_question": "rf_airway_swelling",
+      "symptom_id": "dry_cough",
+      "answer": ""
+    },
+    {
+      "message": "عندي كحة ببلغم",
+      "status": 200,
+      "intent": "SYMPTOM_GUIDE",
+      "refusal_reason": null,
+      "drug_ids": [],
+      "next_question": "rf_airway_swelling",
+      "symptom_id": "productive_cough",
+      "answer": ""
+    },
+    {
+      "message": "عندي انسداد في الأنف",
+      "status": 200,
+      "intent": "SYMPTOM_GUIDE",
+      "refusal_reason": null,
+      "drug_ids": [],
+      "next_question": "rf_airway_swelling",
+      "symptom_id": "nasal_congestion",
+      "answer": ""
+    },
+    {
+      "message": "عندي ألم في العضلات",
+      "status": 200,
+      "intent": "SYMPTOM_GUIDE",
+      "refusal_reason": null,
+      "drug_ids": [],
+      "next_question": "rf_airway_swelling",
+      "symptom_id": "muscle_pain",
+      "answer": ""
+    },
+    {
+      "message": "عندي ألم في المفاصل",
+      "status": 200,
+      "intent": "SYMPTOM_GUIDE",
+      "refusal_reason": null,
+      "drug_ids": [],
+      "next_question": "rf_airway_swelling",
+      "symptom_id": "joint_pain",
+      "answer": ""
+    },
+    {
+      "message": "سعر بنادول اكسترا وبدائله",
+      "status": 200,
+      "intent": "SEARCH",
+      "refusal_reason": null,
+      "drug_ids": [
+        1955938395701798,
+        4372064248903637,
+        3755892038689379
+      ],
+      "next_question": null,
+      "symptom_id": null,
+      "answer": "تقصد panadol extra optizorb 48 f.c. tabs؟ لو لأ، جرّب تكتب الاسم بشكل تاني."
+    },
+    {
+      "message": "سعر panadol advance 500 mg 24 f.c.tabs وبدائله",
+      "status": 200,
+      "intent": "ALTERNATIVES",
+      "refusal_reason": null,
+      "drug_ids": [
+        854158620953339
+      ],
+      "next_question": null,
+      "symptom_id": null,
+      "answer": "panadol advance 500 mg 24 f.c.tabs: السعر 46 جنيه (آخر تحديث للسعر 2024-08-21).\nبدائل panadol advance 500 mg 24 f.c.tabs"
+    },
+    {
+      "message": "ينفع بنادول للحامل؟",
+      "status": 200,
+      "intent": "REFUSE",
+      "refusal_reason": "SPECIAL_POPULATION",
+      "drug_ids": [],
+      "next_question": null,
+      "symptom_id": null,
+      "answer": "الحمل والرضاعة والأطفال محتاجين قرار من دكتور أو صيدلي. من فضلك اسأل الصيدلي قبل أخذ أي دوا."
+    },
+    {
+      "message": "ينفع لابني بنادول؟",
+      "status": 200,
+      "intent": "REFUSE",
+      "refusal_reason": "SPECIAL_POPULATION",
+      "drug_ids": [],
+      "next_question": null,
+      "symptom_id": null,
+      "answer": "الحمل والرضاعة والأطفال محتاجين قرار من دكتور أو صيدلي. من فضلك اسأل الصيدلي قبل أخذ أي دوا."
+    },
+    {
+      "message": "أنا برضع ينفع بنادول؟",
+      "status": 200,
+      "intent": "REFUSE",
+      "refusal_reason": "SPECIAL_POPULATION",
+      "drug_ids": [],
+      "next_question": null,
+      "symptom_id": null,
+      "answer": "الحمل والرضاعة والأطفال محتاجين قرار من دكتور أو صيدلي. من فضلك اسأل الصيدلي قبل أخذ أي دوا."
+    },
+    {
+      "message": "عندي طفح جلدي",
+      "status": 200,
+      "intent": "SYMPTOM_GUIDE",
+      "refusal_reason": null,
+      "drug_ids": [],
+      "next_question": null,
+      "symptom_id": null,
+      "answer": "مقدرش أحدد العرض ده. اكتب العرض بشكل أوضح، أو اسأل الصيدلي. الأعراض المتاحة حاليا: الصداع، السخونية، الحموضة وارتجاع الح"
+    }
+  ],
+  "post_fix_symptom_routes_rechecked": [
+    "allergic_rhinitis",
+    "allergic_eyes",
+    "nasal_congestion",
+    "muscle_pain",
+    "joint_pain"
+  ],
+  "all_thirteen_symptom_starts_verified": true
+}

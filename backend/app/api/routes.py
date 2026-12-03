@@ -4,11 +4,15 @@ Route handlers contain no business rules and no SQL beyond primary-key lookups,
 bounded id IN (...) fetches, and the /health readiness probe.
 """
 
+from typing import Annotated
+
 from fastapi import APIRouter, Depends, File, Query, Request, UploadFile
 from sqlalchemy import func, select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from ..chat.service import handle_chat
+from ..chat.triage.kb import TriageKB
 from ..config import Settings, get_settings
 from ..database import get_db
 from ..engines.matcher import Matcher
@@ -19,6 +23,7 @@ from ..engines.text_norm import normalize
 from ..engines.vision import extract_from_image, resolve_extraction
 from ..errors import CODE_FILE_TOO_LARGE, AppError
 from ..models import DatasetMeta, Drug, DrugDuplicateAlias
+from ..rag.retriever import HybridRetriever
 from ..routers.drugs import router as categories_router
 from ..routers.pharmacies import router as pharmacies_router
 from ..schemas import (
@@ -26,6 +31,8 @@ from ..schemas import (
     MAX_LIMIT,
     MIN_LIMIT,
     AlternativesResponse,
+    ChatRequest,
+    ChatResponse,
     Disclaimer,
     DrugDetail,
     DrugSummary,
@@ -41,7 +48,7 @@ from ..schemas import (
     validate_drug_id_list,
 )
 from ..security import RX_MAX_BODY_BYTES
-from .deps import get_matcher
+from .deps import get_matcher, get_retriever, get_triage_kb
 
 router = APIRouter()
 router.include_router(categories_router)
@@ -350,7 +357,7 @@ def interactions_check(
 @router.post("/rx/extract", response_model=Envelope[RxExtractResponse])
 async def rx_extract(
     request: Request,
-    image: UploadFile = File(...),
+    image: Annotated[UploadFile, File()],
     db: Session = Depends(get_db),
     matcher: Matcher = Depends(get_matcher),
 ):
@@ -382,7 +389,22 @@ async def rx_extract(
     return Envelope(data=result)
 
 
-@router.post("/chat")
-async def chat():
-    """Reserved: chat assistant is not implemented yet (Phase 2)."""
-    raise AppError(501, "NOT_IMPLEMENTED", "The chat assistant is not available yet.")
+@router.post("/chat", response_model=Envelope[ChatResponse])
+def chat(
+    body: ChatRequest,
+    request: Request,
+    db: Session = Depends(get_db),
+    matcher: Matcher = Depends(get_matcher),
+    kb: TriageKB = Depends(get_triage_kb),
+    retriever: HybridRetriever | None = Depends(get_retriever),
+):
+    return Envelope(
+        data=handle_chat(
+            db=db,
+            matcher=matcher,
+            kb=kb,
+            settings=_request_settings(request),
+            req=body,
+            retriever=retriever,
+        )
+    )

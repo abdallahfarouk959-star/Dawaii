@@ -1,0 +1,146 @@
+{
+  "base_url": "http://127.0.0.1:4173",
+  "scope": "Local UI with intercepted synthetic API fixtures; not proof of production API behavior",
+  "checked_at_utc": "2026-12-01T17:54:32Z",
+  "checks": [
+    {
+      "name": "Selection, duplicate prevention, strength identity and removal",
+      "status": "PASS",
+      "evidence": {
+        "duplicate_prevented": true,
+        "removal_reenabled_add": true,
+        "strength_visible": true
+      },
+      "seconds": 5.19
+    },
+    {
+      "name": "Interaction severity, source and API query",
+      "status": "PASS",
+      "evidence": {
+        "severity_source_preliminary_status_visible": true,
+        "drug_ids": [
+          1,
+          2
+        ]
+      },
+      "seconds": 1.39
+    },
+    {
+      "name": "No-interaction result retains uncertainty warning",
+      "status": "PASS",
+      "evidence": {
+        "no_false_safety_claim": true
+      },
+      "seconds": 1.17
+    },
+    {
+      "name": "Interaction 501 error and retry",
+      "status": "PASS",
+      "evidence": {
+        "arabic_message": "هذه الخدمة غير متاحة حاليًا. يمكنك المحاولة لاحقًا. يمكنك الضغط على «افحص التداخلات» لإعادة المحاولة.",
+        "retry_succeeded": true
+      },
+      "seconds": 1.67
+    },
+    {
+      "name": "Interaction 503 error and retry",
+      "status": "PASS",
+      "evidence": {
+        "arabic_message": "الخدمة غير متاحة مؤقتًا. يُرجى المحاولة مرة أخرى بعد قليل. يمكنك الضغط على «افحص التداخلات» لإعادة المحاولة.",
+        "retry_succeeded": true
+      },
+      "seconds": 2.33
+    },
+    {
+      "name": "Interaction 404 error and retry",
+      "status": "PASS",
+      "evidence": {
+        "arabic_message": "لم يتم العثور على البيانات المطلوبة. راجع البحث أو ارجع لصفحة الأدوية. يمكنك الضغط على «افحص التداخلات» لإعادة المحاولة.",
+        "retry_succeeded": true
+      },
+      "seconds": 1.75
+    },
+    {
+      "name": "Interaction network error and retry",
+      "status": "PASS",
+      "evidence": {
+        "arabic_message": "تعذر الاتصال بالخادم. تحقق من اتصالك بالإنترنت وحاول مرة أخرى. يمكنك الضغط على «افحص التداخلات» لإعادة المحاولة.",
+        "retry_succeeded": true
+      },
+      "seconds": 2.61
+    },
+    {
+      "name": "Interaction timeout error and retry",
+      "status": "PASS",
+      "evidence": {
+        "arabic_message": "استغرق الاتصال وقتًا أطول من المعتاد. تحقق من اتصالك وحاول مرة أخرى. يمكنك الضغط على «افحص التداخلات» لإعادة المحاولة.",
+        "retry_succeeded": true
+      },
+      "seconds": 11.81
+    },
+    {
+      "name": "search-empty state",
+      "status": "PASS",
+      "evidence": {
+        "empty_state_visible": true
+      },
+      "seconds": 1.0
+    },
+    {
+      "name": "search-501 state",
+      "status": "PASS",
+      "evidence": {
+        "arabic_message": "هذه الخدمة غير متاحة حاليًا. يمكنك المحاولة لاحقًا. يمكنك الضغط على «ابحث» لإعادة المحاولة.",
+        "retry_succeeded": true
+      },
+      "seconds": 0.95
+    },
+    {
+      "name": "search-503 state",
+      "status": "PASS",
+      "evidence": {
+        "arabic_message": "الخدمة غير متاحة مؤقتًا. يُرجى المحاولة مرة أخرى بعد قليل. يمكنك الضغط على «ابحث» لإعادة المحاولة.",
+        "retry_succeeded": true
+      },
+      "seconds": 1.11
+    },
+    {
+      "name": "search-404 state",
+      "status": "PASS",
+      "evidence": {
+        "arabic_message": "لم يتم العثور على البيانات المطلوبة. راجع البحث أو ارجع لصفحة الأدوية. يمكنك الضغط على «ابحث» لإعادة المحاولة.",
+        "retry_succeeded": true
+      },
+      "seconds": 1.19
+    },
+    {
+      "name": "Selection changes cancel pending checks without stale results",
+      "status": "PASS",
+      "evidence": {
+        "stale_result_hidden": true,
+        "cancel_is_not_error": true
+      },
+      "seconds": 1.64
+    },
+    {
+      "name": "Footer and direct cross-route fragment navigation",
+      "status": "PASS",
+      "evidence": {
+        "privacy_top": 80.3125,
+        "contact_top": 80.125,
+        "cross_route_landing_hash": true
+      },
+      "seconds": 1.59
+    },
+    {
+      "name": "Ten-drug maximum",
+      "status": "PASS",
+      "evidence": {
+        "selected": 10,
+        "eleventh_disabled": true
+      },
+      "seconds": 3.83
+    }
+  ],
+  "console_errors_at_end": []
+}

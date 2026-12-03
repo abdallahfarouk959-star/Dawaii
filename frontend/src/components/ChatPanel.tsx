@@ -1,10 +1,12 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   AlertTriangle,
+  CalendarPlus,
   HeartHandshake,
   Info,
+  Pill,
   Phone,
   RotateCcw,
   Send,
@@ -12,13 +14,23 @@ import {
   WifiOff,
 } from "lucide-react";
 import { DrugCard } from "./DrugCard.tsx";
+import { ScreeningQuestionGroup } from "./ScreeningQuestionGroup.tsx";
 import { MAX_CHAT_MESSAGE_LENGTH, useChat } from "../context/ChatContext.tsx";
+import type { HealthProfile } from "../types/api.ts";
+import { DawaiiLogo } from "./DawaiiLogo.tsx";
 import { TranslatedMedicalText } from "./TranslatedMedicalText.tsx";
 
 const EXAMPLE_PROMPTS = [
   "سعر كونكور 5",
   "بديل باراسيتامول 500",
   "عندي صداع",
+];
+
+const PROFILE_QUESTIONS: { field: keyof HealthProfile; label: string }[] = [
+  { field: "adult_confirmed", label: "هل عمرك ثمانية عشر عامًا أو أكثر؟" },
+  { field: "allergies", label: "هل لديك حساسية معروفة من دواء أو مكوّن؟" },
+  { field: "chronic_conditions", label: "هل لديك أمراض مزمنة؟" },
+  { field: "regular_medicines", label: "هل تتناول أدوية بصورة مستمرة؟" },
 ];
 
 interface ChatPanelProps {
@@ -39,10 +51,24 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
     demoMode,
     submitMessage,
     handleOptionSelect,
+    handleScreeningGroup,
     handleNewChat,
+    healthProfileDraft,
+    confirmedHealthProfile,
+    hasSavedHealthProfile,
+    healthProfileNotice,
+    setHealthProfileField,
+    confirmHealthProfile,
+    clearHealthProfile,
+    activeQuestionMessageId,
   } = useChat();
 
   const bottomRef = useRef<HTMLDivElement | null>(null);
+  const [saveProfileForLater, setSaveProfileForLater] = useState(false);
+
+  useEffect(() => {
+    if (messages.length === 0) setSaveProfileForLater(false);
+  }, [messages.length]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({
@@ -79,14 +105,97 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
         aria-live="polite"
         aria-busy={loading}
         data-lenis-prevent
-        className={`min-w-0 flex-1 space-y-4 overflow-y-auto overscroll-contain [overflow-wrap:anywhere] ${
+        className={`min-w-0 flex-1 space-y-4 overflow-y-auto [overflow-wrap:anywhere] ${
           compact ? "px-1 py-2" : "py-2"
         }`}
       >
+        {(messages.length === 0 || hasSavedHealthProfile || confirmedHealthProfile || healthProfileNotice) && (
+          <section aria-label="الملف الصحي الاختياري" className="rounded-2xl border border-sage bg-card p-4 text-pine">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-bold">ملف صحي اختياري</h3>
+              {confirmedHealthProfile && (
+                <span className="text-xs">مؤكد لهذه المحادثة</span>
+              )}
+            </div>
+            {messages.length === 0 ? (
+              <>
+                <p className="mt-2 text-xs leading-6">
+                  {hasSavedHealthProfile
+                    ? "يوجد ملف محفوظ على هذا المتصفح. راجع الإجابات وأكدها قبل استخدامه في هذه المحادثة، أو امسحه."
+                    : "يمكنك تأكيد إجابات مختصرة لهذه المحادثة، أو إرسال سؤالك دون ملف صحي."}
+                  {" "}عند التأكيد تُرسل الإجابات لخادم دوائي مع رسائلك، ولا تُرسل إلى مزوّد صياغة الردود.
+                  لا تُحفظ الرسائل أو إجابات الفرز في المتصفح.
+                  {" "}هذا الملف للشخص الذي يسأل عن نفسه فقط؛ لو السؤال لشخص آخر ابدأ دون استخدام الملف.
+                </p>
+                <fieldset disabled={loading} className="mt-3 space-y-3">
+                  <legend className="sr-only">الإجابات الصحية الاختيارية</legend>
+                  {PROFILE_QUESTIONS.map(({ field, label }) => (
+                    <label key={field} className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span>{label}</span>
+                      <select
+                        value={healthProfileDraft[field]}
+                        onChange={(event) =>
+                          setHealthProfileField(field, event.target.value as HealthProfile[typeof field])
+                        }
+                        className="rounded-lg border border-sage bg-base px-3 py-2 text-pine"
+                      >
+                        <option value="unknown">غير معروف / أفضل عدم الإجابة</option>
+                        <option value="yes">نعم</option>
+                        <option value="no">لا</option>
+                      </select>
+                    </label>
+                  ))}
+                  <label className="flex items-start gap-2 text-xs leading-6">
+                    <input
+                      type="checkbox"
+                      checked={saveProfileForLater}
+                      onChange={(event) => setSaveProfileForLater(event.target.checked)}
+                      className="mt-1.5"
+                    />
+                    <span>
+                      أوافق على حفظ هذه الإجابات على هذا المتصفح لمدة ثلاثين يومًا. سأعيد تأكيدها في كل محادثة،
+                      ويمكنني مسحها. لا تختَر الحفظ على جهاز مشترك.
+                    </span>
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => confirmHealthProfile(saveProfileForLater)}
+                    className="rounded-lg bg-pine px-3 py-2 text-xs font-bold text-base disabled:opacity-50"
+                  >
+                    تأكيد الملف لهذه المحادثة
+                  </button>
+                </fieldset>
+              </>
+            ) : (
+              <p className="mt-2 text-xs leading-6">
+                {confirmedHealthProfile
+                  ? "تُرسل الإجابات المؤكدة مع الرسائل لهذه المحادثة فقط. لتعديلها ابدأ محادثة جديدة."
+                  : "الملف المحفوظ غير مستخدم في هذه المحادثة؛ يلزم تأكيده عند بدء محادثة جديدة."}
+              </p>
+            )}
+            {(hasSavedHealthProfile || confirmedHealthProfile) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSaveProfileForLater(false);
+                  clearHealthProfile();
+                }}
+                className="mt-3 text-xs font-bold underline underline-offset-2 disabled:opacity-50"
+              >
+                مسح الملف المحفوظ وإيقاف استخدامه
+              </button>
+            )}
+            {healthProfileNotice && (
+              <p role="status" aria-live="polite" className="mt-2 text-xs leading-6">
+                {healthProfileNotice}
+              </p>
+            )}
+          </section>
+        )}
         {messages.length === 0 && !loading && (
           <div className="rounded-2xl border border-sage bg-card p-5 sm:p-6">
             <div className="flex items-center gap-2.5 text-pine">
-              <img src="/logo-mark.svg" className="h-9 w-9 object-contain shrink-0" alt="دوائي" />
+              <DawaiiLogo variant="mark" className="h-9 w-9 shrink-0" />
               <h2 className="text-base font-bold text-pine">ابدأ محادثة جديدة</h2>
             </div>
             <p className="mt-2 text-sm leading-7 text-pine/85">
@@ -108,7 +217,7 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
           </div>
         )}
 
-        {messages.map((msg, index) => {
+        {messages.map((msg) => {
           if (msg.role === "user") {
             return (
               <motion.div
@@ -144,9 +253,8 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
               !isCrisis &&
               res.intent !== "SYMPTOM_GUIDE");
 
-          const isLatestMessage = index === messages.length - 1;
           const questionAnswered =
-            msg.answeredQuestionId === res.next_question?.id || !isLatestMessage;
+            msg.answeredQuestionId === res.next_question?.id || msg.id !== activeQuestionMessageId;
 
           return (
             <motion.div
@@ -241,7 +349,13 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
 
               {!isEmergency && !isCrisis && !isRefusal && (
                 <div className="rounded-2xl border border-sage bg-card p-4 sm:p-5">
-                  {res.next_question !== null ? (
+                  {(res.question_group?.length ?? 0) > 1 ? (
+                    <ScreeningQuestionGroup
+                      questions={res.question_group ?? []}
+                      disabled={questionAnswered || loading}
+                      onConfirm={(selectedYes, mode) => handleScreeningGroup(msg.id, selectedYes, mode)}
+                    />
+                  ) : res.next_question !== null ? (
                     <div>
                       <p className="text-sm font-bold leading-7 text-pine">
                         {res.next_question.text_ar}
@@ -316,9 +430,51 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
                 </div>
               )}
 
-              {(res.disclaimer?.message_ar || res.disclaimer?.message_en) && (
+              {res.suggested_actions?.length ? (
+                <div className="flex flex-wrap gap-2" aria-label="إجراءات مقترحة في الحساب">
+                  {res.suggested_actions.map((action) => {
+                    const params = new URLSearchParams({
+                      chatAction: action.type,
+                      drugId: String(action.drug_id),
+                      drugName: action.drug_name,
+                      ingredients: action.active_ingredients.join(", "),
+                    });
+                    const isReminder = action.type === "create_reminder";
+                    return (
+                      <button
+                        key={`${action.type}-${action.drug_id}`}
+                        type="button"
+                        onClick={() => {
+                          onNavigate?.();
+                          navigate(`/medications?${params.toString()}`);
+                        }}
+                        className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-forest/50 bg-base px-3 py-2 text-xs font-bold text-pine hover:bg-pine hover:text-base"
+                      >
+                        {isReminder ? <CalendarPlus className="h-4 w-4" aria-hidden="true" /> : <Pill className="h-4 w-4" aria-hidden="true" />}
+                        <span>{isReminder ? "إعداد تذكير" : "إضافة إلى أدويتي"}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : null}
+
+              {res.sources?.length > 0 && (
+                <div className="rounded-lg border border-sage px-3 py-2 text-xs leading-6 text-pine">
+                  <p className="font-bold">مصادر المعلومات</p>
+                  <ul className="list-inside list-disc">
+                    {res.sources.map((source, index) => (
+                      <li key={source.name + source.reviewed_at + index}>
+                        {source.name} — المراجع: {source.reviewed_by}؛ تاريخ المراجعة: {source.reviewed_at}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* Disclaimer */}
+              {res.disclaimer?.message_ar && (
                 <p className="px-1 text-xs font-medium leading-6 text-pine/80">
-                  <TranslatedMedicalText text={res.disclaimer.message_ar || res.disclaimer.message_en} preserveTerms={preserveTerms} />
+                  {res.disclaimer.message_ar}
                 </p>
               )}
             </motion.div>
@@ -352,7 +508,7 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
         onSubmit={handleFormSubmit}
         className="mt-3 shrink-0 border-t border-sage bg-base pt-3"
       >
-        <div className="flex items-end gap-2 rounded-2xl border border-sage/40 bg-base/60 p-2 transition-colors focus-within:border-pine focus-within:ring-2 focus-within:ring-pine/25">
+        <div className="flex items-end gap-2 rounded-2xl border border-forest/50 bg-card p-2 focus-within:border-pine">
           <textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -370,13 +526,13 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
             aria-label="رسالتك إلى دوائي"
             disabled={loading}
             dir="auto"
-            className="max-h-28 min-h-11 min-w-0 flex-1 resize-none border-0 bg-transparent px-2 py-2 text-sm text-pine placeholder:text-pine/60 outline-none focus:outline-none focus:ring-0 disabled:opacity-60"
+            className="max-h-28 min-h-[2.5rem] min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-sm text-pine placeholder:text-pine/60 focus:outline-none disabled:opacity-60"
           />
           <button
             type="submit"
             disabled={!canSend}
             aria-label="إرسال"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-pine px-4 text-xs font-bold text-base transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-pine px-4 text-xs font-bold text-base transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
           >
             <Send className="h-3.5 w-3.5" aria-hidden="true" />
             <span>إرسال</span>

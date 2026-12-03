@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-01",
+  "memory_only_chat_state": true,
+  "browser_storage_references": [],
+  "chat_state_fields": [
+    "answers",
+    "symptom_id"
+  ],
+  "chat_state_default_isolation_and_json_roundtrip": "passed",
+  "schema_type_parity": "types in sync",
+  "focused_pytest": {
+    "command": "python -B -m pytest tests/test_schemas.py tests/test_triage.py scripts/test_otc_product_gate.py -q -p no:cacheprovider",
+    "result": "passed",
+    "collection": "102 tests collected in 0.18s",
+    "warning": "Pre-existing Starlette/httpx deprecation warning"
+  },
+  "changed_files": [
+    "backend/tests/fixtures/triage/rules.yaml",
+    "backend/tests/test_triage.py"
+  ],
+  "change_reason": "Preserve fail-closed rejection of a symptom with an unloaded candidate while keeping the positive fixture valid and adding an explicit negative regression.",
+  "frontend_build": {
+    "result": "blocked_by_missing_dependencies",
+    "build_attempt": "npm run build",
+    "offline_install_attempt": "npm install --offline --ignore-scripts --package-lock=false",
+    "offline_install_result": "ENOTCACHED for @types/leaflet; node_modules may be partial",
+    "manifest_or_lock_changed": false,
+    "final_result": "passed_after_dependency_setup",
+    "final_command": "npm.cmd run build",
+    "final_exit_code": 0
+  },
+  "sha256": {
+    "frontend/src/context/ChatContext.tsx": "a3daa267623b575cf79248bb52a97d33a1b614ca8ca39555ec55898ae61694fd",
+    "frontend/src/types/api.ts": "a8274fef56c741d6fef608070bf9d4c1999c811f9a9c21575d45465b29d678a5",
+    "backend/app/schemas.py": "8806876291e66dcf9da8cb2195d9fe9ddd5286e63ef9e80cf708c0be8feaad69",
+    "backend/tests/fixtures/triage/rules.yaml": "951c4a891ceb400c8c14118f554d0cb8ac328d936a1714c4c14bef9bb326efda",
+    "backend/tests/test_triage.py": "b3aae89200e4618418c0da5f0c35a0c9d525fb64f466e518e9d03a3a20cee240"
+  },
+  "final_validation_artifact": "data/safety/catalog_followup_validation_20261201.json"
+}

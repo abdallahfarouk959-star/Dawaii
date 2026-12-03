@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Bell, CalendarDays, Check, CheckCircle2, CircleDashed, Clock3, LoaderCircle, Pause, Pill, Play, Plus, Search, SkipForward, Trash2, X } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Navbar } from "../components/Navbar.tsx";
 import { SupabaseConfigurationNotice } from "../components/ProtectedPatientRoute.tsx";
 import { ConfirmDeleteModal } from "../components/common/ConfirmDeleteModal.tsx";
@@ -13,6 +13,13 @@ import type { SearchItem } from "../types/api.ts";
 const fieldWrapperClass = "rounded-2xl border border-sage/40 bg-base/60 px-3 transition-colors focus-within:border-pine focus-within:ring-2 focus-within:ring-pine/25";
 const fieldClass = "min-h-[44px] w-full min-w-0 flex-1 border-0 bg-transparent py-2.5 text-sm text-pine placeholder:text-forest/65 outline-none focus:outline-none focus:ring-0";
 const buttonClass = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-sage/50 px-3 py-2 text-sm font-semibold text-pine transition-colors hover:bg-base disabled:cursor-not-allowed disabled:opacity-55";
+
+interface SuggestedMedicationDraft {
+  action: "add_medication" | "create_reminder";
+  drugId: number;
+  drugName: string;
+  ingredients: string[];
+}
 
 function dateLabel(date: string) {
   return new Intl.DateTimeFormat("ar-EG", {
@@ -29,20 +36,20 @@ function StatusTag({ status }: { status: DoseStatus | undefined }) {
   return <span className="inline-flex items-center gap-1 rounded-full border border-sage/50 px-2.5 py-1 text-xs text-forest"><CircleDashed className="h-3.5 w-3.5" />بانتظار الجرعة</span>;
 }
 
-function AddMedicationDialog({ onClose }: { onClose: () => void }) {
+function AddMedicationDialog({ onClose, initialDrug }: { onClose: () => void; initialDrug?: SuggestedMedicationDraft }) {
   const { addMedication, todayDate } = usePatient();
   useLockBodyScroll(true);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialDrug?.drugName ?? "");
   const [results, setResults] = useState<SearchItem[]>([]);
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
   const [selectedDrug, setSelectedDrug] = useState<SearchItem | null>(null);
-  const [manualEntry, setManualEntry] = useState(false);
-  const [drugName, setDrugName] = useState("");
-  const [productId, setProductId] = useState<number | null>(null);
-  const [activeIngredient, setActiveIngredient] = useState("");
+  const [manualEntry, setManualEntry] = useState(Boolean(initialDrug));
+  const [drugName, setDrugName] = useState(initialDrug?.drugName ?? "");
+  const [productId, setProductId] = useState<number | null>(initialDrug?.drugId ?? null);
+  const [activeIngredient, setActiveIngredient] = useState(initialDrug?.ingredients.join(", ") ?? "");
   const [dosage, setDosage] = useState("");
-  const [times, setTimes] = useState(["08:00"]);
+  const [times, setTimes] = useState(initialDrug ? [""] : ["08:00"]);
   const [startDate, setStartDate] = useState(todayDate);
   const [endDate, setEndDate] = useState("");
   const [notes, setNotes] = useState("");
@@ -137,7 +144,9 @@ function AddMedicationDialog({ onClose }: { onClose: () => void }) {
         <header className="flex shrink-0 items-start justify-between gap-4 px-4 pt-4 sm:px-7 sm:pt-7">
           <div>
             <p className="text-xs font-bold text-forest">جدولك العلاجي</p>
-            <h2 id="medication-dialog-title" className="mt-1 text-xl font-bold text-pine">إضافة دواء</h2>
+            <h2 id="medication-dialog-title" className="mt-1 text-xl font-bold text-pine">
+              {initialDrug?.action === "create_reminder" ? "إعداد تذكير لدواء" : "إضافة دواء"}
+            </h2>
           </div>
           <button type="button" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sage/50 text-forest hover:bg-base" onClick={onClose} aria-label="إغلاق نافذة إضافة الدواء"><X className="h-4 w-4" /></button>
         </header>
@@ -180,8 +189,9 @@ function AddMedicationDialog({ onClose }: { onClose: () => void }) {
                   setResults([]);
                 }}>{manualEntry ? "العودة إلى البحث في قاعدة الأدوية" : "إدخال دواء يدويًا"}</button>
                 {selectedDrug && <p className="mt-1 text-xs text-forest">تم اختيار دواء من قاعدة دوائي.</p>}
+                {initialDrug && <p className="mt-1 text-xs leading-5 text-forest">تم تمرير هوية الدواء من المساعد. راجع البيانات وحدد مواعيدك بنفسك؛ لن تُملأ جرعة تلقائياً.</p>}
               </div>
-    
+
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="text-sm font-semibold text-pine">المادة الفعالة
                   <span className={`mt-1 block ${fieldWrapperClass}`}><input value={activeIngredient} onChange={(event) => setActiveIngredient(event.target.value)} className={fieldClass} placeholder="اختياري" /></span>
@@ -196,9 +206,9 @@ function AddMedicationDialog({ onClose }: { onClose: () => void }) {
                   <span className={`mt-1 block ${fieldWrapperClass}`}><input type="date" value={endDate} min={startDate} onChange={(event) => setEndDate(event.target.value)} className={fieldClass} /></span>
                 </label>
               </div>
-    
+
               <fieldset>
-                <legend className="text-sm font-semibold text-pine">أوقات الجرعات اليومية</legend>
+                <legend className="text-sm font-semibold text-pine">{initialDrug?.action === "create_reminder" ? "مواعيد التذكير اليومية" : "أوقات الجرعات اليومية"}</legend>
                 <div className="mt-2 space-y-2">
                   {times.map((time, index) => (
                     <div key={`dose-time-${index}`} className="flex min-w-0 items-center gap-2">
@@ -212,7 +222,7 @@ function AddMedicationDialog({ onClose }: { onClose: () => void }) {
                 </div>
                 <button type="button" className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-bold text-forest hover:bg-base" onClick={() => setTimes((current) => [...current, "12:00"])}><Plus className="h-3.5 w-3.5" />إضافة وقت آخر</button>
               </fieldset>
-    
+
               <label className="block text-sm font-semibold text-pine">ملاحظات
                 <span className={`mt-1 block ${fieldWrapperClass}`}><textarea value={notes} onChange={(event) => setNotes(event.target.value)} className={`${fieldClass} min-h-24`} rows={3} placeholder="تعليمات إضافية أو ملاحظات" /></span>
               </label>
@@ -222,7 +232,7 @@ function AddMedicationDialog({ onClose }: { onClose: () => void }) {
           <footer className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-sage/30 bg-card px-4 py-3 sm:px-7">
             <button type="button" className={buttonClass} onClick={onClose}>إلغاء</button>
             <button type="submit" disabled={saving} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-pine px-5 py-2 text-sm font-bold text-base hover:opacity-90 disabled:opacity-60">
-              {saving && <LoaderCircle className="h-4 w-4 animate-spin" />}{saving ? "جارٍ الحفظ…" : "حفظ الدواء"}
+              {saving && <LoaderCircle className="h-4 w-4 animate-spin" />}{saving ? "جارٍ الحفظ…" : initialDrug?.action === "create_reminder" ? "حفظ الدواء والتذكير" : "حفظ الدواء"}
             </button>
           </footer>
         </form>
@@ -378,6 +388,7 @@ function MedicationCard({ medication, onActionError }: { medication: PatientMedi
 }
 
 export default function MedicationsPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const {
     isConfigured,
     loading,
@@ -389,9 +400,29 @@ export default function MedicationsPage() {
     setDoseStatus,
     refreshPatientData,
   } = usePatient();
-  const [dialogOpen, setDialogOpen] = useState(false);
+  const action = searchParams.get("chatAction");
+  const rawDrugId = Number(searchParams.get("drugId"));
+  const initialDrug: SuggestedMedicationDraft | undefined =
+    (action === "add_medication" || action === "create_reminder") && Number.isSafeInteger(rawDrugId) && rawDrugId > 0
+      ? {
+        action,
+        drugId: rawDrugId,
+        drugName: searchParams.get("drugName")?.slice(0, 200) ?? "",
+        ingredients: (searchParams.get("ingredients") ?? "").split(",").map((value) => value.trim()).filter(Boolean).slice(0, 16),
+      }
+      : undefined;
+  const [dialogOpen, setDialogOpen] = useState(Boolean(initialDrug));
   const [pageError, setPageError] = useState<string | null>(null);
   const [pendingDose, setPendingDose] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (initialDrug) setDialogOpen(true);
+  }, [initialDrug?.action, initialDrug?.drugId]);
+
+  const closeMedicationDialog = () => {
+    setDialogOpen(false);
+    if (searchParams.has("chatAction")) setSearchParams({}, { replace: true });
+  };
 
   const todayDoses = useMemo(() => medications
     .filter((medication) => medication.is_active && medication.start_date <= todayDate && (!medication.end_date || medication.end_date >= todayDate))
@@ -516,7 +547,7 @@ export default function MedicationsPage() {
           )}
         </section>
       </main>
-      {dialogOpen && <AddMedicationDialog onClose={() => setDialogOpen(false)} />}
+      {dialogOpen && <AddMedicationDialog key={`${initialDrug?.action ?? "manual"}-${initialDrug?.drugId ?? "new"}`} initialDrug={initialDrug} onClose={closeMedicationDialog} />}
     </div>
   );
 }

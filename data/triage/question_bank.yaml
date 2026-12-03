@@ -1,0 +1,1034 @@
+schema_version: 1
+clinical_status: PHARMACIST_REVIEWED
+runtime_status: FULL_PRODUCTION_OTC_ENABLED
+accessed_at: '2026-12-01'
+allowed_answers:
+- 'yes'
+- 'no'
+- unknown
+unknown_action: HANDOFF
+questions:
+- id: q_adult
+  text_ar: هل سن الشخص اللي بيسأل عن نفسه تمانية عشر سنة أو أكتر؟
+  gate: true
+  handoff_if:
+  - 'no'
+  symptom_ids:
+  - '*'
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: policy
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_fever
+    name: NHS - High temperature (fever) in adults
+    url: https://www.nhs.uk/symptoms/fever-in-adults/
+    section: High temperature (fever) in adults
+    section_locators:
+    - High temperature (fever) in adults
+    accessed_at: '2026-12-01'
+    http_status: 200
+  policy_note: Conservative project scope, not a universal NHS contraindication. The adult minimum age
+    comes from the explicit project policy.
+- id: q_pregnancy_breastfeeding
+  text_ar: هل في حمل أو احتمال حمل أو تخطيط للحمل، أو رضاعة طبيعية؟
+  gate: true
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - '*'
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: policy
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_pregnancy
+    name: NHS - Medicines in pregnancy
+    url: https://www.nhs.uk/pregnancy/keeping-well/medicines/
+    section: Medicines in pregnancy
+    section_locators:
+    - Medicines in pregnancy
+    accessed_at: '2026-12-01'
+    http_status: 200
+  - source_id: nhs_breastfeeding
+    name: NHS - Breastfeeding and medicines
+    url: https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-and-lifestyle/medicines/
+    section: Breastfeeding and medicines
+    section_locators:
+    - Breastfeeding and medicines
+    accessed_at: '2026-12-01'
+    http_status: 200
+  policy_note: Conservative project scope, not a universal NHS contraindication. The adult minimum age
+    comes from the explicit project policy.
+- id: q_chronic_conditions_medicines
+  text_ar: هل عندك مرض مزمن أو بتاخد أي أدوية بانتظام؟
+  gate: true
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - '*'
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: policy
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_decongestants
+    name: NHS - Decongestants
+    url: https://www.nhs.uk/medicines/decongestants/
+    section: Who can and cannot use decongestants
+    section_locators:
+    - Who can and cannot use decongestants
+    accessed_at: '2026-12-01'
+    http_status: 200
+  policy_note: Conservative project scope, not a universal NHS contraindication. The adult minimum age
+    comes from the explicit project policy.
+- id: q_medicine_allergy
+  text_ar: هل عندك حساسية دوائية معروفة أو سبق حصل لك تحسس شديد؟
+  gate: true
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - '*'
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: policy
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_anaphylaxis
+    name: NHS - Anaphylaxis
+    url: https://www.nhs.uk/conditions/anaphylaxis/
+    section: Causes of anaphylaxis; Things you can do to help prevent anaphylaxis
+    section_locators:
+    - Causes of anaphylaxis
+    - Things you can do to help prevent anaphylaxis
+    accessed_at: '2026-12-01'
+    http_status: 200
+  policy_note: Conservative project scope, not a universal NHS contraindication. The adult minimum age
+    comes from the explicit project policy.
+- id: q_headache_jaw_scalp
+  text_ar: هل الصداع معاه وجع في الفك وقت الأكل أو فروة راس حساسة أو مؤلمة؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - headache
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_headaches
+    name: NHS - Headaches
+    url: https://www.nhs.uk/symptoms/headaches/
+    section: 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    section_locators:
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_headache_vomit_vision
+  text_ar: هل الصداع معاه قيء أو مشكلة في العين أو النظر؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - headache
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_headaches
+    name: NHS - Headaches
+    url: https://www.nhs.uk/symptoms/headaches/
+    section: 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    section_locators:
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_headache_triggers
+  text_ar: هل الصداع بيظهر أو بيزيد مع الكحة أو الانحناء أو المجهود؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - headache
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_headaches
+    name: NHS - Headaches
+    url: https://www.nhs.uk/symptoms/headaches/
+    section: 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    section_locators:
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_headache_persistent
+  text_ar: هل الصداع بيتكرر أو بيزيد، أو الرعاية الذاتية مش بتساعد؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - headache
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_headaches
+    name: NHS - Headaches
+    url: https://www.nhs.uk/symptoms/headaches/
+    section: 'Non-urgent advice: See a GP if:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_fever_not_improving
+  text_ar: هل السخونية مش بتتحسن أو بتزيد رغم الرعاية في البيت؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - fever
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_fever
+    name: NHS - High temperature (fever) in adults
+    url: https://www.nhs.uk/symptoms/fever-in-adults/
+    section: 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if you have:'
+    section_locators:
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if you have:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_reflux_most_days
+  text_ar: هل الحموضة بتحصل أغلب الأيام؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - reflux
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_reflux
+    name: NHS - Heartburn and acid reflux
+    url: https://www.nhs.uk/conditions/heartburn-and-acid-reflux/
+    section: 'Non-urgent advice: See a GP if:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_reflux_alarm
+  text_ar: هل الأكل بيعلق أو البلع صعب، أو في قيء متكرر أو نقص وزن من غير قصد؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - reflux
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_reflux
+    name: NHS - Heartburn and acid reflux
+    url: https://www.nhs.uk/conditions/heartburn-and-acid-reflux/
+    section: 'Non-urgent advice: See a GP if:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_reflux_no_improvement
+  text_ar: هل الحموضة مش بتتحسن بالرعاية الذاتية أو بعلاج الصيدلي، أو الأعراض بتسوء؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - reflux
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_reflux
+    name: NHS - Heartburn and acid reflux
+    url: https://www.nhs.uk/conditions/heartburn-and-acid-reflux/
+    section: 'Non-urgent advice: See a GP if:; Treatment for heartburn and acid reflux from a GP'
+    section_locators:
+    - 'Non-urgent advice: See a GP if:'
+    - Treatment for heartburn and acid reflux from a GP
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_diarrhoea_fluids
+  text_ar: هل مش قادر تحتفظ بالسوائل، أو علامات الجفاف مستمرة رغم تعويض السوائل؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - diarrhoea
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_diarrhoea
+    name: NHS - Diarrhoea and vomiting
+    url: https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/
+    section: 'Urgent advice: Call 111 now if:'
+    section_locators:
+    - 'Urgent advice: Call 111 now if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_diarrhoea_blood
+  text_ar: هل في دم في الإسهال أو نزيف من فتحة الشرج؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - diarrhoea
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_diarrhoea
+    name: NHS - Diarrhoea and vomiting
+    url: https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/
+    section: 'Urgent advice: Call 111 now if:'
+    section_locators:
+    - 'Urgent advice: Call 111 now if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_diarrhoea_duration
+  text_ar: هل الإسهال مستمر أكتر من سبعة أيام أو القيء أكتر من يومين؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - diarrhoea
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_diarrhoea
+    name: NHS - Diarrhoea and vomiting
+    url: https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/
+    section: 'Urgent advice: Call 111 now if:'
+    section_locators:
+    - 'Urgent advice: Call 111 now if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_constipation_alarm
+  text_ar: هل في دم في البراز أو نقص وزن من غير قصد أو تعب مستمر؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - constipation
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_constipation
+    name: NHS - Constipation
+    url: https://www.nhs.uk/conditions/constipation/
+    section: 'Non-urgent advice: See a GP if you:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if you:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_constipation_persistent
+  text_ar: هل الإمساك أو الانتفاخ بيتكرر أو مش بيتحسن، أو عادة التبرز اتغيرت فجأة؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - constipation
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_constipation
+    name: NHS - Constipation
+    url: https://www.nhs.uk/conditions/constipation/
+    section: 'Non-urgent advice: See a GP if you:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if you:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_constipation_medicine
+  text_ar: هل الإمساك بدأ مع دواء موصوف أو في شك إن دواء سبب المشكلة؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - constipation
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_constipation
+    name: NHS - Constipation
+    url: https://www.nhs.uk/conditions/constipation/
+    section: 'Non-urgent advice: See a GP if you:; What causes constipation'
+    section_locators:
+    - 'Non-urgent advice: See a GP if you:'
+    - What causes constipation
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_abdomen_worsening
+  text_ar: هل ألم البطن بيزيد أو بيرجع، أو مستمر ومش بيروح؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - abdominal_pain
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_abdominal
+    name: NHS - Stomach ache
+    url: https://www.nhs.uk/symptoms/stomach-ache/
+    section: 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:; Non-urgent
+      advice: See a GP if:'
+    section_locators:
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_abdomen_associated
+  text_ar: هل ألم البطن معاه نزيف أو إفرازات مهبلية غير معتادة، أو إسهال أو قيء مستمر؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - abdominal_pain
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_abdominal
+    name: NHS - Stomach ache
+    url: https://www.nhs.uk/symptoms/stomach-ache/
+    section: 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    section_locators:
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_rhinitis_asthma
+  text_ar: هل أعراض الربو بتسوء مع أعراض الحساسية؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - allergic_rhinitis
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_rhinitis
+    name: NHS - Allergic rhinitis
+    url: https://www.nhs.uk/conditions/allergic-rhinitis/
+    section: 'Non-urgent advice: See a GP if:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_rhinitis_daily_life
+  text_ar: هل أعراض الحساسية مأثرة على النوم أو نشاطك اليومي؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - allergic_rhinitis
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_rhinitis
+    name: NHS - Allergic rhinitis
+    url: https://www.nhs.uk/conditions/allergic-rhinitis/
+    section: 'Non-urgent advice: See a GP if:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_rhinitis_unclear
+  text_ar: هل سبب الأعراض مش واضح أو علاج الصيدلي ما ساعدش أو الأعراض بتزيد؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - allergic_rhinitis
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_rhinitis
+    name: NHS - Allergic rhinitis
+    url: https://www.nhs.uk/conditions/allergic-rhinitis/
+    section: 'Non-urgent advice: See a GP if:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_eye_pain_contact_lens
+  text_ar: هل العين الحمرا مؤلمة جدًا، أو بتلبس عدسات لاصقة والعين حمرا؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - allergic_eyes
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_eye
+    name: NHS - Red eye
+    url: https://www.nhs.uk/symptoms/red-eye/
+    section: 'Urgent advice: Ask for an urgent appointment with a GP or optician, or get help from NHS
+      111 if:'
+    section_locators:
+    - 'Urgent advice: Ask for an urgent appointment with a GP or optician, or get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_eye_persistent_discharge
+  text_ar: هل في إفرازات لزجة أو مشكلة مستمرة في الجفن أو الرموش؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - allergic_eyes
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_eye
+    name: NHS - Red eye
+    url: https://www.nhs.uk/symptoms/red-eye/
+    section: 'Non-urgent advice: See a GP or optician if:'
+    section_locators:
+    - 'Non-urgent advice: See a GP or optician if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_cough_urgent
+  text_ar: هل الكحة شديدة أو بتزيد بسرعة، أو معاها وجع صدر أو ضيق نفس أو دم أو إحساس شديد بالتعب؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - dry_cough
+  - productive_cough
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_cough
+    name: NHS - Cough
+    url: https://www.nhs.uk/symptoms/cough/
+    section: 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    section_locators:
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_cough_duration
+  text_ar: هل الكحة مستمرة أكتر من تلات أسابيع؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - dry_cough
+  - productive_cough
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_cough
+    name: NHS - Cough
+    url: https://www.nhs.uk/symptoms/cough/
+    section: 'Non-urgent advice: See a GP if:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_cough_weight_immunity
+  text_ar: هل في نقص وزن من غير قصد أو ضعف في المناعة؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - dry_cough
+  - productive_cough
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_cough
+    name: NHS - Cough
+    url: https://www.nhs.uk/symptoms/cough/
+    section: 'Non-urgent advice: See a GP if:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_cough_phlegm
+  text_ar: هل الكحة معاها بلغم؟
+  gate: false
+  handoff_if: []
+  symptom_ids:
+  - dry_cough
+  - productive_cough
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clarification
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_cough
+    name: NHS - Cough
+    url: https://www.nhs.uk/symptoms/cough/
+    section: Cough
+    section_locators:
+    - Cough
+    accessed_at: '2026-12-01'
+    http_status: 200
+  proposed_branch:
+    'yes': productive_cough
+    'no': dry_cough
+    unknown: HANDOFF
+    diagnostic: false
+- id: q_nasal_severe
+  text_ar: هل تعبان جدًا، أو الألم مش بيتحسن، أو الأعراض بتزيد، أو عندك ضعف مناعة؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - nasal_congestion
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_sinusitis
+    name: NHS - Sinusitis (sinus infection)
+    url: https://www.nhs.uk/conditions/sinusitis-sinus-infection/
+    section: 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    section_locators:
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_nasal_duration
+  text_ar: هل أعراض الجيوب ما اتحسنتش بعد تلات أسابيع رعاية ذاتية أو أسبوع علاج من الصيدلي أو الطبيب؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - nasal_congestion
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_sinusitis
+    name: NHS - Sinusitis (sinus infection)
+    url: https://www.nhs.uk/conditions/sinusitis-sinus-infection/
+    section: 'Non-urgent advice: See a pharmacist if:'
+    section_locators:
+    - 'Non-urgent advice: See a pharmacist if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_nasal_recurring
+  text_ar: هل أعراض انسداد الأنف أو الجيوب بتتكرر باستمرار؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - nasal_congestion
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_sinusitis
+    name: NHS - Sinusitis (sinus infection)
+    url: https://www.nhs.uk/conditions/sinusitis-sinus-infection/
+    section: 'Non-urgent advice: See a pharmacist if:'
+    section_locators:
+    - 'Non-urgent advice: See a pharmacist if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_muscle_worsening
+  text_ar: هل الألم شديد أو بيزيد، أو التورم أو الكدمات كبيرة أو بتزيد؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - muscle_pain
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_sprains
+    name: NHS - Sprains and strains
+    url: https://www.nhs.uk/conditions/sprains-and-strains/
+    section: 'Urgent advice: Get help from NHS 111 if:'
+    section_locators:
+    - 'Urgent advice: Get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_muscle_function
+  text_ar: هل صعب تتحرك أو تمشي خطوات قليلة أو تحط وزن على مكان الإصابة؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - muscle_pain
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_sprains
+    name: NHS - Sprains and strains
+    url: https://www.nhs.uk/conditions/sprains-and-strains/
+    section: 'Urgent advice: Get help from NHS 111 if:'
+    section_locators:
+    - 'Urgent advice: Get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_muscle_fever
+  text_ar: هل في سخونية شديدة أو رعشة مع ألم العضلات أو الإصابة؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - muscle_pain
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_sprains
+    name: NHS - Sprains and strains
+    url: https://www.nhs.uk/conditions/sprains-and-strains/
+    section: 'Urgent advice: Get help from NHS 111 if:'
+    section_locators:
+    - 'Urgent advice: Get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_muscle_unclear
+  text_ar: هل ألم العضلات من غير سبب واضح، أو مش بيتحسن بالرعاية الذاتية؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - muscle_pain
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: policy
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_sprains
+    name: NHS - Sprains and strains
+    url: https://www.nhs.uk/conditions/sprains-and-strains/
+    section: 'Urgent advice: Get help from NHS 111 if:'
+    section_locators:
+    - 'Urgent advice: Get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  policy_note: Conservative project scope, not a universal NHS contraindication. The adult minimum age
+    comes from the explicit project policy.
+- id: q_joint_hot_fever
+  text_ar: هل الجلد حوالين المفصل وارم وساخن، أو ألم المفصل معاه سخونية أو رعشة أو إحساس بالتعب؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - joint_pain
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_joint
+    name: NHS - Joint pain
+    url: https://www.nhs.uk/symptoms/joint-pain/
+    section: 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    section_locators:
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_joint_persistent
+  text_ar: هل ألم المفصل مأثر على النوم أو النشاط، أو بيزيد أو بيرجع، أو ما اتحسنش خلال أسبوعين؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - joint_pain
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_joint
+    name: NHS - Joint pain
+    url: https://www.nhs.uk/symptoms/joint-pain/
+    section: 'Non-urgent advice: See a GP if:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_joint_morning_stiffness
+  text_ar: هل تيبس المفصل بعد الاستيقاظ بيستمر أكتر من نص ساعة؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  symptom_ids:
+  - joint_pain
+  clinical_status: PHARMACIST_REVIEWED
+  purpose: clinical_referral
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_joint
+    name: NHS - Joint pain
+    url: https://www.nhs.uk/symptoms/joint-pain/
+    section: 'Non-urgent advice: See a GP if:'
+    section_locators:
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_nsaid_risk
+  text_ar: هل سبق حصلت قرحة أو نزيف بالمعدة، أو مشكلة بالكلى أو القلب، أو ربو أو حساسية مع المسكنات، أو
+    في جفاف دلوقتي؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  unknown_action: HANDOFF
+  symptom_ids:
+  - muscle_pain
+  - joint_pain
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_sprains
+    name: NHS - Sprains and strains
+    url: https://www.nhs.uk/conditions/sprains-and-strains/
+    section: 'Sprains and strains; Urgent advice: Get help from NHS 111 if:; Non-urgent advice: See a
+      GP if:'
+    section_locators:
+    - Sprains and strains
+    - 'Urgent advice: Get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_diarrhoea_otc_exclusions
+  text_ar: هل الإسهال مستمر أكتر من يومين، أو معاه سخونية أو انتفاخ شديد، أو بدأ بعد مضاد حيوي، أو عندك
+    التهاب بالأمعاء؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  unknown_action: HANDOFF
+  symptom_ids:
+  - diarrhoea
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_diarrhoea
+    name: NHS - Diarrhoea and vomiting
+    url: https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/
+    section: 'Diarrhoea and vomiting; Urgent advice: Call 111 now if:'
+    section_locators:
+    - Diarrhoea and vomiting
+    - 'Urgent advice: Call 111 now if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_abdomen_gas
+  text_ar: هل الوجع بسيط ومرتبط بانتفاخ وغازات، وبيتحسن بعد خروج الغازات؟
+  gate: false
+  handoff_if:
+  - 'no'
+  unknown_action: HANDOFF
+  symptom_ids:
+  - abdominal_pain
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_abdominal
+    name: NHS - Stomach ache
+    url: https://www.nhs.uk/symptoms/stomach-ache/
+    section: 'Stomach ache; Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:;
+      Non-urgent advice: See a GP if:'
+    section_locators:
+    - Stomach ache
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_eye_allergy_pattern
+  text_ar: هل في حكة ودموع بالعينين مع بعض، ومعاهم عطس أو رشح أو حكة بالأنف بسبب حساسية معروفة، من غير
+    ألم أو تغير في النظر؟
+  gate: false
+  handoff_if:
+  - 'no'
+  unknown_action: HANDOFF
+  symptom_ids:
+  - allergic_eyes
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_eye
+    name: NHS - Red eye
+    url: https://www.nhs.uk/symptoms/red-eye/
+    section: 'Red eye; Urgent advice: Ask for an urgent appointment with a GP or optician, or get help
+      from NHS 111 if:; Non-urgent advice: See a GP or optician if:'
+    section_locators:
+    - Red eye
+    - 'Urgent advice: Ask for an urgent appointment with a GP or optician, or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a GP or optician if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+  - source_id: nhs_rhinitis
+    name: NHS - Allergic rhinitis
+    url: https://www.nhs.uk/conditions/allergic-rhinitis/
+    section: 'Allergic rhinitis; Non-urgent advice: See a GP if:'
+    section_locators:
+    - Allergic rhinitis
+    - 'Non-urgent advice: See a GP if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: q_nasal_otc_duration
+  text_ar: هل استخدمت بخاخ أو نقط مزيلة لاحتقان الأنف لمدة طويلة، أو الأعراض رجعت بعد إيقافها؟
+  gate: false
+  handoff_if:
+  - 'yes'
+  unknown_action: HANDOFF
+  symptom_ids:
+  - nasal_congestion
+  clinical_status: PHARMACIST_REVIEWED
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_sinusitis
+    name: NHS - Sinusitis (sinus infection)
+    url: https://www.nhs.uk/conditions/sinusitis-sinus-infection/
+    section: 'Sinusitis (sinus infection); Urgent advice: Ask for an urgent GP appointment or get help
+      from NHS 111 if:; Non-urgent advice: See a pharmacist if:'
+    section_locators:
+    - Sinusitis (sinus infection)
+    - 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'
+    - 'Non-urgent advice: See a pharmacist if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+review:
+  reviewed_by: Ahmed Mostafa
+  reviewed_at: '2026-12-02'

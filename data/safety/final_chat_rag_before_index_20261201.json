@@ -1,0 +1,10 @@
+{
+  "input_sha256": {
+    "data/dawai.db": "a782ebeb5a2c938615ea926f7f478cf317591c07401fd9f2aab4cbb88bcebbfc",
+    "backend/rag.db": "b6dbb643bf73b47fb5a0fa2b8b8746b2dbd287ec735d953cda4c600a5a85fa87",
+    "data/processed/rag_documents.jsonl": "addb626d98df5bc443c93af153df5fc7834f27c197e96b9f5023bc578d0b42f0",
+    "data/processed/rag_documents.jsonl.gz": "cc21f8ca1b5b658fbc169534a47dc8b42c5c2a245dec13bb472103e12b4a9b5a"
+  },
+  "index_backup": "data\\safety\\rag.before-final-delivery-20261201.db",
+  "index_backup_sha256": "b6dbb643bf73b47fb5a0fa2b8b8746b2dbd287ec735d953cda4c600a5a85fa87"
+}

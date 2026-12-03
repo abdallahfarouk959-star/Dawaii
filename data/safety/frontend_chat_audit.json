@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-01",
+  "wire_contract_compatible": true,
+  "audited_files": {
+    "frontend/src/pages/ChatPage.tsx": "2cc31edb6fa61018d337777eb6364cc2cd42717b3ba0bd02fe0bac1f8efdb743",
+    "frontend/src/components/ChatPanel.tsx": "9c8d789a62a72ed3b77985339eb8686e8e1c988409740c15d38c62fa5777232b",
+    "frontend/src/components/ChatWidget.tsx": "fe582b690397104dfe692b0d32309ff16afc1648f533aa60cdad87da0da05c8a",
+    "frontend/src/services/dawaiApi.ts": "2b846d9fba1cc855e6a8ed54cf85c6e568ff5c227022c9b4881e78ec7d3f1211",
+    "frontend/src/context/ChatContext.tsx": "a3daa267623b575cf79248bb52a97d33a1b614ca8ca39555ec55898ae61694fd",
+    "frontend/src/types/api.ts": "a8274fef56c741d6fef608070bf9d4c1999c811f9a9c21575d45465b29d678a5"
+  },
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/chat",
+    "content_type": "application/json",
+    "body_fields": [
+      "message",
+      "state"
+    ],
+    "message_trimmed_length": [
+      1,
+      500
+    ]
+  },
+  "success_envelope": {
+    "success": true,
+    "data": "ChatResponse"
+  },
+  "error_envelope": {
+    "success": false,
+    "error": {
+      "code": "string",
+      "message": "string",
+      "details": "array"
+    }
+  },
+  "shared_ui": "ChatPage and ChatWidget share ChatContext and ChatPanel; widget hidden on dedicated /chat page.",
+  "frontend_changes_applied": false,
+  "findings": [
+    {
+      "id": "SOURCES_NOT_RENDERED",
+      "files": [
+        "frontend/src/components/ChatPanel.tsx:279-282",
+        "frontend/src/types/api.ts:228-265"
+      ],
+      "severity": "readiness_gap",
+      "observation": "RAG sources exist in the response/types but ChatPanel never reads res.sources.",
+      "proposed_change": "Render an escaped text list beneath sourced answers using name, reviewed_by and reviewed_at when res.sources is nonempty. No API change is required.",
+      "approval_required": true
+    },
+    {
+      "id": "FAILED_QUESTION_RETRY_DISABLED",
+      "files": [
+        "frontend/src/context/ChatContext.tsx:146-169",
+        "frontend/src/components/ChatPanel.tsx:143-145",
+        "frontend/src/components/ChatPanel.tsx:254"
+      ],
+      "severity": "retry_usability",
+      "observation": "Question is marked answered before the request succeeds; !isLatestMessage also disables the older question once the user message is appended, including failure.",
+      "proposed_change": "Return an explicit success/failure result from submitMessage, track the active unanswered question, and allow retry after failure while disabling during a request and after successful answer. Merely delaying answeredQuestionId is insufficient unless the !isLatestMessage condition is addressed too.",
+      "approval_required": true
+    },
+    {
+      "id": "HARDCODED_TELEPHONE_LINKS",
+      "files": [
+        "frontend/src/components/ChatPanel.tsx:175-212"
+      ],
+      "severity": "configuration_alignment",
+      "observation": "Emergency/crisis links hardcode 123 and 16328; the backend emergency message follows DAWAI_EMERGENCY_NUMBER. These numbers were inspected as code literals, not medically verified.",
+      "proposed_change": "Use explicit reviewed frontend deployment configuration consistent with the backend, and hide unconfigured telephone links. Do not infer a telephone number by parsing medical answer text. Any public API extension would require separate contract approval.",
+      "approval_required": true
+    },
+    {
+      "id": "DEMO_FALLBACK_CAN_MASK_BACKEND_OUTAGE",
+      "files": [
+        "frontend/src/services/dawaiApi.ts:103-123",
+        "frontend/src/services/dawaiApi.ts:333-342"
+      ],
+      "severity": "test_observability",
+      "observation": "Network failures and reserved501 may use local mockChat; a demo banner is shown. Successful mock responses do not establish backend readiness.",
+      "proposed_change": "Consider an explicit production-disabled demo setting; readiness tests use the real backend with no mocks.",
+      "approval_required": true
+    }
+  ],
+  "content_availability": {
+    "reviewed_knowledge_cards": 0,
+    "reviewed_triage_rules": 0,
+    "expected_symptom_result": "200 with refused=true and refusal_reason=SYMPTOM_UNAVAILABLE",
+    "note": "Source/link review metadata does not create reviewed questions, red flags, rules or knowledge cards."
+  }
+}

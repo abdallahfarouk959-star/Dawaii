@@ -1,0 +1,3670 @@
+{
+  "base_url": "http://127.0.0.1:4173",
+  "checked_at_utc": "2026-12-01T18:35:54Z",
+  "source_checks": {
+    "protected_files": {
+      "frontend/src/pages/LandingPage.tsx": true,
+      "frontend/src/components/ChatWidget.tsx": true,
+      "frontend/src/components/reactbits/MagneticPill.tsx": true,
+      "frontend/src/components/reactbits/ArabicWordReveal.tsx": true
+    },
+    "no_background_animation_or_listeners": true,
+    "no_css_animation_or_transition": true
+  },
+  "pages": [
+    {
+      "width": 360,
+      "animated_styles": [],
+      "animations": [],
+      "canvas_count": 0,
+      "chat_count": 1,
+      "content": [
+        {
+          "bounds": {
+            "bottom": 344.140625,
+            "height": 132.28125,
+            "right": 336,
+            "width": 312,
+            "x": 24,
+            "y": 211.859375
+          },
+          "tag": "H1",
+          "text": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام"
+        },
+        {
+          "bounds": {
+            "bottom": 484.234375,
+            "height": 104,
+            "right": 336,
+            "width": 312,
+            "x": 24,
+            "y": 380.234375
+          },
+          "tag": "P",
+          "text": "نقارن الأدوية في السوق المصري بناء على تطابق المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق من اسم الدواء أو صورة الروشتة بدون تخمين."
+        },
+        {
+          "bounds": {
+            "bottom": 580.234375,
+            "height": 48,
+            "right": 256.953125,
+            "width": 153.90625,
+            "x": 103.046875,
+            "y": 532.234375
+          },
+          "tag": "BUTTON",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "bounds": {
+            "bottom": 644.234375,
+            "height": 48,
+            "right": 266.9375,
+            "width": 173.875,
+            "x": 93.0625,
+            "y": 596.234375
+          },
+          "tag": "A",
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "bounds": {
+            "bottom": 708.234375,
+            "height": 48,
+            "right": 255.703125,
+            "width": 151.390625,
+            "x": 104.3125,
+            "y": 660.234375
+          },
+          "tag": "A",
+          "text": "أقرب صيدلية"
+        },
+        {
+          "bounds": {
+            "bottom": 772.234375,
+            "height": 48,
+            "right": 260.1875,
+            "width": 160.375,
+            "x": 99.8125,
+            "y": 724.234375
+          },
+          "tag": "BUTTON",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "ctas": [
+        {
+          "height": 48,
+          "href": null,
+          "label": "ابحث عن دواء",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "height": 48,
+          "href": "/categories",
+          "label": null,
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "height": 48,
+          "href": "/pharmacies",
+          "label": null,
+          "text": "أقرب صيدلية"
+        },
+        {
+          "height": 48,
+          "href": null,
+          "label": "امسح الروشتة",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "document_width": 360,
+      "heading": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام",
+      "hero": {
+        "bottom": 900,
+        "height": 836,
+        "right": 360,
+        "width": 360,
+        "x": 0,
+        "y": 64
+      },
+      "interactive_children": 0,
+      "root": {
+        "bottom": 900,
+        "height": 836,
+        "right": 360,
+        "width": 360,
+        "x": 0,
+        "y": 64
+      },
+      "root_aria_hidden": "true",
+      "root_pointer_events": "none",
+      "root_user_select": "none",
+      "shapes": [
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 146.94439697265625,
+            "height": 53.88878631591797,
+            "right": 82.94439125061035,
+            "width": 53.88877868652344,
+            "x": 29.055612564086914,
+            "y": 93.05561065673828
+          },
+          "focusable": "false",
+          "kind": "capsule",
+          "opacity": 0.26,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.965926, -0.258819, 0.258819, 0.965926, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 131.14443969726562,
+            "height": 36.28888702392578,
+            "right": 198.1444549560547,
+            "width": 36.288909912109375,
+            "x": 161.8555450439453,
+            "y": 94.85555267333984
+          },
+          "focusable": "false",
+          "kind": "blister",
+          "opacity": 0.22,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -17, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 145.48602294921875,
+            "height": 50.97205352783203,
+            "right": 329.48602294921875,
+            "width": 50.9720458984375,
+            "x": 278.51397705078125,
+            "y": 94.51396942138672
+          },
+          "focusable": "false",
+          "kind": "dropper",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.984808, 0.173648, -0.173648, 0.984808, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 869.4860229492188,
+            "height": 50.9720458984375,
+            "right": 81.48603057861328,
+            "width": 50.97206115722656,
+            "x": 30.51396942138672,
+            "y": 818.5139770507812
+          },
+          "focusable": "false",
+          "kind": "oval",
+          "opacity": 0.22,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.984808, -0.173648, 0.173648, 0.984808, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 868,
+            "height": 34,
+            "right": 197,
+            "width": 34,
+            "x": 163,
+            "y": 834
+          },
+          "focusable": "false",
+          "kind": "cross",
+          "opacity": 0.18,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(1, 0, 0, 1, -17, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 870.494873046875,
+            "height": 48.98974609375,
+            "right": 330.4949035644531,
+            "width": 48.98980712890625,
+            "x": 281.5050964355469,
+            "y": 821.505126953125
+          },
+          "focusable": "false",
+          "kind": "round",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.965926, 0.258819, -0.258819, 0.965926, 0, 0)",
+          "user_select": "none"
+        }
+      ],
+      "svg_animation_tags": 0,
+      "unexpected_pointer_targets": [],
+      "viewport": 360,
+      "boxes": [
+        {
+          "class": "hero-medicine hero-medicine--capsule-top-left",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 753.0556030273438,
+            "left": 29.055612564086914,
+            "right": 277.05560874938965,
+            "top": 29.05561065673828
+          },
+          "kind": "capsule"
+        },
+        {
+          "class": "hero-medicine hero-medicine--blister-top-center",
+          "css_height": 34,
+          "css_width": 34,
+          "fill_opacities": [
+            0.06,
+            0.06,
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 768.8555603027344,
+            "left": 161.8555450439453,
+            "right": 161.8555450439453,
+            "top": 30.855552673339844
+          },
+          "kind": "blister"
+        },
+        {
+          "class": "hero-medicine hero-medicine--dropper-top-right",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 754.5139770507812,
+            "left": 278.51397705078125,
+            "right": 30.51397705078125,
+            "top": 30.51396942138672
+          },
+          "kind": "dropper"
+        },
+        {
+          "class": "hero-medicine hero-medicine--oval-bottom-left",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 30.51397705078125,
+            "left": 30.51396942138672,
+            "right": 278.5139694213867,
+            "top": 754.5139770507812
+          },
+          "kind": "oval"
+        },
+        {
+          "class": "hero-medicine hero-medicine--cross-bottom-center",
+          "css_height": 34,
+          "css_width": 34,
+          "fill_opacities": [
+            0.06
+          ],
+          "insets": {
+            "bottom": 32,
+            "left": 163,
+            "right": 163,
+            "top": 770
+          },
+          "kind": "cross"
+        },
+        {
+          "class": "hero-medicine hero-medicine--round-bottom-right",
+          "css_height": 40,
+          "css_width": 40,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 29.505126953125,
+            "left": 281.5050964355469,
+            "right": 29.505096435546875,
+            "top": 757.505126953125
+          },
+          "kind": "round"
+        }
+      ],
+      "dots_opacity": 0.18,
+      "minimum_content_clearance": 49.776109203429094,
+      "minimum_shape_clearance": 78.91115379333496,
+      "minimum_hero_inset": 29.05561065673828,
+      "assertions": {
+        "expected_shape_count": true,
+        "at_least_24px_hero_insets": true,
+        "at_least_12px_content_clearance": true,
+        "no_shape_pair_overlap": true,
+        "dimensions_34_to_64px": true,
+        "opacity_018_to_026_and_stroke_175": true,
+        "fills_006": true,
+        "no_horizontal_overflow": true,
+        "static_background_after_mouse": true,
+        "decorative_and_noninteractive": true,
+        "all_shapes_decorative": true,
+        "hero_copy_and_ctas_preserved": true,
+        "floating_chat_preserved": true
+      },
+      "screenshot": "D:\\Temp\\dawaii-refined-hero\\hero-360.png",
+      "console_errors": [],
+      "status": "PASS"
+    },
+    {
+      "width": 390,
+      "animated_styles": [],
+      "animations": [],
+      "canvas_count": 0,
+      "chat_count": 1,
+      "content": [
+        {
+          "bounds": {
+            "bottom": 367.09375,
+            "height": 88.1875,
+            "right": 366,
+            "width": 342,
+            "x": 24,
+            "y": 278.90625
+          },
+          "tag": "H1",
+          "text": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام"
+        },
+        {
+          "bounds": {
+            "bottom": 481.1875,
+            "height": 78,
+            "right": 366,
+            "width": 342,
+            "x": 24,
+            "y": 403.1875
+          },
+          "tag": "P",
+          "text": "نقارن الأدوية في السوق المصري بناء على تطابق المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق من اسم الدواء أو صورة الروشتة بدون تخمين."
+        },
+        {
+          "bounds": {
+            "bottom": 577.1875,
+            "height": 48,
+            "right": 271.953125,
+            "width": 153.90625,
+            "x": 118.046875,
+            "y": 529.1875
+          },
+          "tag": "BUTTON",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "bounds": {
+            "bottom": 641.1875,
+            "height": 48,
+            "right": 365.640625,
+            "width": 173.875,
+            "x": 191.765625,
+            "y": 593.1875
+          },
+          "tag": "A",
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "bounds": {
+            "bottom": 641.1875,
+            "height": 48,
+            "right": 175.765625,
+            "width": 151.390625,
+            "x": 24.375,
+            "y": 593.1875
+          },
+          "tag": "A",
+          "text": "أقرب صيدلية"
+        },
+        {
+          "bounds": {
+            "bottom": 705.1875,
+            "height": 48,
+            "right": 275.1875,
+            "width": 160.375,
+            "x": 114.8125,
+            "y": 657.1875
+          },
+          "tag": "BUTTON",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "ctas": [
+        {
+          "height": 48,
+          "href": null,
+          "label": "ابحث عن دواء",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "height": 48,
+          "href": "/categories",
+          "label": null,
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "height": 48,
+          "href": "/pharmacies",
+          "label": null,
+          "text": "أقرب صيدلية"
+        },
+        {
+          "height": 48,
+          "href": null,
+          "label": "امسح الروشتة",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "document_width": 390,
+      "heading": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام",
+      "hero": {
+        "bottom": 900,
+        "height": 836,
+        "right": 390,
+        "width": 390,
+        "x": 0,
+        "y": 64
+      },
+      "interactive_children": 0,
+      "root": {
+        "bottom": 900,
+        "height": 836,
+        "right": 390,
+        "width": 390,
+        "x": 0,
+        "y": 64
+      },
+      "root_aria_hidden": "true",
+      "root_pointer_events": "none",
+      "root_user_select": "none",
+      "shapes": [
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 146.94439697265625,
+            "height": 53.88878631591797,
+            "right": 82.94439125061035,
+            "width": 53.88877868652344,
+            "x": 29.055612564086914,
+            "y": 93.05561065673828
+          },
+          "focusable": "false",
+          "kind": "capsule",
+          "opacity": 0.26,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.965926, -0.258819, 0.258819, 0.965926, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 131.14443969726562,
+            "height": 36.28888702392578,
+            "right": 213.1444549560547,
+            "width": 36.288909912109375,
+            "x": 176.8555450439453,
+            "y": 94.85555267333984
+          },
+          "focusable": "false",
+          "kind": "blister",
+          "opacity": 0.22,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -17, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 145.48602294921875,
+            "height": 50.97205352783203,
+            "right": 359.48602294921875,
+            "width": 50.9720458984375,
+            "x": 308.51397705078125,
+            "y": 94.51396942138672
+          },
+          "focusable": "false",
+          "kind": "dropper",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.984808, 0.173648, -0.173648, 0.984808, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 869.4860229492188,
+            "height": 50.9720458984375,
+            "right": 81.48603057861328,
+            "width": 50.97206115722656,
+            "x": 30.51396942138672,
+            "y": 818.5139770507812
+          },
+          "focusable": "false",
+          "kind": "oval",
+          "opacity": 0.22,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.984808, -0.173648, 0.173648, 0.984808, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 868,
+            "height": 34,
+            "right": 212,
+            "width": 34,
+            "x": 178,
+            "y": 834
+          },
+          "focusable": "false",
+          "kind": "cross",
+          "opacity": 0.18,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(1, 0, 0, 1, -17, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 870.494873046875,
+            "height": 48.98974609375,
+            "right": 360.4949035644531,
+            "width": 48.98980712890625,
+            "x": 311.5050964355469,
+            "y": 821.505126953125
+          },
+          "focusable": "false",
+          "kind": "round",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.965926, 0.258819, -0.258819, 0.965926, 0, 0)",
+          "user_select": "none"
+        }
+      ],
+      "svg_animation_tags": 0,
+      "unexpected_pointer_targets": [],
+      "viewport": 390,
+      "boxes": [
+        {
+          "class": "hero-medicine hero-medicine--capsule-top-left",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 753.0556030273438,
+            "left": 29.055612564086914,
+            "right": 307.05560874938965,
+            "top": 29.05561065673828
+          },
+          "kind": "capsule"
+        },
+        {
+          "class": "hero-medicine hero-medicine--blister-top-center",
+          "css_height": 34,
+          "css_width": 34,
+          "fill_opacities": [
+            0.06,
+            0.06,
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 768.8555603027344,
+            "left": 176.8555450439453,
+            "right": 176.8555450439453,
+            "top": 30.855552673339844
+          },
+          "kind": "blister"
+        },
+        {
+          "class": "hero-medicine hero-medicine--dropper-top-right",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 754.5139770507812,
+            "left": 308.51397705078125,
+            "right": 30.51397705078125,
+            "top": 30.51396942138672
+          },
+          "kind": "dropper"
+        },
+        {
+          "class": "hero-medicine hero-medicine--oval-bottom-left",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 30.51397705078125,
+            "left": 30.51396942138672,
+            "right": 308.5139694213867,
+            "top": 754.5139770507812
+          },
+          "kind": "oval"
+        },
+        {
+          "class": "hero-medicine hero-medicine--cross-bottom-center",
+          "css_height": 34,
+          "css_width": 34,
+          "fill_opacities": [
+            0.06
+          ],
+          "insets": {
+            "bottom": 32,
+            "left": 178,
+            "right": 178,
+            "top": 770
+          },
+          "kind": "cross"
+        },
+        {
+          "class": "hero-medicine hero-medicine--round-bottom-right",
+          "css_height": 40,
+          "css_width": 40,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 29.505126953125,
+            "left": 311.5050964355469,
+            "right": 29.505096435546875,
+            "top": 757.505126953125
+          },
+          "kind": "round"
+        }
+      ],
+      "dots_opacity": 0.18,
+      "minimum_content_clearance": 118.12511995691634,
+      "minimum_shape_clearance": 93.91115379333496,
+      "minimum_hero_inset": 29.05561065673828,
+      "assertions": {
+        "expected_shape_count": true,
+        "at_least_24px_hero_insets": true,
+        "at_least_12px_content_clearance": true,
+        "no_shape_pair_overlap": true,
+        "dimensions_34_to_64px": true,
+        "opacity_018_to_026_and_stroke_175": true,
+        "fills_006": true,
+        "no_horizontal_overflow": true,
+        "static_background_after_mouse": true,
+        "decorative_and_noninteractive": true,
+        "all_shapes_decorative": true,
+        "hero_copy_and_ctas_preserved": true,
+        "floating_chat_preserved": true
+      },
+      "screenshot": "D:\\Temp\\dawaii-refined-hero\\hero-390.png",
+      "console_errors": [],
+      "status": "PASS"
+    },
+    {
+      "width": 430,
+      "animated_styles": [],
+      "animations": [],
+      "canvas_count": 0,
+      "chat_count": 1,
+      "content": [
+        {
+          "bounds": {
+            "bottom": 399.09375,
+            "height": 88.1875,
+            "right": 406,
+            "width": 382,
+            "x": 24,
+            "y": 310.90625
+          },
+          "tag": "H1",
+          "text": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام"
+        },
+        {
+          "bounds": {
+            "bottom": 513.1875,
+            "height": 78,
+            "right": 406,
+            "width": 382,
+            "x": 24,
+            "y": 435.1875
+          },
+          "tag": "P",
+          "text": "نقارن الأدوية في السوق المصري بناء على تطابق المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق من اسم الدواء أو صورة الروشتة بدون تخمين."
+        },
+        {
+          "bounds": {
+            "bottom": 609.1875,
+            "height": 48,
+            "right": 386.890625,
+            "width": 153.90625,
+            "x": 232.984375,
+            "y": 561.1875
+          },
+          "tag": "BUTTON",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "bounds": {
+            "bottom": 609.1875,
+            "height": 48,
+            "right": 216.984375,
+            "width": 173.875,
+            "x": 43.109375,
+            "y": 561.1875
+          },
+          "tag": "A",
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "bounds": {
+            "bottom": 673.1875,
+            "height": 48,
+            "right": 378.890625,
+            "width": 151.390625,
+            "x": 227.5,
+            "y": 625.1875
+          },
+          "tag": "A",
+          "text": "أقرب صيدلية"
+        },
+        {
+          "bounds": {
+            "bottom": 673.1875,
+            "height": 48,
+            "right": 211.5,
+            "width": 160.375,
+            "x": 51.125,
+            "y": 625.1875
+          },
+          "tag": "BUTTON",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "ctas": [
+        {
+          "height": 48,
+          "href": null,
+          "label": "ابحث عن دواء",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "height": 48,
+          "href": "/categories",
+          "label": null,
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "height": 48,
+          "href": "/pharmacies",
+          "label": null,
+          "text": "أقرب صيدلية"
+        },
+        {
+          "height": 48,
+          "href": null,
+          "label": "امسح الروشتة",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "document_width": 430,
+      "heading": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام",
+      "hero": {
+        "bottom": 900,
+        "height": 836,
+        "right": 430,
+        "width": 430,
+        "x": 0,
+        "y": 64
+      },
+      "interactive_children": 0,
+      "root": {
+        "bottom": 900,
+        "height": 836,
+        "right": 430,
+        "width": 430,
+        "x": 0,
+        "y": 64
+      },
+      "root_aria_hidden": "true",
+      "root_pointer_events": "none",
+      "root_user_select": "none",
+      "shapes": [
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 146.94439697265625,
+            "height": 53.88878631591797,
+            "right": 82.94439125061035,
+            "width": 53.88877868652344,
+            "x": 29.055612564086914,
+            "y": 93.05561065673828
+          },
+          "focusable": "false",
+          "kind": "capsule",
+          "opacity": 0.26,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.965926, -0.258819, 0.258819, 0.965926, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 131.14443969726562,
+            "height": 36.28888702392578,
+            "right": 233.1444549560547,
+            "width": 36.288909912109375,
+            "x": 196.8555450439453,
+            "y": 94.85555267333984
+          },
+          "focusable": "false",
+          "kind": "blister",
+          "opacity": 0.22,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -17, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 145.48602294921875,
+            "height": 50.97205352783203,
+            "right": 399.48602294921875,
+            "width": 50.9720458984375,
+            "x": 348.51397705078125,
+            "y": 94.51396942138672
+          },
+          "focusable": "false",
+          "kind": "dropper",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.984808, 0.173648, -0.173648, 0.984808, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 869.4860229492188,
+            "height": 50.9720458984375,
+            "right": 81.48603057861328,
+            "width": 50.97206115722656,
+            "x": 30.51396942138672,
+            "y": 818.5139770507812
+          },
+          "focusable": "false",
+          "kind": "oval",
+          "opacity": 0.22,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.984808, -0.173648, 0.173648, 0.984808, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 868,
+            "height": 34,
+            "right": 232,
+            "width": 34,
+            "x": 198,
+            "y": 834
+          },
+          "focusable": "false",
+          "kind": "cross",
+          "opacity": 0.18,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(1, 0, 0, 1, -17, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 870.494873046875,
+            "height": 48.98974609375,
+            "right": 400.4949035644531,
+            "width": 48.98980712890625,
+            "x": 351.5050964355469,
+            "y": 821.505126953125
+          },
+          "focusable": "false",
+          "kind": "round",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.965926, 0.258819, -0.258819, 0.965926, 0, 0)",
+          "user_select": "none"
+        }
+      ],
+      "svg_animation_tags": 0,
+      "unexpected_pointer_targets": [],
+      "viewport": 430,
+      "boxes": [
+        {
+          "class": "hero-medicine hero-medicine--capsule-top-left",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 753.0556030273438,
+            "left": 29.055612564086914,
+            "right": 347.05560874938965,
+            "top": 29.05561065673828
+          },
+          "kind": "capsule"
+        },
+        {
+          "class": "hero-medicine hero-medicine--blister-top-center",
+          "css_height": 34,
+          "css_width": 34,
+          "fill_opacities": [
+            0.06,
+            0.06,
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 768.8555603027344,
+            "left": 196.8555450439453,
+            "right": 196.8555450439453,
+            "top": 30.855552673339844
+          },
+          "kind": "blister"
+        },
+        {
+          "class": "hero-medicine hero-medicine--dropper-top-right",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 754.5139770507812,
+            "left": 348.51397705078125,
+            "right": 30.51397705078125,
+            "top": 30.51396942138672
+          },
+          "kind": "dropper"
+        },
+        {
+          "class": "hero-medicine hero-medicine--oval-bottom-left",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 30.51397705078125,
+            "left": 30.51396942138672,
+            "right": 348.5139694213867,
+            "top": 754.5139770507812
+          },
+          "kind": "oval"
+        },
+        {
+          "class": "hero-medicine hero-medicine--cross-bottom-center",
+          "css_height": 34,
+          "css_width": 34,
+          "fill_opacities": [
+            0.06
+          ],
+          "insets": {
+            "bottom": 32,
+            "left": 198,
+            "right": 198,
+            "top": 770
+          },
+          "kind": "cross"
+        },
+        {
+          "class": "hero-medicine hero-medicine--round-bottom-right",
+          "css_height": 40,
+          "css_width": 40,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 29.505126953125,
+            "left": 351.5050964355469,
+            "right": 29.505096435546875,
+            "top": 757.505126953125
+          },
+          "kind": "round"
+        }
+      ],
+      "dots_opacity": 0.18,
+      "minimum_content_clearance": 145.32647705078125,
+      "minimum_shape_clearance": 113.91115379333496,
+      "minimum_hero_inset": 29.05561065673828,
+      "assertions": {
+        "expected_shape_count": true,
+        "at_least_24px_hero_insets": true,
+        "at_least_12px_content_clearance": true,
+        "no_shape_pair_overlap": true,
+        "dimensions_34_to_64px": true,
+        "opacity_018_to_026_and_stroke_175": true,
+        "fills_006": true,
+        "no_horizontal_overflow": true,
+        "static_background_after_mouse": true,
+        "decorative_and_noninteractive": true,
+        "all_shapes_decorative": true,
+        "hero_copy_and_ctas_preserved": true,
+        "floating_chat_preserved": true
+      },
+      "screenshot": "D:\\Temp\\dawaii-refined-hero\\hero-430.png",
+      "console_errors": [],
+      "status": "PASS"
+    },
+    {
+      "width": 639,
+      "animated_styles": [],
+      "animations": [],
+      "canvas_count": 0,
+      "chat_count": 1,
+      "content": [
+        {
+          "bounds": {
+            "bottom": 412.09375,
+            "height": 88.1875,
+            "right": 615,
+            "width": 591,
+            "x": 24,
+            "y": 323.90625
+          },
+          "tag": "H1",
+          "text": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام"
+        },
+        {
+          "bounds": {
+            "bottom": 500.1875,
+            "height": 52,
+            "right": 615,
+            "width": 591,
+            "x": 24,
+            "y": 448.1875
+          },
+          "tag": "P",
+          "text": "نقارن الأدوية في السوق المصري بناء على تطابق المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق من اسم الدواء أو صورة الروشتة بدون تخمين."
+        },
+        {
+          "bounds": {
+            "bottom": 596.1875,
+            "height": 48,
+            "right": 575.09375,
+            "width": 153.90625,
+            "x": 421.1875,
+            "y": 548.1875
+          },
+          "tag": "BUTTON",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "bounds": {
+            "bottom": 596.1875,
+            "height": 48,
+            "right": 405.1875,
+            "width": 173.875,
+            "x": 231.3125,
+            "y": 548.1875
+          },
+          "tag": "A",
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "bounds": {
+            "bottom": 596.1875,
+            "height": 48,
+            "right": 215.3125,
+            "width": 151.390625,
+            "x": 63.921875,
+            "y": 548.1875
+          },
+          "tag": "A",
+          "text": "أقرب صيدلية"
+        },
+        {
+          "bounds": {
+            "bottom": 660.1875,
+            "height": 48,
+            "right": 399.6875,
+            "width": 160.375,
+            "x": 239.3125,
+            "y": 612.1875
+          },
+          "tag": "BUTTON",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "ctas": [
+        {
+          "height": 48,
+          "href": null,
+          "label": "ابحث عن دواء",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "height": 48,
+          "href": "/categories",
+          "label": null,
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "height": 48,
+          "href": "/pharmacies",
+          "label": null,
+          "text": "أقرب صيدلية"
+        },
+        {
+          "height": 48,
+          "href": null,
+          "label": "امسح الروشتة",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "document_width": 639,
+      "heading": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام",
+      "hero": {
+        "bottom": 900,
+        "height": 836,
+        "right": 639,
+        "width": 639,
+        "x": 0,
+        "y": 64
+      },
+      "interactive_children": 0,
+      "root": {
+        "bottom": 900,
+        "height": 836,
+        "right": 639,
+        "width": 639,
+        "x": 0,
+        "y": 64
+      },
+      "root_aria_hidden": "true",
+      "root_pointer_events": "none",
+      "root_user_select": "none",
+      "shapes": [
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 146.94439697265625,
+            "height": 53.88878631591797,
+            "right": 82.94439125061035,
+            "width": 53.88877868652344,
+            "x": 29.055612564086914,
+            "y": 93.05561065673828
+          },
+          "focusable": "false",
+          "kind": "capsule",
+          "opacity": 0.26,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.965926, -0.258819, 0.258819, 0.965926, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 131.14443969726562,
+            "height": 36.28888702392578,
+            "right": 337.6444396972656,
+            "width": 36.28887939453125,
+            "x": 301.3555603027344,
+            "y": 94.85555267333984
+          },
+          "focusable": "false",
+          "kind": "blister",
+          "opacity": 0.22,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -17, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 145.48602294921875,
+            "height": 50.97205352783203,
+            "right": 608.4860229492188,
+            "width": 50.9720458984375,
+            "x": 557.5139770507812,
+            "y": 94.51396942138672
+          },
+          "focusable": "false",
+          "kind": "dropper",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.984808, 0.173648, -0.173648, 0.984808, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 869.4860229492188,
+            "height": 50.9720458984375,
+            "right": 81.48603057861328,
+            "width": 50.97206115722656,
+            "x": 30.51396942138672,
+            "y": 818.5139770507812
+          },
+          "focusable": "false",
+          "kind": "oval",
+          "opacity": 0.22,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.984808, -0.173648, 0.173648, 0.984808, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 868,
+            "height": 34,
+            "right": 336.5,
+            "width": 34,
+            "x": 302.5,
+            "y": 834
+          },
+          "focusable": "false",
+          "kind": "cross",
+          "opacity": 0.18,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(1, 0, 0, 1, -17, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 870.494873046875,
+            "height": 48.98974609375,
+            "right": 609.494873046875,
+            "width": 48.98974609375,
+            "x": 560.505126953125,
+            "y": 821.505126953125
+          },
+          "focusable": "false",
+          "kind": "round",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.965926, 0.258819, -0.258819, 0.965926, 0, 0)",
+          "user_select": "none"
+        }
+      ],
+      "svg_animation_tags": 0,
+      "unexpected_pointer_targets": [],
+      "viewport": 639,
+      "boxes": [
+        {
+          "class": "hero-medicine hero-medicine--capsule-top-left",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 753.0556030273438,
+            "left": 29.055612564086914,
+            "right": 556.0556087493896,
+            "top": 29.05561065673828
+          },
+          "kind": "capsule"
+        },
+        {
+          "class": "hero-medicine hero-medicine--blister-top-center",
+          "css_height": 34,
+          "css_width": 34,
+          "fill_opacities": [
+            0.06,
+            0.06,
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 768.8555603027344,
+            "left": 301.3555603027344,
+            "right": 301.3555603027344,
+            "top": 30.855552673339844
+          },
+          "kind": "blister"
+        },
+        {
+          "class": "hero-medicine hero-medicine--dropper-top-right",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 754.5139770507812,
+            "left": 557.5139770507812,
+            "right": 30.51397705078125,
+            "top": 30.51396942138672
+          },
+          "kind": "dropper"
+        },
+        {
+          "class": "hero-medicine hero-medicine--oval-bottom-left",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 30.51397705078125,
+            "left": 30.51396942138672,
+            "right": 557.5139694213867,
+            "top": 754.5139770507812
+          },
+          "kind": "oval"
+        },
+        {
+          "class": "hero-medicine hero-medicine--cross-bottom-center",
+          "css_height": 34,
+          "css_width": 34,
+          "fill_opacities": [
+            0.06
+          ],
+          "insets": {
+            "bottom": 32,
+            "left": 302.5,
+            "right": 302.5,
+            "top": 770
+          },
+          "kind": "cross"
+        },
+        {
+          "class": "hero-medicine hero-medicine--round-bottom-right",
+          "css_height": 40,
+          "css_width": 40,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 29.505126953125,
+            "left": 560.505126953125,
+            "right": 29.505126953125,
+            "top": 757.505126953125
+          },
+          "kind": "round"
+        }
+      ],
+      "dots_opacity": 0.18,
+      "minimum_content_clearance": 173.8125,
+      "minimum_shape_clearance": 218.41116905212402,
+      "minimum_hero_inset": 29.05561065673828,
+      "assertions": {
+        "expected_shape_count": true,
+        "at_least_24px_hero_insets": true,
+        "at_least_12px_content_clearance": true,
+        "no_shape_pair_overlap": true,
+        "dimensions_34_to_64px": true,
+        "opacity_018_to_026_and_stroke_175": true,
+        "fills_006": true,
+        "no_horizontal_overflow": true,
+        "static_background_after_mouse": true,
+        "decorative_and_noninteractive": true,
+        "all_shapes_decorative": true,
+        "hero_copy_and_ctas_preserved": true,
+        "floating_chat_preserved": true
+      },
+      "screenshot": "D:\\Temp\\dawaii-refined-hero\\hero-639.png",
+      "console_errors": [],
+      "status": "PASS"
+    },
+    {
+      "width": 640,
+      "animated_styles": [],
+      "animations": [],
+      "canvas_count": 0,
+      "chat_count": 1,
+      "content": [
+        {
+          "bounds": {
+            "bottom": 418.75,
+            "height": 107.5,
+            "right": 616,
+            "width": 592,
+            "x": 24,
+            "y": 311.25
+          },
+          "tag": "H1",
+          "text": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام"
+        },
+        {
+          "bounds": {
+            "bottom": 522.90625,
+            "height": 56,
+            "right": 616,
+            "width": 592,
+            "x": 24,
+            "y": 466.90625
+          },
+          "tag": "P",
+          "text": "نقارن الأدوية في السوق المصري بناء على تطابق المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق من اسم الدواء أو صورة الروشتة بدون تخمين."
+        },
+        {
+          "bounds": {
+            "bottom": 620.90625,
+            "height": 48,
+            "right": 575.59375,
+            "width": 153.90625,
+            "x": 421.6875,
+            "y": 572.90625
+          },
+          "tag": "BUTTON",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "bounds": {
+            "bottom": 620.90625,
+            "height": 48,
+            "right": 405.6875,
+            "width": 173.875,
+            "x": 231.8125,
+            "y": 572.90625
+          },
+          "tag": "A",
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "bounds": {
+            "bottom": 620.90625,
+            "height": 48,
+            "right": 215.8125,
+            "width": 151.390625,
+            "x": 64.421875,
+            "y": 572.90625
+          },
+          "tag": "A",
+          "text": "أقرب صيدلية"
+        },
+        {
+          "bounds": {
+            "bottom": 684.90625,
+            "height": 48,
+            "right": 400.1875,
+            "width": 160.375,
+            "x": 239.8125,
+            "y": 636.90625
+          },
+          "tag": "BUTTON",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "ctas": [
+        {
+          "height": 48,
+          "href": null,
+          "label": "ابحث عن دواء",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "height": 48,
+          "href": "/categories",
+          "label": null,
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "height": 48,
+          "href": "/pharmacies",
+          "label": null,
+          "text": "أقرب صيدلية"
+        },
+        {
+          "height": 48,
+          "href": null,
+          "label": "امسح الروشتة",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "document_width": 640,
+      "heading": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام",
+      "hero": {
+        "bottom": 900,
+        "height": 836,
+        "right": 640,
+        "width": 640,
+        "x": 0,
+        "y": 64
+      },
+      "interactive_children": 0,
+      "root": {
+        "bottom": 900,
+        "height": 836,
+        "right": 640,
+        "width": 640,
+        "x": 0,
+        "y": 64
+      },
+      "root_aria_hidden": "true",
+      "root_pointer_events": "none",
+      "root_user_select": "none",
+      "shapes": [
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 157.84336853027344,
+            "height": 63.686737060546875,
+            "right": 102.64024353027344,
+            "width": 63.686737060546875,
+            "x": 38.95350646972656,
+            "y": 94.15663146972656
+          },
+          "focusable": "false",
+          "kind": "capsule",
+          "opacity": 0.26,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.965926, -0.258819, 0.258819, 0.965926, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 145.48104858398438,
+            "height": 46.96209716796875,
+            "right": 439.4810485839844,
+            "width": 46.96209716796875,
+            "x": 392.5189514160156,
+            "y": 98.51895141601562
+          },
+          "focusable": "false",
+          "kind": "blister",
+          "opacity": 0.22,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -22, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 153.23602294921875,
+            "height": 56.47205352783203,
+            "right": 598.4391479492188,
+            "width": 56.4720458984375,
+            "x": 541.9671020507812,
+            "y": 96.76396942138672
+          },
+          "focusable": "false",
+          "kind": "dropper",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 870.2783203125,
+            "height": 62.556640625,
+            "right": 103.07518768310547,
+            "width": 62.55662155151367,
+            "x": 40.5185661315918,
+            "y": 807.7216796875
+          },
+          "focusable": "false",
+          "kind": "oval",
+          "opacity": 0.22,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.984808, -0.173648, 0.173648, 0.984808, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 868,
+            "height": 44,
+            "right": 246,
+            "width": 44,
+            "x": 202,
+            "y": 824
+          },
+          "focusable": "false",
+          "kind": "cross",
+          "opacity": 0.18,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(1, 0, 0, 1, -22, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 871.2096557617188,
+            "height": 66.4193115234375,
+            "right": 600.4127807617188,
+            "width": 66.4193115234375,
+            "x": 533.9934692382812,
+            "y": 804.7903442382812
+          },
+          "focusable": "false",
+          "kind": "round",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.978148, 0.207912, -0.207912, 0.978148, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 144.17910766601562,
+            "height": 48.35821533203125,
+            "right": 248.17910766601562,
+            "width": 48.35821533203125,
+            "x": 199.82089233398438,
+            "y": 95.82089233398438
+          },
+          "focusable": "false",
+          "kind": "syrup",
+          "opacity": 0.22,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.994522, 0.104528, -0.104528, 0.994522, -22, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 870.2781372070312,
+            "height": 50.5562744140625,
+            "right": 441.2781677246094,
+            "width": 50.55633544921875,
+            "x": 390.7218322753906,
+            "y": 819.7218627929688
+          },
+          "focusable": "false",
+          "kind": "mortar",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.994522, -0.104528, 0.104528, 0.994522, -23, 0)",
+          "user_select": "none"
+        }
+      ],
+      "svg_animation_tags": 0,
+      "unexpected_pointer_targets": [],
+      "viewport": 640,
+      "boxes": [
+        {
+          "class": "hero-medicine hero-medicine--capsule-top-left",
+          "css_height": 52,
+          "css_width": 52,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 742.1566314697266,
+            "left": 38.95350646972656,
+            "right": 537.3597564697266,
+            "top": 30.156631469726562
+          },
+          "kind": "capsule"
+        },
+        {
+          "class": "hero-medicine hero-medicine--blister-top-center",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06,
+            0.06,
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 754.5189514160156,
+            "left": 392.5189514160156,
+            "right": 200.51895141601562,
+            "top": 34.518951416015625
+          },
+          "kind": "blister"
+        },
+        {
+          "class": "hero-medicine hero-medicine--dropper-top-right",
+          "css_height": 50,
+          "css_width": 50,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 746.7639770507812,
+            "left": 541.9671020507812,
+            "right": 41.56085205078125,
+            "top": 32.76396942138672
+          },
+          "kind": "dropper"
+        },
+        {
+          "class": "hero-medicine hero-medicine--oval-bottom-left",
+          "css_height": 54,
+          "css_width": 54,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 29.7216796875,
+            "left": 40.5185661315918,
+            "right": 536.9248123168945,
+            "top": 743.7216796875
+          },
+          "kind": "oval"
+        },
+        {
+          "class": "hero-medicine hero-medicine--cross-bottom-center",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06
+          ],
+          "insets": {
+            "bottom": 32,
+            "left": 202,
+            "right": 394,
+            "top": 760
+          },
+          "kind": "cross"
+        },
+        {
+          "class": "hero-medicine hero-medicine--round-bottom-right",
+          "css_height": 56,
+          "css_width": 56,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 28.79034423828125,
+            "left": 533.9934692382812,
+            "right": 39.58721923828125,
+            "top": 740.7903442382812
+          },
+          "kind": "round"
+        },
+        {
+          "class": "hero-medicine hero-medicine--syrup-top-inner",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 755.8208923339844,
+            "left": 199.82089233398438,
+            "right": 391.8208923339844,
+            "top": 31.820892333984375
+          },
+          "kind": "syrup"
+        },
+        {
+          "class": "hero-medicine hero-medicine--mortar-bottom-inner",
+          "css_height": 46,
+          "css_width": 46,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 29.72186279296875,
+            "left": 390.7218322753906,
+            "right": 198.72183227539062,
+            "top": 755.7218627929688
+          },
+          "kind": "mortar"
+        }
+      ],
+      "dots_opacity": 0.18,
+      "minimum_content_clearance": 134.81561279296875,
+      "minimum_shape_clearance": 92.71530151367188,
+      "minimum_hero_inset": 28.79034423828125,
+      "assertions": {
+        "expected_shape_count": true,
+        "at_least_24px_hero_insets": true,
+        "at_least_12px_content_clearance": true,
+        "no_shape_pair_overlap": true,
+        "dimensions_34_to_64px": true,
+        "opacity_018_to_026_and_stroke_175": true,
+        "fills_006": true,
+        "no_horizontal_overflow": true,
+        "static_background_after_mouse": true,
+        "decorative_and_noninteractive": true,
+        "all_shapes_decorative": true,
+        "hero_copy_and_ctas_preserved": true,
+        "floating_chat_preserved": true
+      },
+      "screenshot": "D:\\Temp\\dawaii-refined-hero\\hero-640.png",
+      "console_errors": [],
+      "status": "PASS"
+    },
+    {
+      "width": 1023,
+      "animated_styles": [],
+      "animations": [],
+      "canvas_count": 0,
+      "chat_count": 1,
+      "content": [
+        {
+          "bounds": {
+            "bottom": 450.75,
+            "height": 107.5,
+            "right": 871.5,
+            "width": 720,
+            "x": 151.5,
+            "y": 343.25
+          },
+          "tag": "H1",
+          "text": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام"
+        },
+        {
+          "bounds": {
+            "bottom": 554.90625,
+            "height": 56,
+            "right": 847.5,
+            "width": 672,
+            "x": 175.5,
+            "y": 498.90625
+          },
+          "tag": "P",
+          "text": "نقارن الأدوية في السوق المصري بناء على تطابق المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق من اسم الدواء أو صورة الروشتة بدون تخمين."
+        },
+        {
+          "bounds": {
+            "bottom": 652.90625,
+            "height": 48,
+            "right": 855.28125,
+            "width": 153.90625,
+            "x": 701.375,
+            "y": 604.90625
+          },
+          "tag": "BUTTON",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "bounds": {
+            "bottom": 652.90625,
+            "height": 48,
+            "right": 685.375,
+            "width": 173.875,
+            "x": 511.5,
+            "y": 604.90625
+          },
+          "tag": "A",
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "bounds": {
+            "bottom": 652.90625,
+            "height": 48,
+            "right": 495.5,
+            "width": 151.390625,
+            "x": 344.109375,
+            "y": 604.90625
+          },
+          "tag": "A",
+          "text": "أقرب صيدلية"
+        },
+        {
+          "bounds": {
+            "bottom": 652.90625,
+            "height": 48,
+            "right": 328.109375,
+            "width": 160.375,
+            "x": 167.734375,
+            "y": 604.90625
+          },
+          "tag": "BUTTON",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "ctas": [
+        {
+          "height": 48,
+          "href": null,
+          "label": "ابحث عن دواء",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "height": 48,
+          "href": "/categories",
+          "label": null,
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "height": 48,
+          "href": "/pharmacies",
+          "label": null,
+          "text": "أقرب صيدلية"
+        },
+        {
+          "height": 48,
+          "href": null,
+          "label": "امسح الروشتة",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "document_width": 1023,
+      "heading": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام",
+      "hero": {
+        "bottom": 900,
+        "height": 836,
+        "right": 1023,
+        "width": 1023,
+        "x": 0,
+        "y": 64
+      },
+      "interactive_children": 0,
+      "root": {
+        "bottom": 900,
+        "height": 836,
+        "right": 1023,
+        "width": 1023,
+        "x": 0,
+        "y": 64
+      },
+      "root_aria_hidden": "true",
+      "root_pointer_events": "none",
+      "root_user_select": "none",
+      "shapes": [
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 157.84336853027344,
+            "height": 63.686737060546875,
+            "right": 129.45274353027344,
+            "width": 63.686737060546875,
+            "x": 65.76600646972656,
+            "y": 94.15663146972656
+          },
+          "focusable": "false",
+          "kind": "capsule",
+          "opacity": 0.26,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.965926, -0.258819, 0.258819, 0.965926, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 145.48104858398438,
+            "height": 46.96209716796875,
+            "right": 688.4185791015625,
+            "width": 46.962158203125,
+            "x": 641.4564208984375,
+            "y": 98.51895141601562
+          },
+          "focusable": "false",
+          "kind": "blister",
+          "opacity": 0.22,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -22, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 153.23602294921875,
+            "height": 56.47205352783203,
+            "right": 954.6266479492188,
+            "width": 56.4720458984375,
+            "x": 898.1546020507812,
+            "y": 96.76396942138672
+          },
+          "focusable": "false",
+          "kind": "dropper",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 870.2783203125,
+            "height": 62.556640625,
+            "right": 129.88768005371094,
+            "width": 62.556617736816406,
+            "x": 67.33106231689453,
+            "y": 807.7216796875
+          },
+          "focusable": "false",
+          "kind": "oval",
+          "opacity": 0.22,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.984808, -0.173648, 0.173648, 0.984808, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 868,
+            "height": 44,
+            "right": 380.046875,
+            "width": 44,
+            "x": 336.046875,
+            "y": 824
+          },
+          "focusable": "false",
+          "kind": "cross",
+          "opacity": 0.18,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(1, 0, 0, 1, -22, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 871.2096557617188,
+            "height": 66.4193115234375,
+            "right": 956.6002807617188,
+            "width": 66.4193115234375,
+            "x": 890.1809692382812,
+            "y": 804.7903442382812
+          },
+          "focusable": "false",
+          "kind": "round",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.978148, 0.207912, -0.207912, 0.978148, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 144.17910766601562,
+            "height": 48.35821533203125,
+            "right": 382.2259826660156,
+            "width": 48.35821533203125,
+            "x": 333.8677673339844,
+            "y": 95.82089233398438
+          },
+          "focusable": "false",
+          "kind": "syrup",
+          "opacity": 0.22,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.994522, 0.104528, -0.104528, 0.994522, -22, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 870.2781372070312,
+            "height": 50.5562744140625,
+            "right": 690.2156372070312,
+            "width": 50.5562744140625,
+            "x": 639.6593627929688,
+            "y": 819.7218627929688
+          },
+          "focusable": "false",
+          "kind": "mortar",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.994522, -0.104528, 0.104528, 0.994522, -23, 0)",
+          "user_select": "none"
+        }
+      ],
+      "svg_animation_tags": 0,
+      "unexpected_pointer_targets": [],
+      "viewport": 1023,
+      "boxes": [
+        {
+          "class": "hero-medicine hero-medicine--capsule-top-left",
+          "css_height": 52,
+          "css_width": 52,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 742.1566314697266,
+            "left": 65.76600646972656,
+            "right": 893.5472564697266,
+            "top": 30.156631469726562
+          },
+          "kind": "capsule"
+        },
+        {
+          "class": "hero-medicine hero-medicine--blister-top-center",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06,
+            0.06,
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 754.5189514160156,
+            "left": 641.4564208984375,
+            "right": 334.5814208984375,
+            "top": 34.518951416015625
+          },
+          "kind": "blister"
+        },
+        {
+          "class": "hero-medicine hero-medicine--dropper-top-right",
+          "css_height": 50,
+          "css_width": 50,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 746.7639770507812,
+            "left": 898.1546020507812,
+            "right": 68.37335205078125,
+            "top": 32.76396942138672
+          },
+          "kind": "dropper"
+        },
+        {
+          "class": "hero-medicine hero-medicine--oval-bottom-left",
+          "css_height": 54,
+          "css_width": 54,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 29.7216796875,
+            "left": 67.33106231689453,
+            "right": 893.1123199462891,
+            "top": 743.7216796875
+          },
+          "kind": "oval"
+        },
+        {
+          "class": "hero-medicine hero-medicine--cross-bottom-center",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06
+          ],
+          "insets": {
+            "bottom": 32,
+            "left": 336.046875,
+            "right": 642.953125,
+            "top": 760
+          },
+          "kind": "cross"
+        },
+        {
+          "class": "hero-medicine hero-medicine--round-bottom-right",
+          "css_height": 56,
+          "css_width": 56,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 28.79034423828125,
+            "left": 890.1809692382812,
+            "right": 66.39971923828125,
+            "top": 740.7903442382812
+          },
+          "kind": "round"
+        },
+        {
+          "class": "hero-medicine hero-medicine--syrup-top-inner",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 755.8208923339844,
+            "left": 333.8677673339844,
+            "right": 640.7740173339844,
+            "top": 31.820892333984375
+          },
+          "kind": "syrup"
+        },
+        {
+          "class": "hero-medicine hero-medicine--mortar-bottom-inner",
+          "css_height": 46,
+          "css_width": 46,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 29.72186279296875,
+            "left": 639.6593627929688,
+            "right": 332.78436279296875,
+            "top": 755.7218627929688
+          },
+          "kind": "mortar"
+        }
+      ],
+      "dots_opacity": 0.18,
+      "minimum_content_clearance": 155.84212679982892,
+      "minimum_shape_clearance": 199.96533203125,
+      "minimum_hero_inset": 28.79034423828125,
+      "assertions": {
+        "expected_shape_count": true,
+        "at_least_24px_hero_insets": true,
+        "at_least_12px_content_clearance": true,
+        "no_shape_pair_overlap": true,
+        "dimensions_34_to_64px": true,
+        "opacity_018_to_026_and_stroke_175": true,
+        "fills_006": true,
+        "no_horizontal_overflow": true,
+        "static_background_after_mouse": true,
+        "decorative_and_noninteractive": true,
+        "all_shapes_decorative": true,
+        "hero_copy_and_ctas_preserved": true,
+        "floating_chat_preserved": true
+      },
+      "screenshot": "D:\\Temp\\dawaii-refined-hero\\hero-1023.png",
+      "console_errors": [],
+      "status": "PASS"
+    },
+    {
+      "width": 1024,
+      "animated_styles": [],
+      "animations": [],
+      "canvas_count": 0,
+      "chat_count": 1,
+      "content": [
+        {
+          "bounds": {
+            "bottom": 450.75,
+            "height": 107.5,
+            "right": 864.5,
+            "width": 720,
+            "x": 144.5,
+            "y": 343.25
+          },
+          "tag": "H1",
+          "text": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام"
+        },
+        {
+          "bounds": {
+            "bottom": 554.90625,
+            "height": 56,
+            "right": 840.5,
+            "width": 672,
+            "x": 168.5,
+            "y": 498.90625
+          },
+          "tag": "P",
+          "text": "نقارن الأدوية في السوق المصري بناء على تطابق المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق من اسم الدواء أو صورة الروشتة بدون تخمين."
+        },
+        {
+          "bounds": {
+            "bottom": 652.90625,
+            "height": 48,
+            "right": 848.28125,
+            "width": 153.90625,
+            "x": 694.375,
+            "y": 604.90625
+          },
+          "tag": "BUTTON",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "bounds": {
+            "bottom": 652.90625,
+            "height": 48,
+            "right": 678.375,
+            "width": 173.875,
+            "x": 504.5,
+            "y": 604.90625
+          },
+          "tag": "A",
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "bounds": {
+            "bottom": 652.90625,
+            "height": 48,
+            "right": 488.5,
+            "width": 151.390625,
+            "x": 337.109375,
+            "y": 604.90625
+          },
+          "tag": "A",
+          "text": "أقرب صيدلية"
+        },
+        {
+          "bounds": {
+            "bottom": 652.90625,
+            "height": 48,
+            "right": 321.109375,
+            "width": 160.375,
+            "x": 160.734375,
+            "y": 604.90625
+          },
+          "tag": "BUTTON",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "ctas": [
+        {
+          "height": 48,
+          "href": null,
+          "label": "ابحث عن دواء",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "height": 48,
+          "href": "/categories",
+          "label": null,
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "height": 48,
+          "href": "/pharmacies",
+          "label": null,
+          "text": "أقرب صيدلية"
+        },
+        {
+          "height": 48,
+          "href": null,
+          "label": "امسح الروشتة",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "document_width": 1009,
+      "heading": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام",
+      "hero": {
+        "bottom": 900,
+        "height": 836,
+        "right": 1009,
+        "width": 1009,
+        "x": 0,
+        "y": 64
+      },
+      "interactive_children": 0,
+      "root": {
+        "bottom": 900,
+        "height": 836,
+        "right": 1009,
+        "width": 1009,
+        "x": 0,
+        "y": 64
+      },
+      "root_aria_hidden": "true",
+      "root_pointer_events": "none",
+      "root_user_select": "none",
+      "shapes": [
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 157.84336853027344,
+            "height": 63.686737060546875,
+            "right": 129.51524353027344,
+            "width": 63.686737060546875,
+            "x": 65.82850646972656,
+            "y": 94.15663146972656
+          },
+          "focusable": "false",
+          "kind": "capsule",
+          "opacity": 0.26,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.965926, -0.258819, 0.258819, 0.965926, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 145.48104858398438,
+            "height": 46.96209716796875,
+            "right": 679.3248291015625,
+            "width": 46.962158203125,
+            "x": 632.3626708984375,
+            "y": 98.51895141601562
+          },
+          "focusable": "false",
+          "kind": "blister",
+          "opacity": 0.22,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -22, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 153.23602294921875,
+            "height": 56.47205352783203,
+            "right": 940.5641479492188,
+            "width": 56.4720458984375,
+            "x": 884.0921020507812,
+            "y": 96.76396942138672
+          },
+          "focusable": "false",
+          "kind": "dropper",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 870.2783203125,
+            "height": 62.556640625,
+            "right": 129.95018005371094,
+            "width": 62.556617736816406,
+            "x": 67.39356231689453,
+            "y": 807.7216796875
+          },
+          "focusable": "false",
+          "kind": "oval",
+          "opacity": 0.22,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.984808, -0.173648, 0.173648, 0.984808, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 868,
+            "height": 44,
+            "right": 375.140625,
+            "width": 44,
+            "x": 331.140625,
+            "y": 824
+          },
+          "focusable": "false",
+          "kind": "cross",
+          "opacity": 0.18,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(1, 0, 0, 1, -22, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 871.9539184570312,
+            "height": 75.9078369140625,
+            "right": 943.2820434570312,
+            "width": 75.9078369140625,
+            "x": 867.3742065429688,
+            "y": 796.0460815429688
+          },
+          "focusable": "false",
+          "kind": "round",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.978148, 0.207912, -0.207912, 0.978148, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 144.17910766601562,
+            "height": 48.35821533203125,
+            "right": 377.3197326660156,
+            "width": 48.35821533203125,
+            "x": 328.9615173339844,
+            "y": 95.82089233398438
+          },
+          "focusable": "false",
+          "kind": "syrup",
+          "opacity": 0.22,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.994522, 0.104528, -0.104528, 0.994522, -22, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 870.2781372070312,
+            "height": 50.5562744140625,
+            "right": 681.1218872070312,
+            "width": 50.5562744140625,
+            "x": 630.5656127929688,
+            "y": 819.7218627929688
+          },
+          "focusable": "false",
+          "kind": "mortar",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.994522, -0.104528, 0.104528, 0.994522, -23, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 351.3249816894531,
+            "height": 69.21249389648438,
+            "right": 97.60624885559082,
+            "width": 69.21249389648438,
+            "x": 28.393754959106445,
+            "y": 282.11248779296875
+          },
+          "focusable": "false",
+          "kind": "capsule",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.939693, 0.34202, -0.34202, 0.939693, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 524.002197265625,
+            "height": 52.75439453125,
+            "right": 86.37720489501953,
+            "width": 52.75441360473633,
+            "x": 33.6227912902832,
+            "y": 471.247802734375
+          },
+          "focusable": "false",
+          "kind": "syrup",
+          "opacity": 0.22,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.994522, -0.104528, 0.104528, 0.994522, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 703.97021484375,
+            "height": 67.1904296875,
+            "right": 98.59522247314453,
+            "width": 67.19044494628906,
+            "x": 31.40477752685547,
+            "y": 636.77978515625
+          },
+          "focusable": "false",
+          "kind": "oval",
+          "opacity": 0.2,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.984808, -0.173648, 0.173648, 0.984808, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 348.7423400878906,
+            "height": 64.04721069335938,
+            "right": 978.0236206054688,
+            "width": 64.0472412109375,
+            "x": 913.9763793945312,
+            "y": 284.69512939453125
+          },
+          "focusable": "false",
+          "kind": "blister",
+          "opacity": 0.26,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.978148, 0.207912, -0.207912, 0.978148, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 513.625,
+            "height": 40,
+            "right": 973,
+            "width": 40,
+            "x": 933,
+            "y": 473.625
+          },
+          "focusable": "false",
+          "kind": "cross",
+          "opacity": 0.2,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 705.892578125,
+            "height": 71.03515625,
+            "right": 979.517578125,
+            "width": 71.03515625,
+            "x": 908.482421875,
+            "y": 634.857421875
+          },
+          "focusable": "false",
+          "kind": "capsule",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.965926, -0.258819, 0.258819, 0.965926, 0, 0)",
+          "user_select": "none"
+        }
+      ],
+      "svg_animation_tags": 0,
+      "unexpected_pointer_targets": [],
+      "viewport": 1024,
+      "boxes": [
+        {
+          "class": "hero-medicine hero-medicine--capsule-top-left",
+          "css_height": 52,
+          "css_width": 52,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 742.1566314697266,
+            "left": 65.82850646972656,
+            "right": 879.4847564697266,
+            "top": 30.156631469726562
+          },
+          "kind": "capsule"
+        },
+        {
+          "class": "hero-medicine hero-medicine--blister-top-center",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06,
+            0.06,
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 754.5189514160156,
+            "left": 632.3626708984375,
+            "right": 329.6751708984375,
+            "top": 34.518951416015625
+          },
+          "kind": "blister"
+        },
+        {
+          "class": "hero-medicine hero-medicine--dropper-top-right",
+          "css_height": 50,
+          "css_width": 50,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 746.7639770507812,
+            "left": 884.0921020507812,
+            "right": 68.43585205078125,
+            "top": 32.76396942138672
+          },
+          "kind": "dropper"
+        },
+        {
+          "class": "hero-medicine hero-medicine--oval-bottom-left",
+          "css_height": 54,
+          "css_width": 54,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 29.7216796875,
+            "left": 67.39356231689453,
+            "right": 879.0498199462891,
+            "top": 743.7216796875
+          },
+          "kind": "oval"
+        },
+        {
+          "class": "hero-medicine hero-medicine--cross-bottom-center",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06
+          ],
+          "insets": {
+            "bottom": 32,
+            "left": 331.140625,
+            "right": 633.859375,
+            "top": 760
+          },
+          "kind": "cross"
+        },
+        {
+          "class": "hero-medicine hero-medicine--round-bottom-right",
+          "css_height": 64,
+          "css_width": 64,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 28.04608154296875,
+            "left": 867.3742065429688,
+            "right": 65.71795654296875,
+            "top": 732.0460815429688
+          },
+          "kind": "round"
+        },
+        {
+          "class": "hero-medicine hero-medicine--syrup-top-inner",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 755.8208923339844,
+            "left": 328.9615173339844,
+            "right": 631.6802673339844,
+            "top": 31.820892333984375
+          },
+          "kind": "syrup"
+        },
+        {
+          "class": "hero-medicine hero-medicine--mortar-bottom-inner",
+          "css_height": 46,
+          "css_width": 46,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 29.72186279296875,
+            "left": 630.5656127929688,
+            "right": 327.87811279296875,
+            "top": 755.7218627929688
+          },
+          "kind": "mortar"
+        },
+        {
+          "class": "hero-medicine hero-medicine--capsule-left-upper",
+          "css_height": 54,
+          "css_width": 54,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 548.6750183105469,
+            "left": 28.393754959106445,
+            "right": 911.3937511444092,
+            "top": 218.11248779296875
+          },
+          "kind": "capsule"
+        },
+        {
+          "class": "hero-medicine hero-medicine--syrup-left-middle",
+          "css_height": 48,
+          "css_width": 48,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 375.997802734375,
+            "left": 33.6227912902832,
+            "right": 922.6227951049805,
+            "top": 407.247802734375
+          },
+          "kind": "syrup"
+        },
+        {
+          "class": "hero-medicine hero-medicine--oval-left-lower",
+          "css_height": 58,
+          "css_width": 58,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 196.02978515625,
+            "left": 31.40477752685547,
+            "right": 910.4047775268555,
+            "top": 572.77978515625
+          },
+          "kind": "oval"
+        },
+        {
+          "class": "hero-medicine hero-medicine--blister-right-upper",
+          "css_height": 54,
+          "css_width": 54,
+          "fill_opacities": [
+            0.06,
+            0.06,
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 551.2576599121094,
+            "left": 913.9763793945312,
+            "right": 30.97637939453125,
+            "top": 220.69512939453125
+          },
+          "kind": "blister"
+        },
+        {
+          "class": "hero-medicine hero-medicine--cross-right-middle",
+          "css_height": 40,
+          "css_width": 40,
+          "fill_opacities": [
+            0.06
+          ],
+          "insets": {
+            "bottom": 386.375,
+            "left": 933,
+            "right": 36,
+            "top": 409.625
+          },
+          "kind": "cross"
+        },
+        {
+          "class": "hero-medicine hero-medicine--capsule-right-lower",
+          "css_height": 58,
+          "css_width": 58,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 194.107421875,
+            "left": 908.482421875,
+            "right": 29.482421875,
+            "top": 570.857421875
+          },
+          "kind": "capsule"
+        }
+      ],
+      "dots_opacity": 0.18,
+      "minimum_content_clearance": 46.89375114440918,
+      "minimum_shape_clearance": 90.15350341796875,
+      "minimum_hero_inset": 28.04608154296875,
+      "assertions": {
+        "expected_shape_count": true,
+        "at_least_24px_hero_insets": true,
+        "at_least_12px_content_clearance": true,
+        "no_shape_pair_overlap": true,
+        "dimensions_34_to_64px": true,
+        "opacity_018_to_026_and_stroke_175": true,
+        "fills_006": true,
+        "no_horizontal_overflow": true,
+        "static_background_after_mouse": true,
+        "decorative_and_noninteractive": true,
+        "all_shapes_decorative": true,
+        "hero_copy_and_ctas_preserved": true,
+        "floating_chat_preserved": true
+      },
+      "screenshot": "D:\\Temp\\dawaii-refined-hero\\hero-1024.png",
+      "console_errors": [],
+      "status": "PASS"
+    },
+    {
+      "width": 1440,
+      "animated_styles": [],
+      "animations": [],
+      "canvas_count": 0,
+      "chat_count": 1,
+      "content": [
+        {
+          "bounds": {
+            "bottom": 450.75,
+            "height": 107.5,
+            "right": 1072.5,
+            "width": 720,
+            "x": 352.5,
+            "y": 343.25
+          },
+          "tag": "H1",
+          "text": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام"
+        },
+        {
+          "bounds": {
+            "bottom": 554.90625,
+            "height": 56,
+            "right": 1048.5,
+            "width": 672,
+            "x": 376.5,
+            "y": 498.90625
+          },
+          "tag": "P",
+          "text": "نقارن الأدوية في السوق المصري بناء على تطابق المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق من اسم الدواء أو صورة الروشتة بدون تخمين."
+        },
+        {
+          "bounds": {
+            "bottom": 652.90625,
+            "height": 48,
+            "right": 1056.28125,
+            "width": 153.90625,
+            "x": 902.375,
+            "y": 604.90625
+          },
+          "tag": "BUTTON",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "bounds": {
+            "bottom": 652.90625,
+            "height": 48,
+            "right": 886.375,
+            "width": 173.875,
+            "x": 712.5,
+            "y": 604.90625
+          },
+          "tag": "A",
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "bounds": {
+            "bottom": 652.90625,
+            "height": 48,
+            "right": 696.5,
+            "width": 151.390625,
+            "x": 545.109375,
+            "y": 604.90625
+          },
+          "tag": "A",
+          "text": "أقرب صيدلية"
+        },
+        {
+          "bounds": {
+            "bottom": 652.90625,
+            "height": 48,
+            "right": 529.109375,
+            "width": 160.375,
+            "x": 368.734375,
+            "y": 604.90625
+          },
+          "tag": "BUTTON",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "ctas": [
+        {
+          "height": 48,
+          "href": null,
+          "label": "ابحث عن دواء",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "height": 48,
+          "href": "/categories",
+          "label": null,
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "height": 48,
+          "href": "/pharmacies",
+          "label": null,
+          "text": "أقرب صيدلية"
+        },
+        {
+          "height": 48,
+          "href": null,
+          "label": "امسح الروشتة",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "document_width": 1425,
+      "heading": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام",
+      "hero": {
+        "bottom": 900,
+        "height": 836,
+        "right": 1425,
+        "width": 1425,
+        "x": 0,
+        "y": 64
+      },
+      "interactive_children": 0,
+      "root": {
+        "bottom": 900,
+        "height": 836,
+        "right": 1425,
+        "width": 1425,
+        "x": 0,
+        "y": 64
+      },
+      "root_aria_hidden": "true",
+      "root_pointer_events": "none",
+      "root_user_select": "none",
+      "shapes": [
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 157.84336853027344,
+            "height": 63.686737060546875,
+            "right": 158.64024353027344,
+            "width": 63.686737060546875,
+            "x": 94.95350646972656,
+            "y": 94.15663146972656
+          },
+          "focusable": "false",
+          "kind": "capsule",
+          "opacity": 0.26,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.965926, -0.258819, 0.258819, 0.965926, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 145.48104858398438,
+            "height": 46.96209716796875,
+            "right": 949.7310791015625,
+            "width": 46.962158203125,
+            "x": 902.7689208984375,
+            "y": 98.51895141601562
+          },
+          "focusable": "false",
+          "kind": "blister",
+          "opacity": 0.22,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.997564, 0.0697565, -0.0697565, 0.997564, -22, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 153.23602294921875,
+            "height": 56.47205352783203,
+            "right": 1327.439208984375,
+            "width": 56.47216796875,
+            "x": 1270.967041015625,
+            "y": 96.76396942138672
+          },
+          "focusable": "false",
+          "kind": "dropper",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 870.2783203125,
+            "height": 62.556640625,
+            "right": 159.07518005371094,
+            "width": 62.556617736816406,
+            "x": 96.51856231689453,
+            "y": 807.7216796875
+          },
+          "focusable": "false",
+          "kind": "oval",
+          "opacity": 0.22,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.984808, -0.173648, 0.173648, 0.984808, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 868,
+            "height": 44,
+            "right": 520.75,
+            "width": 44,
+            "x": 476.75,
+            "y": 824
+          },
+          "focusable": "false",
+          "kind": "cross",
+          "opacity": 0.18,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(1, 0, 0, 1, -22, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 871.9539184570312,
+            "height": 75.9078369140625,
+            "right": 1330.156982421875,
+            "width": 75.90771484375,
+            "x": 1254.249267578125,
+            "y": 796.0460815429688
+          },
+          "focusable": "false",
+          "kind": "round",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.978148, 0.207912, -0.207912, 0.978148, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 144.17910766601562,
+            "height": 48.35821533203125,
+            "right": 522.9291381835938,
+            "width": 48.358245849609375,
+            "x": 474.5708923339844,
+            "y": 95.82089233398438
+          },
+          "focusable": "false",
+          "kind": "syrup",
+          "opacity": 0.22,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.994522, 0.104528, -0.104528, 0.994522, -22, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 870.2781372070312,
+            "height": 50.5562744140625,
+            "right": 951.5281372070312,
+            "width": 50.5562744140625,
+            "x": 900.9718627929688,
+            "y": 819.7218627929688
+          },
+          "focusable": "false",
+          "kind": "mortar",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.994522, -0.104528, 0.104528, 0.994522, -23, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 351.3249816894531,
+            "height": 69.21249389648438,
+            "right": 97.60624885559082,
+            "width": 69.21249389648438,
+            "x": 28.393754959106445,
+            "y": 282.11248779296875
+          },
+          "focusable": "false",
+          "kind": "capsule",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.939693, 0.34202, -0.34202, 0.939693, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 524.002197265625,
+            "height": 52.75439453125,
+            "right": 86.37720489501953,
+            "width": 52.75441360473633,
+            "x": 33.6227912902832,
+            "y": 471.247802734375
+          },
+          "focusable": "false",
+          "kind": "syrup",
+          "opacity": 0.22,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.994522, -0.104528, 0.104528, 0.994522, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 703.97021484375,
+            "height": 67.1904296875,
+            "right": 98.59522247314453,
+            "width": 67.19044494628906,
+            "x": 31.40477752685547,
+            "y": 636.77978515625
+          },
+          "focusable": "false",
+          "kind": "oval",
+          "opacity": 0.2,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.984808, -0.173648, 0.173648, 0.984808, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 348.7423400878906,
+            "height": 64.04721069335938,
+            "right": 1394.0235595703125,
+            "width": 64.047119140625,
+            "x": 1329.9764404296875,
+            "y": 284.69512939453125
+          },
+          "focusable": "false",
+          "kind": "blister",
+          "opacity": 0.26,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.978148, 0.207912, -0.207912, 0.978148, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 513.625,
+            "height": 40,
+            "right": 1389,
+            "width": 40,
+            "x": 1349,
+            "y": 473.625
+          },
+          "focusable": "false",
+          "kind": "cross",
+          "opacity": 0.2,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 705.892578125,
+            "height": 71.03515625,
+            "right": 1395.517578125,
+            "width": 71.03515625,
+            "x": 1324.482421875,
+            "y": 634.857421875
+          },
+          "focusable": "false",
+          "kind": "capsule",
+          "opacity": 0.24,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.75",
+          "transform": "matrix(0.965926, -0.258819, 0.258819, 0.965926, 0, 0)",
+          "user_select": "none"
+        }
+      ],
+      "svg_animation_tags": 0,
+      "unexpected_pointer_targets": [],
+      "viewport": 1440,
+      "boxes": [
+        {
+          "class": "hero-medicine hero-medicine--capsule-top-left",
+          "css_height": 52,
+          "css_width": 52,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 742.1566314697266,
+            "left": 94.95350646972656,
+            "right": 1266.3597564697266,
+            "top": 30.156631469726562
+          },
+          "kind": "capsule"
+        },
+        {
+          "class": "hero-medicine hero-medicine--blister-top-center",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06,
+            0.06,
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 754.5189514160156,
+            "left": 902.7689208984375,
+            "right": 475.2689208984375,
+            "top": 34.518951416015625
+          },
+          "kind": "blister"
+        },
+        {
+          "class": "hero-medicine hero-medicine--dropper-top-right",
+          "css_height": 50,
+          "css_width": 50,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 746.7639770507812,
+            "left": 1270.967041015625,
+            "right": 97.560791015625,
+            "top": 32.76396942138672
+          },
+          "kind": "dropper"
+        },
+        {
+          "class": "hero-medicine hero-medicine--oval-bottom-left",
+          "css_height": 54,
+          "css_width": 54,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 29.7216796875,
+            "left": 96.51856231689453,
+            "right": 1265.924819946289,
+            "top": 743.7216796875
+          },
+          "kind": "oval"
+        },
+        {
+          "class": "hero-medicine hero-medicine--cross-bottom-center",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06
+          ],
+          "insets": {
+            "bottom": 32,
+            "left": 476.75,
+            "right": 904.25,
+            "top": 760
+          },
+          "kind": "cross"
+        },
+        {
+          "class": "hero-medicine hero-medicine--round-bottom-right",
+          "css_height": 64,
+          "css_width": 64,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 28.04608154296875,
+            "left": 1254.249267578125,
+            "right": 94.843017578125,
+            "top": 732.0460815429688
+          },
+          "kind": "round"
+        },
+        {
+          "class": "hero-medicine hero-medicine--syrup-top-inner",
+          "css_height": 44,
+          "css_width": 44,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 755.8208923339844,
+            "left": 474.5708923339844,
+            "right": 902.0708618164062,
+            "top": 31.820892333984375
+          },
+          "kind": "syrup"
+        },
+        {
+          "class": "hero-medicine hero-medicine--mortar-bottom-inner",
+          "css_height": 46,
+          "css_width": 46,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 29.72186279296875,
+            "left": 900.9718627929688,
+            "right": 473.47186279296875,
+            "top": 755.7218627929688
+          },
+          "kind": "mortar"
+        },
+        {
+          "class": "hero-medicine hero-medicine--capsule-left-upper",
+          "css_height": 54,
+          "css_width": 54,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 548.6750183105469,
+            "left": 28.393754959106445,
+            "right": 1327.3937511444092,
+            "top": 218.11248779296875
+          },
+          "kind": "capsule"
+        },
+        {
+          "class": "hero-medicine hero-medicine--syrup-left-middle",
+          "css_height": 48,
+          "css_width": 48,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 375.997802734375,
+            "left": 33.6227912902832,
+            "right": 1338.6227951049805,
+            "top": 407.247802734375
+          },
+          "kind": "syrup"
+        },
+        {
+          "class": "hero-medicine hero-medicine--oval-left-lower",
+          "css_height": 58,
+          "css_width": 58,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 196.02978515625,
+            "left": 31.40477752685547,
+            "right": 1326.4047775268555,
+            "top": 572.77978515625
+          },
+          "kind": "oval"
+        },
+        {
+          "class": "hero-medicine hero-medicine--blister-right-upper",
+          "css_height": 54,
+          "css_width": 54,
+          "fill_opacities": [
+            0.06,
+            0.06,
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 551.2576599121094,
+            "left": 1329.9764404296875,
+            "right": 30.9764404296875,
+            "top": 220.69512939453125
+          },
+          "kind": "blister"
+        },
+        {
+          "class": "hero-medicine hero-medicine--cross-right-middle",
+          "css_height": 40,
+          "css_width": 40,
+          "fill_opacities": [
+            0.06
+          ],
+          "insets": {
+            "bottom": 386.375,
+            "left": 1349,
+            "right": 36,
+            "top": 409.625
+          },
+          "kind": "cross"
+        },
+        {
+          "class": "hero-medicine hero-medicine--capsule-right-lower",
+          "css_height": 58,
+          "css_width": 58,
+          "fill_opacities": [
+            0.06,
+            0.06
+          ],
+          "insets": {
+            "bottom": 194.107421875,
+            "left": 1324.482421875,
+            "right": 29.482421875,
+            "top": 570.857421875
+          },
+          "kind": "capsule"
+        }
+      ],
+      "dots_opacity": 0.18,
+      "minimum_content_clearance": 166.81561279296875,
+      "minimum_shape_clearance": 90.15350341796875,
+      "minimum_hero_inset": 28.04608154296875,
+      "assertions": {
+        "expected_shape_count": true,
+        "at_least_24px_hero_insets": true,
+        "at_least_12px_content_clearance": true,
+        "no_shape_pair_overlap": true,
+        "dimensions_34_to_64px": true,
+        "opacity_018_to_026_and_stroke_175": true,
+        "fills_006": true,
+        "no_horizontal_overflow": true,
+        "static_background_after_mouse": true,
+        "decorative_and_noninteractive": true,
+        "all_shapes_decorative": true,
+        "hero_copy_and_ctas_preserved": true,
+        "floating_chat_preserved": true
+      },
+      "screenshot": "D:\\Temp\\dawaii-refined-hero\\hero-1440.png",
+      "console_errors": [],
+      "status": "PASS"
+    }
+  ]
+}

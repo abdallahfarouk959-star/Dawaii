@@ -1,0 +1,363 @@
+{
+  "checked_on": "2026-12-01",
+  "purpose": "Official source reachability; not clinical review",
+  "sources": [
+    {
+      "source_id": "amlodipine",
+      "requested_url": "https://www.nhs.uk/medicines/amlodipine/about-amlodipine/",
+      "fetched_at_utc": "2026-12-01T21:04:20.194944+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "amoxicillin",
+      "requested_url": "https://www.nhs.uk/medicines/amoxicillin/about-amoxicillin/",
+      "fetched_at_utc": "2026-12-01T21:04:20.197785+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "ampicillin_penicillins",
+      "requested_url": "https://www.dbth.nhs.uk/penicillin-allergy-de-labelling-program-pre-test-information/",
+      "fetched_at_utc": "2026-12-01T21:04:20.199305+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "atorvastatin",
+      "requested_url": "https://www.nhs.uk/medicines/atorvastatin/",
+      "fetched_at_utc": "2026-12-01T21:04:20.200346+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "azithromycin",
+      "requested_url": "https://www.nhs.uk/medicines/azithromycin/about-azithromycin/",
+      "fetched_at_utc": "2026-12-01T21:04:20.491549+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "betamethasone",
+      "requested_url": "https://www.nhs.uk/medicines/betamethasone-skin/",
+      "fetched_at_utc": "2026-12-01T21:04:20.491549+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "calcium",
+      "requested_url": "https://www.nhs.uk/conditions/vitamins-and-minerals/calcium/",
+      "fetched_at_utc": "2026-12-01T21:04:20.492506+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "ceftriaxone",
+      "requested_url": "https://www.cuh.nhs.uk/patient-information/self-administration-of-ceftriaxone/",
+      "fetched_at_utc": "2026-12-01T21:04:20.493017+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10051] A socket operation was attempted to an unreachable network>"
+    },
+    {
+      "source_id": "chlorhexidine",
+      "requested_url": "https://www.nhs.uk/medicines/chlorhexidine/",
+      "fetched_at_utc": "2026-12-01T21:04:20.493017+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "ciprofloxacin",
+      "requested_url": "https://www.nhs.uk/medicines/ciprofloxacin/about-ciprofloxacin/",
+      "fetched_at_utc": "2026-12-01T21:04:20.517886+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "cyanocobalamin",
+      "requested_url": "https://www.nhs.uk/medicines/cyanocobalamin/about-cyanocobalamin/",
+      "fetched_at_utc": "2026-12-01T21:04:20.517886+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "dexamethasone",
+      "requested_url": "https://www.nhs.uk/medicines/dexamethasone-tablets-and-liquid/",
+      "fetched_at_utc": "2026-12-01T21:04:20.519484+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "dimethicone_lice",
+      "requested_url": "https://www.wmic.wales.nhs.uk/wp-content/uploads/2016/07/Head-Lice-Final.pdf",
+      "fetched_at_utc": "2026-12-01T21:04:20.533189+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "empagliflozin",
+      "requested_url": "https://www.nhs.uk/medicines/empagliflozin/about-empagliflozin/",
+      "fetched_at_utc": "2026-12-01T21:04:20.533702+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "etoricoxib_nsaids",
+      "requested_url": "https://www.nhs.uk/medicines/nsaids/",
+      "fetched_at_utc": "2026-12-01T21:04:20.533702+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "ezetimibe",
+      "requested_url": "https://www.nhs.uk/medicines/ezetimibe/",
+      "fetched_at_utc": "2026-12-01T21:04:20.549511+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "fluoroquinolone",
+      "requested_url": "https://www.cuh.nhs.uk/patient-information/fluoroquinolone-antibiotics/",
+      "fetched_at_utc": "2026-12-01T21:04:20.549511+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10051] A socket operation was attempted to an unreachable network>"
+    },
+    {
+      "source_id": "folicacid",
+      "requested_url": "https://www.nhs.uk/medicines/folic-acid/about-folic-acid/",
+      "fetched_at_utc": "2026-12-01T21:04:20.550522+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "gabapentin",
+      "requested_url": "https://www.nhs.uk/medicines/gabapentin/about-gabapentin/",
+      "fetched_at_utc": "2026-12-01T21:04:20.565566+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "gentamicin_systemic",
+      "requested_url": "https://www.nth.nhs.uk/resources/gentamicin/",
+      "fetched_at_utc": "2026-12-01T21:04:20.580531+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "glimepiride",
+      "requested_url": "https://www.gatesheadhealth.nhs.uk/resources/gliclazide-glimepiride/",
+      "fetched_at_utc": "2026-12-01T21:04:20.672634+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "glycerin_rectal",
+      "requested_url": "https://www.plymouthhospitals.nhs.uk/display-pil/pil-suppositories-how-to-use-them--6294/",
+      "fetched_at_utc": "2026-12-01T21:04:20.712448+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "iron",
+      "requested_url": "https://www.nhs.uk/conditions/vitamins-and-minerals/iron/",
+      "fetched_at_utc": "2026-12-01T21:04:20.813444+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "levetiracetam",
+      "requested_url": "https://www.nhs.uk/medicines/levetiracetam/",
+      "fetched_at_utc": "2026-12-01T21:04:20.814444+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "lidocaine_topical",
+      "requested_url": "https://www.guysandstthomas.nhs.uk/health-information/lidocaine-lutrol-gel-pain-relief",
+      "fetched_at_utc": "2026-12-01T21:04:20.814444+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10051] A socket operation was attempted to an unreachable network>"
+    },
+    {
+      "source_id": "menthol_topical",
+      "requested_url": "https://primarycare.northeastlondon.icb.nhs.uk/wp-content/uploads/2025/01/NEL-Emollient-Guidelines-v1.1-DEC-2024.pdf",
+      "fetched_at_utc": "2026-12-01T21:04:20.829533+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "metformin",
+      "requested_url": "https://www.nhs.uk/medicines/metformin/",
+      "fetched_at_utc": "2026-12-01T21:04:20.829533+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "metronidazole",
+      "requested_url": "https://www.nhs.uk/medicines/metronidazole/about-metronidazole/",
+      "fetched_at_utc": "2026-12-01T21:04:20.845160+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "montelukast",
+      "requested_url": "https://www.nhs.uk/medicines/montelukast/",
+      "fetched_at_utc": "2026-12-01T21:04:20.860540+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "neomycin_oral",
+      "requested_url": "https://www.cuh.nhs.uk/patient-information/use-of-neomycin-prior-to-bowel-surgery/",
+      "fetched_at_utc": "2026-12-01T21:04:20.860540+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10051] A socket operation was attempted to an unreachable network>"
+    },
+    {
+      "source_id": "olmesartan_arbs",
+      "requested_url": "https://www.southtees.nhs.uk/resources/commonly-used-heart-medicines/",
+      "fetched_at_utc": "2026-12-01T21:04:20.861442+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "otherminerals",
+      "requested_url": "https://www.nhs.uk/conditions/vitamins-and-minerals/others/",
+      "fetched_at_utc": "2026-12-01T21:04:20.967723+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "peppermint",
+      "requested_url": "https://www.nhs.uk/medicines/peppermint-oil/",
+      "fetched_at_utc": "2026-12-01T21:04:20.983796+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "perindopril",
+      "requested_url": "https://www.nhs.uk/medicines/perindopril/about-perindopril/",
+      "fetched_at_utc": "2026-12-01T21:04:20.999576+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "prednisolone",
+      "requested_url": "https://www.nhs.uk/medicines/prednisolone/",
+      "fetched_at_utc": "2026-12-01T21:04:20.999576+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "pregabalin",
+      "requested_url": "https://www.nhs.uk/medicines/pregabalin/about-pregabalin/",
+      "fetched_at_utc": "2026-12-01T21:04:21.000587+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "pseudoephedrine",
+      "requested_url": "https://www.nhs.uk/medicines/pseudoephedrine/",
+      "fetched_at_utc": "2026-12-01T21:04:21.000587+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "rosuvastatin",
+      "requested_url": "https://www.nhs.uk/medicines/rosuvastatin/",
+      "fetched_at_utc": "2026-12-01T21:04:21.000587+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "salicylicacid_topical",
+      "requested_url": "https://www.wmic.wales.nhs.uk/wp-content/uploads/2026/11/Warts-and-Verrucas-v2-Nov-26.pdf",
+      "fetched_at_utc": "2026-12-01T21:04:21.001593+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "sildenafil",
+      "requested_url": "https://www.nhs.uk/medicines/sildenafil-viagra/",
+      "fetched_at_utc": "2026-12-01T21:04:21.001593+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "simvastatin",
+      "requested_url": "https://www.nhs.uk/medicines/simvastatin/about-simvastatin/",
+      "fetched_at_utc": "2026-12-01T21:04:21.015093+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "tadalafil",
+      "requested_url": "https://www.nhs.uk/medicines/tadalafil/",
+      "fetched_at_utc": "2026-12-01T21:04:21.015093+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "thiamine",
+      "requested_url": "https://www.nhs.uk/medicines/thiamine-vitamin-b1/about-thiamine/",
+      "fetched_at_utc": "2026-12-01T21:04:21.015093+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "timolol",
+      "requested_url": "https://www.nhs.uk/medicines/timolol-eye-drops/",
+      "fetched_at_utc": "2026-12-01T21:04:21.016092+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "urea_topical",
+      "requested_url": "https://primarycare.northeastlondon.icb.nhs.uk/wp-content/uploads/2025/01/NEL-Emollient-Guidelines-v1.1-DEC-2024.pdf",
+      "fetched_at_utc": "2026-12-01T21:04:21.030534+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "valsartan",
+      "requested_url": "https://www.nhs.uk/medicines/valsartan/about-valsartan/",
+      "fetched_at_utc": "2026-12-01T21:04:21.030534+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "vitamina",
+      "requested_url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-a/",
+      "fetched_at_utc": "2026-12-01T21:04:21.031440+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "vitaminb",
+      "requested_url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-b/",
+      "fetched_at_utc": "2026-12-01T21:04:21.031440+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "vitaminc",
+      "requested_url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-c/",
+      "fetched_at_utc": "2026-12-01T21:04:21.032431+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "vitamine",
+      "requested_url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-e/",
+      "fetched_at_utc": "2026-12-01T21:04:21.032946+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    },
+    {
+      "source_id": "vitamink",
+      "requested_url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-k/",
+      "fetched_at_utc": "2026-12-01T21:04:21.032946+00:00",
+      "verified": false,
+      "error": "<urlopen error [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions>"
+    }
+  ]
+}

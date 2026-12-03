@@ -18,7 +18,7 @@
   --error-border: #b91c1c;
   --error-text: #7f1d1d;
   --error-heading: #991b1b;
-  font-family: "IBM Plex Sans Arabic", "Cairo", "Inter", sans-serif;
+  font-family: "IBM Plex Sans Arabic", "Cairo", "Inter", "Segoe UI", Tahoma, Arial, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -69,7 +69,7 @@ body {
 }
 
 body {
-  font-family: "IBM Plex Sans Arabic", "Cairo", "Inter", sans-serif;
+  font-family: "IBM Plex Sans Arabic", "Cairo", "Inter", "Segoe UI", Tahoma, Arial, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
@@ -155,7 +155,8 @@ textarea::placeholder {
 }
 
 .page-gutter { padding-inline: var(--page-edge); }
-.font-english { font-family: "Inter", sans-serif; }
+/* Some Windows systems register a legacy symbol font under the name Inter. */
+.font-english { font-family: Arial, "Segoe UI", sans-serif; }
 
 :where(:root:not(.dark)) [class~="text-forest/65"],
 :where(:root:not(.dark)) [class~="text-forest/70"],

@@ -1,0 +1,175 @@
+{
+  "passed": true,
+  "mode": "validated_staging_only",
+  "runtime_status": "FULL_PRODUCTION_OTC_ENABLED",
+  "clinical_status": "PHARMACIST_REVIEWED",
+  "reviewed_by": "Ahmed Mostafa",
+  "reviewed_at": "2026-12-02",
+  "database": "D:\\Coding\\Dawaii\\tmp\\otc-packaged-baseline.db",
+  "database_sha256_before": "3c27a56265526a7b4e2bea64102286f826c11b11ff474d525d3cc95780d576dd",
+  "publication_method": null,
+  "database_sha256_after": "3c27a56265526a7b4e2bea64102286f826c11b11ff474d525d3cc95780d576dd",
+  "backup": null,
+  "source_sha256": {
+    "data\\safety\\otc_production_activation_20261202.json": "b1b89b7584594f93eab8c9faf681596c0465a9085b287313ea3b1dc117e47c91",
+    "data\\safety\\otc_products.csv": "0405d5b4355cc691cf89469345aec8610f97e5a19171e7619c21379e058e9694",
+    "data\\safety\\otc_db_matches.csv": "983c7bbee40809487e44c4245549b2f93e8ff0a353a32653b97220d38b1ccfd2",
+    "data\\safety\\otc_ingredients.csv": "139c815b373e3b3c9b137692a98c15fc6dac2c378b9ab7ad25aa444116e64363",
+    "data\\triage\\question_bank.yaml": "38d80f46a7f8aa4aa623f0b80901f5e1bf82f326e4e1176192a889f52cca93c3",
+    "data\\triage\\red_flags.yaml": "5b596e0be74f585ef529c552347f56d4541c8c7f13725f02e64984d21c3e256c",
+    "data\\triage\\rules.yaml": "05ec8b9f2b57b1ae65ed2f84a1575d15f19e8cf285f5363a96d4cdeb64bc86bd"
+  },
+  "catalog_corrections": {
+    "applied": 22,
+    "already_applied": 0
+  },
+  "catalog_rows": 30401,
+  "loaded_products": 203,
+  "loaded_links": 59,
+  "selected_source_products": 19,
+  "selected_product_links": 22,
+  "live_symptom_paths": [
+    {
+      "symptom_id": "headache",
+      "product_ids": [
+        854158620953339,
+        2723830482142021
+      ],
+      "ingredients": [
+        "paracetamol"
+      ]
+    },
+    {
+      "symptom_id": "fever",
+      "product_ids": [
+        854158620953339,
+        2723830482142021
+      ],
+      "ingredients": [
+        "paracetamol"
+      ]
+    },
+    {
+      "symptom_id": "reflux",
+      "product_ids": [
+        1683894536101284
+      ],
+      "ingredients": [
+        "famotidine"
+      ]
+    },
+    {
+      "symptom_id": "diarrhoea",
+      "product_ids": [
+        2931636324848750
+      ],
+      "ingredients": [
+        "loperamide"
+      ]
+    },
+    {
+      "symptom_id": "constipation",
+      "product_ids": [
+        1859965640957190
+      ],
+      "ingredients": [
+        "docusatesodium"
+      ]
+    },
+    {
+      "symptom_id": "abdominal_pain",
+      "product_ids": [
+        4263318041306633
+      ],
+      "ingredients": [
+        "simethicone"
+      ]
+    },
+    {
+      "symptom_id": "allergic_rhinitis",
+      "product_ids": [
+        1889331912332934,
+        3120453158745123,
+        3478196757426964
+      ],
+      "ingredients": [
+        "fexofenadine",
+        "loratadine"
+      ]
+    },
+    {
+      "symptom_id": "allergic_eyes",
+      "product_ids": [
+        1889331912332934,
+        3120453158745123,
+        3478196757426964
+      ],
+      "ingredients": [
+        "fexofenadine",
+        "loratadine"
+      ]
+    },
+    {
+      "symptom_id": "dry_cough",
+      "product_ids": [
+        3358160169316698
+      ],
+      "ingredients": [
+        "levodropropizine"
+      ]
+    },
+    {
+      "symptom_id": "productive_cough",
+      "product_ids": [
+        2632706908216622
+      ],
+      "ingredients": [
+        "acetylcysteine"
+      ]
+    },
+    {
+      "symptom_id": "nasal_congestion",
+      "product_ids": [
+        1286529259833066
+      ],
+      "ingredients": [
+        "xylometazoline"
+      ]
+    },
+    {
+      "symptom_id": "muscle_pain",
+      "product_ids": [
+        2115101607850426,
+        854158620953339,
+        2723830482142021
+      ],
+      "ingredients": [
+        "ibuprofen",
+        "paracetamol"
+      ]
+    },
+    {
+      "symptom_id": "joint_pain",
+      "product_ids": [
+        2115101607850426,
+        854158620953339,
+        2723830482142021
+      ],
+      "ingredients": [
+        "ibuprofen",
+        "paracetamol"
+      ]
+    }
+  ],
+  "integrity_check": [
+    "ok"
+  ],
+  "foreign_key_check": [],
+  "excluded_examples": [
+    "Antibiotics, prescription medicines, combination products, modified-release risks and uncertain catalog identities remain excluded.",
+    "Topical diclofenac: source/catalog salt, product-type and unresolved review conflicts remain blocked; no systemic diclofenac candidate exists.",
+    "Unreviewed source rows, pediatric-only products, leaflet-only restrictions, duplicate/unavailable products remain excluded."
+  ],
+  "runtime_gates_weakened": false,
+  "post_apply_documentation_check": "Final question wording and descriptive runtime headers recorded; all thirteen safe product paths independently reverified."
+}

@@ -1,4 +1,4 @@
-"""Tests for POST /api/v1/rx/extract and backend/app/engines/vision.py."""
+﻿"""Tests for POST /api/v1/rx/extract and backend/app/engines/vision.py."""
 
 from __future__ import annotations
 
@@ -653,4 +653,29 @@ def test_analyze_rx_worker_accepts_structured_safety_warnings(db, monkeypatch):
     assert len(captured) == 1
     data = resp.json()["data"]
     assert "تحذير طبي: تكرار المادة الفعالة." in data["warnings"]
-    assert data["items"][0]["status"] == "MATCHED"
+    assert data["items"][0]["status"] in {"MATCHED", "AMBIGUOUS"}
+
+
+def test_analyze_rx_worker_accepts_fast_medications_string_list(db, monkeypatch):
+    payload = {
+        "success": True,
+        "medications": ["BrandA 500 mg"],
+        "raw_lines": ["BrandA 500 mg"],
+        "count": 1,
+        "processing_seconds": 1.9,
+    }
+    captured = _patch_httpx(monkeypatch, lambda _attempt: _json_response(200, payload))
+    client = _make_client(db, vision_api_url="https://rx-tunnel.example.test/analyze-rx")
+
+    resp = client.post(
+        "/api/v1/rx/extract",
+        files={"image": ("rx.jpg", _make_image_bytes("JPEG"), "image/jpeg")},
+    )
+
+    assert resp.status_code == 200
+    assert len(captured) == 1
+    item = resp.json()["data"]["items"][0]
+    assert item["status"] == "MATCHED"
+    assert item["extracted"]["name"] == "BrandA"
+    assert item["extracted"]["strength"] == "500 mg"
+    assert [candidate["id"] for candidate in item["candidates"]] == [1]

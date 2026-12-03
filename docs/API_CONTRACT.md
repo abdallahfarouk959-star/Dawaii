@@ -70,11 +70,11 @@ All JSON examples below were captured verbatim from FastAPI `TestClient` against
 | `413` | `FILE_TOO_LARGE` | Request body exceeds `16 KiB` (or `8 MiB` on `/rx/extract`) |
 | `415` | `UNSUPPORTED_MEDIA_TYPE` | Reserved for future `/rx/extract` media validation |
 | `422` | `QUERY_TOO_SHORT` | Search `q` has fewer than 2 characters after NFKC + unsafe-char stripping |
-| `422` | `VALIDATION_ERROR` | Missing/invalid params, `q` > 100 chars, `limit` outside `1..25`, non-int `drug_id` |
+| `422` | `VALIDATION_ERROR` | Missing/invalid params, `q` > 100 chars, `limit` outside `1..25`, non-int `drug_id`, invalid chat request or conversation state |
 | `429` | `RATE_LIMITED` | Sliding-window rate limit exceeded (`Retry-After` header included) |
 | `500` | `INTERNAL_ERROR` | Unexpected server error (generic message, never leaks internals) |
-| `501` | `NOT_IMPLEMENTED` | Reserved endpoints (`POST /rx/extract`, `POST /chat`) |
-| `503` | `SERVICE_UNAVAILABLE` | Database unavailable or schema mismatch in development degraded mode |
+| `501` | `NOT_IMPLEMENTED` | Reserved endpoint (`POST /rx/extract`) |
+| `503` | `SERVICE_UNAVAILABLE` | Database unavailable, schema mismatch in development degraded mode, or required chat/catalog dependencies not ready |
 | `503` | `PHARMACIES_UNAVAILABLE` | Every Overpass mirror failed, or the pharmacy proxy is temporarily saturated |
 | `503` | `GEOCODING_UNAVAILABLE` | The configured area-search provider is unavailable, rate limited, or returned an invalid response |
 
@@ -885,23 +885,96 @@ Returns `501 NOT_IMPLEMENTED` immediately without parsing any body. Requests lar
 
 ---
 
-### 3.6 `POST /api/v1/chat` (Reserved — Phase 2)
+### 3.6 `POST /api/v1/chat`
 
-Returns `501 NOT_IMPLEMENTED` immediately without parsing any body until Layer 5 merges.
+One stateless chat turn. The server uses deterministic guardrails and catalog tools; RAG answers use reviewed knowledge cards when available. An optional OpenAI-compatible provider may arrange approved fact IDs; it cannot author new clinical text, change a decision, or receive the raw question, profile, triage answers, or transcript. Any provider failure falls back locally. The server does not persist conversation transcripts or client-held state.
 
-**Request:** `POST /api/v1/chat`
+**Request fields:**
 
-**Response (`501 Not Implemented`):**
+| Field | Type and validation |
+| --- | --- |
+| `message` | Required string; leading/trailing whitespace is stripped, then length must be `1..500` characters. Whitespace-only messages are invalid. |
+| `state` | Optional `ChatState` object or `null`; omit it or send `null` for a new turn. |
+| `state.symptom_id` | Optional string or `null`; on turns admitted by the input guardrail, a non-null value must identify a symptom in the loaded reviewed triage KB. |
+| `state.answers` | String-valued object, default `{}`. On admitted turns, keys must identify known questions/red flags and values must be `"yes"`, `"no"`, or `"unknown"`; other IDs/values are rejected. |
+| `recommended_drug_ids` | Optional array, default `[]`, of at most 20 strict integer catalog IDs (`1..9007199254740991`). Follow-up identity hints only; these never authorize recommendations or reuse screening answers. |
+| `last_mentioned_drug_ids` | Optional array, default `[]`, of at most 20 strict integer catalog IDs. The client sends IDs returned after an explicit drug-name turn so a later pronoun can resolve that name; identity only, never permission to recommend or reuse screening answers. |
+| `health_profile` | Optional `HealthProfile` or `null`. Send only after explicit confirmation for this conversation. |
+| `health_profile.adult_confirmed` | `"yes"`, `"no"`, or `"unknown"` (default). Self-reported confirmation of the adult scope; not an authorization. |
+| `health_profile.allergies` | Same enum; presence of a known medicine/component allergy. No free-text names. |
+| `health_profile.chronic_conditions` | Same enum; presence of a chronic condition. No free-text diagnoses. |
+| `health_profile.regular_medicines` | Same enum; presence of regular medicines. No medicine list. |
+
+Unknown fields are rejected in both the request and `state`; there is no `history`, `conversation_id`, or client-supplied system/tool message field. The client keeps returned state, records each selected answer under the corresponding question ID, and sends the updated state with the next turn. An `"unknown"` answer never establishes eligibility.
+
+The client sends triage `state` only while `next_question` is present. After an
+outcome it clears that state and retains only the returned product IDs in
+`recommended_drug_ids` for follow-up identity resolution. After the user names a
+drug explicitly, the client separately retains the returned IDs in
+`last_mentioned_drug_ids`; a later pronoun can use that context. An ambiguous
+pronoun without such context requests an explicit drug name. A new symptom
+starts with empty answers, even if an older client replays completed triage state.
+
+Unknown profile fields and non-enum values are also rejected. Confirmed profile
+facts apply only to compatible reviewed global gates for this request and are
+never copied into returned `state.answers`. Unknown stored facts leave the
+question unanswered; a risky/unknown explicit answer cannot be made safer by a
+profile. Removing the profile from the next request reopens gates that were
+supplied only ephemerally. Profile facts never fill red flags or pregnancy
+questions. The response schema is unchanged.
+
+**Request example:** `POST /api/v1/chat`
+
 ```json
 {
-  "success": false,
-  "error": {
-    "code": "NOT_IMPLEMENTED",
-    "message": "The chat assistant is not available yet.",
-    "details": []
+  "message": "كام حباية؟",
+  "state": null
+}
+```
+
+**Response (`200 OK`, fixed dose-request refusal):**
+
+```json
+{
+  "success": true,
+  "data": {
+    "intent": "REFUSE",
+    "answer": "مقدرش أحدد جرعات. الجرعة بتتحدد حسب حالتك وسنك ووزنك، فاسأل الصيدلي أو الدكتور وراجع النشرة الداخلية للدوا.",
+    "drug_ids": [],
+    "refused": true,
+    "refusal_reason": "DOSE",
+    "next_question": null,
+    "state": null,
+    "sources": [],
+    "disclaimer": {
+      "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+      "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+    }
   }
 }
 ```
+
+Refusals and emergency/crisis handoffs are successful chat outcomes (`200`), with `refused: true` and a reason; they are not transport errors. After structural request validation, the input guardrail runs before semantic state checks, so an urgent/refused turn can return its fixed response without inspecting symptom/question IDs or answer values.
+
+**Response fields (`ChatResponse`):**
+
+| Field | Type and meaning |
+| --- | --- |
+| `intent` | String describing the outcome, such as `DRUG_INFO`, `ALTERNATIVES`, `SEARCH`, `SYMPTOM_GUIDE`, `REFUSE`, `EMERGENCY`, or `CRISIS`. |
+| `answer` | Answer/refusal text, or `null` while asking the next triage question. |
+| `drug_ids` | Array of catalog integer IDs associated with the reply; empty when no catalog products are returned. |
+| `refused` | Boolean; defaults to `false`. |
+| `refusal_reason` | Reason string or `null`. |
+| `next_question` | `null` or `{id: string, text_ar: string, options: [{value: string, label_ar: string}]}`. Triage answer option values are `yes`, `no`, and `unknown`. |
+| `state` | Updated client-held `{symptom_id: string \| null, answers: object}` or `null`. |
+| `sources` | Array of reviewed RAG source references `{name: string, reviewed_by: string, reviewed_at: string}`; empty when no card evidence is used. |
+| `disclaimer` | Fixed `{message_ar: string, message_en: string}` object, included in every chat response. |
+
+**Validation, availability, and gateway behavior:**
+
+- Missing or malformed bodies, non-string/empty/overlong messages, extra fields, and structurally invalid state return the standard `422 VALIDATION_ERROR` envelope. Unknown symptom/question IDs and unsupported answer values return `422` on turns admitted by the input guardrail. A bodyless request is no longer a reserved `501` response.
+- Missing required chat/catalog dependencies return `503 SERVICE_UNAVAILABLE`. An empty reviewed triage KB is a valid configuration: symptom guidance returns a fixed unavailable refusal. An absent/disabled optional RAG index does not disable catalog chat; unavailable card evidence produces a safe fallback.
+- The default `16 KiB` body limit applies (`413 FILE_TOO_LARGE`). The expensive-endpoint rate limit is `10/min` per client IP by default; exceeding it returns `429 RATE_LIMITED` with `Retry-After`.
 
 ---
 

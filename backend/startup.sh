@@ -9,6 +9,69 @@ set -euo pipefail
 PORT="${PORT:-${WEBSITES_PORT:-8000}}"
 DB_TARGET="/tmp/dawai.db"
 
+# The flat App Service bundle keeps reviewed data beside app/, whereas the
+# source checkout keeps it above backend/. Preserve explicitly configured paths.
+APP_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+cd "$APP_DIR"
+if [[ -d "$APP_DIR/data/triage" ]]; then
+  export DAWAI_TRIAGE_DIR="${DAWAI_TRIAGE_DIR:-$APP_DIR/data/triage}"
+fi
+if [[ -f "$APP_DIR/data/safety/otc_ingredients.csv" ]]; then
+  export DAWAI_OTC_WHITELIST_PATH="${DAWAI_OTC_WHITELIST_PATH:-$APP_DIR/data/safety/otc_ingredients.csv}"
+fi
+
+RAG_ENABLED="${DAWAI_RAG_ENABLED:-true}"
+RAG_ENABLED_LOWER="${RAG_ENABLED,,}"
+if [[ "$RAG_ENABLED_LOWER" == "true" || "$RAG_ENABLED_LOWER" == "1" || "$RAG_ENABLED_LOWER" == "yes" ]]; then
+  RAG_SOURCE="$APP_DIR/rag.db"
+  RAG_TARGET="${DAWAI_RAG_DB_PATH:-/tmp/rag.db}"
+  export DAWAI_RAG_DB_PATH="$RAG_TARGET"
+
+  if [[ ! -s "$RAG_SOURCE" ]]; then
+    echo "[dawai] ERROR: RAG is enabled but the deployment bundle is missing $RAG_SOURCE."
+    exit 1
+  fi
+
+  mkdir -p "$(dirname -- "$RAG_TARGET")"
+  RAG_TMP="${RAG_TARGET}.tmp.$$"
+  if ! cp "$RAG_SOURCE" "$RAG_TMP"; then
+    rm -f "$RAG_TMP"
+    echo "[dawai] ERROR: Could not copy the RAG index to $RAG_TARGET."
+    exit 1
+  fi
+
+  if ! python - "$RAG_TMP" <<'PY'
+import sqlite3
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1]).resolve()
+connection = sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True)
+try:
+    metadata = dict(connection.execute("SELECT key, value FROM meta"))
+    chunks = connection.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
+finally:
+    connection.close()
+
+if not metadata.get("embedder") or not metadata.get("dim"):
+    raise SystemExit("[dawai] ERROR: RAG index is missing embedder metadata.")
+if metadata.get("has_unreviewed") != "0" or chunks < 1:
+    raise SystemExit("[dawai] ERROR: RAG index is empty or contains unreviewed content.")
+print(f"[dawai] Verified RAG index ({chunks} reviewed chunks, {metadata['embedder']}).")
+PY
+  then
+    rm -f "$RAG_TMP"
+    exit 1
+  fi
+
+  if ! mv -f "$RAG_TMP" "$RAG_TARGET"; then
+    rm -f "$RAG_TMP"
+    echo "[dawai] ERROR: Could not publish the RAG index at $RAG_TARGET."
+    exit 1
+  fi
+  echo "[dawai] RAG index ready at $RAG_TARGET."
+fi
+
 if [[ "${DAWAI_DATABASE_URL:-}" == postgresql* || "${DAWAI_DATABASE_URL:-}" == postgres* ]]; then
   echo "[dawai] Using external PostgreSQL database."
 else

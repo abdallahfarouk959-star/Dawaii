@@ -1,0 +1,14 @@
+# Golden retrieval set for the FIXTURE cards (mechanics test only; real cards need their own set).
+queries:
+  - {ingredient: ingredient_x, query: "صداع بسيط", expect: ["ingredient_x:uses:0"]}
+  - {ingredient: ingredient_x, query: "غثيان", expect: ["ingredient_x:side_effects:0"]}
+  - {ingredient: ingredient_x, query: "طفح جلدي", expect: ["ingredient_x:side_effects:1"]}
+  - {ingredient: ingredient_x, query: "حساسية", expect: ["ingredient_x:ask_first:0"]}
+  - {ingredient: ingredient_x, query: "مشاكل المعدة", expect: ["ingredient_x:ask_first:1"]}
+  - {ingredient: ingredient_x, query: "ابتلاع القرص مع الماء", expect: ["ingredient_x:general_instructions:0"]}
+  - {ingredient: ingredient_y, query: "رشح وسعال", expect: ["ingredient_y:uses:0"]}
+  - {ingredient: ingredient_y, query: "نعاس", expect: ["ingredient_y:side_effects:0"]}
+no_answer:
+  - {ingredient: ingredient_x, query: "كم سعر الدوا في الصيدلية"}
+  - {ingredient: ingredient_x, query: "ضغط الدم المرتفع والسكر"}
+  - {ingredient: ingredient_unknown, query: "صداع بسيط"}

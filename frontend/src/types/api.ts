@@ -6,6 +6,7 @@ export type PriceNote = "STALE_PRICE" | "PRICE_MISSING" | "BASIS_MISMATCH";
 export type CompareBasis = "PER_UNIT" | "PER_ML" | "PER_G";
 export type SafetyFlagType = "NTI" | "DO_NOT_CRUSH" | "CONTROLLED" | "PREGNANCY_RISK";
 export type SafetySeverity = "INFO" | "CAUTION";
+export type InteractionSeverity = "CONTRAINDICATED" | "MAJOR";
 export type VerificationStatus = "PRELIMINARY" | "PHARMACIST_REVIEWED";
 export type HealthStatus = "ok" | "degraded";
 export type MatchedOn = "name_en" | "name_ar" | "active_ingredient" | "barcode";
@@ -14,6 +15,7 @@ export type RxMatchStatus = "MATCHED" | "AMBIGUOUS" | "NOT_FOUND";
 export interface SearchQueryParams {
   q: string;
   limit?: number;
+  page?: number;
   dosage_form?: string;
   max_price?: number;
   exclude_ingredient?: string;
@@ -103,6 +105,29 @@ export interface DrugDetail extends DrugSummary {
   side_effects_ar?: string | null;
   contraindications_ar?: string | null;
   warnings_ar?: string | null;
+}
+
+export interface InteractionItem {
+  drug_a_id: number;
+  drug_a_name: string;
+  drug_b_id: number;
+  drug_b_name: string;
+  ingredient_a: string;
+  ingredient_b: string;
+  severity: InteractionSeverity;
+  message_ar: string;
+  message_en: string;
+  source: string;
+  verification_status: VerificationStatus;
+}
+
+export interface InteractionCheckResponse {
+  drug_ids: number[];
+  checked_drugs: DrugSummary[];
+  total_interactions: number;
+  has_contraindicated: boolean;
+  interactions: InteractionItem[];
+  disclaimer: Disclaimer;
 }
 
 export interface DrugCategory {
@@ -228,9 +253,45 @@ export interface ChatState {
   answers: Record<string, string>;
 }
 
+export interface HealthProfile {
+  adult_confirmed: "yes" | "no" | "unknown";
+  allergies: "yes" | "no" | "unknown";
+  chronic_conditions: "yes" | "no" | "unknown";
+  regular_medicines: "yes" | "no" | "unknown";
+}
+
+export interface AccountMedicationContext {
+  drug_name: string;
+  active_ingredient: string | null;
+  product_id: number | null;
+  is_active: boolean;
+  schedule_times: string[];
+}
+
+export interface AccountReminderContext {
+  drug_name: string;
+  schedule_times: string[];
+  start_date: string | null;
+  end_date: string | null;
+}
+
+export interface AccountContext {
+  authenticated: boolean;
+  user_name: string | null;
+  age: number | null;
+  chronic_conditions: string[];
+  allergies: string[];
+  medications: AccountMedicationContext[];
+  reminders: AccountReminderContext[];
+}
+
 export interface ChatRequest {
   message: string;
   state: ChatState | null;
+  recommended_drug_ids?: number[];
+  last_mentioned_drug_ids?: number[];
+  health_profile?: HealthProfile | null;
+  account_context?: AccountContext | null;
 }
 
 export interface QuestionOption {
@@ -257,9 +318,18 @@ export interface ChatResponse {
   refused: boolean;
   refusal_reason: string | null;
   next_question: NextQuestion | null;
+  question_group?: NextQuestion[];
   state: ChatState | null;
   sources: SourceRef[];
+  suggested_actions?: SuggestedAction[];
   disclaimer: Disclaimer;
+}
+
+export interface SuggestedAction {
+  type: "add_medication" | "create_reminder";
+  drug_id: number;
+  drug_name: string;
+  active_ingredients: string[];
 }
 
 export interface RxExtractedFields {

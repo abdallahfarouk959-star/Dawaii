@@ -1,12 +1,13 @@
 """Application settings with DAWAI_ env prefix and production fail-fast validation."""
 
+import tempfile
 from functools import lru_cache
 from ipaddress import ip_address
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
 
-from pydantic import AliasChoices, Field, field_validator
+from pydantic import AliasChoices, Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
@@ -18,6 +19,12 @@ API_PREFIX = "/api/v1"
 def _default_database_url() -> str:
     db_path = (REPO_ROOT / "data" / "dawai.db").resolve()
     return f"sqlite:///{db_path.as_posix()}"
+
+
+def _default_rag_db_path(data: dict[str, object]) -> str:
+    if data.get("env") == "production":
+        return str(Path(tempfile.gettempdir()) / "rag.db")
+    return str(BACKEND_DIR / "rag.db")
 
 
 def _split_csv(value: str) -> list[str]:
@@ -77,6 +84,27 @@ class Settings(BaseSettings):
     )
     nominatim_search_url: str = "https://nominatim.openstreetmap.org/search"
     osm_user_agent: str = "Dawaii/0.3 (nearby-pharmacies)"
+
+    # Chat uses reviewed triage content; empty content keeps symptom guidance unavailable.
+    triage_dir: str = str(REPO_ROOT / "data" / "triage")
+    otc_whitelist_path: str = str(REPO_ROOT / "data" / "safety" / "otc_ingredients.csv")
+    allow_unreviewed_rules: bool = False
+    emergency_number: str = "123"
+
+    # Hash embeddings are deterministic and offline, for development and tests.
+    rag_enabled: bool = True
+    rag_db_path: str = Field(default_factory=_default_rag_db_path)
+    rag_embedder: str = "hash"
+    rag_top_k: int = Field(default=4, ge=1, le=25)
+    rag_min_dense: float = Field(default=0.35, ge=-1.0, le=1.0)
+
+    # Optional presentation only. Incomplete/invalid provider settings fall back locally.
+    llm_enabled: bool = False
+    llm_base_url: str | None = None
+    llm_api_key: SecretStr | None = Field(default=None, repr=False)
+    llm_model: str | None = None
+    llm_timeout_seconds: float = Field(default=2.0, ge=0.1, le=10.0)
+    llm_max_response_bytes: int = Field(default=16384, ge=1024, le=65536)
 
     @field_validator("nominatim_search_url")
     @classmethod

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
 import { createPortal } from "react-dom";
+import { Link, useLocation } from "react-router-dom";
 import { LogIn, LogOut, Menu, Moon, Sun, UserRound, X } from "lucide-react";
 import { DawaiiLogo } from "./DawaiiLogo.tsx";
 import { useTheme } from "../context/ThemeContext.tsx";
@@ -36,17 +36,27 @@ export function Navbar() {
 
   useEffect(() => {
     if (!menuOpen) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       setMenuOpen(false);
       menuButtonRef.current?.focus();
     };
+    closeOnDesktop();
+    desktop.addEventListener("change", closeOnDesktop);
     document.addEventListener("keydown", closeOnEscape);
-    return () => document.removeEventListener("keydown", closeOnEscape);
+    return () => {
+      desktop.removeEventListener("change", closeOnDesktop);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 h-16 border-b border-sage/40 bg-base/90 backdrop-blur-md" dir="rtl">
+    <>
+    <header className="sticky top-0 z-50 h-16 overflow-visible border-b border-sage/40 bg-base/90 backdrop-blur-md" dir="rtl">
       <div className="mx-auto flex h-full w-full max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:grid lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-3 xl:gap-4">
         <div className="flex min-w-0 shrink-0 items-center lg:justify-self-start">
           <Link
@@ -127,19 +137,20 @@ export function Navbar() {
           </button>
         </div>
       </div>
+    </header>
 
       {menuOpen && createPortal(
-        <div className="fixed inset-x-0 bottom-0 top-16 z-[70] overflow-hidden bg-pine/25 backdrop-blur-[1px] lg:hidden" data-lenis-prevent onMouseDown={(event) => {
+        <div className="fixed inset-x-0 bottom-0 top-16 z-[70] overflow-hidden bg-pine/25 backdrop-blur-[1px] lg:hidden" dir="rtl" data-lenis-prevent onMouseDown={(event) => {
           if (event.target === event.currentTarget) setMenuOpen(false);
         }}>
-          <nav id="mobile-navigation" aria-label="التنقل الرئيسي" className="absolute inset-x-0 top-0 flex max-h-full flex-col overflow-y-auto overscroll-contain border-b border-sage/50 bg-base px-4 py-2 sm:px-6" data-lenis-prevent onMouseDown={(event) => event.stopPropagation()}>
+          <nav id="mobile-navigation" aria-label="التنقل الرئيسي" className="absolute inset-x-0 top-0 flex max-h-full flex-col overflow-y-auto overscroll-contain border-b border-sage/50 bg-base px-4 py-2 text-right text-pine sm:px-6" data-lenis-prevent onMouseDown={(event) => event.stopPropagation()}>
             {links.map(({ to, label }) => (
               <Link
                 key={to}
                 to={to}
                 aria-current={pathname === to ? "page" : undefined}
                 onClick={() => setMenuOpen(false)}
-                className={`flex min-h-11 w-full items-center border-b border-sage/50 py-3 text-base font-medium ${pathname === to ? "font-bold text-forest" : "text-pine/80"}`}
+                className={`flex min-h-11 w-full items-center border-b border-sage/50 py-3 text-base font-medium transition-colors hover:bg-card hover:text-pine ${pathname === to ? "font-bold text-forest" : "text-pine/80"}`}
               >
                 {label}
               </Link>
@@ -164,7 +175,7 @@ export function Navbar() {
                     to="/profile"
                     aria-current={pathname === "/profile" ? "page" : undefined}
                     onClick={() => setMenuOpen(false)}
-                    className="inline-flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-xl border border-sage/50 bg-card px-4 text-sm font-semibold text-pine"
+                    className="inline-flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-xl border border-sage/50 bg-card px-4 text-sm font-semibold text-pine transition-colors hover:bg-base"
                   >
                     <UserRound className="h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
                     <span className="truncate">{profile?.full_name || "بروفايلي"}</span>
@@ -172,7 +183,7 @@ export function Navbar() {
                   <button
                     type="button"
                     onClick={() => void handleSignOut()}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-sage/50 px-3 text-sm font-semibold text-forest transition-colors hover:bg-card"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-sage/50 px-3 text-sm font-semibold text-forest transition-colors hover:bg-card hover:text-pine"
                     title="تسجيل الخروج"
                     aria-label="تسجيل الخروج"
                   >
@@ -195,6 +206,6 @@ export function Navbar() {
         </div>,
         document.body,
       )}
-    </header>
+    </>
   );
 }

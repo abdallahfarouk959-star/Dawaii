@@ -1,0 +1,1436 @@
+{
+  "base_url": "http://127.0.0.1:4173",
+  "checked_at_utc": "2026-12-01T18:14:13Z",
+  "source_checks": {
+    "protected_files": {
+      "frontend/src/pages/LandingPage.tsx": true,
+      "frontend/src/components/ChatWidget.tsx": true,
+      "frontend/src/components/reactbits/MagneticPill.tsx": true,
+      "frontend/src/components/reactbits/ArabicWordReveal.tsx": true
+    },
+    "no_background_animation_or_listeners": true,
+    "no_css_animation_or_transition": true,
+    "unused_animated_dependencies_removed": true
+  },
+  "pages": [
+    {
+      "width": 360,
+      "animated_styles": [],
+      "animations": [],
+      "canvas_count": 0,
+      "chat_count": 1,
+      "content": [
+        {
+          "bounds": {
+            "bottom": 344.140625,
+            "height": 132.28125,
+            "right": 336,
+            "width": 312,
+            "x": 24,
+            "y": 211.859375
+          },
+          "tag": "H1",
+          "text": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام"
+        },
+        {
+          "bounds": {
+            "bottom": 484.234375,
+            "height": 104,
+            "right": 336,
+            "width": 312,
+            "x": 24,
+            "y": 380.234375
+          },
+          "tag": "P",
+          "text": "نقارن الأدوية في السوق المصري بناء على تطابق المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق من اسم الدواء أو صورة الروشتة بدون تخمين."
+        },
+        {
+          "bounds": {
+            "bottom": 580.234375,
+            "height": 48,
+            "right": 256.953125,
+            "width": 153.90625,
+            "x": 103.046875,
+            "y": 532.234375
+          },
+          "tag": "BUTTON",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "bounds": {
+            "bottom": 644.234375,
+            "height": 48,
+            "right": 266.9375,
+            "width": 173.875,
+            "x": 93.0625,
+            "y": 596.234375
+          },
+          "tag": "A",
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "bounds": {
+            "bottom": 708.234375,
+            "height": 48,
+            "right": 255.703125,
+            "width": 151.390625,
+            "x": 104.3125,
+            "y": 660.234375
+          },
+          "tag": "A",
+          "text": "أقرب صيدلية"
+        },
+        {
+          "bounds": {
+            "bottom": 772.234375,
+            "height": 48,
+            "right": 260.1875,
+            "width": 160.375,
+            "x": 99.8125,
+            "y": 724.234375
+          },
+          "tag": "BUTTON",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "ctas": [
+        {
+          "height": 48,
+          "href": null,
+          "label": "ابحث عن دواء",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "height": 48,
+          "href": "/categories",
+          "label": null,
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "height": 48,
+          "href": "/pharmacies",
+          "label": null,
+          "text": "أقرب صيدلية"
+        },
+        {
+          "height": 48,
+          "href": null,
+          "label": "امسح الروشتة",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "document_width": 360,
+      "heading": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام",
+      "hero": {
+        "bottom": 900,
+        "height": 836,
+        "right": 360,
+        "width": 360,
+        "x": 0,
+        "y": 64
+      },
+      "interactive_children": 0,
+      "root": {
+        "bottom": 900,
+        "height": 836,
+        "right": 360,
+        "width": 360,
+        "x": 0,
+        "y": 64
+      },
+      "root_aria_hidden": "true",
+      "root_pointer_events": "none",
+      "root_user_select": "none",
+      "shapes": [
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 138.2928466796875,
+            "height": 68.58570098876953,
+            "right": 78.2928524017334,
+            "width": 68.58570861816406,
+            "x": 9.707143783569336,
+            "y": 69.70714569091797
+          },
+          "focusable": "false",
+          "kind": "capsule",
+          "opacity": 0.12,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.965926, -0.258819, 0.258819, 0.965926, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 143.00927734375,
+            "height": 74.01854705810547,
+            "right": 348.4983215332031,
+            "width": 56.99664306640625,
+            "x": 291.5016784667969,
+            "y": 68.99073028564453
+          },
+          "focusable": "false",
+          "kind": "dropper",
+          "opacity": 0.1,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 891.887939453125,
+            "height": 71.77587890625,
+            "right": 351.8879699707031,
+            "width": 71.77593994140625,
+            "x": 280.1120300292969,
+            "y": 820.112060546875
+          },
+          "focusable": "false",
+          "kind": "round",
+          "opacity": 0.08,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.939693, 0.34202, -0.34202, 0.939693, 0, 0)",
+          "user_select": "none"
+        }
+      ],
+      "svg_animation_tags": 0,
+      "unexpected_pointer_targets": [],
+      "viewport": 360,
+      "unchanged_after_real_pointer_input": true,
+      "assertions": {
+        "shape_count": true,
+        "mobile_shapes_at_corners": true,
+        "no_central_content_overlap": true,
+        "no_horizontal_overflow": true,
+        "decorative_and_noninteractive": true,
+        "all_shapes_decorative": true,
+        "restrained_svg_style": true,
+        "static_background": true,
+        "hero_copy_preserved": true,
+        "four_hero_ctas_preserved": true,
+        "floating_chat_preserved": true
+      },
+      "screenshot": "D:\\Temp\\dawaii-static-hero\\hero-360.png",
+      "console_errors": [],
+      "status": "PASS"
+    },
+    {
+      "width": 390,
+      "animated_styles": [],
+      "animations": [],
+      "canvas_count": 0,
+      "chat_count": 1,
+      "content": [
+        {
+          "bounds": {
+            "bottom": 367.09375,
+            "height": 88.1875,
+            "right": 366,
+            "width": 342,
+            "x": 24,
+            "y": 278.90625
+          },
+          "tag": "H1",
+          "text": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام"
+        },
+        {
+          "bounds": {
+            "bottom": 481.1875,
+            "height": 78,
+            "right": 366,
+            "width": 342,
+            "x": 24,
+            "y": 403.1875
+          },
+          "tag": "P",
+          "text": "نقارن الأدوية في السوق المصري بناء على تطابق المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق من اسم الدواء أو صورة الروشتة بدون تخمين."
+        },
+        {
+          "bounds": {
+            "bottom": 577.1875,
+            "height": 48,
+            "right": 271.953125,
+            "width": 153.90625,
+            "x": 118.046875,
+            "y": 529.1875
+          },
+          "tag": "BUTTON",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "bounds": {
+            "bottom": 641.1875,
+            "height": 48,
+            "right": 365.640625,
+            "width": 173.875,
+            "x": 191.765625,
+            "y": 593.1875
+          },
+          "tag": "A",
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "bounds": {
+            "bottom": 641.1875,
+            "height": 48,
+            "right": 175.765625,
+            "width": 151.390625,
+            "x": 24.375,
+            "y": 593.1875
+          },
+          "tag": "A",
+          "text": "أقرب صيدلية"
+        },
+        {
+          "bounds": {
+            "bottom": 705.1875,
+            "height": 48,
+            "right": 275.1875,
+            "width": 160.375,
+            "x": 114.8125,
+            "y": 657.1875
+          },
+          "tag": "BUTTON",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "ctas": [
+        {
+          "height": 48,
+          "href": null,
+          "label": "ابحث عن دواء",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "height": 48,
+          "href": "/categories",
+          "label": null,
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "height": 48,
+          "href": "/pharmacies",
+          "label": null,
+          "text": "أقرب صيدلية"
+        },
+        {
+          "height": 48,
+          "href": null,
+          "label": "امسح الروشتة",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "document_width": 390,
+      "heading": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام",
+      "hero": {
+        "bottom": 900,
+        "height": 836,
+        "right": 390,
+        "width": 390,
+        "x": 0,
+        "y": 64
+      },
+      "interactive_children": 0,
+      "root": {
+        "bottom": 900,
+        "height": 836,
+        "right": 390,
+        "width": 390,
+        "x": 0,
+        "y": 64
+      },
+      "root_aria_hidden": "true",
+      "root_pointer_events": "none",
+      "root_user_select": "none",
+      "shapes": [
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 138.2928466796875,
+            "height": 68.58570098876953,
+            "right": 78.2928524017334,
+            "width": 68.58570861816406,
+            "x": 9.707143783569336,
+            "y": 69.70714569091797
+          },
+          "focusable": "false",
+          "kind": "capsule",
+          "opacity": 0.12,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.965926, -0.258819, 0.258819, 0.965926, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 143.00927734375,
+            "height": 74.01854705810547,
+            "right": 378.4983215332031,
+            "width": 56.99664306640625,
+            "x": 321.5016784667969,
+            "y": 68.99073028564453
+          },
+          "focusable": "false",
+          "kind": "dropper",
+          "opacity": 0.1,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 891.887939453125,
+            "height": 71.77587890625,
+            "right": 381.8879699707031,
+            "width": 71.77593994140625,
+            "x": 310.1120300292969,
+            "y": 820.112060546875
+          },
+          "focusable": "false",
+          "kind": "round",
+          "opacity": 0.08,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.939693, 0.34202, -0.34202, 0.939693, 0, 0)",
+          "user_select": "none"
+        }
+      ],
+      "svg_animation_tags": 0,
+      "unexpected_pointer_targets": [],
+      "viewport": 390,
+      "unchanged_after_real_pointer_input": true,
+      "assertions": {
+        "shape_count": true,
+        "mobile_shapes_at_corners": true,
+        "no_central_content_overlap": true,
+        "no_horizontal_overflow": true,
+        "decorative_and_noninteractive": true,
+        "all_shapes_decorative": true,
+        "restrained_svg_style": true,
+        "static_background": true,
+        "hero_copy_preserved": true,
+        "four_hero_ctas_preserved": true,
+        "floating_chat_preserved": true
+      },
+      "screenshot": "D:\\Temp\\dawaii-static-hero\\hero-390.png",
+      "console_errors": [],
+      "status": "PASS"
+    },
+    {
+      "width": 430,
+      "animated_styles": [],
+      "animations": [],
+      "canvas_count": 0,
+      "chat_count": 1,
+      "content": [
+        {
+          "bounds": {
+            "bottom": 399.09375,
+            "height": 88.1875,
+            "right": 406,
+            "width": 382,
+            "x": 24,
+            "y": 310.90625
+          },
+          "tag": "H1",
+          "text": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام"
+        },
+        {
+          "bounds": {
+            "bottom": 513.1875,
+            "height": 78,
+            "right": 406,
+            "width": 382,
+            "x": 24,
+            "y": 435.1875
+          },
+          "tag": "P",
+          "text": "نقارن الأدوية في السوق المصري بناء على تطابق المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق من اسم الدواء أو صورة الروشتة بدون تخمين."
+        },
+        {
+          "bounds": {
+            "bottom": 609.1875,
+            "height": 48,
+            "right": 386.890625,
+            "width": 153.90625,
+            "x": 232.984375,
+            "y": 561.1875
+          },
+          "tag": "BUTTON",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "bounds": {
+            "bottom": 609.1875,
+            "height": 48,
+            "right": 216.984375,
+            "width": 173.875,
+            "x": 43.109375,
+            "y": 561.1875
+          },
+          "tag": "A",
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "bounds": {
+            "bottom": 673.1875,
+            "height": 48,
+            "right": 378.890625,
+            "width": 151.390625,
+            "x": 227.5,
+            "y": 625.1875
+          },
+          "tag": "A",
+          "text": "أقرب صيدلية"
+        },
+        {
+          "bounds": {
+            "bottom": 673.1875,
+            "height": 48,
+            "right": 211.5,
+            "width": 160.375,
+            "x": 51.125,
+            "y": 625.1875
+          },
+          "tag": "BUTTON",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "ctas": [
+        {
+          "height": 48,
+          "href": null,
+          "label": "ابحث عن دواء",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "height": 48,
+          "href": "/categories",
+          "label": null,
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "height": 48,
+          "href": "/pharmacies",
+          "label": null,
+          "text": "أقرب صيدلية"
+        },
+        {
+          "height": 48,
+          "href": null,
+          "label": "امسح الروشتة",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "document_width": 430,
+      "heading": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام",
+      "hero": {
+        "bottom": 900,
+        "height": 836,
+        "right": 430,
+        "width": 430,
+        "x": 0,
+        "y": 64
+      },
+      "interactive_children": 0,
+      "root": {
+        "bottom": 900,
+        "height": 836,
+        "right": 430,
+        "width": 430,
+        "x": 0,
+        "y": 64
+      },
+      "root_aria_hidden": "true",
+      "root_pointer_events": "none",
+      "root_user_select": "none",
+      "shapes": [
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 138.2928466796875,
+            "height": 68.58570098876953,
+            "right": 78.2928524017334,
+            "width": 68.58570861816406,
+            "x": 9.707143783569336,
+            "y": 69.70714569091797
+          },
+          "focusable": "false",
+          "kind": "capsule",
+          "opacity": 0.12,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.965926, -0.258819, 0.258819, 0.965926, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 143.00927734375,
+            "height": 74.01854705810547,
+            "right": 418.4983215332031,
+            "width": 56.99664306640625,
+            "x": 361.5016784667969,
+            "y": 68.99073028564453
+          },
+          "focusable": "false",
+          "kind": "dropper",
+          "opacity": 0.1,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 891.887939453125,
+            "height": 71.77587890625,
+            "right": 421.8879699707031,
+            "width": 71.77593994140625,
+            "x": 350.1120300292969,
+            "y": 820.112060546875
+          },
+          "focusable": "false",
+          "kind": "round",
+          "opacity": 0.08,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.939693, 0.34202, -0.34202, 0.939693, 0, 0)",
+          "user_select": "none"
+        }
+      ],
+      "svg_animation_tags": 0,
+      "unexpected_pointer_targets": [],
+      "viewport": 430,
+      "unchanged_after_real_pointer_input": true,
+      "assertions": {
+        "shape_count": true,
+        "mobile_shapes_at_corners": true,
+        "no_central_content_overlap": true,
+        "no_horizontal_overflow": true,
+        "decorative_and_noninteractive": true,
+        "all_shapes_decorative": true,
+        "restrained_svg_style": true,
+        "static_background": true,
+        "hero_copy_preserved": true,
+        "four_hero_ctas_preserved": true,
+        "floating_chat_preserved": true
+      },
+      "screenshot": "D:\\Temp\\dawaii-static-hero\\hero-430.png",
+      "console_errors": [],
+      "status": "PASS"
+    },
+    {
+      "width": 640,
+      "animated_styles": [],
+      "animations": [],
+      "canvas_count": 0,
+      "chat_count": 1,
+      "content": [
+        {
+          "bounds": {
+            "bottom": 418.75,
+            "height": 107.5,
+            "right": 616,
+            "width": 592,
+            "x": 24,
+            "y": 311.25
+          },
+          "tag": "H1",
+          "text": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام"
+        },
+        {
+          "bounds": {
+            "bottom": 522.90625,
+            "height": 56,
+            "right": 616,
+            "width": 592,
+            "x": 24,
+            "y": 466.90625
+          },
+          "tag": "P",
+          "text": "نقارن الأدوية في السوق المصري بناء على تطابق المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق من اسم الدواء أو صورة الروشتة بدون تخمين."
+        },
+        {
+          "bounds": {
+            "bottom": 620.90625,
+            "height": 48,
+            "right": 575.59375,
+            "width": 153.90625,
+            "x": 421.6875,
+            "y": 572.90625
+          },
+          "tag": "BUTTON",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "bounds": {
+            "bottom": 620.90625,
+            "height": 48,
+            "right": 405.6875,
+            "width": 173.875,
+            "x": 231.8125,
+            "y": 572.90625
+          },
+          "tag": "A",
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "bounds": {
+            "bottom": 620.90625,
+            "height": 48,
+            "right": 215.8125,
+            "width": 151.390625,
+            "x": 64.421875,
+            "y": 572.90625
+          },
+          "tag": "A",
+          "text": "أقرب صيدلية"
+        },
+        {
+          "bounds": {
+            "bottom": 684.90625,
+            "height": 48,
+            "right": 400.1875,
+            "width": 160.375,
+            "x": 239.8125,
+            "y": 636.90625
+          },
+          "tag": "BUTTON",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "ctas": [
+        {
+          "height": 48,
+          "href": null,
+          "label": "ابحث عن دواء",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "height": 48,
+          "href": "/categories",
+          "label": null,
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "height": 48,
+          "href": "/pharmacies",
+          "label": null,
+          "text": "أقرب صيدلية"
+        },
+        {
+          "height": 48,
+          "href": null,
+          "label": "امسح الروشتة",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "document_width": 640,
+      "heading": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام",
+      "hero": {
+        "bottom": 900,
+        "height": 836,
+        "right": 640,
+        "width": 640,
+        "x": 0,
+        "y": 64
+      },
+      "interactive_children": 0,
+      "root": {
+        "bottom": 900,
+        "height": 836,
+        "right": 640,
+        "width": 640,
+        "x": 0,
+        "y": 64
+      },
+      "root_aria_hidden": "true",
+      "root_pointer_events": "none",
+      "root_user_select": "none",
+      "shapes": [
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 152.22711181640625,
+            "height": 80.4542236328125,
+            "right": 117.44616889953613,
+            "width": 86.111083984375,
+            "x": 31.335084915161133,
+            "y": 71.77288818359375
+          },
+          "focusable": "false",
+          "kind": "capsule",
+          "opacity": 0.12,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.965926, -0.258819, 0.258819, 0.965926, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 151.54649353027344,
+            "height": 79.09298706054688,
+            "right": 606.3471069335938,
+            "width": 65.4754638671875,
+            "x": 540.8716430664062,
+            "y": 72.45350646972656
+          },
+          "focusable": "false",
+          "kind": "dropper",
+          "opacity": 0.1,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 893.0148315429688,
+            "height": 82.0296630859375,
+            "right": 597.8273315429688,
+            "width": 82.0296630859375,
+            "x": 515.7976684570312,
+            "y": 810.9851684570312
+          },
+          "focusable": "false",
+          "kind": "round",
+          "opacity": 0.08,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.939693, 0.34202, -0.34202, 0.939693, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 893.82275390625,
+            "height": 87.6455078125,
+            "right": 115.99824905395508,
+            "width": 78.40274047851562,
+            "x": 37.59550857543945,
+            "y": 806.17724609375
+          },
+          "focusable": "false",
+          "kind": "blister",
+          "opacity": 0.11,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.978148, 0.207912, -0.207912, 0.978148, 0, 0)",
+          "user_select": "none"
+        }
+      ],
+      "svg_animation_tags": 0,
+      "unexpected_pointer_targets": [],
+      "viewport": 640,
+      "unchanged_after_real_pointer_input": true,
+      "assertions": {
+        "shape_count": true,
+        "mobile_shapes_at_corners": true,
+        "no_central_content_overlap": true,
+        "no_horizontal_overflow": true,
+        "decorative_and_noninteractive": true,
+        "all_shapes_decorative": true,
+        "restrained_svg_style": true,
+        "static_background": true,
+        "hero_copy_preserved": true,
+        "four_hero_ctas_preserved": true,
+        "floating_chat_preserved": true
+      },
+      "screenshot": "D:\\Temp\\dawaii-static-hero\\hero-640.png",
+      "console_errors": [],
+      "status": "PASS"
+    },
+    {
+      "width": 1024,
+      "animated_styles": [],
+      "animations": [],
+      "canvas_count": 0,
+      "chat_count": 1,
+      "content": [
+        {
+          "bounds": {
+            "bottom": 450.75,
+            "height": 107.5,
+            "right": 864.5,
+            "width": 720,
+            "x": 144.5,
+            "y": 343.25
+          },
+          "tag": "H1",
+          "text": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام"
+        },
+        {
+          "bounds": {
+            "bottom": 554.90625,
+            "height": 56,
+            "right": 840.5,
+            "width": 672,
+            "x": 168.5,
+            "y": 498.90625
+          },
+          "tag": "P",
+          "text": "نقارن الأدوية في السوق المصري بناء على تطابق المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق من اسم الدواء أو صورة الروشتة بدون تخمين."
+        },
+        {
+          "bounds": {
+            "bottom": 652.90625,
+            "height": 48,
+            "right": 848.28125,
+            "width": 153.90625,
+            "x": 694.375,
+            "y": 604.90625
+          },
+          "tag": "BUTTON",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "bounds": {
+            "bottom": 652.90625,
+            "height": 48,
+            "right": 678.375,
+            "width": 173.875,
+            "x": 504.5,
+            "y": 604.90625
+          },
+          "tag": "A",
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "bounds": {
+            "bottom": 652.90625,
+            "height": 48,
+            "right": 488.5,
+            "width": 151.390625,
+            "x": 337.109375,
+            "y": 604.90625
+          },
+          "tag": "A",
+          "text": "أقرب صيدلية"
+        },
+        {
+          "bounds": {
+            "bottom": 652.90625,
+            "height": 48,
+            "right": 321.109375,
+            "width": 160.375,
+            "x": 160.734375,
+            "y": 604.90625
+          },
+          "tag": "BUTTON",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "ctas": [
+        {
+          "height": 48,
+          "href": null,
+          "label": "ابحث عن دواء",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "height": 48,
+          "href": "/categories",
+          "label": null,
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "height": 48,
+          "href": "/pharmacies",
+          "label": null,
+          "text": "أقرب صيدلية"
+        },
+        {
+          "height": 48,
+          "href": null,
+          "label": "امسح الروشتة",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "document_width": 1009,
+      "heading": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام",
+      "hero": {
+        "bottom": 900,
+        "height": 836,
+        "right": 1009,
+        "width": 1009,
+        "x": 0,
+        "y": 64
+      },
+      "interactive_children": 0,
+      "root": {
+        "bottom": 900,
+        "height": 836,
+        "right": 1009,
+        "width": 1009,
+        "x": 0,
+        "y": 64
+      },
+      "root_aria_hidden": "true",
+      "root_pointer_events": "none",
+      "root_user_select": "none",
+      "shapes": [
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 152.22711181640625,
+            "height": 80.4542236328125,
+            "right": 140.49304580688477,
+            "width": 86.111083984375,
+            "x": 54.381961822509766,
+            "y": 71.77288818359375
+          },
+          "focusable": "false",
+          "kind": "capsule",
+          "opacity": 0.12,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.965926, -0.258819, 0.258819, 0.965926, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 151.54649353027344,
+            "height": 79.09298706054688,
+            "right": 952.3002319335938,
+            "width": 65.4754638671875,
+            "x": 886.8247680664062,
+            "y": 72.45350646972656
+          },
+          "focusable": "false",
+          "kind": "dropper",
+          "opacity": 0.1,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 893.0148315429688,
+            "height": 82.0296630859375,
+            "right": 936.1085815429688,
+            "width": 82.0296630859375,
+            "x": 854.0789184570312,
+            "y": 810.9851684570312
+          },
+          "focusable": "false",
+          "kind": "round",
+          "opacity": 0.08,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.939693, 0.34202, -0.34202, 0.939693, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 893.82275390625,
+            "height": 87.6455078125,
+            "right": 142.8732452392578,
+            "width": 78.40274047851562,
+            "x": 64.47050476074219,
+            "y": 806.17724609375
+          },
+          "focusable": "false",
+          "kind": "blister",
+          "opacity": 0.11,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.978148, 0.207912, -0.207912, 0.978148, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 707.07958984375,
+            "height": 71.4091796875,
+            "right": 105.41618537902832,
+            "width": 89.89486694335938,
+            "x": 15.521318435668945,
+            "y": 635.67041015625
+          },
+          "focusable": "false",
+          "kind": "oval",
+          "opacity": 0.09,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.978148, -0.207912, 0.207912, 0.978148, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 475.46875,
+            "height": 52,
+            "right": 988.53125,
+            "width": 52,
+            "x": 936.53125,
+            "y": 423.46875
+          },
+          "focusable": "false",
+          "kind": "cross",
+          "opacity": 0.08,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "none",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 346.77587890625,
+            "height": 92.30174255371094,
+            "right": 96.68486404418945,
+            "width": 88.43222045898438,
+            "x": 8.252643585205078,
+            "y": 254.47413635253906
+          },
+          "focusable": "false",
+          "kind": "capsule",
+          "opacity": 0.13,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.906308, 0.422618, -0.422618, 0.906308, 0, 0)",
+          "user_select": "none"
+        }
+      ],
+      "svg_animation_tags": 0,
+      "unexpected_pointer_targets": [],
+      "viewport": 1024,
+      "unchanged_after_real_pointer_input": true,
+      "assertions": {
+        "shape_count": true,
+        "mobile_shapes_at_corners": true,
+        "no_central_content_overlap": true,
+        "no_horizontal_overflow": true,
+        "decorative_and_noninteractive": true,
+        "all_shapes_decorative": true,
+        "restrained_svg_style": true,
+        "static_background": true,
+        "hero_copy_preserved": true,
+        "four_hero_ctas_preserved": true,
+        "floating_chat_preserved": true
+      },
+      "screenshot": "D:\\Temp\\dawaii-static-hero\\hero-1024.png",
+      "console_errors": [],
+      "status": "PASS"
+    },
+    {
+      "width": 1440,
+      "animated_styles": [],
+      "animations": [],
+      "canvas_count": 0,
+      "chat_count": 1,
+      "content": [
+        {
+          "bounds": {
+            "bottom": 450.75,
+            "height": 107.5,
+            "right": 1072.5,
+            "width": 720,
+            "x": 352.5,
+            "y": 343.25
+          },
+          "tag": "H1",
+          "text": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام"
+        },
+        {
+          "bounds": {
+            "bottom": 554.90625,
+            "height": 56,
+            "right": 1048.5,
+            "width": 672,
+            "x": 376.5,
+            "y": 498.90625
+          },
+          "tag": "P",
+          "text": "نقارن الأدوية في السوق المصري بناء على تطابق المادة الفعالة التركيز الشكل الصيدلي ونوع الإطلاق من اسم الدواء أو صورة الروشتة بدون تخمين."
+        },
+        {
+          "bounds": {
+            "bottom": 652.90625,
+            "height": 48,
+            "right": 1056.28125,
+            "width": 153.90625,
+            "x": 902.375,
+            "y": 604.90625
+          },
+          "tag": "BUTTON",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "bounds": {
+            "bottom": 652.90625,
+            "height": 48,
+            "right": 886.375,
+            "width": 173.875,
+            "x": 712.5,
+            "y": 604.90625
+          },
+          "tag": "A",
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "bounds": {
+            "bottom": 652.90625,
+            "height": 48,
+            "right": 696.5,
+            "width": 151.390625,
+            "x": 545.109375,
+            "y": 604.90625
+          },
+          "tag": "A",
+          "text": "أقرب صيدلية"
+        },
+        {
+          "bounds": {
+            "bottom": 652.90625,
+            "height": 48,
+            "right": 529.109375,
+            "width": 160.375,
+            "x": 368.734375,
+            "y": 604.90625
+          },
+          "tag": "BUTTON",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "ctas": [
+        {
+          "height": 48,
+          "href": null,
+          "label": "ابحث عن دواء",
+          "text": "ابحث عن دواء"
+        },
+        {
+          "height": 48,
+          "href": "/categories",
+          "label": null,
+          "text": "تصنيفات الأدوية"
+        },
+        {
+          "height": 48,
+          "href": "/pharmacies",
+          "label": null,
+          "text": "أقرب صيدلية"
+        },
+        {
+          "height": 48,
+          "href": null,
+          "label": "امسح الروشتة",
+          "text": "امسح الروشتة"
+        }
+      ],
+      "document_width": 1425,
+      "heading": "دواؤك بسعره الرسمي ومثيله المطابق بأمان تام",
+      "hero": {
+        "bottom": 900,
+        "height": 836,
+        "right": 1425,
+        "width": 1425,
+        "x": 0,
+        "y": 64
+      },
+      "interactive_children": 0,
+      "root": {
+        "bottom": 900,
+        "height": 836,
+        "right": 1425,
+        "width": 1425,
+        "x": 0,
+        "y": 64
+      },
+      "root_aria_hidden": "true",
+      "root_pointer_events": "none",
+      "root_user_select": "none",
+      "shapes": [
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 152.22711181640625,
+            "height": 80.4542236328125,
+            "right": 165.4461669921875,
+            "width": 86.111083984375,
+            "x": 79.3350830078125,
+            "y": 71.77288818359375
+          },
+          "focusable": "false",
+          "kind": "capsule",
+          "opacity": 0.12,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.965926, -0.258819, 0.258819, 0.965926, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 151.54649353027344,
+            "height": 79.09298706054688,
+            "right": 1343.34716796875,
+            "width": 65.4755859375,
+            "x": 1277.87158203125,
+            "y": 72.45350646972656
+          },
+          "focusable": "false",
+          "kind": "dropper",
+          "opacity": 0.1,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.990268, 0.139173, -0.139173, 0.990268, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 893.0148315429688,
+            "height": 82.0296630859375,
+            "right": 1318.8272705078125,
+            "width": 82.029541015625,
+            "x": 1236.7977294921875,
+            "y": 810.9851684570312
+          },
+          "focusable": "false",
+          "kind": "round",
+          "opacity": 0.08,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.939693, 0.34202, -0.34202, 0.939693, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 893.82275390625,
+            "height": 87.6455078125,
+            "right": 171.9982452392578,
+            "width": 78.40274047851562,
+            "x": 93.59550476074219,
+            "y": 806.17724609375
+          },
+          "focusable": "false",
+          "kind": "blister",
+          "opacity": 0.11,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.978148, 0.207912, -0.207912, 0.978148, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 707.07958984375,
+            "height": 71.4091796875,
+            "right": 113.74431037902832,
+            "width": 89.89486694335938,
+            "x": 23.849443435668945,
+            "y": 635.67041015625
+          },
+          "focusable": "false",
+          "kind": "oval",
+          "opacity": 0.09,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.978148, -0.207912, 0.207912, 0.978148, 0, 0)",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 475.46875,
+            "height": 52,
+            "right": 1396.203125,
+            "width": 52,
+            "x": 1344.203125,
+            "y": 423.46875
+          },
+          "focusable": "false",
+          "kind": "cross",
+          "opacity": 0.08,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "none",
+          "user_select": "none"
+        },
+        {
+          "aria_hidden": "true",
+          "bounds": {
+            "bottom": 346.77587890625,
+            "height": 92.30174255371094,
+            "right": 105.01298904418945,
+            "width": 88.43222045898438,
+            "x": 16.580768585205078,
+            "y": 254.47413635253906
+          },
+          "focusable": "false",
+          "kind": "capsule",
+          "opacity": 0.13,
+          "overlap": [],
+          "pointer_events": "none",
+          "stroke_width": "1.25",
+          "transform": "matrix(0.906308, 0.422618, -0.422618, 0.906308, 0, 0)",
+          "user_select": "none"
+        }
+      ],
+      "svg_animation_tags": 0,
+      "unexpected_pointer_targets": [],
+      "viewport": 1440,
+      "unchanged_after_real_pointer_input": true,
+      "assertions": {
+        "shape_count": true,
+        "mobile_shapes_at_corners": true,
+        "no_central_content_overlap": true,
+        "no_horizontal_overflow": true,
+        "decorative_and_noninteractive": true,
+        "all_shapes_decorative": true,
+        "restrained_svg_style": true,
+        "static_background": true,
+        "hero_copy_preserved": true,
+        "four_hero_ctas_preserved": true,
+        "floating_chat_preserved": true
+      },
+      "screenshot": "D:\\Temp\\dawaii-static-hero\\hero-1440.png",
+      "console_errors": [],
+      "status": "PASS"
+    }
+  ]
+}

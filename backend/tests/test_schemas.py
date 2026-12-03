@@ -27,6 +27,12 @@ def test_request_models_forbid_extra_fields():
         SearchQueryParams(q="panadol", limit=10, offset=5)
 
 
+@pytest.mark.parametrize("identifiers", [[0], [-1], [2**53], [True], [1.5], [1] * 21])
+def test_recommended_drug_context_is_a_bounded_list_of_catalog_ids(identifiers):
+    with pytest.raises(ValidationError):
+        ChatRequest(message="الأعراض الجانبية بتاعته", recommended_drug_ids=identifiers)
+
+
 def test_literal_enums_reject_invalid_values():
     with pytest.raises(ValidationError):
         DrugSummary(

@@ -10,15 +10,20 @@
 ## 1. المتطلبات وتجهيز البيئة (Windows PowerShell)
 
 ```powershell
-# 1) فك قاعدة البيانات الموحّدة data/dawai.db + ملف RAG في ثانيتين (من جذر الريبو):
-python scripts/dwaprices/unpack_data.py --force
-
-# 2) تجهيز بيئة الباك اند:
-cd backend
+# من جذر الريبو: استخدم البيئة الافتراضية في الجذر لكل أوامر التسليم.
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements-dev.txt
+pip install -r backend/requirements-dev.txt
+
+# فك الكتالوج، ثم طبّق اعتماد OTC؛ ملف dawai.db المحلي غير متتبّع في Git.
+python scripts/dwaprices/unpack_data.py --force
+Push-Location backend
+..\.venv\Scripts\python.exe -B -m scripts.activate_reviewed_otc --apply
+..\.venv\Scripts\python.exe -B -m scripts.validate_triage
+Pop-Location
 ```
+
+تفعيل `FULL_PRODUCTION_OTC_ENABLED` يعتمد على مدخلات المراجعة المتتبّعة باسم `Ahmed Mostafa` بتاريخ `2026-12-02`. أمر التفعيل لازم بعد كل فك جديد للكتالوج، ويحفظ نسخة احتياطية ويختبر المسارات الآمنة الثلاثة عشر قبل النشر. التغييرات محصورة في هويات المنتجات المعتمدة وجداول OTC؛ مراجعة كارت تعليمي لا تمنح أهلية ترشيح للأعراض. التفاصيل في [دليل الفرز](../data/triage/README.md).
 
 > كل المكتبات في `requirements.txt` و`requirements-dev.txt` مثبّتة بإصدارات محددة (`==`) ومفحوصة بـ `pip-audit`.
 

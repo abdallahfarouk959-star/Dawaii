@@ -1,0 +1,15 @@
+{
+  "status": "REVIEWED_CONTENT",
+  "index_path": "D:\\Coding\\Dawaii\\backend\\rag.db",
+  "embedder": "hash-1024",
+  "dimension": 1024,
+  "has_unreviewed": "0",
+  "index_purpose": "REVIEWED_CONTENT",
+  "chunk_count": 405,
+  "ingredient_count": 58,
+  "unsigned_chunks": 0,
+  "integrity_check": "ok",
+  "reviewed_by": "Ahmed Mostafa",
+  "reviewed_at": "2026-12-01",
+  "symptom_recommendations_enabled": false
+}

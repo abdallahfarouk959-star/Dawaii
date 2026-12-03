@@ -1,0 +1,280 @@
+{
+  "checked_at_utc": "2026-12-01T17:51:25Z",
+  "http": [
+    {
+      "url": "https://dawai-ivory.vercel.app/",
+      "status": 200,
+      "final_url": "https://dawai-ivory.vercel.app/",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 1408,
+      "hsts": "max-age=63072000; includeSubDomains; preload",
+      "cors_allow_origin": "*",
+      "app_shell": true,
+      "html_sha256": "20be84fab99333759085fcc9d4e684b7dbbd6029c2544c1226ac7d51652a2346",
+      "scripts": [
+        "/assets/index-wLBElIcw.js"
+      ],
+      "has_favicon": false,
+      "metadata_fields": []
+    },
+    {
+      "url": "https://dawai-ivory.vercel.app/search",
+      "status": 200,
+      "final_url": "https://dawai-ivory.vercel.app/search",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 1408,
+      "hsts": "max-age=63072000; includeSubDomains; preload",
+      "cors_allow_origin": "*",
+      "app_shell": true
+    },
+    {
+      "url": "https://dawai-ivory.vercel.app/categories",
+      "status": 200,
+      "final_url": "https://dawai-ivory.vercel.app/categories",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 1408,
+      "hsts": "max-age=63072000; includeSubDomains; preload",
+      "cors_allow_origin": "*",
+      "app_shell": true
+    },
+    {
+      "url": "https://dawai-ivory.vercel.app/pharmacies",
+      "status": 200,
+      "final_url": "https://dawai-ivory.vercel.app/pharmacies",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 1408,
+      "hsts": "max-age=63072000; includeSubDomains; preload",
+      "cors_allow_origin": "*",
+      "app_shell": true
+    },
+    {
+      "url": "https://dawai-ivory.vercel.app/scan-rx",
+      "status": 200,
+      "final_url": "https://dawai-ivory.vercel.app/scan-rx",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 1408,
+      "hsts": "max-age=63072000; includeSubDomains; preload",
+      "cors_allow_origin": "*",
+      "app_shell": true
+    },
+    {
+      "url": "https://dawai-ivory.vercel.app/chat",
+      "status": 200,
+      "final_url": "https://dawai-ivory.vercel.app/chat",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 1408,
+      "hsts": "max-age=63072000; includeSubDomains; preload",
+      "cors_allow_origin": "*",
+      "app_shell": true
+    },
+    {
+      "url": "https://dawai-ivory.vercel.app/about",
+      "status": 200,
+      "final_url": "https://dawai-ivory.vercel.app/about",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 1408,
+      "hsts": "max-age=63072000; includeSubDomains; preload",
+      "cors_allow_origin": "*",
+      "app_shell": true
+    },
+    {
+      "url": "https://dawai-ivory.vercel.app/interactions",
+      "status": 200,
+      "final_url": "https://dawai-ivory.vercel.app/interactions",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 1408,
+      "hsts": "max-age=63072000; includeSubDomains; preload",
+      "cors_allow_origin": "*",
+      "app_shell": true
+    },
+    {
+      "url": "https://dawai-ivory.vercel.app/drugs/1040779810799507",
+      "status": 200,
+      "final_url": "https://dawai-ivory.vercel.app/drugs/1040779810799507",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 1408,
+      "hsts": "max-age=63072000; includeSubDomains; preload",
+      "cors_allow_origin": "*",
+      "app_shell": true
+    },
+    {
+      "url": "https://dawai-ivory.vercel.app/robots.txt",
+      "status": 200,
+      "final_url": "https://dawai-ivory.vercel.app/robots.txt",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 1408,
+      "hsts": "max-age=63072000; includeSubDomains; preload",
+      "cors_allow_origin": "*",
+      "app_shell": true
+    },
+    {
+      "url": "https://dawai-ivory.vercel.app/sitemap.xml",
+      "status": 200,
+      "final_url": "https://dawai-ivory.vercel.app/sitemap.xml",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 1408,
+      "hsts": "max-age=63072000; includeSubDomains; preload",
+      "cors_allow_origin": "*",
+      "app_shell": true
+    },
+    {
+      "url": "https://dawai-ivory.vercel.app/favicon.ico",
+      "status": 200,
+      "final_url": "https://dawai-ivory.vercel.app/favicon.ico",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 1408,
+      "hsts": "max-age=63072000; includeSubDomains; preload",
+      "cors_allow_origin": "*",
+      "app_shell": true
+    },
+    {
+      "url": "https://dawai-api.azurewebsites.net/api/v1/health",
+      "status": 200,
+      "final_url": "https://dawai-api.azurewebsites.net/api/v1/health",
+      "content_type": "application/json",
+      "bytes": 209,
+      "hsts": "max-age=31536000; includeSubDomains",
+      "cors_allow_origin": "https://dawai-ivory.vercel.app",
+      "app_shell": false,
+      "body": {
+        "success": true,
+        "data": {
+          "status": "ok",
+          "database": true,
+          "drug_count": 30401,
+          "data_version": "2026-11-30",
+          "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+          "data_updated_at": "2026-11-30"
+        }
+      }
+    },
+    {
+      "url": "https://github.com/abdallahfarouk959-star/Dawaii/issues",
+      "status": 200,
+      "final_url": "https://github.com/abdallahfarouk959-star/Dawaii/issues",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 189915,
+      "hsts": "max-age=31536000; includeSubdomains; preload",
+      "cors_allow_origin": null,
+      "app_shell": false
+    }
+  ],
+  "source_scan": [],
+  "dist_scan": [],
+  "asset_scan": [
+    {
+      "path": "frontend/public",
+      "exists": true,
+      "files": [
+        {
+          "file": "frontend\\public\\favicon.svg",
+          "bytes": 384
+        },
+        {
+          "file": "frontend\\public\\og-image.png",
+          "bytes": 28276
+        },
+        {
+          "file": "frontend\\public\\robots.txt",
+          "bytes": 153
+        },
+        {
+          "file": "frontend\\public\\sitemap.xml",
+          "bytes": 359
+        }
+      ],
+      "oversized_files": []
+    },
+    {
+      "path": "frontend/src/assets",
+      "exists": false,
+      "files": [],
+      "oversized_files": []
+    }
+  ],
+  "final_build_security": {
+    "checked_at_utc": "2026-12-01T18:00:46Z",
+    "build_entry": [
+      "/assets/index-BjWULjbO.js"
+    ],
+    "evidence_file": "frontend\\audit\\final-security-results.json",
+    "library_localhost_sentinels": [
+      {
+        "file": "frontend\\dist\\assets\\index-BjWULjbO.js",
+        "count": 2,
+        "review": "React Router URL parsing constants; neither API configuration nor a network request fallback"
+      }
+    ],
+    "note": "Supersedes old local-development build findings. HTTP section remains unchanged evidence of deployed baseline, which has not been redeployed."
+  },
+  "feature_api_probes": [
+    {
+      "path": "/api/v1/drugs/search?q=panadol&limit=2",
+      "status": 200,
+      "success": true,
+      "returned_drug_ids": [
+        1040779810799507,
+        2453300037145661
+      ]
+    },
+    {
+      "path": "/api/v1/drugs/1040779810799507",
+      "status": 200,
+      "success": true
+    },
+    {
+      "path": "/api/v1/drugs/1040779810799507/alternatives",
+      "status": 200,
+      "success": true
+    },
+    {
+      "path": "/api/v1/interactions/check?drug_ids=1040779810799507,2453300037145661",
+      "status": 200,
+      "success": true
+    },
+    {
+      "path": "/api/v1/categories",
+      "status": 200,
+      "success": true,
+      "count": 16
+    },
+    {
+      "path": "/api/v1/pharmacies/areas?q=cairo",
+      "status": 200,
+      "success": true,
+      "count": 2
+    },
+    {
+      "path": "/api/v1/pharmacies/nearby?lat=30.0444&lon=31.2357&radius=1000",
+      "status": 503,
+      "success": false,
+      "error_code": "PHARMACIES_UNAVAILABLE",
+      "message_ar": "???? ????? ????????? ??????? ??????. ???? ???????? ??? ???? ?? ?????? ????? ????.",
+      "note": "Observed live upstream availability limitation; cannot be resolved by frontend deployment."
+    },
+    {
+      "path": "/api/v1/drugs/by-barcode/123456",
+      "status": 404,
+      "success": false,
+      "error_code": "DRUG_NOT_FOUND",
+      "note": "Expected unknown barcode negative case."
+    },
+    {
+      "path": "/api/v1/chat",
+      "method": "POST",
+      "status": 501,
+      "success": false,
+      "error_code": "NOT_IMPLEMENTED",
+      "note": "Live chat provider unavailable; client fallback covered by synthetic UI tests."
+    }
+  ],
+  "preview_cors_observation": {
+    "origins_not_allowed": [
+      "http://127.0.0.1:4173",
+      "http://localhost:4173",
+      "http://localhost:5173"
+    ],
+    "production_origin_allowed": "https://dawai-ivory.vercel.app",
+    "note": "Local real-API visual test uses an isolated Chrome profile with preview CORS bypass recorded in its report; live production browser tests use normal security."
+  }
+}

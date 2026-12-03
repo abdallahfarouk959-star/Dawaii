@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-01",
+  "environment": "D:\\Coding\\Dawaii\\.venv",
+  "publication": [
+    {
+      "file": "otc_products.csv",
+      "rows": 268,
+      "approved": 203,
+      "pending": 65
+    },
+    {
+      "file": "otc_db_matches.csv",
+      "rows": 259,
+      "approved": 46,
+      "pending": 213
+    },
+    {
+      "file": "do_not_crush.csv",
+      "rows": 19,
+      "approved": 19,
+      "pending": 0
+    },
+    {
+      "file": "nti_substances.csv",
+      "rows": 2,
+      "approved": 2,
+      "pending": 0
+    },
+    {
+      "file": "high_alert_community.csv",
+      "rows": 40,
+      "approved": 31,
+      "pending": 9
+    },
+    {
+      "file": "do_not_crush_pending_review.csv",
+      "rows": 162,
+      "approved": 0,
+      "pending": 162
+    },
+    {
+      "file": "nti_substances_pending_review.csv",
+      "rows": 38,
+      "approved": 0,
+      "pending": 38
+    }
+  ],
+  "review_attestation": "User explicitly confirmed completed pharmacist review of eligible rows",
+  "reviewed_by": "Ahmed Mostafa",
+  "reviewed_at": "2026-12-01",
+  "database": {
+    "path": "D:\\Coding\\Dawaii\\data\\dawai.db",
+    "sha256": "9dc20eb17f6acf73c972e320e474fa8b4487df4d37bfab4206dab2678dc0f1c2",
+    "integrity_check": "ok",
+    "schema_version": 2,
+    "counts": {
+      "drugs_normalized": 30401,
+      "patient_safety_flags": 21,
+      "drug_ingredients": 70005,
+      "drug_therapeutic_uses": 14547,
+      "drug_interactions": 0,
+      "drugs_fts": 30401,
+      "core": 25995,
+      "excluded": 4406
+    },
+    "metadata": {
+      "id": 1,
+      "schema_version": 2,
+      "data_source": "dwaprices + egyptian_drugs (merged)",
+      "license_note": "UNRESOLVED - see data/processed/README (A).md",
+      "data_updated_at": null,
+      "loaded_at": "2026-12-01 10:30:07.358489",
+      "row_count": 30401,
+      "core_count": 25995,
+      "excluded_count": 4406,
+      "flags_count": 21,
+      "source_sha256": "725f38ca36a47e6a767027adb6f49c022fb83585dcbff15988385815113007c8",
+      "source_files": "dawai_core.csv,dawai_excluded.csv,do_not_crush.csv,nti_substances.csv",
+      "version": "2026-12-01-dev"
+    },
+    "runtime_query_only": true,
+    "unchanged_by_smoke": true
+  },
+  "verification": {
+    "pytest": {
+      "passed": 318,
+      "failed": 0,
+      "warnings": 1,
+      "warning": "Existing Starlette/httpx deprecation",
+      "original_suite": 311,
+      "added_matcher_regressions": 7
+    },
+    "check_types_sync": "types in sync"
+  },
+  "code_changes": {
+    "backend/app/chat/service.py": "e94693ae63ff531ef9e131e10982b0ac9a2cb676cb6bd53f58a08a60a79f65f0",
+    "backend/app/engines/matcher.py": "c61a083f39c93137cabf26229197d48103660b8bbf5f4fea0a0df0db39980d1b",
+    "backend/tests/test_matcher.py": "4b2c19b2214255c1c6b38c463fe2615eedf7707a87015ab81163a3d402cbd0d1"
+  },
+  "frontend_changes_applied": false,
+  "staged_or_committed": false,
+  "artifacts": {
+    "do_not_crush.csv": "1f79797fabc659df7a780dcadabbb86c68c26c20132155367f7a3c8d4fd59206",
+    "do_not_crush_draft.csv": "8416fa99de3059452c882b54e736b5f64876aa5a04675b55ca496488c2a14c6c",
+    "do_not_crush_pending_review.csv": "9c95fe07d54e98395ef35829a7350deed6a8c198297195e8953229588d2257c6",
+    "do_not_crush_review_audit.csv": "1717ad43fed29c1bb62b4cd9b0b03fbfeb89d83142ae5634dd624d3561d0de47",
+    "frontend_chat_audit.json": "0be8144a0362e6d1410e63a8ebdf20a5fe95035db2760845c8a42a1face0cac1",
+    "high_alert_community.csv": "0339fa4c16e336e390a7673e7baa1b30976f7e4eaa5cb842b14f3c0a8cc80a29",
+    "high_alert_community_draft.csv": "9e17a435538b7e2853bcc5117323bc6e6f38f45b9652fe9b6d6b8ccc80ae338d",
+    "nti_substances.csv": "c03f9e34b021e4bb9ad9b9de19fc74a07c30afb480a7bba89eedc85dc75c99bf",
+    "nti_substances_pending_review.csv": "3e4755018cb7ef62cdd4218c989094c15af33c8a5dca15105928d3e875415ad3",
+    "otc_db_matches.csv": "7e4be2e9bc617982ff64eb44cbd43a1e508a384ced4f5af9c3cc6c1833c53d8b",
+    "otc_db_matches_draft.csv": "5eb3b08ab877ad26c0341b86dfe00bf09d2f526e32666c71bb2594de715c1c48",
+    "otc_ingredients.csv": "33a6b3fc096205be7d977f27abd2b41acfbc6b2d501a520e21122a0547ac351b",
+    "otc_products.csv": "529d8379fc68ec62ec1b094cb52a292446992c69d967ce6789bd0d46ae9af6d6",
+    "otc_products_draft.csv": "5edf20c08403ff98bd685ebb7813b937aafdf9ef68de81db483190813005d258",
+    "otc_validation.json": "f7772dda3aacbec9902851042377dd845629e3c7a9655cd460fe835428564195",
+    "READINESS_REPORT.md": "5a60b1bb310740c510d05dfa16dc5327151f92d80338e643a7bafd7e66c577a4",
+    "readiness_smoke.json": "0b0f08d3c43d346a2c790525080b0f61fd4134ab9e63fc9368ae6e32c89f6070",
+    "README.md": "6a54ffb879a92a2576e9aa4db2335fa6c93f5ed144ee7bdcc9b404333eed2d88"
+  }
+}
