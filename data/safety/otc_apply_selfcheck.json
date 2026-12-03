@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "target": "D:\\Coding\\Dawaii\\tmp\\otc-loader-selfcheck-ybrbosf6\\fixture.db",
+  "loaded_products": 203,
+  "loaded_links": 46,
+  "second_loaded_products": 203,
+  "second_loaded_links": 46,
+  "integrity_check": [
+    "ok"
+  ],
+  "foreign_key_check": [],
+  "core_preserved": true,
+  "actual_catalog_unchanged": true,
+  "backup": "D:\\Coding\\Dawaii\\tmp\\otc-loader-selfcheck-ybrbosf6\\fixture.before-otc-20261201-142532-0b6693d0.db"
+}

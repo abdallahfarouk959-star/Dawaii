@@ -11,10 +11,12 @@ from sqlalchemy.orm import sessionmaker
 
 from . import models
 from .api.routes import router
+from .chat.triage.kb import load_kb
 from .config import Settings, get_settings
 from .database import get_session_factory, make_runtime_engine
 from .engines.matcher import Matcher
 from .errors import install_error_handlers
+from .rag.bootstrap import build_retriever
 from .security import (
     AccessLogMiddleware,
     BodySizeLimitMiddleware,
@@ -88,9 +90,17 @@ async def lifespan(app: FastAPI):
         app.state.matcher = matcher
         log.info("ready: %d drugs", len(app.state.matcher))
 
+    app.state.retriever = None
     try:
+        kb = load_kb(settings.triage_dir, settings.otc_whitelist_path, settings.allow_unreviewed_rules)
+        if settings.is_production and kb.has_unreviewed:
+            raise RuntimeError("Unreviewed triage content must not load in production.")
+        app.state.triage_kb = kb
+        app.state.retriever = build_retriever(settings)
         yield
     finally:
+        if app.state.retriever is not None:
+            app.state.retriever.store.conn.close()
         if custom_engine is not None:
             custom_engine.dispose()
 

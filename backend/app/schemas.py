@@ -6,7 +6,7 @@ frontend/src/types/api.ts must mirror these response models field for field.
 import re
 import unicodedata
 from collections.abc import Iterable
-from typing import Generic, Literal, TypeVar
+from typing import Annotated, Generic, Literal, TypeVar
 from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -466,11 +466,82 @@ class ChatState(BaseModel):
     answers: dict[str, str] = {}
 
 
+class HealthProfile(BaseModel):
+    """Optional self-reported facts; never an authorization or a clinical decision."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    adult_confirmed: Literal["yes", "no", "unknown"] = "unknown"
+    allergies: Literal["yes", "no", "unknown"] = "unknown"
+    chronic_conditions: Literal["yes", "no", "unknown"] = "unknown"
+    regular_medicines: Literal["yes", "no", "unknown"] = "unknown"
+
+
+class AccountMedicationContext(BaseModel):
+    """Minimal client-supplied account record used for bounded chat context.
+
+    The API does not persist this data or use it as authorization. It is kept
+    deliberately smaller than the Supabase row and never reaches the LLM.
+    """
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    drug_name: str = Field(min_length=1, max_length=200)
+    active_ingredient: str | None = Field(default=None, max_length=300)
+    product_id: Annotated[int, Field(strict=True, ge=MIN_DRUG_ID, le=MAX_DRUG_ID)] | None = None
+    is_active: bool = True
+    schedule_times: list[str] = Field(default_factory=list, max_length=16)
+
+
+class AccountReminderContext(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    drug_name: str = Field(min_length=1, max_length=200)
+    schedule_times: list[str] = Field(default_factory=list, max_length=16)
+    start_date: str | None = Field(default=None, max_length=20)
+    end_date: str | None = Field(default=None, max_length=20)
+
+
+class AccountContext(BaseModel):
+    """Ephemeral account summary sent by an authenticated frontend session."""
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    authenticated: bool = False
+    user_name: str | None = Field(default=None, max_length=160)
+    age: int | None = Field(default=None, ge=0, le=130)
+    chronic_conditions: list[str] = Field(default_factory=list, max_length=20)
+    allergies: list[str] = Field(default_factory=list, max_length=20)
+    medications: list[AccountMedicationContext] = Field(default_factory=list, max_length=50)
+    reminders: list[AccountReminderContext] = Field(default_factory=list, max_length=50)
+
+
+class SuggestedAction(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    type: Literal["add_medication", "create_reminder"]
+    drug_id: Annotated[int, Field(strict=True, ge=MIN_DRUG_ID, le=MAX_DRUG_ID)]
+    drug_name: str
+    active_ingredients: list[str] = Field(default_factory=list)
+
+
 class ChatRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
     message: str = Field(min_length=1, max_length=500)
     state: ChatState | None = None
+    # Follow-up identity context is not permission to reuse screening answers.
+    recommended_drug_ids: list[Annotated[int, Field(strict=True, ge=MIN_DRUG_ID, le=MAX_DRUG_ID)]] = Field(
+        default_factory=list, max_length=20,
+    )
+    # Identity context for the most recently named drug in this client session.
+    # It is only an ID hint; the server re-reads every row and never trusts it
+    # as permission to recommend a product or reuse triage answers.
+    last_mentioned_drug_ids: list[Annotated[int, Field(strict=True, ge=MIN_DRUG_ID, le=MAX_DRUG_ID)]] = Field(
+        default_factory=list, max_length=20,
+    )
+    health_profile: HealthProfile | None = None
+    account_context: AccountContext | None = None
 
 
 class QuestionOption(BaseModel):
@@ -497,6 +568,8 @@ class ChatResponse(BaseModel):
     refused: bool = False
     refusal_reason: str | None = None
     next_question: NextQuestion | None = None
+    question_group: list[NextQuestion] = Field(default_factory=list)
     state: ChatState | None = None
     sources: list[SourceRef] = []
+    suggested_actions: list[SuggestedAction] = Field(default_factory=list)
     disclaimer: Disclaimer = Disclaimer()

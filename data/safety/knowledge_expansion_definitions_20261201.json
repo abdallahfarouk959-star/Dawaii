@@ -1,0 +1,785 @@
+{
+  "version": 1,
+  "prepared_on": "2026-12-01",
+  "new_content_status": "DRAFT",
+  "requested_reviewer": "Ahmed Mostafa",
+  "requested_review_date": "2026-12-01",
+  "review_completed": false,
+  "scope": "NAME_ONLY_INFORMATION",
+  "source_verification": "Official pages inspected through web browsing on 2026-12-01; no pharmacist attestation has been created.",
+  "source_limitations": [
+    "BNF pages tested were access-blocked; no content is attributed to unread pages.",
+    "No ingredient-specific EDA leaflet was supplied or verified for this expansion.",
+    "Nutrition references may not classify adverse-effect frequency. These gaps remain explicit review holds."
+  ],
+  "sources": {
+    "metformin": {
+      "name": "NHS: Metformin",
+      "url": "https://www.nhs.uk/medicines/metformin/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "amlodipine": {
+      "name": "NHS: About amlodipine",
+      "url": "https://www.nhs.uk/medicines/amlodipine/about-amlodipine/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "valsartan": {
+      "name": "NHS: About valsartan",
+      "url": "https://www.nhs.uk/medicines/valsartan/about-valsartan/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "rosuvastatin": {
+      "name": "NHS: Rosuvastatin",
+      "url": "https://www.nhs.uk/medicines/rosuvastatin/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "atorvastatin": {
+      "name": "NHS: Atorvastatin",
+      "url": "https://www.nhs.uk/medicines/atorvastatin/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "simvastatin": {
+      "name": "NHS: About simvastatin",
+      "url": "https://www.nhs.uk/medicines/simvastatin/about-simvastatin/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "ezetimibe": {
+      "name": "NHS: Ezetimibe",
+      "url": "https://www.nhs.uk/medicines/ezetimibe/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "amoxicillin": {
+      "name": "NHS: About amoxicillin",
+      "url": "https://www.nhs.uk/medicines/amoxicillin/about-amoxicillin/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "azithromycin": {
+      "name": "NHS: About azithromycin",
+      "url": "https://www.nhs.uk/medicines/azithromycin/about-azithromycin/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "ciprofloxacin": {
+      "name": "NHS: About ciprofloxacin",
+      "url": "https://www.nhs.uk/medicines/ciprofloxacin/about-ciprofloxacin/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "gabapentin": {
+      "name": "NHS: About gabapentin",
+      "url": "https://www.nhs.uk/medicines/gabapentin/about-gabapentin/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "pregabalin": {
+      "name": "NHS: About pregabalin",
+      "url": "https://www.nhs.uk/medicines/pregabalin/about-pregabalin/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "levetiracetam": {
+      "name": "NHS: Levetiracetam",
+      "url": "https://www.nhs.uk/medicines/levetiracetam/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "empagliflozin": {
+      "name": "NHS: About empagliflozin",
+      "url": "https://www.nhs.uk/medicines/empagliflozin/about-empagliflozin/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "sildenafil": {
+      "name": "NHS: Sildenafil",
+      "url": "https://www.nhs.uk/medicines/sildenafil-viagra/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "tadalafil": {
+      "name": "NHS: Tadalafil",
+      "url": "https://www.nhs.uk/medicines/tadalafil/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "perindopril": {
+      "name": "NHS: About perindopril",
+      "url": "https://www.nhs.uk/medicines/perindopril/about-perindopril/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "montelukast": {
+      "name": "NHS: Montelukast",
+      "url": "https://www.nhs.uk/medicines/montelukast/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "prednisolone": {
+      "name": "NHS: Prednisolone",
+      "url": "https://www.nhs.uk/medicines/prednisolone/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "dexamethasone": {
+      "name": "NHS: Dexamethasone tablets and liquid",
+      "url": "https://www.nhs.uk/medicines/dexamethasone-tablets-and-liquid/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "metronidazole": {
+      "name": "NHS: About metronidazole",
+      "url": "https://www.nhs.uk/medicines/metronidazole/about-metronidazole/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "chlorhexidine": {
+      "name": "NHS: Chlorhexidine",
+      "url": "https://www.nhs.uk/medicines/chlorhexidine/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "pseudoephedrine": {
+      "name": "NHS: Pseudoephedrine",
+      "url": "https://www.nhs.uk/medicines/pseudoephedrine/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "peppermint": {
+      "name": "NHS: Peppermint oil",
+      "url": "https://www.nhs.uk/medicines/peppermint-oil/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "cyanocobalamin": {
+      "name": "NHS: About cyanocobalamin",
+      "url": "https://www.nhs.uk/medicines/cyanocobalamin/about-cyanocobalamin/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "folicacid": {
+      "name": "NHS: About folic acid",
+      "url": "https://www.nhs.uk/medicines/folic-acid/about-folic-acid/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "thiamine": {
+      "name": "NHS: About thiamine",
+      "url": "https://www.nhs.uk/medicines/thiamine-vitamin-b1/about-thiamine/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "glimepiride": {
+      "name": "Gateshead Health NHS: Gliclazide/Glimepiride",
+      "url": "https://www.gatesheadhealth.nhs.uk/resources/gliclazide-glimepiride/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "ceftriaxone": {
+      "name": "Cambridge University Hospitals NHS: Self-administration of Ceftriaxone",
+      "url": "https://www.cuh.nhs.uk/patient-information/self-administration-of-ceftriaxone/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "fluoroquinolone": {
+      "name": "Cambridge University Hospitals NHS: Fluoroquinolone antibiotics",
+      "url": "https://www.cuh.nhs.uk/patient-information/fluoroquinolone-antibiotics/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "etoricoxib": {
+      "name": "Dudley Group NHS: Etoricoxib patient information",
+      "url": "https://www.dgft.nhs.uk/pil/etoricoxib/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "betamethasone": {
+      "name": "NHS: Betamethasone for skin",
+      "url": "https://www.nhs.uk/medicines/betamethasone-skin/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "timolol": {
+      "name": "NHS: Timolol eye drops",
+      "url": "https://www.nhs.uk/medicines/timolol-eye-drops/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "vitaminb": {
+      "name": "NHS: B vitamins and folic acid",
+      "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-b/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "vitaminc": {
+      "name": "NHS: Vitamin C",
+      "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-c/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "vitamina": {
+      "name": "NHS: Vitamin A",
+      "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-a/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "vitamine": {
+      "name": "NHS: Vitamin E",
+      "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-e/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "vitamink": {
+      "name": "NHS: Vitamin K",
+      "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-k/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "iron": {
+      "name": "NHS: Iron",
+      "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/iron/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "calcium": {
+      "name": "NHS: Calcium",
+      "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/calcium/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    },
+    "otherminerals": {
+      "name": "NHS: Other vitamins and minerals",
+      "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/others/",
+      "retrieved_at": "2026-12-01",
+      "verified_via": "web browse"
+    }
+  },
+  "cards": [
+    {
+      "ingredient_key": "metformin",
+      "display_name_ar": "ميتفورمين",
+      "source_id": "metformin",
+      "uses": "دواء يساعد على خفض سكر الدم وتحسين استجابة الجسم للإنسولين عندما يصفه الطبيب.",
+      "side_effects": "من الآثار الشائعة الغثيان والإسهال وألم البطن وتغير المذاق.",
+      "ask_first": "لو عندك مشكلة في الكلى أو الكبد، أو مرض حاد يسبب الجفاف.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "amlodipine",
+      "display_name_ar": "أملوديبين",
+      "source_id": "amlodipine",
+      "uses": "دواء يوسع الأوعية الدموية، ويُستخدم بوصفة لعلاج ارتفاع ضغط الدم والوقاية من الذبحة الصدرية.",
+      "side_effects": "قد يسبب صداعًا أو دوخة أو احمرار الوجه أو تورم الكاحلين.",
+      "ask_first": "لو عندك مشكلة في القلب أو الكبد، أو بيحصل لك دوار مع انخفاض الضغط.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "valsartan",
+      "display_name_ar": "فالسارتان",
+      "source_id": "valsartan",
+      "uses": "دواء يُوصف لعلاج ارتفاع ضغط الدم وبعض حالات ضعف القلب، ويساعد الأوعية الدموية على الارتخاء.",
+      "side_effects": "قد يسبب دوخة أو صداعًا أو ألمًا بالبطن أو غثيانًا.",
+      "ask_first": "لو عندك مشكلة في الكلى أو الكبد، أو فقدان سوائل بسبب قيء أو إسهال.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "rosuvastatin",
+      "display_name_ar": "روسوفاستاتين",
+      "source_id": "rosuvastatin",
+      "uses": "دواء من مجموعة الستاتين يُستخدم لخفض الكوليسترول وتقليل خطر مشكلات القلب والأوعية عند من يصفه لهم الطبيب.",
+      "side_effects": "قد يسبب صداعًا أو غثيانًا أو ألمًا بالبطن أو إمساكًا. ألم العضلات غير المفسر يحتاج مراجعة الطبيب.",
+      "ask_first": "لو عندك مرض بالكبد أو ألم عضلات غير معروف السبب.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "atorvastatin",
+      "display_name_ar": "أتورفاستاتين",
+      "source_id": "atorvastatin",
+      "uses": "دواء من مجموعة الستاتين يقلل الكوليسترول، ويُستخدم للوقاية من مشكلات القلب والأوعية حسب تقييم الطبيب.",
+      "side_effects": "قد يسبب غثيانًا أو صداعًا أو اضطراب الهضم. ألم العضلات غير المفسر يحتاج مراجعة الطبيب.",
+      "ask_first": "لو عندك مرض بالكبد أو ألم عضلات غير معروف السبب.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "simvastatin",
+      "display_name_ar": "سيمفاستاتين",
+      "source_id": "simvastatin",
+      "uses": "دواء من مجموعة الستاتين يُستخدم لخفض الكوليسترول وتقليل خطر أمراض القلب والأوعية حسب وصف الطبيب.",
+      "side_effects": "لا يسبب آثارًا مزعجة لمعظم الناس. ألم العضلات أو ضعفها غير المفسر يحتاج مراجعة الطبيب.",
+      "ask_first": "لو عندك مرض بالكبد أو ألم عضلات غير معروف السبب.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "ezetimibe",
+      "display_name_ar": "إيزيتيميب",
+      "source_id": "ezetimibe",
+      "uses": "دواء يقلل امتصاص الكوليسترول من الأمعاء، وقد يصفه الطبيب منفردًا أو مع علاج آخر للكوليسترول.",
+      "side_effects": "قد يسبب ألمًا بالبطن أو إسهالًا أو غازات أو إحساسًا بالتعب.",
+      "ask_first": "لو عندك مشكلة بالكبد أو ألم عضلات غير معروف السبب.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "amoxicillin",
+      "display_name_ar": "أموكسيسيلين",
+      "source_id": "amoxicillin",
+      "uses": "مضاد حيوي من عائلة البنسلين لعلاج بعض العدوى البكتيرية بوصفة، ولا يعالج نزلات البرد الفيروسية.",
+      "side_effects": "من آثاره الشائعة الغثيان والإسهال. ظهور حساسية شديدة يستدعي مساعدة طبية عاجلة.",
+      "ask_first": "لو عندك حساسية سابقة من البنسلين أو مشكلة بالكلى.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "azithromycin",
+      "display_name_ar": "أزيثروميسين",
+      "source_id": "azithromycin",
+      "uses": "مضاد حيوي من مجموعة الماكروليد لعلاج بعض العدوى البكتيرية حسب تشخيص الطبيب.",
+      "side_effects": "قد يسبب غثيانًا أو قيئًا أو إسهالًا أو اضطراب التذوق.",
+      "ask_first": "لو عندك مشكلة بالكبد أو اضطراب بضربات القلب.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "ciprofloxacin",
+      "display_name_ar": "سيبروفلوكساسين",
+      "source_id": "ciprofloxacin",
+      "uses": "مضاد حيوي من مجموعة الفلوروكينولون لعلاج عدوى بكتيرية محددة عندما يقرر الطبيب ملاءمته.",
+      "side_effects": "قد يسبب غثيانًا أو إسهالًا. بعض آثاره على الأوتار والأعصاب قد تكون مهمة وتحتاج مراجعة عاجلة.",
+      "ask_first": "لو عندك ألم أو تورم بالأوتار، أو تنميل أو ضعف جديد أثناء العلاج.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "gabapentin",
+      "display_name_ar": "جابابنتين",
+      "source_id": "gabapentin",
+      "uses": "دواء يُستخدم بوصفة لعلاج ألم الأعصاب وبعض حالات الصرع.",
+      "side_effects": "قد يسبب نعاسًا أو دوخة أو تعبًا. لا تقد السيارة لو تأثرت قدرتك على التركيز.",
+      "ask_first": "لو عندك مشكلة بالكلى أو صعوبة بالتنفس، أو أدوية تسبب النعاس.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "pregabalin",
+      "display_name_ar": "بريجابالين",
+      "source_id": "pregabalin",
+      "uses": "دواء يُوصف لألم الأعصاب وبعض حالات الصرع واضطراب القلق العام.",
+      "side_effects": "قد يسبب نعاسًا أو دوخة أو صداعًا.",
+      "ask_first": "لو عندك مشكلة بالكلى أو صعوبة بالتنفس، أو تاريخ اعتماد على أدوية.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "levetiracetam",
+      "display_name_ar": "ليفيتيراسيتام",
+      "source_id": "levetiracetam",
+      "uses": "دواء مضاد للصرع يساعد على الوقاية من النوبات عند وصفه من الطبيب.",
+      "side_effects": "قد يسبب نعاسًا أو دوخة أو صداعًا أو انسداد الأنف وتهيج الحلق.",
+      "ask_first": "لو عندك مشكلة بالكلى أو تغيرات ملحوظة في المزاج أو السلوك.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "empagliflozin",
+      "display_name_ar": "إمباجليفلوزين",
+      "source_id": "empagliflozin",
+      "uses": "دواء يُوصف لبعض حالات السكري، وقد يُستخدم أيضًا لبعض أمراض القلب والكلى حسب تقييم الطبيب.",
+      "side_effects": "قد يزيد التبول أو يسبب عدوى فطرية بالأعضاء التناسلية أو عطشًا.",
+      "ask_first": "لو عندك جفاف أو مرض حاد، أو ألم بالبطن مع غثيان وتعب غير معتاد.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "sildenafil",
+      "display_name_ar": "سيلدينافيل",
+      "source_id": "sildenafil",
+      "uses": "تختلف استخداماته حسب المنتج؛ يُوصف لضعف الانتصاب أو لبعض حالات ارتفاع ضغط الشريان الرئوي.",
+      "side_effects": "قد يسبب صداعًا أو احمرار الوجه أو عسر هضم أو دوخة.",
+      "ask_first": "لو عندك مرض بالقلب أو انخفاض ضغط، أو أي علاج للقلب.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "tadalafil",
+      "display_name_ar": "تادالافيل",
+      "source_id": "tadalafil",
+      "uses": "دواء يُستخدم لبعض حالات ضعف الانتصاب أو أعراض تضخم البروستاتا، وله منتجات مخصصة لحالات أخرى بوصفة.",
+      "side_effects": "قد يسبب صداعًا أو ألمًا بالظهر أو العضلات أو احمرار الوجه أو عسر هضم.",
+      "ask_first": "لو عندك مرض بالقلب أو انخفاض ضغط، أو أي علاج للقلب.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "perindopril",
+      "display_name_ar": "بيريندوبريل",
+      "source_id": "perindopril",
+      "uses": "دواء يوسع الأوعية الدموية، ويُوصف لارتفاع ضغط الدم وضعف القلب وبعض أمراض الشرايين التاجية.",
+      "side_effects": "قد يسبب دوخة أو صداعًا أو كحة جافة.",
+      "ask_first": "لو عندك مشكلة بالكلى أو تاريخ تورم مفاجئ بالوجه أو الشفتين بعد دواء.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "montelukast",
+      "display_name_ar": "مونتيلوكاست",
+      "source_id": "montelukast",
+      "uses": "دواء يساعد على الوقاية من أعراض الربو ويُستخدم لبعض حالات الحساسية بوصفة، ولا يعالج نوبة الربو المفاجئة.",
+      "side_effects": "قد يسبب صداعًا أو ألمًا بالبطن. أي تغير مهم بالنوم أو المزاج أو السلوك يحتاج مراجعة الطبيب.",
+      "ask_first": "لو حصلت تغيرات بالمزاج أو كوابيس أو قلق بعد بدء العلاج.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "prednisolone",
+      "display_name_ar": "بريدنيزولون",
+      "source_id": "prednisolone",
+      "uses": "دواء من عائلة الكورتيزون يقلل الالتهاب ونشاط المناعة في حالات يحددها الطبيب.",
+      "side_effects": "قد يسبب عسر هضم أو صعوبة في النوم أو زيادة الشهية. تختلف الآثار حسب العلاج والحالة.",
+      "ask_first": "لو عندك عدوى أو قرحة بالمعدة أو سكري، أو بتستخدم الدواء بانتظام.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "dexamethasone",
+      "display_name_ar": "ديكساميثازون",
+      "source_id": "dexamethasone",
+      "uses": "دواء من عائلة الكورتيزون لتقليل الالتهاب ونشاط المناعة في حالات محددة يختارها الطبيب.",
+      "side_effects": "قد يسبب عسر هضم أو صعوبة بالنوم أو تغيرات في المزاج.",
+      "ask_first": "لو عندك عدوى أو سكري أو قرحة بالمعدة، أو بتستخدم الدواء بانتظام.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "metronidazole",
+      "display_name_ar": "ميترونيدازول",
+      "source_id": "metronidazole",
+      "uses": "دواء يُستخدم بوصفة لعلاج بعض العدوى البكتيرية والطفيلية، وتختلف استعمالاته حسب شكل المنتج.",
+      "side_effects": "قد يسبب غثيانًا أو إسهالًا أو مذاقًا معدنيًا بالفم.",
+      "ask_first": "لو عندك مشكلة بالكبد أو الجهاز العصبي، أو بتستخدم أدوية بانتظام.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "chlorhexidine",
+      "display_name_ar": "كلورهكسيدين",
+      "source_id": "chlorhexidine",
+      "uses": "مطهر له مستحضرات مختلفة للفم والجلد؛ يحدد نوع المنتج موضع الاستخدام المناسب.",
+      "side_effects": "قد يسبب تغير مذاق الفم أو تصبغ الأسنان في مستحضرات الفم، أو تهيجًا موضعيًا حسب المنتج.",
+      "ask_first": "لو حصلت حساسية سابقة من المطهر أو مش متأكد من موضع استعمال المنتج.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "pseudoephedrine",
+      "display_name_ar": "سودوإيفيدرين",
+      "source_id": "pseudoephedrine",
+      "uses": "مزيل للاحتقان يخفف انسداد الأنف؛ ملاءمته تعتمد على الحالة والمنتج، ولا يُختار تلقائيًا من الأعراض.",
+      "side_effects": "قد يسبب غثيانًا أو صداعًا أو جفاف الفم أو إحساسًا بالتوتر.",
+      "ask_first": "لو عندك ضغط مرتفع أو مرض بالقلب، أو بتستخدم علاجًا مستمرًا.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "peppermintoil",
+      "display_name_ar": "زيت النعناع",
+      "source_id": "peppermint",
+      "uses": "هذه المعلومات تخص مستحضر زيت النعناع الفموي المخصص لتقلصات الأمعاء، ولا تنطبق على زيوت العطور.",
+      "side_effects": "قد يسبب حرقة أو عسر هضم.",
+      "ask_first": "لو عندك ارتجاع أو حصوات بالمرارة، أو المنتج غير مخصص للاستعمال الفموي.",
+      "evidence_scope": "FORM_OR_CONTEXT_CONDITIONAL",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "cyanocobalamin",
+      "display_name_ar": "سيانوكوبالامين",
+      "source_id": "cyanocobalamin",
+      "uses": "شكل دوائي من فيتامين باء يُستخدم لعلاج نقص الفيتامين عندما يحدد المختص السبب والمنتج.",
+      "side_effects": "معظم الناس لا يعانون آثارًا مزعجة من الشكل الفموي. أي طفح أو تورم جديد يحتاج مراجعة.",
+      "ask_first": "لو عندك حساسية معروفة من الكوبالت أو سبب النقص غير معروف.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "folicacid",
+      "display_name_ar": "حمض الفوليك",
+      "source_id": "folicacid",
+      "uses": "يساعد الجسم على تكوين خلايا دم سليمة، ويُستخدم لعلاج بعض أنواع الأنيميا الناتجة عن نقص الفولات.",
+      "side_effects": "قد يسبب غثيانًا أو انتفاخًا أو فقدان الشهية.",
+      "ask_first": "لو عندك أنيميا لم يُحدد سببها أو نقص معروف في فيتامينات الدم.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "vitaminb1",
+      "display_name_ar": "الثيامين",
+      "source_id": "thiamine",
+      "uses": "الثيامين فيتامين يساعد الجسم على استخدام الغذاء للطاقة، ويُستخدم دوائيًا لعلاج نقصه.",
+      "side_effects": "قد يسبب غثيانًا أو إسهالًا أو ألمًا بالمعدة، لكن الآثار المزعجة ليست شائعة.",
+      "ask_first": "لو سبب النقص غير واضح أو عندك حساسية معروفة من المنتج.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "glimepiride",
+      "display_name_ar": "جليميبرايد",
+      "source_id": "glimepiride",
+      "uses": "دواء للسكري يحفز إفراز الإنسولين للمساعدة على خفض سكر الدم حسب وصف الطبيب.",
+      "side_effects": "قد يسبب هبوط سكر الدم مع جوع أو رعشة أو تعرق، وقد يسبب غثيانًا أو ألمًا بالمعدة.",
+      "ask_first": "لو حصلت نوبات هبوط سكر أو عندك مشكلة بالكلى أو الكبد.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "ceftriaxone",
+      "display_name_ar": "سيفترياكسون",
+      "source_id": "ceftriaxone",
+      "uses": "مضاد حيوي لعلاج بعض العدوى البكتيرية، ويُعطى تحت إشراف فريق علاجي.",
+      "side_effects": "قد يسبب إسهالًا أو غثيانًا أو طفحًا أو صداعًا.",
+      "ask_first": "لو عندك حساسية من مضادات حيوية أو إسهال شديد أثناء العلاج.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "levofloxacin",
+      "display_name_ar": "ليفوفلوكساسين",
+      "source_id": "fluoroquinolone",
+      "uses": "مضاد حيوي من مجموعة الفلوروكينولون لعدوى بكتيرية يختار الطبيب علاجها بهذه المجموعة.",
+      "side_effects": "قد يسبب غثيانًا أو إسهالًا. ألم الأوتار أو التنميل أو ضعف العضلات يستدعي مراجعة عاجلة.",
+      "ask_first": "لو عندك تاريخ مشكلات بالأوتار أو الأعصاب أو آثار خطيرة من هذه المجموعة.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "moxifloxacin",
+      "display_name_ar": "موكسيفلوكساسين",
+      "source_id": "fluoroquinolone",
+      "uses": "مضاد حيوي من مجموعة الفلوروكينولون لعدوى بكتيرية محددة، ولا يُختار تلقائيًا لمجرد وجود عرض.",
+      "side_effects": "قد يسبب غثيانًا أو إسهالًا. ألم الأوتار أو التنميل أو ضعف العضلات يستدعي مراجعة عاجلة.",
+      "ask_first": "لو عندك تاريخ مشكلات بالأوتار أو الأعصاب أو آثار خطيرة من هذه المجموعة.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "betamethasone",
+      "display_name_ar": "بيتاميثازون",
+      "source_id": "betamethasone",
+      "uses": "هذه المعلومات تخص المستحضر الجلدي من البيتاميثازون، وهو كورتيزون موضعي يخفف التهاب الجلد والحكة.",
+      "side_effects": "قد يسبب لسعًا أو حرقانًا موضعيًا عند الاستعمال.",
+      "ask_first": "لو الجلد مصاب بعدوى أو عندك مشكلة جلدية لم يُحدد سببها. لا تُعمم هذه البطاقة على أشكال أخرى.",
+      "evidence_scope": "FORM_OR_CONTEXT_CONDITIONAL",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "timolol",
+      "display_name_ar": "تيمولول",
+      "source_id": "timolol",
+      "uses": "هذه المعلومات تخص الشكل العيني من تيمولول، الذي يخفض ضغط العين في حالات يحددها الطبيب.",
+      "side_effects": "قد يسبب لسعًا أو حرقانًا بالعين أو زغللة مؤقتة.",
+      "ask_first": "لو عندك ربو أو مشكلة بالقلب أو بطء بضرباته.",
+      "evidence_scope": "FORM_OR_CONTEXT_CONDITIONAL",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "vitaminc",
+      "display_name_ar": "فيتامين جيم",
+      "source_id": "vitaminc",
+      "uses": "عنصر غذائي يساعد على سلامة الخلايا والأنسجة والتئام الجروح وامتصاص الحديد.",
+      "side_effects": "الإفراط في المكمل قد يسبب ألمًا بالبطن أو إسهالًا أو غازات؛ المصدر لا يحدد معدل شيوعها.",
+      "ask_first": "لو بتستخدم مكملات أخرى أو سبب الحاجة للمكمل غير معروف.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "iron",
+      "display_name_ar": "الحديد",
+      "source_id": "iron",
+      "uses": "عنصر غذائي ضروري لتكوين خلايا الدم الحمراء؛ يحدد المختص سبب الأنيميا قبل اختيار العلاج.",
+      "side_effects": "قد تسبب مكملاته إمساكًا أو غثيانًا أو ألمًا بالبطن.",
+      "ask_first": "لو عندك أنيميا لم يُحدد سببها أو بتستخدم مكملات أخرى تحتوي على الحديد.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": false
+    },
+    {
+      "ingredient_key": "calcium",
+      "display_name_ar": "الكالسيوم",
+      "source_id": "calcium",
+      "uses": "عنصر غذائي مهم للعظام والأسنان ووظيفة العضلات، وتختلف مستحضراته حسب الملح والغرض.",
+      "side_effects": "قد يسبب الإفراط في المكمل ألمًا بالبطن أو إسهالًا؛ المصدر لا يصنف معدل شيوعها.",
+      "ask_first": "لو عندك مرض بالكلى أو بتستخدم مكملات أخرى للمعادن.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "magnesium",
+      "display_name_ar": "الماغنسيوم",
+      "source_id": "otherminerals",
+      "uses": "عنصر غذائي يساعد الجسم على الاستفادة من الغذاء ووظائف أخرى، وتختلف مستحضراته حسب الغرض.",
+      "side_effects": "قد يسبب الإفراط في المكمل إسهالًا؛ المصدر لا يصنف معدل شيوعه.",
+      "ask_first": "لو عندك مرض بالكلى أو بتستخدم مكملات متعددة.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "zinc",
+      "display_name_ar": "الزنك",
+      "source_id": "otherminerals",
+      "uses": "عنصر غذائي يساعد على تكوين الخلايا والإنزيمات والتئام الجروح.",
+      "side_effects": "الإفراط في المكمل قد يقلل امتصاص النحاس؛ لا يقدم المرجع قائمة موحدة للآثار الشائعة.",
+      "ask_first": "لو بتستخدم مكملات معادن أخرى أو سبب النقص غير مؤكد.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "copper",
+      "display_name_ar": "النحاس",
+      "source_id": "otherminerals",
+      "uses": "عنصر غذائي يساهم في تكوين خلايا الدم ووظائف المناعة.",
+      "side_effects": "قد يسبب الإفراط فيه ألمًا بالبطن أو غثيانًا أو إسهالًا؛ معدل الشيوع غير محدد في المرجع.",
+      "ask_first": "لو عندك مرض بالكبد أو بتستخدم مكملات معادن أخرى.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "selenium",
+      "display_name_ar": "السيلينيوم",
+      "source_id": "otherminerals",
+      "uses": "عنصر غذائي يساهم في وظيفة المناعة والغدة الدرقية.",
+      "side_effects": "الإفراط فيه قد يؤثر على الشعر والأظافر؛ لا يصنف المرجع معدل شيوع هذه الآثار.",
+      "ask_first": "لو بتستخدم مكملات أخرى أو عندك مشكلة بالغدة الدرقية.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "manganese",
+      "display_name_ar": "المنجنيز",
+      "source_id": "otherminerals",
+      "uses": "عنصر غذائي يساهم في عمل بعض إنزيمات الجسم.",
+      "side_effects": "الإفراط المستمر قد يؤثر على الأعصاب؛ لا يقدم المرجع قائمة للآثار الشائعة للمكملات.",
+      "ask_first": "لو بتستخدم مكملات معادن أخرى أو عندك مشكلة صحية مستمرة.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "iodine",
+      "display_name_ar": "اليود",
+      "source_id": "otherminerals",
+      "uses": "عنصر غذائي تحتاجه الغدة الدرقية لصنع هرموناتها؛ هذه المعلومات تخص التغذية وليست المطهرات.",
+      "side_effects": "الإفراط قد يغير وظيفة الغدة الدرقية؛ لا يحدد المرجع معدل شيوع ذلك.",
+      "ask_first": "لو عندك مرض بالغدة الدرقية أو بتستخدم مكملات أخرى.",
+      "evidence_scope": "FORM_OR_CONTEXT_CONDITIONAL",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "vitaminb6",
+      "display_name_ar": "البيريدوكسين",
+      "source_id": "vitaminb",
+      "uses": "فيتامين يساهم في استخدام البروتين والطاقة وتكوين الهيموجلوبين.",
+      "side_effects": "الإفراط المستمر في المكمل قد يسبب تنميلًا مرتبطًا بالأعصاب؛ معدل الشيوع غير محدد في المرجع.",
+      "ask_first": "لو عندك تنميل أو بتستخدم مكملات أخرى تحتوي فيتامينات باء.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "niacin",
+      "display_name_ar": "النياسين",
+      "source_id": "vitaminb",
+      "uses": "فيتامين يساعد على استخدام الغذاء للطاقة وسلامة الجلد والجهاز العصبي.",
+      "side_effects": "بعض أشكاله قد تسبب احمرار الجلد، وقد يؤذي الإفراط الكبد؛ تختلف الآثار حسب الشكل.",
+      "ask_first": "لو عندك مرض بالكبد أو المنتج لم يحدد شكل الفيتامين المستخدم.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "pantothenicacid",
+      "display_name_ar": "حمض البانتوثينيك",
+      "source_id": "vitaminb",
+      "uses": "فيتامين يساهم في استخدام الغذاء للطاقة.",
+      "side_effects": "قد يسبب الإفراط في المكمل إسهالًا؛ معدل شيوعه غير محدد في المرجع.",
+      "ask_first": "لو بتستخدم مكملات أخرى أو سبب الاحتياج للمكمل غير واضح.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "vitamina",
+      "display_name_ar": "فيتامين ألف",
+      "source_id": "vitamina",
+      "uses": "هذه المعلومات تخص الفيتامين كعنصر غذائي مهم للرؤية والمناعة وسلامة الجلد، وليست وصفًا لكل مستحضر جلدي.",
+      "side_effects": "الإفراط المستمر قد يضر العظام؛ لا يقدم هذا المرجع قائمة موحدة للآثار الشائعة.",
+      "ask_first": "لو بتستخدم مكملات أخرى أو مستحضرات مشتقة من فيتامين ألف.",
+      "evidence_scope": "FORM_OR_CONTEXT_CONDITIONAL",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "vitamine",
+      "display_name_ar": "فيتامين هاء",
+      "source_id": "vitamine",
+      "uses": "عنصر غذائي يساعد على حماية خلايا الجسم والمناعة وسلامة الجلد والعين.",
+      "side_effects": "لا يحدد المرجع آثارًا شائعة موحدة، ويشير إلى نقص الأدلة عن أضرار الإفراط في المكمل.",
+      "ask_first": "لو بتستخدم مكملات أخرى أو سبب الاحتياج للمكمل غير معروف.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "vitamink",
+      "display_name_ar": "فيتامين كاف",
+      "source_id": "vitamink",
+      "uses": "عنصر غذائي مهم لعملية تجلط الدم ويساعد على صحة العظام.",
+      "side_effects": "لا يقدم المرجع قائمة آثار شائعة ثابتة للمكملات؛ عدم توفرها لا يعني انعدام الضرر.",
+      "ask_first": "لو بتستخدم أي علاج مستمر أو مكملات أخرى.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "vitaminb2",
+      "display_name_ar": "الريبوفلافين",
+      "source_id": "vitaminb",
+      "uses": "فيتامين يساعد على سلامة الجلد والعين والجهاز العصبي واستخدام الغذاء للطاقة.",
+      "side_effects": "لا يقدم المرجع قائمة آثار شائعة ثابتة للمكملات؛ عدم توفرها لا يعني انعدام الضرر.",
+      "ask_first": "لو بتستخدم مكملات متعددة أو سبب الاحتياج غير واضح.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "biotin",
+      "display_name_ar": "البيوتين",
+      "source_id": "vitaminb",
+      "uses": "فيتامين يساعد الجسم على استخدام الدهون ووظائف أخرى، ولا تثبت هذه البطاقة حاجة الشخص لمكمل.",
+      "side_effects": "لا يحدد المرجع آثارًا شائعة ثابتة للمكمل؛ عدم توفر قائمة لا يعني انعدام الضرر.",
+      "ask_first": "لو بتعمل فحوصات معملية أو بتستخدم مكملات متعددة.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "chromium",
+      "display_name_ar": "الكروم",
+      "source_id": "otherminerals",
+      "uses": "عنصر غذائي يساهم في طريقة استخدام الجسم للطاقة.",
+      "side_effects": "المعلومات عن ضرر الإفراط محدودة في المرجع، ولا يقدم قائمة آثار شائعة ثابتة.",
+      "ask_first": "لو عندك سكري أو بتستخدم علاجًا مستمرًا أو مكملات معادن أخرى.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": true
+    },
+    {
+      "ingredient_key": "betacarotene",
+      "display_name_ar": "بيتا كاروتين",
+      "source_id": "otherminerals",
+      "uses": "مركب يحوله الجسم إلى فيتامين ألف، ويساهم في سلامة الجلد والرؤية.",
+      "side_effects": "يحذر المرجع من زيادة خطر سرطان الرئة مع مكملاته لدى المدخنين؛ لا يصنفه كأثر شائع.",
+      "ask_first": "لو بتدخن أو بتستخدم مكملات أخرى تحتوي فيتامين ألف.",
+      "evidence_scope": "INGREDIENT_GENERAL_INFORMATION",
+      "adverse_frequency_review_required": true
+    }
+  ]
+}

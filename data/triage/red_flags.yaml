@@ -1,0 +1,469 @@
+schema_version: 1
+clinical_status: PHARMACIST_REVIEWED
+runtime_status: FULL_PRODUCTION_OTC_ENABLED
+accessed_at: '2026-12-01'
+allowed_answers:
+- 'yes'
+- 'no'
+- unknown
+unknown_action: HANDOFF
+red_flags:
+- id: rf_airway_swelling
+  text_ar: هل في تورم مفاجئ في اللسان أو الشفايف أو الحلق، أو صعوبة شديدة في البلع أو اختناق؟
+  symptom_ids:
+  - '*'
+  clinical_status: PHARMACIST_REVIEWED
+  action: EMERGENCY
+  priority: IMMEDIATE
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_anaphylaxis
+    name: NHS - Anaphylaxis
+    url: https://www.nhs.uk/conditions/anaphylaxis/
+    section: 'Immediate action required: Call 999 if:'
+    section_locators:
+    - 'Immediate action required: Call 999 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: rf_severe_breathing
+  text_ar: هل في صعوبة شديدة في التنفس لدرجة اللهاث أو الاختناق أو عدم القدرة على الكلام؟
+  symptom_ids:
+  - '*'
+  clinical_status: PHARMACIST_REVIEWED
+  action: EMERGENCY
+  priority: IMMEDIATE
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_breathing
+    name: NHS - Shortness of breath
+    url: https://www.nhs.uk/symptoms/shortness-of-breath/
+    section: 'Immediate action required: Call 999 or go to A&E immediately if:'
+    section_locators:
+    - 'Immediate action required: Call 999 or go to A&E immediately if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: rf_dangerous_chest_pain
+  text_ar: هل في ضغط أو ثقل شديد في الصدر، أو ألم ممتد للذراع أو الظهر أو الرقبة أو الفك؟
+  symptom_ids:
+  - '*'
+  clinical_status: PHARMACIST_REVIEWED
+  action: EMERGENCY
+  priority: IMMEDIATE
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_breathing
+    name: NHS - Shortness of breath
+    url: https://www.nhs.uk/symptoms/shortness-of-breath/
+    section: 'Immediate action required: Call 999 or go to A&E immediately if:'
+    section_locators:
+    - 'Immediate action required: Call 999 or go to A&E immediately if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: rf_collapse_confusion
+  text_ar: هل في فقدان وعي مع صعوبة الإفاقة، أو ارتباك مفاجئ شديد؟
+  symptom_ids:
+  - '*'
+  clinical_status: PHARMACIST_REVIEWED
+  action: EMERGENCY
+  priority: IMMEDIATE
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_anaphylaxis
+    name: NHS - Anaphylaxis
+    url: https://www.nhs.uk/conditions/anaphylaxis/
+    section: 'Immediate action required: Call 999 if:'
+    section_locators:
+    - 'Immediate action required: Call 999 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: rf_headache_sudden
+  text_ar: هل الصداع بدأ فجأة وبشدة شديدة جدًا؟
+  symptom_ids:
+  - headache
+  - fever
+  clinical_status: PHARMACIST_REVIEWED
+  action: EMERGENCY
+  priority: IMMEDIATE
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_headaches
+    name: NHS - Headaches
+    url: https://www.nhs.uk/symptoms/headaches/
+    section: 'Immediate action required: Call 999 or go to A&E if:'
+    section_locators:
+    - 'Immediate action required: Call 999 or go to A&E if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: rf_headache_neurological
+  text_ar: هل الصداع معاه تشنج أو ضعف أو تنميل جديد، أو صعوبة كلام أو اتزان أو تذكر، أو نعاس أو ارتباك؟
+  symptom_ids:
+  - headache
+  - fever
+  clinical_status: PHARMACIST_REVIEWED
+  action: EMERGENCY
+  priority: IMMEDIATE
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_headaches
+    name: NHS - Headaches
+    url: https://www.nhs.uk/symptoms/headaches/
+    section: 'Immediate action required: Call 999 or go to A&E if:'
+    section_locators:
+    - 'Immediate action required: Call 999 or go to A&E if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: rf_headache_neck
+  text_ar: هل في صداع مع سخونية شديدة وتيبس في الرقبة أو انزعاج شديد من النور؟
+  symptom_ids:
+  - headache
+  - fever
+  clinical_status: PHARMACIST_REVIEWED
+  action: EMERGENCY
+  priority: IMMEDIATE
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_headaches
+    name: NHS - Headaches
+    url: https://www.nhs.uk/symptoms/headaches/
+    section: 'Immediate action required: Call 999 or go to A&E if:'
+    section_locators:
+    - 'Immediate action required: Call 999 or go to A&E if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: rf_headache_injury
+  text_ar: هل الصداع ظهر بعد إصابة في الراس خلال آخر تلات شهور؟
+  symptom_ids:
+  - headache
+  clinical_status: PHARMACIST_REVIEWED
+  action: EMERGENCY
+  priority: IMMEDIATE
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_headaches
+    name: NHS - Headaches
+    url: https://www.nhs.uk/symptoms/headaches/
+    section: 'Immediate action required: Call 999 or go to A&E if:'
+    section_locators:
+    - 'Immediate action required: Call 999 or go to A&E if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: rf_nonblanching_rash
+  text_ar: هل في طفح جلدي ما بيختفيش مع الضغط عليه ومعاه صداع أو سخونية شديدة؟
+  symptom_ids:
+  - headache
+  - fever
+  clinical_status: PHARMACIST_REVIEWED
+  action: EMERGENCY
+  priority: IMMEDIATE
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_headaches
+    name: NHS - Headaches
+    url: https://www.nhs.uk/symptoms/headaches/
+    section: 'Immediate action required: Call 999 or go to A&E if:'
+    section_locators:
+    - 'Immediate action required: Call 999 or go to A&E if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: rf_abdominal_severe
+  text_ar: هل وجع البطن بدأ فجأة أو شديد جدًا؟
+  symptom_ids:
+  - abdominal_pain
+  - diarrhoea
+  - constipation
+  - reflux
+  clinical_status: PHARMACIST_REVIEWED
+  action: EMERGENCY
+  priority: IMMEDIATE
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_abdominal
+    name: NHS - Stomach ache
+    url: https://www.nhs.uk/symptoms/stomach-ache/
+    section: 'Immediate action required: Call 999 or go to A&E now if:'
+    section_locators:
+    - 'Immediate action required: Call 999 or go to A&E now if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: rf_vomit_blood
+  text_ar: هل في قيء دم أو قيء شبه تفل القهوة؟
+  symptom_ids:
+  - abdominal_pain
+  - diarrhoea
+  - reflux
+  clinical_status: PHARMACIST_REVIEWED
+  action: EMERGENCY
+  priority: IMMEDIATE
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_diarrhoea
+    name: NHS - Diarrhoea and vomiting
+    url: https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/
+    section: 'Immediate action required: Call 999 or go to A&E if you or your child:'
+    section_locators:
+    - 'Immediate action required: Call 999 or go to A&E if you or your child:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: rf_vomit_green
+  text_ar: هل القيء لونه أخضر؟
+  symptom_ids:
+  - abdominal_pain
+  - diarrhoea
+  clinical_status: PHARMACIST_REVIEWED
+  action: EMERGENCY
+  priority: IMMEDIATE
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_diarrhoea
+    name: NHS - Diarrhoea and vomiting
+    url: https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/
+    section: 'Immediate action required: Call 999 or go to A&E if you or your child:'
+    section_locators:
+    - 'Immediate action required: Call 999 or go to A&E if you or your child:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: rf_black_stool
+  text_ar: هل البراز أسود ولزج أو في نزيف كتير من فتحة الشرج؟
+  symptom_ids:
+  - abdominal_pain
+  - constipation
+  - diarrhoea
+  - reflux
+  clinical_status: PHARMACIST_REVIEWED
+  action: EMERGENCY
+  priority: IMMEDIATE
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_abdominal
+    name: NHS - Stomach ache
+    url: https://www.nhs.uk/symptoms/stomach-ache/
+    section: 'Immediate action required: Call 999 or go to A&E now if:'
+    section_locators:
+    - 'Immediate action required: Call 999 or go to A&E now if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: rf_cannot_pass
+  text_ar: هل مع وجع البطن مش قادر تتبول أو تتبرز أو تخرج غازات؟
+  symptom_ids:
+  - abdominal_pain
+  - constipation
+  clinical_status: PHARMACIST_REVIEWED
+  action: EMERGENCY
+  priority: IMMEDIATE
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_abdominal
+    name: NHS - Stomach ache
+    url: https://www.nhs.uk/symptoms/stomach-ache/
+    section: 'Immediate action required: Call 999 or go to A&E now if:'
+    section_locators:
+    - 'Immediate action required: Call 999 or go to A&E now if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: rf_eye_vision
+  text_ar: هل احمرار العين معاه تغير أو فقدان في النظر؟
+  symptom_ids:
+  - allergic_eyes
+  clinical_status: PHARMACIST_REVIEWED
+  action: EMERGENCY
+  priority: IMMEDIATE
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_eye
+    name: NHS - Red eye
+    url: https://www.nhs.uk/symptoms/red-eye/
+    section: 'Immediate action required: Call 999 or go to A&E if:'
+    section_locators:
+    - 'Immediate action required: Call 999 or go to A&E if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: rf_eye_injury
+  text_ar: هل احمرار العين حصل بعد إصابة أو دخول جسم غريب أو مادة كيميائية؟
+  symptom_ids:
+  - allergic_eyes
+  clinical_status: PHARMACIST_REVIEWED
+  action: EMERGENCY
+  priority: IMMEDIATE
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_eye
+    name: NHS - Red eye
+    url: https://www.nhs.uk/symptoms/red-eye/
+    section: 'Immediate action required: Call 999 or go to A&E if:'
+    section_locators:
+    - 'Immediate action required: Call 999 or go to A&E if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: rf_eye_light
+  text_ar: هل العين الحمرا بتوجعك عند النظر للنور؟
+  symptom_ids:
+  - allergic_eyes
+  clinical_status: PHARMACIST_REVIEWED
+  action: EMERGENCY
+  priority: IMMEDIATE
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_eye
+    name: NHS - Red eye
+    url: https://www.nhs.uk/symptoms/red-eye/
+    section: 'Immediate action required: Call 999 or go to A&E if:'
+    section_locators:
+    - 'Immediate action required: Call 999 or go to A&E if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: rf_eye_headache
+  text_ar: هل العين الحمرا معاها صداع شديد وغثيان، أو بؤبؤ عين أكبر من التانية، أو احمرار غامق جدًا؟
+  symptom_ids:
+  - allergic_eyes
+  clinical_status: PHARMACIST_REVIEWED
+  action: EMERGENCY
+  priority: IMMEDIATE
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_eye
+    name: NHS - Red eye
+    url: https://www.nhs.uk/symptoms/red-eye/
+    section: 'Immediate action required: Call 999 or go to A&E if:'
+    section_locators:
+    - 'Immediate action required: Call 999 or go to A&E if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: rf_injury_deformity
+  text_ar: هل بعد الإصابة سمعت صوت كسر، أو الطرف اتعوج، أو الجلد بقى بارد أو أزرق أو رمادي؟
+  symptom_ids:
+  - muscle_pain
+  - joint_pain
+  clinical_status: PHARMACIST_REVIEWED
+  action: EMERGENCY
+  priority: IMMEDIATE
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_sprains
+    name: NHS - Sprains and strains
+    url: https://www.nhs.uk/conditions/sprains-and-strains/
+    section: 'Immediate action required: Call 999 or go to A&E if:'
+    section_locators:
+    - 'Immediate action required: Call 999 or go to A&E if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: rf_injury_sensation
+  text_ar: هل بعد الإصابة في تنميل أو فقدان إحساس حوالين مكان الألم؟
+  symptom_ids:
+  - muscle_pain
+  - joint_pain
+  clinical_status: PHARMACIST_REVIEWED
+  action: EMERGENCY
+  priority: IMMEDIATE
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_sprains
+    name: NHS - Sprains and strains
+    url: https://www.nhs.uk/conditions/sprains-and-strains/
+    section: 'Immediate action required: Call 999 or go to A&E if:'
+    section_locators:
+    - 'Immediate action required: Call 999 or go to A&E if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: rf_joint_severe_injury
+  text_ar: هل في ألم شديد جدًا في المفصل بعد وقعة أو إصابة، أو المفصل اتحرك من مكانه؟
+  symptom_ids:
+  - joint_pain
+  clinical_status: PHARMACIST_REVIEWED
+  action: EMERGENCY
+  priority: IMMEDIATE
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_joint
+    name: NHS - Joint pain
+    url: https://www.nhs.uk/symptoms/joint-pain/
+    section: 'Immediate action required: Go to A&E or call 999 if:'
+    section_locators:
+    - 'Immediate action required: Go to A&E or call 999 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+- id: rf_joint_unable_walk
+  text_ar: هل مش قادر تمشي أو تحط وزن على المفصل المؤلم؟
+  symptom_ids:
+  - joint_pain
+  clinical_status: PHARMACIST_REVIEWED
+  action: EMERGENCY
+  priority: IMMEDIATE
+  unknown_action: HANDOFF
+  review:
+    reviewed_by: Ahmed Mostafa
+    reviewed_at: '2026-12-02'
+  sources:
+  - source_id: nhs_joint
+    name: NHS - Joint pain
+    url: https://www.nhs.uk/symptoms/joint-pain/
+    section: 'Immediate action required: Go to A&E or call 999 if:'
+    section_locators:
+    - 'Immediate action required: Go to A&E or call 999 if:'
+    accessed_at: '2026-12-01'
+    http_status: 200
+review:
+  reviewed_by: Ahmed Mostafa
+  reviewed_at: '2026-12-02'

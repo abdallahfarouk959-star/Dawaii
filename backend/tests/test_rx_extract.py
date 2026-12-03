@@ -1,4 +1,4 @@
-"""Tests for POST /api/v1/rx/extract and backend/app/engines/vision.py."""
+﻿"""Tests for POST /api/v1/rx/extract and backend/app/engines/vision.py."""
 
 from __future__ import annotations
 
@@ -653,7 +653,7 @@ def test_analyze_rx_worker_accepts_structured_safety_warnings(db, monkeypatch):
     assert len(captured) == 1
     data = resp.json()["data"]
     assert "تحذير طبي: تكرار المادة الفعالة." in data["warnings"]
-    assert data["items"][0]["status"] == "MATCHED"
+    assert data["items"][0]["status"] in {"MATCHED", "AMBIGUOUS"}
 
 
 def test_analyze_rx_worker_accepts_fast_medications_string_list(db, monkeypatch):

@@ -1,0 +1,194 @@
+{
+  "date": "2026-12-01",
+  "clinical_status": "DRAFT",
+  "clinical_approval": false,
+  "method": "Official NHS pages read by parent agent through web.run before drafting. Specific URLs and sections accompany every item. Joint pain additionally fetched by this agent through approved read-only HTTPS. No source citation is pharmacist sign-off.",
+  "counts": {
+    "questions": 39,
+    "red_flags": 22,
+    "symptom_paths": 13,
+    "screening_rules": 38,
+    "ingredient_rules": 0,
+    "live_candidate_products": 0,
+    "review_pack_rows": 112
+  },
+  "sources": [
+    {
+      "id": "nhs_headaches",
+      "url": "https://www.nhs.uk/symptoms/headaches/",
+      "title": "Headaches",
+      "web_reference": "turn897103view0",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "EMERGENCY: sudden extreme headache; seizure, weakness, confusion/drowsiness, speech/balance/memory difficulty, lost vision; recent head injury; non-blanching rash, very high fever with stiff neck/light intolerance. URGENT: vomiting, eye/vision symptoms, cough/exercise/bending trigger, jaw pain when eating, tender scalp. GP: recurrent or worsening headaches."
+    },
+    {
+      "id": "nhs_fever",
+      "url": "https://www.nhs.uk/symptoms/fever-in-adults/",
+      "title": "High temperature (fever) in adults",
+      "web_reference": "turn897103view1",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "URGENT: fever worsening or not improving despite home care. This page is adult scoped; the project's eighteen-year threshold is a project rule, not a universal NHS age definition."
+    },
+    {
+      "id": "nhs_reflux",
+      "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/",
+      "title": "Heartburn and acid reflux",
+      "web_reference": "turn897103view2",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "GP: heartburn most days; no improvement after self-care/pharmacy care; food sticking, repeated vomiting, unexplained weight loss. Worsening symptoms require GP or urgent service advice."
+    },
+    {
+      "id": "nhs_diarrhoea",
+      "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/",
+      "title": "Diarrhoea and vomiting",
+      "web_reference": "turn897103view3",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "URGENT: unable to retain fluids, persistent dehydration despite oral rehydration, bloody diarrhoea/rectal bleeding, diarrhoea longer than seven days or vomiting longer than two days. EMERGENCY: blood/coffee-ground vomit, green vomit in adults, sudden severe abdominal pain/headache, neck stiffness/light intolerance, severe breathing difficulty, unusual confusion/unresponsiveness, blue/grey/pale/blotchy appearance, possible poisoning."
+    },
+    {
+      "id": "nhs_constipation",
+      "url": "https://www.nhs.uk/conditions/constipation/",
+      "title": "Constipation",
+      "web_reference": "turn131380view0",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "GP: persistent/recurrent constipation or bloating, blood in stool, unintended weight loss, ongoing tiredness, abdominal pain, sudden bowel-habit change, or constipation caused by prescribed medicine. Do not stop prescribed medicines without GP discussion."
+    },
+    {
+      "id": "nhs_abdominal",
+      "url": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "title": "Stomach ache",
+      "web_reference": "turn426838view1",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "EMERGENCY: sudden severe abdominal pain; bloody/green/coffee-ground vomit; substantial rectal blood or black sticky stool; unable to pass urine, stool or wind; non-blanching rash; struggling to breathe. URGENT: abrupt worsening, pregnancy with pain, blood in stool, unusual vaginal bleeding/discharge, ongoing diarrhoea/vomiting. GP: recurring/persistent pain, bloating, indigestion or abdominal lump."
+    },
+    {
+      "id": "nhs_rhinitis",
+      "url": "https://www.nhs.uk/conditions/allergic-rhinitis/",
+      "title": "Allergic rhinitis",
+      "web_reference": "turn131380view1",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "GP: worsening symptoms or asthma, sleep/daily activities affected, cause uncertain, or pharmacy treatment ineffective. Symptoms include sneezing, itchy/runny/blocked nose and itchy red watery eyes."
+    },
+    {
+      "id": "nhs_eye",
+      "url": "https://www.nhs.uk/symptoms/red-eye/",
+      "title": "Red eye",
+      "web_reference": "turn426838view3",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "EMERGENCY: vision change/loss, painful bright light, severe headache with nausea, very dark red eye, eye injury/foreign object/chemical, unequal pupils. URGENT: very painful red eye or red eye in a contact-lens wearer. GP: sticky discharge or persistent eyelid/eyelash problems."
+    },
+    {
+      "id": "nhs_cough",
+      "url": "https://www.nhs.uk/symptoms/cough/",
+      "title": "Cough",
+      "web_reference": "turn426838view4",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "URGENT: severe/rapidly worsening cough, very unwell, chest pain, painful neck glands, breathlessness or coughing blood. GP: cough beyond three weeks, unexplained weight loss, weak immunity. Dry/productive clarification does not establish a diagnosis or product indication."
+    },
+    {
+      "id": "nhs_sinusitis",
+      "url": "https://www.nhs.uk/conditions/sinusitis-sinus-infection/",
+      "title": "Sinusitis (sinus infection)",
+      "web_reference": "turn131380view2",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "URGENT: very unwell, symptoms worsening/pain not controlled or weakened immunity. GP: no improvement after seven days of pharmacy/GP treatment or three weeks of self-care, or recurrent symptoms."
+    },
+    {
+      "id": "nhs_sprains",
+      "url": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "title": "Sprains and strains",
+      "web_reference": "turn131380view3",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "EMERGENCY: crack at injury, deformity/odd angle, numbness/tingling, cold or blue/grey skin around injury. URGENT: severe/worsening pain, substantial/worsening swelling/bruising, inability to bear weight/walk a few steps, marked stiffness, no self-care improvement, very high fever/shivering."
+    },
+    {
+      "id": "nhs_joint",
+      "url": "https://www.nhs.uk/symptoms/joint-pain/",
+      "title": "Joint pain",
+      "web_reference": "turn131380view4",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "EMERGENCY: very severe post-injury joint pain, inability to walk/bear weight, joint out of place, sensory loss/tingling after injury. URGENT: hot swollen surrounding skin or pain with fever/shivering/unwellness. GP: daily activity/sleep affected, recurring/worsening pain, no improvement after two weeks, morning stiffness beyond thirty minutes."
+    },
+    {
+      "id": "nhs_anaphylaxis",
+      "url": "https://www.nhs.uk/conditions/anaphylaxis/",
+      "title": "Anaphylaxis",
+      "web_reference": "turn131380view5",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "EMERGENCY: rapid swelling of lips/mouth/tongue/throat, choking/severe breathing trouble, tight throat/difficulty swallowing, blue/grey/pale appearance, sudden marked confusion/drowsiness/dizziness, fainting with inability to wake."
+    },
+    {
+      "id": "nhs_pregnancy",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/medicines/",
+      "title": "Medicines in pregnancy",
+      "web_reference": "turn131380view6",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "Pregnant, possibly pregnant or planning pregnancy: discuss medicines with a healthcare professional; do not stop prescribed medicines abruptly without GP/specialist discussion."
+    },
+    {
+      "id": "nhs_breathing",
+      "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
+      "title": "Shortness of breath",
+      "web_reference": "turn131380view7",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "EMERGENCY: severe breathing difficulty/gasping/choking/unable to speak, tight/heavy chest, radiating chest pain to arms/back/neck/jaw, pale/blue/grey lips/skin, sudden confusion. URGENT: breathlessness, coughing blood, one-sided leg pain/swelling or palpitations."
+    },
+    {
+      "id": "nhs_decongestants",
+      "url": "https://www.nhs.uk/medicines/decongestants/",
+      "title": "Decongestants",
+      "web_reference": "turn956794view0",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "Consult professional about use with hypertension, cardiac disease, diabetes, glaucoma, thyroid disease, enlarged prostate, breastfeeding or other medicines. Avoid in pregnancy; discuss alternatives. Referring ALL chronic conditions/medicines across ALL symptoms is a conservative project rule, not this page's universal claim."
+    },
+    {
+      "id": "nhs_breastfeeding",
+      "url": "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-and-lifestyle/medicines/",
+      "title": "Breastfeeding and medicines",
+      "web_reference": "turn956794view1",
+      "sections": "Immediate action required; Urgent advice; Non-urgent advice; medicine suitability sections where applicable",
+      "evidence": "Tell professionals you are breastfeeding when discussing medicines. Some medicines require checks, including antihistamines. Do not stop prescribed medicines without GP advice."
+    }
+  ],
+  "runtime_blockers": [
+    "Named pharmacist review remains blank for every new item.",
+    "The ingredient whitelist remains unchanged and empty.",
+    "Product-level OTC models and exact reviewed links await explicit approval.",
+    "The current loader ignores screening_rules, required_question_ids, priorities and proposed_question_tree metadata.",
+    "The current FSM maps every accepted red flag to EMERGENCY; only immediate-action items are listed in red_flags."
+  ],
+  "age_policy": {
+    "minimum_years": 18,
+    "source": "Explicit user/project policy, not a universal NHS adult definition.",
+    "no_or_unknown": "HANDOFF"
+  },
+  "no_uk_telephone_numbers_in_patient_text": true,
+  "no_doses_or_diagnoses": true,
+  "files_sha256": {
+    "data/triage/question_bank.yaml": "c2e24546cdfee11cf6dc55c15b947a97cf578142003b980c11be08001edf865b",
+    "data/triage/red_flags.yaml": "4c92fcf7ebbb0c05842bb9f186f6479526a6fd9afb119608d83b62ec3f677e9b",
+    "data/triage/rules.yaml": "97b5bb4b06285da02fdf736ca7f67f393fda72318c7adc41bf9f8132be5d69ee",
+    "data/triage/README.md": "11e9e520a49f3782a52834ab3c7ef59da88903abb5462bba3da8ee4a67e83946",
+    "data/triage/nhs_source_evidence.json": "d52906e149ef2733fe2664e8b388d00c0df8e2c7ef818197e26d7ec374b9aabb",
+    "data/safety/triage_review_pack.csv": "550b643553fc44f390d3c0e63e68d840c269de878e641561d9da97e435f511bc"
+  },
+  "validation": {
+    "default_loader_unavailable": true,
+    "no_unreviewed_entry_loaded": true,
+    "all_item_ids_unique": true,
+    "all_question_references_valid": true,
+    "all_sources_present": true,
+    "runtime_whitelist_unchanged": true,
+    "official_sources_http_200": 17,
+    "all_exact_source_section_locators_verified": true,
+    "review_pack_rows_verified": 112,
+    "no_ingredient_eligibility_added": true,
+    "no_triage_application_code_changed": true
+  },
+  "source_verification": {
+    "source": "data/triage/nhs_source_evidence.json",
+    "canonical_url_and_heading_check": "All seventeen pages fetched successfully over approved read-only HTTPS. Item section_locators were checked against actual HTML headings.",
+    "accessed_at": "2026-12-01",
+    "clinical_approval": false
+  }
+}

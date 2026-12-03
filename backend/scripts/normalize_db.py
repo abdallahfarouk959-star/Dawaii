@@ -348,7 +348,9 @@ def _materialize_clean_display_fields(drugs: list[dict]) -> list[dict]:
                 d["category"] = "غير مصنف"
 
         if not d.get("dispensing_status"):
-            d["dispensing_status"] = "OTC" if pt in ("COSMETIC", "SUPPLEMENT", "NUTRITION", "MEDICAL_DEVICE") else "UNKNOWN"
+            d["dispensing_status"] = (
+                "OTC" if pt in ("COSMETIC", "SUPPLEMENT", "NUTRITION", "MEDICAL_DEVICE") else "UNKNOWN"
+            )
 
         if not d.get("equivalence_status"):
             d["equivalence_status"] = "NOT_MEDICINE" if pt != "MEDICINE" else "NOT_GRADEABLE"
@@ -392,7 +394,9 @@ def _materialize_clean_display_fields(drugs: list[dict]) -> list[dict]:
             d["price_updated_at"] = "لا ينطبق (غير مسعّر)" if price_raw is None else "تاريخ التحديث غير مسجل بالمصدر"
 
         if pv_raw is None:
-            d["price_verified_at"] = "لا ينطبق (غير مسعّر)" if price_raw is None else "لم يتم التحقق لايف من الصيدليات بعد"
+            d["price_verified_at"] = (
+                "لا ينطبق (غير مسعّر)" if price_raw is None else "لم يتم التحقق لايف من الصيدليات بعد"
+            )
 
         if not d.get("pack_size_display"):
             if pack_raw is not None:

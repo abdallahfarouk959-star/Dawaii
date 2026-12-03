@@ -1,0 +1,33 @@
+{
+  "branch": "rag",
+  "databases": {
+    "data/dawai.db": {
+      "sha256": "a782ebeb5a2c938615ea926f7f478cf317591c07401fd9f2aab4cbb88bcebbfc",
+      "size_bytes": 77778944,
+      "integrity_check": "ok",
+      "products": 30401
+    },
+    "backend/rag.db": {
+      "sha256": "b6dbb643bf73b47fb5a0fa2b8b8746b2dbd287ec735d953cda4c600a5a85fa87",
+      "size_bytes": 1986560,
+      "integrity_check": "ok",
+      "chunks": 405,
+      "ingredient_keys": 58,
+      "meta": {
+        "embedder": "hash-1024",
+        "dim": "1024",
+        "has_unreviewed": "0",
+        "index_purpose": "REVIEWED_CONTENT"
+      }
+    }
+  },
+  "cards": {
+    "reviewed": 58,
+    "reviewed_chunks": 405,
+    "all": 108,
+    "all_chunks": 755,
+    "errors": [],
+    "draft_skipped": 50,
+    "reviewed_lint_violations": 0
+  }
+}

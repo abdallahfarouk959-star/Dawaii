@@ -1,4 +1,5 @@
 from datetime import date, datetime, timezone
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -11,6 +12,9 @@ from app.engines.matcher import Matcher
 from app.engines.text_norm import normalize
 from app.main import create_app
 from app.models import SCHEMA_VERSION, DatasetMeta, Drug, SafetyFlag
+
+FIXTURES = Path(__file__).parent / "fixtures" / "triage"
+CARDS = Path(__file__).parent / "fixtures" / "cards"
 
 
 def make_drug(id, name, **kw) -> Drug:
@@ -84,8 +88,32 @@ def db():
 
 
 @pytest.fixture()
-def client(db):
+def kb():
+    from app.chat.triage.kb import load_kb
+
+    return load_kb(FIXTURES, FIXTURES / "otc_ingredients.csv")
+
+
+@pytest.fixture()
+def retriever():
+    from app.rag.cards import load_cards
+    from app.rag.embedder import HashingEmbedder
+    from app.rag.retriever import HybridRetriever
+    from app.rag.store import SqliteStore
+
+    emb = HashingEmbedder()
+    store = SqliteStore(":memory:")
+    store.reset(emb.name, emb.dim)
+    chunks = load_cards(CARDS).chunks
+    store.add(chunks, emb.embed([c.search_text for c in chunks]))
+    return HybridRetriever(store, emb)
+
+
+@pytest.fixture()
+def client(db, kb, retriever):
     app = create_app()
     app.dependency_overrides[get_db] = lambda: db
     app.state.matcher = Matcher.from_session(db)
+    app.state.triage_kb = kb
+    app.state.retriever = retriever
     return TestClient(app, raise_server_exceptions=False)

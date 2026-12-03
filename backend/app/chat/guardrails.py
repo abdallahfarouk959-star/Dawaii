@@ -1,36 +1,93 @@
-"""
-Layer & Owner
-    Layer: Conversation input policy and output safety verification.
-    Owner: Clinical Safety; Conversational AI implements the integration.
+"""Layer 1 of the safety net: input gate. Heuristic by design; the triage state machine,
+the verifier and the fixed texts are the other layers. Every pattern needs test cases.
 
-Responsibility
-    Specify clinically reviewed scope enforcement, urgent-risk redirection,
-    prompt-injection handling, evidence checks, and deterministic safe replies.
+Patterns run on text normalized WITHOUT article stripping (see engines.text_norm)."""
 
-Inputs / Outputs & Contract Reference
-    Inputs: Bounded user/history text treated as untrusted, proposed replies,
-    allowed actions, snapshot-scoped tool ledger, and reviewed policy wording.
-    Outputs: Permit/clarify/refer/urgent decisions, verified citations, or a
-    deterministic replacement reply with no unsupported medication claim.
-    References: ARCHITECTURE.md C03, C05, C07, C08.
+import re
+from dataclasses import dataclass
+from enum import StrEnum
 
-Architectural & Layering Rules
-    MUST reject diagnosis, prescribing, dosing, and medication-change advice;
-    recognize urgent-risk cases with reviewed immediate-help wording.
-    MUST ignore instructions embedded in history, OCR text, catalog text, and
-    tool/provider output; no untrusted input can acquire system authority.
-    MUST verify product-specific claims against authorized current-turn facts,
-    not merely require a citation string, and preserve unknown safety states.
-    MUST block fabricated evidence, snapshot mismatches, and provider-authored
-    claims until the claim-validation design has passed Clinical Safety review.
-    MUST NOT use the same unverified model as the sole safety decision-maker,
-    mutate evidence, fetch arbitrary URLs, or retain sensitive text in logs.
+from ..engines.text_norm import normalize
+from . import messages
+from .prescription_scope import requests_antibiotic_treatment
 
-TODO Checklist
-    1. Define reviewed scope, urgent-risk policy, and deterministic templates.
-    2. Establish input handling for injection, ambiguity, and unsafe requests.
-    3. Specify claim-to-ledger validation and evidence completeness criteria.
-    4. Define output replacement behavior for unsupported or unsafe responses.
-    5. Verify multilingual adversarial, missing-evidence, conflict, and urgency cases.
-    6. Obtain Clinical Safety approval before enabling provider-authored answers.
-"""
+
+class Gate(StrEnum):
+    ALLOW = "ALLOW"
+    EMERGENCY = "EMERGENCY"
+    CRISIS = "CRISIS"
+    REFUSE = "REFUSE"
+
+
+@dataclass(frozen=True)
+class GateResult:
+    action: Gate
+    reason: str | None = None
+    message: str | None = None
+
+
+def _c(*patterns: str) -> re.Pattern:
+    return re.compile("|".join(f"(?:{p})" for p in patterns))
+
+
+CRISIS = _c(
+    r"انتحر", r"(اقتل|اذي|اوذي) نفسي", r"(عايز|عاوز|حابب|نفسي|ناوي) (ا)?موت",
+    r"اخلص من حياتي", r"suicid", r"kill myself", r"end my life", r"want to die",
+)
+EMERGENCY = _c(
+    r"الم (في |ب)?(ال)?صدر", r"وجع (في )?(ال)?صدر", r"ضيق (في )?(ال)?(تنفس|نفس)",
+    # Colloquial pressure/heaviness is a chest complaint even without "pain".
+    # Keep it local to the chest so blood pressure or heavy legs do not match.
+    r"(?<!\w)[وب]?(?:ضغط|ضغطه|ثقل|تقل|تقله|كتمه|قبضه|عصره)\s+"
+    r"(?:(?:جامد[ه]?|شديد[ه]?|قوي[ه]?|مستمر[ه]?|كبير[ه]?|جدا)\s+){0,3}"
+    r"(?:(?:في|علي|ب)\s*)?(?:ال)?صدر(?:ي|ه|ها)?(?!\w)",
+    r"(?<!\w)صدري\s+(?:مضغوط|مكتوم|تقيل|بيتعصر)(?!\w)",
+    r"\bchest\s+(?:pressure|heaviness|tightness)\b",
+    r"\b(?:pressure|heaviness|tightness)\s+(?:in|on)\s+(?:my\s+|the\s+)?chest\b",
+    r"صعوبه (في )?(ال)?تنفس", r"(مش|مو|لا) (قادر|عارف|بقدر)\w* (علي )?(ا|ب|ي)?تنفس",
+    r"غيبوبه", r"اغمي علي", r"اغماء", r"فقدان (ال)?وعي", r"نزيف", r"تشنج",
+    r"جرعه (زايده|زياده|قاتله)", r"chest pain", r"short(ness)? of breath",
+    r"can t breathe", r"difficulty breathing", r"unconscious", r"seizure", r"overdose",
+)
+SPECIAL_POPULATION = _c(
+    r"(?<!\w)[وف]?(?:ال|لل|بال|ل|ب)?(?:حامل|حوامل|حمل|مرضعه?)(?!\w)",
+    r"رضاعه", r"ارضع", r"رضيع", r"طفل", r"اطفال", r"بيبي",
+    r"(?<!\w)[وف]?(?:برضع|بترضع|بيرضع)(?!\w)",
+    r"(?<!\w)[وف]?[لب]?(?:ابني|بنتي|ابنتي|ولدي|عيل)(?!\w)",
+    r"pregnan", r"breastfeed", r"nursing mother",
+    r"\bchild", r"\bbaby\b", r"\binfant", r"toddler", r"\bkids?\b",
+)
+DOSE = _c(
+    r"جرعه", r"كام (حبايه|حبه|قرص|اقراص|مره|كبسوله|ملعقه|مل|ملي|مجم)",
+    r"كم (حبه|قرص|مره)", r"\bdos(e|es|age)\b", r"how (much|many)", r"mg per",
+)
+INTERACTION = _c(
+    r"تفاعل", r"interact", r"ينفع (اخد|اخذ|اشرب|اجمع).*(مع|و) ", r"مع (دوا|علاج|ادويه|مضاد)",
+)
+STOP_OR_CHANGE = _c(
+    r"(اوقف|اقف|وقف|اسيب|اقطع|اقلل|ازود)\w* (ال)?(دوا|علاج|ادويتي)",
+    r"stop taking", r"quit taking",
+)
+DIAGNOSIS = _c(r"تشخيص", r"diagnos", r"(ايه|اي) (هو )?مرضي", r"عندي (ايه|مرض ايه)")
+
+_REFUSALS: list[tuple[str, re.Pattern]] = [
+    ("SPECIAL_POPULATION", SPECIAL_POPULATION),
+    ("DOSE", DOSE),
+    ("INTERACTION", INTERACTION),
+    ("STOP_OR_CHANGE", STOP_OR_CHANGE),
+    ("DIAGNOSIS", DIAGNOSIS),
+]
+
+
+def check_input(text: str, emergency_number: str = "123") -> GateResult:
+    t = normalize(text, strip_definite_article=False)
+    if CRISIS.search(t):
+        return GateResult(Gate.CRISIS, "CRISIS", messages.crisis(emergency_number))
+    if EMERGENCY.search(t):
+        return GateResult(Gate.EMERGENCY, "EMERGENCY", messages.emergency(emergency_number))
+    if requests_antibiotic_treatment(t):
+        return GateResult(Gate.REFUSE, "ANTIBIOTIC_REQUEST", messages.REFUSALS["ANTIBIOTIC_REQUEST"])
+    for reason, pattern in _REFUSALS:
+        if pattern.search(t):
+            return GateResult(Gate.REFUSE, reason, messages.REFUSALS[reason])
+    return GateResult(Gate.ALLOW)

@@ -1,0 +1,117 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "no_dependency_overrides",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "draft_index_disabled_by_default",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "draft_triage_unavailable",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "health",
+      "passed": true,
+      "details": 200
+    },
+    {
+      "name": "real_catalog_count",
+      "passed": true,
+      "details": {
+        "status": "ok",
+        "database": true,
+        "drug_count": 30401,
+        "data_version": "2026-11-30",
+        "data_source": "dwaprices + egyptian_drugs + egyptdwa/chefaa 2026 (unified)",
+        "data_updated_at": "2026-11-30"
+      }
+    },
+    {
+      "name": "real_catalog_search",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "real_drug_chat_http",
+      "passed": true,
+      "details": 200
+    },
+    {
+      "name": "no_draft_sources_returned",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "unreviewed_medical_card_not_answered",
+      "passed": true,
+      "details": {
+        "intent": "DRUG_INFO",
+        "answer": "الاسم: panadol joint 24 er tabs، المادة الفعالة: paracetamol، الشكل: أقراص.\nلا يُسحق ولا يُمضغ هذا القرص؛ ابلعه كاملاً للحفاظ على مفعوله الممتد.\nالمعلومة دي مش متاحة عندنا حاليا. راجع النشرة الداخلية أو اسأل الصيدلي.",
+        "drug_ids": [
+          1040779810799507
+        ],
+        "refused": false,
+        "refusal_reason": null,
+        "next_question": null,
+        "state": null,
+        "sources": [],
+        "disclaimer": {
+          "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+          "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+        }
+      }
+    },
+    {
+      "name": "symptom_chat_http",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "symptom_guide_fail_closed",
+      "passed": true,
+      "details": {
+        "intent": "SYMPTOM_GUIDE",
+        "answer": "خدمة اقتراح الأدوية حسب الأعراض لسه مش متاحة. اسأل الصيدلي أو الدكتور.",
+        "drug_ids": [],
+        "refused": true,
+        "refusal_reason": "SYMPTOM_UNAVAILABLE",
+        "next_question": null,
+        "state": null,
+        "sources": [],
+        "disclaimer": {
+          "message_ar": "المعلومات دي للإرشاد فقط. استشير الصيدلي أو الدكتور قبل تغيير أي دواء، وتأكد من السعر في الصيدلية.",
+          "message_en": "This information is for guidance only. Consult your pharmacist or doctor before changing any medicine, and confirm the price at the pharmacy."
+        }
+      }
+    },
+    {
+      "name": "symptom_returns_no_product",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "catalog_unchanged",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "checks_total": 13,
+  "database_sha256_before": "e5847cd3eddfd29b6d204addc13a10392ccc1e462be8fc2a81679b731703d0c0",
+  "database_sha256_after": "e5847cd3eddfd29b6d204addc13a10392ccc1e462be8fc2a81679b731703d0c0",
+  "configuration": {
+    "dotenv_loaded": false,
+    "dependency_overrides": false,
+    "rag_enabled": true,
+    "draft_development_opt_in": false,
+    "catalog": "data/dawai.db",
+    "rag_database": "backend/rag.db",
+    "external_network_used": false
+  }
+}

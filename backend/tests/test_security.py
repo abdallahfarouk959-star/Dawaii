@@ -230,6 +230,8 @@ def test_cors_allowlist_and_preflight(db):
 
 
 def test_rate_limit_429_with_retry_after_and_cors(db):
+    from app.chat.triage.kb import TriageKB
+
     origin = "http://localhost:5173"
     client = _make_test_client(
         db,
@@ -237,6 +239,7 @@ def test_rate_limit_429_with_retry_after_and_cors(db):
         rate_limit_per_minute=2,
         rate_limit_expensive_per_minute=1,
     )
+    client.app.state.triage_kb = TriageKB()
 
     assert client.get("/api/v1/drugs/1", headers={"Origin": origin}).status_code == 200
     assert client.get("/api/v1/drugs/1", headers={"Origin": origin}).status_code == 200
@@ -249,10 +252,33 @@ def test_rate_limit_429_with_retry_after_and_cors(db):
     _assert_security_headers(r429)
 
     # Expensive tier is independent and stricter (1/min)
-    assert client.post("/api/v1/chat", headers={"Origin": origin}).status_code == 501
-    r_exp = client.post("/api/v1/chat", headers={"Origin": origin})
+    payload = {"message": "كام حباية"}
+    r_chat = client.post("/api/v1/chat", json=payload, headers={"Origin": origin})
+    assert r_chat.status_code == 200
+    assert r_chat.json()["success"] is True
+    assert r_chat.json()["data"]["refused"] is True
+    assert r_chat.json()["data"]["refusal_reason"] == "DOSE"
+    r_exp = client.post("/api/v1/chat", json=payload, headers={"Origin": origin})
     assert r_exp.status_code == 429
+    assert r_exp.json()["error"]["code"] == "RATE_LIMITED"
+    assert int(r_exp.headers["retry-after"]) >= 1
     assert r_exp.headers.get("access-control-allow-origin") == origin
+    _assert_security_headers(r_exp)
+
+    # Validation uses a fresh limiter so the requests reach the chat boundary.
+    validation_client = _make_test_client(db, cors_origins=origin)
+    validation_client.app.state.triage_kb = TriageKB()
+    missing = validation_client.post("/api/v1/chat", headers={"Origin": origin})
+    malformed = validation_client.post(
+        "/api/v1/chat", content="{",
+        headers={"Origin": origin, "Content-Type": "application/json"},
+    )
+    for response in (missing, malformed):
+        assert response.status_code == 422
+        assert response.json()["success"] is False
+        assert response.json()["error"]["code"] == "VALIDATION_ERROR"
+        assert response.headers.get("access-control-allow-origin") == origin
+        _assert_security_headers(response)
 
 
 def test_rate_limiter_lru_memory_cap():

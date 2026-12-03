@@ -136,6 +136,10 @@ export function PatientProvider({ children }: { children: ReactNode }) {
       return;
     }
 
+    setProfile(null);
+    setMedications([]);
+    setTodayLogs([]);
+    setDataError(null);
     const providerToken = nextSession.provider_token ?? storedGoogleToken();
     setGoogleProviderToken(providerToken);
     if (nextSession.provider_token) persistGoogleToken(nextSession.provider_token);

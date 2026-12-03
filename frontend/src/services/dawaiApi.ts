@@ -21,7 +21,7 @@ import type {
 const API_BASE =
   import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, "") ||
   import.meta.env.VITE_API_BASEURL?.trim().replace(/\/+$/, "") ||
-  "https://dawai-api.azurewebsites.net/api/v1";
+  "/api/v1";
 
 let demoMode = false;
 export function isDemoMode(): boolean {

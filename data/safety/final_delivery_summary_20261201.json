@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-01",
+  "branch": "rag",
+  "python": "D:\\Coding\\Dawaii\\.venv\\Scripts\\python.exe",
+  "technical_checks_passed": true,
+  "release_checks": "data/safety/final_chat_rag_checks_20261201.json",
+  "pytest": {
+    "tests": 645,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontend_storage_tests_passed": 9,
+  "smoke_checks_passed": 53,
+  "source_reachability": {
+    "verified": 51,
+    "total": 51,
+    "clinical_review": false
+  },
+  "knowledge": {
+    "all_card_files": 121,
+    "reviewed_cards": 58,
+    "draft_cards": 63,
+    "cards_added_this_resume": 13,
+    "input_keys": 200,
+    "input_keys_with_cards": 81,
+    "held_keys": 108,
+    "excluded_keys": 11,
+    "classification_counts": {
+      "DRAFT_PENDING_PHARMACIST_REVIEW": 63,
+      "EXCLUDED_NOT_THERAPEUTIC_INGREDIENT": 11,
+      "EXISTING_REVIEWED": 18,
+      "FORMULATION_AND_SOURCE_HOLD": 80,
+      "IDENTITY_REVIEW_HOLD": 19,
+      "OFFICIAL_SOURCE_OR_FORMULATION_REVIEW_HOLD": 9
+    },
+    "patient_facing_policy_violations": 0
+  },
+  "reviewed_index": {
+    "path": "backend\\rag.db",
+    "sha256": "b6dbb643bf73b47fb5a0fa2b8b8746b2dbd287ec735d953cda4c600a5a85fa87",
+    "chunks": 405,
+    "ingredient_keys": 58,
+    "integrity_check": "ok"
+  },
+  "draft_preview_index": {
+    "path": "tmp\\rag-expanded-preview-20261201.db",
+    "sha256": "9f46bd0ae4e498a822e0fb872e7be51648a52bf3c34d80528efd2afea6f16de8",
+    "chunks": 846,
+    "ingredient_keys": 121,
+    "integrity_check": "ok"
+  },
+  "reviewed_baseline_unchanged": true,
+  "catalog_unchanged": true,
+  "live_external_llm_called": false,
+  "git": {
+    "status_counts_all_files": {
+      " M": 37,
+      "??": 206
+    },
+    "staged_files": 0,
+    "commit_created": false,
+    "push_performed": false,
+    "suggested_commit_title": "feat(rag): finalize grounded chat and safe knowledge expansion"
+  },
+  "remaining_content_requirements": [
+    "Actual pharmacist review of 63 drafts before runtime indexing.",
+    "Resolve 108 identity/formulation/source holds; 11 input keys are excluded rather than invented as medicines.",
+    "No ingredient-specific EDA or accessible BNF evidence was attributed to new cards."
+  ]
+}

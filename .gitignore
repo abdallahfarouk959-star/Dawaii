@@ -76,3 +76,17 @@ data/processed/missing_data_remaining.csv
 data/processed/price_anomalies_review.csv
 .scrape_2026_cache.db*
 live_pharmacies_2026.db*
+
+data/raw/eda/
+
+# Local QA screenshots & large raw/backup files
+docs/qa/*/screenshots/
+docs/qa/*/*.html
+docs/qa/*/*.json
+docs/qa/*/*.xml
+docs/qa/*/*.csv
+docs/qa/*/*.log
+data/raw/*.csv
+!data/raw/drug_interactions.csv
+!data/raw/pregnancy_lactation_flags.csv
+data/safety/*.before-*.db

@@ -695,7 +695,8 @@ def _match_draft(draft: ExtractedDrugDraft, matcher: Matcher) -> list[MatchItem]
             with_strength = matcher.search(
                 f"{query} {num_match.group(1)}", limit=MAX_CANDIDATES_PER_ITEM
             )
-            if with_strength.confident:
+            # A shared strength can boost a fuzzy name's score without resolving its identity.
+            if with_strength.confident and with_strength.items[0].name_prefix:
                 return with_strength.items
 
     return matcher.search(query, limit=MAX_CANDIDATES_PER_ITEM).items

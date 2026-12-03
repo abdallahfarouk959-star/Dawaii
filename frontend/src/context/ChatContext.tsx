@@ -3,6 +3,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
@@ -15,11 +16,24 @@ import {
   sendChatMessage,
 } from "../services/dawaiApi.ts";
 import type {
+  AccountContext,
   ChatResponse,
   ChatState,
   DrugDetail,
   DrugSummary,
+  HealthProfile,
 } from "../types/api.ts";
+import {
+  browserProfileStorage,
+  emptyHealthProfile,
+  loadSavedHealthProfile,
+  removeSavedHealthProfile,
+  saveHealthProfile,
+  validatedHealthProfile,
+} from "../lib/healthProfile.ts";
+import { groupedRedFlagAnswers, type ScreeningGroupMode } from "../lib/triageGroup.ts";
+import { chatRequest, chatSessionAfterResponse, emptyChatSession } from "../lib/chatSession.ts";
+import { usePatient } from "./PatientContext.tsx";
 
 type ChatDrug = DrugSummary & { barcode?: string | null };
 
@@ -46,7 +60,15 @@ interface ChatContextValue {
   setIsOpen: (open: boolean) => void;
   isExpanded: boolean;
   setIsExpanded: (expanded: boolean) => void;
-  submitMessage: (rawMessage: string, nextState: ChatState | null) => Promise<void>;
+  healthProfileDraft: HealthProfile;
+  confirmedHealthProfile: HealthProfile | null;
+  hasSavedHealthProfile: boolean;
+  healthProfileNotice: string | null;
+  setHealthProfileField: (field: keyof HealthProfile, value: HealthProfile[keyof HealthProfile]) => void;
+  confirmHealthProfile: (saveForLater: boolean) => void;
+  clearHealthProfile: () => void;
+  activeQuestionMessageId: string | null;
+  submitMessage: (rawMessage: string, nextState: ChatState | null) => Promise<boolean>;
   handleOptionSelect: (
     msgId: string,
     questionId: string,
@@ -54,12 +76,15 @@ interface ChatContextValue {
     optionLabel: string,
     msgState: ChatState | null,
   ) => void;
+  handleScreeningGroup: (msgId: string, selectedYes: string[], mode: ScreeningGroupMode) => void;
   handleNewChat: () => void;
 }
 
 const ChatContext = createContext<ChatContextValue | null>(null);
 
 export function ChatProvider({ children }: { children: ReactNode }) {
+  // Messages and triage answers stay in memory. Only an explicitly consented,
+  // minimal profile may be saved; a saved profile never authorizes its own use.
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [chatState, setChatState] = useState<ChatState | null>(null);
   const [input, setInput] = useState("");
@@ -68,22 +93,115 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const [demoMode, setDemoMode] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [healthProfileDraft, setHealthProfileDraft] = useState<HealthProfile>(emptyHealthProfile);
+  const [confirmedHealthProfile, setConfirmedHealthProfile] = useState<HealthProfile | null>(null);
+  const [hasSavedHealthProfile, setHasSavedHealthProfile] = useState(false);
+  const [healthProfileNotice, setHealthProfileNotice] = useState<string | null>(null);
+  const { user, profile, medications, todayDate, loading: patientLoading, dataError: patientDataError } = usePatient();
+
+  const accountContext = useMemo<AccountContext | null>(() => {
+    if (!user || patientLoading || patientDataError) return null;
+    const userName = user.user_metadata.full_name;
+    const activeMedications = medications.filter((medication) => medication.is_active);
+    return {
+      authenticated: true,
+      user_name: profile?.full_name || (typeof userName === "string" ? userName : null),
+      age: profile?.age ?? null,
+      chronic_conditions: (profile?.chronic_conditions ?? []).slice(0, 20),
+      allergies: (profile?.allergies ?? []).slice(0, 20),
+      medications: medications.slice(0, 50).map((medication) => ({
+        drug_name: medication.drug_name,
+        active_ingredient: medication.active_ingredient,
+        product_id: medication.product_id,
+        is_active: medication.is_active,
+        schedule_times: medication.schedule_times.slice(0, 16),
+      })),
+      reminders: activeMedications
+        .filter((medication) => medication.start_date <= todayDate &&
+          (!medication.end_date || medication.end_date >= todayDate))
+        .slice(0, 50)
+        .map((medication) => ({
+          drug_name: medication.drug_name,
+          schedule_times: medication.schedule_times.slice(0, 16),
+          start_date: medication.start_date,
+          end_date: medication.end_date,
+        })),
+    };
+  }, [medications, patientDataError, patientLoading, profile, todayDate, user]);
 
   const abortRef = useRef<AbortController | null>(null);
-  const submittingRef = useRef(false);
+  const busyRef = useRef(false);
+  const confirmedProfileRef = useRef<HealthProfile | null>(null);
+  const sessionRef = useRef(emptyChatSession());
+
+  const latestAssistant = [...messages].reverse().find((message) => message.role === "assistant");
+  const activeQuestionMessageId =
+    latestAssistant?.response?.next_question &&
+    latestAssistant.answeredQuestionId !== latestAssistant.response.next_question.id
+      ? latestAssistant.id
+      : null;
 
   useEffect(() => {
+    const saved = loadSavedHealthProfile(browserProfileStorage());
+    setHasSavedHealthProfile(saved !== null);
+    setHealthProfileDraft(saved ?? emptyHealthProfile());
     return () => abortRef.current?.abort();
+  }, []);
+
+  const setHealthProfileField = useCallback(
+    (field: keyof HealthProfile, value: HealthProfile[keyof HealthProfile]) => {
+      if (messages.length > 0 || busyRef.current) return;
+      setHealthProfileDraft((previous) => ({ ...previous, [field]: value }));
+      confirmedProfileRef.current = null;
+      setConfirmedHealthProfile(null);
+      setHealthProfileNotice(null);
+    },
+    [messages.length],
+  );
+
+  const confirmHealthProfile = useCallback(
+    (saveForLater: boolean) => {
+      if (messages.length > 0 || busyRef.current) return;
+      const profile = validatedHealthProfile(healthProfileDraft);
+      if (!profile) return;
+      confirmedProfileRef.current = profile;
+      setConfirmedHealthProfile(profile);
+      if (saveForLater) {
+        const saved = saveHealthProfile(browserProfileStorage(), profile, true);
+        if (saved) setHasSavedHealthProfile(true);
+        setHealthProfileNotice(
+          saved
+            ? "تم تأكيد الملف لهذه المحادثة وحفظه على هذا المتصفح لمدة ثلاثين يومًا. ستؤكده من جديد في المحادثة التالية."
+            : "تم تأكيد الملف لهذه المحادثة فقط؛ تعذر حفظه على هذا المتصفح.",
+        );
+      } else {
+        setHealthProfileNotice("تم تأكيد الملف لهذه المحادثة فقط دون حفظ أي تعديل في المتصفح.");
+      }
+    },
+    [healthProfileDraft, messages.length],
+  );
+
+  const clearHealthProfile = useCallback(() => {
+    const removed = removeSavedHealthProfile(browserProfileStorage());
+    confirmedProfileRef.current = null;
+    setConfirmedHealthProfile(null);
+    setHealthProfileDraft(emptyHealthProfile());
+    setHasSavedHealthProfile(false);
+    setHealthProfileNotice(
+      removed
+        ? "تم مسح الملف المحفوظ وإيقاف إرساله مع الرسائل التالية. إجابات هذه المحادثة وعلامات الخطر تظل كما أجبت عنها."
+        : "تم إيقاف استخدام الملف. تعذر الوصول لتخزين المتصفح؛ يمكنك مسحه من إعدادات الموقع.",
+    );
+    // Do not erase current red-flag answers when removing a saved profile.
   }, []);
 
   const submitMessage = useCallback(
     async (rawMessage: string, nextState: ChatState | null) => {
       const trimmed = rawMessage.trim();
-      if (trimmed.length < 1 || trimmed.length > MAX_CHAT_MESSAGE_LENGTH || submittingRef.current) {
-        return;
+      if (trimmed.length < 1 || trimmed.length > MAX_CHAT_MESSAGE_LENGTH || busyRef.current) {
+        return false;
       }
-      submittingRef.current = true;
-
+      busyRef.current = true;
       abortRef.current?.abort();
       const controller = new AbortController();
       abortRef.current = controller;
@@ -100,29 +218,30 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       setLoading(true);
 
       try {
+        const requestProfile = confirmedProfileRef.current;
         const databaseSearch = nextState === null
           ? searchDrugs(trimmed, 3, controller.signal)
             .then((result) => result.items.filter((item) => item.match_score >= 70))
             .catch(() => [])
           : Promise.resolve([]);
         const [res, searchResult] = await Promise.all([
-          sendChatMessage({ message: trimmed, state: nextState }, controller.signal),
+          sendChatMessage(
+            chatRequest(trimmed, nextState, sessionRef.current, requestProfile, accountContext),
+            controller.signal,
+          ),
           databaseSearch,
         ]);
-        if (controller.signal.aborted) return;
-
-        setDemoMode(isDemoMode());
-        setChatState(res.state ?? null);
+        if (controller.signal.aborted || abortRef.current !== controller) return false;
 
         const idsToFetch =
           res.intent === "SEARCH" ? res.drug_ids.slice(0, 3) : res.drug_ids;
 
-        let detailedDrugs: DrugDetail[] = [];
+        let drugs: DrugDetail[] = [];
         if (idsToFetch.length > 0) {
           const settled = await Promise.allSettled(
             idsToFetch.map((id) => getProduct(id, controller.signal)),
           );
-          detailedDrugs = settled
+          drugs = settled
             .filter(
               (r): r is PromiseFulfilledResult<Awaited<ReturnType<typeof getProduct>>> =>
                 r.status === "fulfilled",
@@ -130,15 +249,18 @@ export function ChatProvider({ children }: { children: ReactNode }) {
             .map((r) => r.value);
         }
 
-        if (controller.signal.aborted) return;
+        if (controller.signal.aborted || abortRef.current !== controller) return false;
 
-        const canUseSearchMatches = ["SEARCH", "DRUG_INFO", "ALTERNATIVES"].includes(res.intent);
         const drugCards = new Map<number, ChatDrug>();
-        if (canUseSearchMatches) {
+        if (["SEARCH", "DRUG_INFO", "ALTERNATIVES"].includes(res.intent)) {
           searchResult.forEach((drug) => drugCards.set(drug.id, drug));
         }
-        detailedDrugs.forEach((drug) => drugCards.set(drug.id, drug));
+        drugs.forEach((drug) => drugCards.set(drug.id, drug));
 
+        setDemoMode(isDemoMode());
+        const nextSession = chatSessionAfterResponse(res, sessionRef.current);
+        sessionRef.current = nextSession.session;
+        setChatState(nextSession.state);
         const assistantMsg: ChatMessage = {
           id: `a-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
           role: "assistant",
@@ -147,22 +269,28 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         };
 
         setMessages((prev) => [...prev, assistantMsg]);
+        return true;
       } catch (err) {
-        if (controller.signal.aborted) return;
+        if (
+          controller.signal.aborted ||
+          abortRef.current !== controller ||
+          (err instanceof DOMException && err.name === "AbortError")
+        ) return false;
         const msg =
           err instanceof ApiTransportError
             ? err.message
             : "حصل خطأ. حاول تاني.";
         setError(msg);
         setInput(trimmed);
+        return false;
       } finally {
         if (abortRef.current === controller) {
-          submittingRef.current = false;
-          if (!controller.signal.aborted) setLoading(false);
+          busyRef.current = false;
+          setLoading(false);
         }
       }
     },
-    [],
+    [accountContext],
   );
 
   const handleOptionSelect = useCallback(
@@ -173,6 +301,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       optionLabel: string,
       msgState: ChatState | null,
     ) => {
+      if (msgId !== activeQuestionMessageId || busyRef.current) return;
       const baseState = msgState ?? chatState ?? { symptom_id: null, answers: {} };
       const updatedState: ChatState = {
         symptom_id: baseState.symptom_id,
@@ -182,27 +311,65 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         },
       };
 
-      setMessages((prev) =>
-        prev.map((m) =>
-          m.id === msgId ? { ...m, answeredQuestionId: questionId } : m,
-        ),
-      );
-
-      submitMessage(optionLabel, updatedState);
+      void submitMessage(optionLabel, updatedState).then((succeeded) => {
+        if (!succeeded) return;
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === msgId ? { ...m, answeredQuestionId: questionId } : m,
+          ),
+        );
+      });
     },
-    [chatState, submitMessage],
+    [activeQuestionMessageId, chatState, submitMessage],
+  );
+
+  const handleScreeningGroup = useCallback(
+    (msgId: string, selectedYes: string[], mode: ScreeningGroupMode) => {
+      if (msgId !== activeQuestionMessageId || busyRef.current || latestAssistant?.id !== msgId) return;
+      const response = latestAssistant.response;
+      const questionId = response?.next_question?.id;
+      const ids = (response?.question_group ?? []).map((question) => question.id);
+      const patch = groupedRedFlagAnswers(ids, selectedYes, mode);
+      if (!patch || !questionId) return;
+      const baseState = response?.state ?? chatState ?? { symptom_id: null, answers: {} };
+      // A stale group must never overwrite an answer already recorded.
+      if (ids.some((id) => baseState.answers[id] !== undefined)) return;
+      const updatedState: ChatState = {
+        symptom_id: baseState.symptom_id,
+        answers: { ...baseState.answers, ...patch },
+      };
+      const label = mode === "none"
+        ? "قرأت القائمة ولا توجد أي من هذه العلامات"
+        : mode === "selected"
+          ? "أكدت العلامات المحددة وعدم وجود الباقي"
+          : "مش متأكد من الإجابة عن باقي العلامات";
+      void submitMessage(label, updatedState).then((succeeded) => {
+        if (!succeeded) return;
+        setMessages((previous) => previous.map((message) =>
+          message.id === msgId ? { ...message, answeredQuestionId: questionId } : message,
+        ));
+      });
+    },
+    [activeQuestionMessageId, chatState, latestAssistant, submitMessage],
   );
 
   const handleNewChat = useCallback(() => {
     abortRef.current?.abort();
     abortRef.current = null;
-    submittingRef.current = false;
+    busyRef.current = false;
     setLoading(false);
     setMessages([]);
     setChatState(null);
+    sessionRef.current = emptyChatSession();
     setError(null);
     setInput("");
     setDemoMode(false);
+    confirmedProfileRef.current = null;
+    setConfirmedHealthProfile(null);
+    const saved = loadSavedHealthProfile(browserProfileStorage());
+    setHealthProfileDraft(saved ?? emptyHealthProfile());
+    setHasSavedHealthProfile(saved !== null);
+    setHealthProfileNotice(null);
   }, []);
 
   return (
@@ -219,8 +386,17 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         setIsOpen,
         isExpanded,
         setIsExpanded,
+        healthProfileDraft,
+        confirmedHealthProfile,
+        hasSavedHealthProfile,
+        healthProfileNotice,
+        setHealthProfileField,
+        confirmHealthProfile,
+        clearHealthProfile,
+        activeQuestionMessageId,
         submitMessage,
         handleOptionSelect,
+        handleScreeningGroup,
         handleNewChat,
       }}
     >

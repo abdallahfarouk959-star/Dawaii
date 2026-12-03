@@ -8,3 +8,6 @@ python-multipart==0.0.32
 psycopg[binary]==3.3.9
 httpx==0.29.0
 pillow==13.0.0
+
+numpy>=1.26
+PyYAML==6.0.4
