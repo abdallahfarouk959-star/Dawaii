@@ -143,14 +143,14 @@ export function Navbar() {
         <div className="fixed inset-x-0 bottom-0 top-16 z-50 bg-[#000]/50 lg:hidden" dir="rtl" data-lenis-prevent onMouseDown={(event) => {
           if (event.target === event.currentTarget) setMenuOpen(false);
         }}>
-        <nav id="mobile-navigation" aria-label="التنقل الرئيسي" className="absolute inset-x-0 top-0 flex max-h-full flex-col overflow-y-auto overscroll-contain border-b border-sage/50 bg-[#1a2e23] px-4 py-2 text-right text-[#f6f7f6] sm:px-6" data-lenis-prevent onMouseDown={(event) => event.stopPropagation()}>
+        <nav id="mobile-navigation" aria-label="التنقل الرئيسي" className="absolute inset-x-0 top-0 flex max-h-full flex-col overflow-y-auto overscroll-contain border-b border-sage/40 bg-base px-4 py-2 text-right text-pine sm:px-6" data-lenis-prevent onMouseDown={(event) => event.stopPropagation()}>
           {links.map(({ to, label }) => (
             <Link
               key={to}
               to={to}
               aria-current={pathname === to ? "page" : undefined}
               onClick={() => setMenuOpen(false)}
-              className={`flex min-h-11 w-full items-center border-b border-sage/50 py-3 text-sm hover:bg-[#22382c] ${pathname === to ? "font-bold text-[#d6e4da]" : "text-[#f6f7f6]/90"}`}
+              className={`flex min-h-11 w-full items-center border-b border-sage/40 py-3 text-sm transition-colors hover:bg-card hover:text-pine ${pathname === to ? "font-bold text-forest" : "text-pine/80"}`}
             >
               {label}
             </Link>
@@ -158,28 +158,28 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-sage/50 px-4 text-sm text-[#f6f7f6] hover:bg-[#22382c]"
+            className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-sage/40 px-4 text-sm text-pine transition-colors hover:bg-card"
             aria-label={theme === "dark" ? "التبديل إلى الوضع الفاتح" : "التبديل إلى الوضع الداكن"}
           >
             {theme === "dark" ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
             {theme === "dark" ? "الوضع الفاتح" : "الوضع الداكن"}
           </button>
-          <div className="mt-3 flex items-center gap-2 border-t border-sage/50 pt-3">
+          <div className="mt-3 flex items-center gap-2 border-t border-sage/40 pt-3">
             {user ? (
               <>
                 <Link
                   to="/profile"
                   aria-current={pathname === "/profile" ? "page" : undefined}
                   onClick={() => setMenuOpen(false)}
-                  className="inline-flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-xl border border-sage/50 bg-[#22382c] px-4 text-sm font-semibold text-[#f6f7f6]"
+                  className="inline-flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-xl border border-sage/40 bg-card px-4 text-sm font-semibold text-pine transition-colors hover:bg-base"
                 >
-                  <UserRound className="h-4 w-4 shrink-0 text-[#d6e4da]" aria-hidden="true" />
+                  <UserRound className="h-4 w-4 shrink-0 text-forest" aria-hidden="true" />
                   <span className="truncate">{profile?.full_name || "بروفايلي"}</span>
                 </Link>
                 <button
                   type="button"
                   onClick={() => void handleSignOut()}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-sage/50 px-3 text-sm font-semibold text-[#d6e4da] transition-colors hover:bg-[#22382c]"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-sage/40 px-3 text-sm font-semibold text-forest transition-colors hover:bg-card hover:text-pine"
                   title="تسجيل الخروج"
                   aria-label="تسجيل الخروج"
                 >
@@ -191,7 +191,7 @@ export function Navbar() {
               <Link
                 to="/auth"
                 onClick={() => setMenuOpen(false)}
-                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#f6f7f6] px-4 text-sm font-bold text-[#1a2e23] transition-opacity hover:opacity-90"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-pine px-4 text-sm font-bold text-base transition-opacity hover:opacity-90"
               >
                 <LogIn className="h-4 w-4" aria-hidden="true" />
                 تسجيل الدخول
