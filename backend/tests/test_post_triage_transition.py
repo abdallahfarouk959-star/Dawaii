@@ -138,6 +138,19 @@ def assert_reviewed_side_effects(client, response, ingredient):
     assert actual == expected
 
 
+def test_active_ingredient_and_uses_question_for_panadol_returns_reviewed_rag_source(live_client):
+    response = ask(
+        live_client,
+        "\u0627\u064a\u0647 \u0627\u0644\u0645\u0627\u062f\u0629 \u0627\u0644\u0641\u0639\u0627\u0644\u0629 "
+        "\u0641\u064a \u0628\u0646\u0627\u062f\u0648\u0644 \u0627\u062f\u0641\u0627\u0646\u0633 "
+        "\u0648\u0627\u0633\u062a\u062e\u062f\u0627\u0645\u0627\u062a\u0647\u061f",
+    )
+    assert response["intent"] == "DRUG_INFO"
+    assert response["sources"]
+    assert all(source["reviewed_by"] and source["reviewed_at"] for source in response["sources"])
+    assert "paracetamol" in response["answer"].lower()
+
+
 @pytest.mark.parametrize("message", [
     "الأعراض الجانبية بتاعت البنادول",
     "عايز الأعراض الجانبية بتاعت البنادول",

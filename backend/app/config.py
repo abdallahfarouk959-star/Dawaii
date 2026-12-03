@@ -1,5 +1,6 @@
 """Application settings with DAWAI_ env prefix and production fail-fast validation."""
 
+import tempfile
 from functools import lru_cache
 from ipaddress import ip_address
 from pathlib import Path
@@ -18,6 +19,12 @@ API_PREFIX = "/api/v1"
 def _default_database_url() -> str:
     db_path = (REPO_ROOT / "data" / "dawai.db").resolve()
     return f"sqlite:///{db_path.as_posix()}"
+
+
+def _default_rag_db_path(data: dict[str, object]) -> str:
+    if data.get("env") == "production":
+        return str(Path(tempfile.gettempdir()) / "rag.db")
+    return str(BACKEND_DIR / "rag.db")
 
 
 def _split_csv(value: str) -> list[str]:
@@ -86,7 +93,7 @@ class Settings(BaseSettings):
 
     # Hash embeddings are deterministic and offline, for development and tests.
     rag_enabled: bool = True
-    rag_db_path: str = str(BACKEND_DIR / "rag.db")
+    rag_db_path: str = Field(default_factory=_default_rag_db_path)
     rag_embedder: str = "hash"
     rag_top_k: int = Field(default=4, ge=1, le=25)
     rag_min_dense: float = Field(default=0.35, ge=-1.0, le=1.0)

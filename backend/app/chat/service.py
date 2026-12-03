@@ -442,6 +442,13 @@ def _drug(db: Session, matcher: Matcher, req: ChatRequest, intent: Intent,
     if not result.items:
         return ChatResponse(intent=Intent.SEARCH.value, answer=messages.DRUG_NOT_FOUND)
     tied_best = len(result.items) > 1 and result.items[1].score == result.items[0].score
+    if tied_best and result.confident and section is not None and intent == Intent.DRUG_INFO:
+        tied_products = [
+            product for match in result.items if match.score == result.items[0].score
+            if (product := db.get(Drug, match.drug_id)) is not None
+        ]
+        if len(tied_products) > 1:
+            return _multi_product_ingredient_info(tied_products, req, section, retriever, settings)
     if not result.confident or tied_best:
         top = db.get(Drug, result.items[0].drug_id)
         return ChatResponse(

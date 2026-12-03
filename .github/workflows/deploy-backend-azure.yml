@@ -66,6 +66,9 @@ jobs:
       - name: Check shared API types
         run: python -m scripts.check_types_sync
 
+      - name: Validate Azure startup script
+        run: bash -n startup.sh
+
       - name: Run Bandit security scan (advisory)
         continue-on-error: true
         run: bandit -q -r app scripts -ll
@@ -76,6 +79,7 @@ jobs:
           mkdir -p "$RUNTIME_DATA/data/processed" "$RUNTIME_DATA/data/safety"
           gzip -c ../data/dawai.db > "$RUNTIME_DATA/data/processed/dawai.db.gz"
           cp rag.db "$RUNTIME_DATA/rag.db"
+          test -s "$RUNTIME_DATA/rag.db"
           cp -r ../data/triage "$RUNTIME_DATA/data/triage"
           cp ../data/safety/otc_ingredients.csv "$RUNTIME_DATA/data/safety/otc_ingredients.csv"
 
@@ -109,6 +113,8 @@ jobs:
         with:
           name: backend-runtime
           path: deploy_pkg
+      - name: Verify RAG index is in the deployment bundle
+        run: test -s deploy_pkg/rag.db
 
       - name: Assemble clean Linux deployment bundle
         run: |

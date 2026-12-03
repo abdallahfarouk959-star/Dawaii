@@ -1,14 +1,22 @@
+import tempfile
 from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
 
-from app.config import DEFAULT_ALLOWED_IMAGE_HOST, REPO_ROOT, Settings
+from app.config import BACKEND_DIR, DEFAULT_ALLOWED_IMAGE_HOST, REPO_ROOT, Settings
 from app.main import create_app
 
 
 def _make_settings(**kwargs) -> Settings:
     return Settings(_env_file=None, **kwargs)
+
+
+def test_production_rag_path_uses_tmp_by_default(monkeypatch):
+    monkeypatch.delenv("DAWAI_RAG_DB_PATH", raising=False)
+    assert _make_settings(env="production").rag_db_path == str(Path(tempfile.gettempdir()) / "rag.db")
+    assert _make_settings(env="production", rag_db_path="/custom/rag.db").rag_db_path == "/custom/rag.db"
+    assert _make_settings(env="test").rag_db_path == str(BACKEND_DIR / "rag.db")
 
 
 def test_default_settings_safe_and_absolute():

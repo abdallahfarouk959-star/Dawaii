@@ -13,7 +13,11 @@ log = logging.getLogger("Dawaii")
 
 def build_retriever(settings: Settings) -> HybridRetriever | None:
     path = Path(settings.rag_db_path)
-    if not settings.rag_enabled or not path.is_file():
+    if not settings.rag_enabled:
+        log.info("RAG disabled by DAWAI_RAG_ENABLED=false.")
+        return None
+    if not path.is_file():
+        log.error("RAG disabled: index file is missing at %s.", path)
         return None
 
     embedder = make_embedder(settings.rag_embedder)
@@ -44,11 +48,13 @@ def build_retriever(settings: Settings) -> HybridRetriever | None:
             log.warning("RAG disabled: draft preview index requires explicit development opt-in.")
             store.conn.close()
             return None
-        return HybridRetriever(
+        retriever = HybridRetriever(
             store,
             embedder,
             RetrieverConfig(k=settings.rag_top_k, min_dense=settings.rag_min_dense),
         )
+        log.info("RAG ready: %d reviewed chunks at %s using %s.", store.count(), path, embedder.name)
+        return retriever
     except Exception:
         store.conn.close()
         raise
