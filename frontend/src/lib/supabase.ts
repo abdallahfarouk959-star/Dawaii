@@ -13,7 +13,7 @@ export interface PatientProfileRow extends Record<string, unknown> {
 export interface PatientMedicationRow extends Record<string, unknown> {
   id: string;
   user_id: string;
-  product_id: number | null;
+  product_id: number | string | null;
   drug_name: string;
   active_ingredient: string | null;
   dosage: string | null;

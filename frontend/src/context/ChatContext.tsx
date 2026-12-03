@@ -33,6 +33,7 @@ import {
 } from "../lib/healthProfile.ts";
 import { groupedRedFlagAnswers, type ScreeningGroupMode } from "../lib/triageGroup.ts";
 import { chatRequest, chatSessionAfterResponse, emptyChatSession } from "../lib/chatSession.ts";
+import { sanitizeAccountContext } from "../lib/chatPayload.ts";
 import { usePatient } from "./PatientContext.tsx";
 
 type ChatDrug = DrugSummary & { barcode?: string | null };
@@ -102,31 +103,25 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const accountContext = useMemo<AccountContext | null>(() => {
     if (!user || patientLoading || patientDataError) return null;
     const userName = user.user_metadata.full_name;
-    const activeMedications = medications.filter((medication) => medication.is_active);
-    return {
+    const activeMedications = medications.filter((medication) => medication.is_active !== false);
+    return sanitizeAccountContext({
       authenticated: true,
       user_name: profile?.full_name || (typeof userName === "string" ? userName : null),
       age: profile?.age ?? null,
-      chronic_conditions: (profile?.chronic_conditions ?? []).slice(0, 20),
-      allergies: (profile?.allergies ?? []).slice(0, 20),
-      medications: medications.slice(0, 50).map((medication) => ({
-        drug_name: medication.drug_name,
-        active_ingredient: medication.active_ingredient,
-        product_id: medication.product_id,
-        is_active: medication.is_active,
-        schedule_times: medication.schedule_times.slice(0, 16),
-      })),
+      chronic_conditions: profile?.chronic_conditions,
+      allergies: profile?.allergies,
+      medications,
       reminders: activeMedications
         .filter((medication) => medication.start_date <= todayDate &&
           (!medication.end_date || medication.end_date >= todayDate))
         .slice(0, 50)
         .map((medication) => ({
           drug_name: medication.drug_name,
-          schedule_times: medication.schedule_times.slice(0, 16),
+          schedule_times: medication.schedule_times,
           start_date: medication.start_date,
           end_date: medication.end_date,
         })),
-    };
+    });
   }, [medications, patientDataError, patientLoading, profile, todayDate, user]);
 
   const abortRef = useRef<AbortController | null>(null);
@@ -137,6 +132,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const latestAssistant = [...messages].reverse().find((message) => message.role === "assistant");
   const activeQuestionMessageId =
     latestAssistant?.response?.next_question &&
+    sessionRef.current.activeQuestionId === latestAssistant.response.next_question.id &&
     latestAssistant.answeredQuestionId !== latestAssistant.response.next_question.id
       ? latestAssistant.id
       : null;
@@ -276,6 +272,12 @@ export function ChatProvider({ children }: { children: ReactNode }) {
           abortRef.current !== controller ||
           (err instanceof DOMException && err.name === "AbortError")
         ) return false;
+        if (err instanceof ApiTransportError && err.statusCode === 422) {
+          // A rejected state or identity hint must not be reused by later sends
+          // or by stale question buttons still visible in the transcript.
+          sessionRef.current = emptyChatSession();
+          setChatState(null);
+        }
         const msg =
           err instanceof ApiTransportError
             ? err.message

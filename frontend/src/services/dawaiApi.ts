@@ -17,6 +17,7 @@ import type {
   SearchItem,
   SearchResponse,
 } from "../types/api.ts";
+import { sanitizeChatRequest } from "../lib/chatPayload.ts";
 
 const API_BASE =
   import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, "") ||
@@ -344,7 +345,7 @@ export function sendChatMessage(payload: ChatRequest, signal?: AbortSignal): Pro
     () => fetchApi<ChatResponse>("/chat", signal, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(sanitizeChatRequest(payload)),
     }),
     () => mockChat(payload, signal),
     signal,

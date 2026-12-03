@@ -1,6 +1,7 @@
 import type {
   AlternativesResponse, ChatRequest, ChatResponse, DrugDetail, HealthData, SearchResponse,
 } from "../types/api";
+import { sanitizeChatRequest } from "./chatPayload.ts";
 
 const BASE = "/api/v1";
 
@@ -36,6 +37,6 @@ export const api = {
     request<ChatResponse>("/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(req),
+      body: JSON.stringify(sanitizeChatRequest(req)),
     }),
 };
