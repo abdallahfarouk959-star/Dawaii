@@ -1,11 +1,10 @@
-import { Component, lazy, Suspense, useLayoutEffect, useState, type ReactNode } from "react";
+import { Component, lazy, Suspense, useLayoutEffect, type ReactNode } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { LandingPage } from "./pages/LandingPage.tsx";
 import { CapsuleCursor } from "./components/reactbits/CapsuleCursor";
 import { ChatProvider } from "./context/ChatContext.tsx";
 import { ChatWidget } from "./components/ChatWidget.tsx";
 import { Footer } from "./components/Footer.tsx";
-import { IntroSplash } from "./components/IntroSplash.tsx";
 import { ThemeProvider } from "./context/ThemeContext.tsx";
 import { PatientProvider } from "./context/PatientContext.tsx";
 import { ProtectedPatientRoute } from "./components/ProtectedPatientRoute.tsx";
@@ -89,15 +88,9 @@ function RecoverableRoutes({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
-  const [appVisible, setAppVisible] = useState(false);
-
   return (
     <ThemeProvider>
-      <IntroSplash onExitStart={() => setAppVisible(true)} />
-      <div
-        className={`transition-opacity duration-[400ms] ${appVisible ? "visible opacity-100" : "invisible opacity-0"}`}
-        aria-hidden={!appVisible}
-      >
+      <div>
         <BrowserRouter>
           <PatientProvider>
             <ScrollToTop />

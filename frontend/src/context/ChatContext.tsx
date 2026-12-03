@@ -34,6 +34,7 @@ import {
 import { groupedRedFlagAnswers, type ScreeningGroupMode } from "../lib/triageGroup.ts";
 import { chatRequest, chatSessionAfterResponse, emptyChatSession } from "../lib/chatSession.ts";
 import { sanitizeAccountContext } from "../lib/chatPayload.ts";
+import { getOutOfScopeReply } from "../lib/outOfScope.ts";
 import { usePatient } from "./PatientContext.tsx";
 
 type ChatDrug = DrugSummary & { barcode?: string | null };
@@ -129,7 +130,9 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const confirmedProfileRef = useRef<HealthProfile | null>(null);
   const sessionRef = useRef(emptyChatSession());
 
-  const latestAssistant = [...messages].reverse().find((message) => message.role === "assistant");
+  const latestAssistant = [...messages].reverse().find((message) =>
+    message.role === "assistant" && message.response?.intent !== "OUT_OF_SCOPE",
+  );
   const activeQuestionMessageId =
     latestAssistant?.response?.next_question &&
     sessionRef.current.activeQuestionId === latestAssistant.response.next_question.id &&
@@ -214,6 +217,19 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       setLoading(true);
 
       try {
+        const outOfScopeReply = getOutOfScopeReply(trimmed);
+        if (outOfScopeReply) {
+          setMessages((previous) => [...previous, {
+            id: `a-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            role: "assistant",
+            response: {
+              intent: "OUT_OF_SCOPE", answer: outOfScopeReply, drug_ids: [],
+              refused: false, refusal_reason: null, next_question: null,
+              state: null, sources: [], disclaimer: { message_ar: "", message_en: "" },
+            },
+          }]);
+          return true;
+        }
         const requestProfile = confirmedProfileRef.current;
         const databaseSearch = nextState === null
           ? searchDrugs(trimmed, 3, controller.signal)

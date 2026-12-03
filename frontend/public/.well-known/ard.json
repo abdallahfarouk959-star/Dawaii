@@ -1,0 +1,21 @@
+{
+  "name": "Dawaii — دوائي",
+  "version": "1.0",
+  "language": "ar-EG",
+  "description": "Egyptian medicine catalog, listed prices, matching alternatives, nearby pharmacies, and prescription-name review.",
+  "documentation": "/llms.txt",
+  "robots": "/robots.txt",
+  "entrypoints": [
+    { "name": "Home", "url": "/" },
+    { "name": "Medicine search", "url": "/search" },
+    { "name": "Medicine categories", "url": "/categories" },
+    { "name": "Nearby pharmacies", "url": "/pharmacies" },
+    { "name": "Prescription scan", "url": "/scan-rx" },
+    { "name": "About", "url": "/about" }
+  ],
+  "limitations": [
+    "Educational catalog information is not a prescription or a treatment recommendation.",
+    "Verify medicine identity, prices, and suitability with a pharmacist or doctor.",
+    "Account data and prescription uploads require the user's authorization."
+  ]
+}

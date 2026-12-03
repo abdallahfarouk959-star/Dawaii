@@ -19,7 +19,7 @@ function ChapterVisual({ index }: { index: number }) {
     return (
       <div className="space-y-5">
         <div className="rounded-xl border border-sage/50 bg-card p-4">
-          <p className="text-xs text-forest/80">بحث وارد</p>
+          <p className="text-xs text-forest">بحث وارد</p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-base px-3 py-1.5 text-sm text-pine">باراسيتامول 500</span>
             <span className="text-xs text-forest/80">←</span>
@@ -169,7 +169,7 @@ export function ScrollytellingSection() {
 
           <div className="mt-8 flex flex-wrap gap-2" aria-label="مراحل المقارنة">
             {chapters.map((chapter, index) => (
-              <button key={chapter.id} type="button" onClick={() => setActiveStep(index)} aria-label={chapter.title} aria-current={activeStep === index ? "step" : undefined} className={"min-h-11 min-w-11 rounded-full border px-3 py-2 font-english text-xs transition-colors " + (activeStep === index ? "border-forest bg-forest text-base" : "border-sage/50 text-forest/80 hover:border-forest hover:text-forest")}>
+              <button key={chapter.id} type="button" onClick={() => setActiveStep(index)} aria-label={chapter.title} aria-current={activeStep === index ? "step" : undefined} className={"min-h-11 min-w-11 rounded-full border px-3 py-2 font-english text-xs transition-colors " + (activeStep === index ? "border-forest bg-forest text-base" : "border-sage/50 font-semibold text-pine hover:border-forest hover:bg-base")}>
                 {chapter.id}
               </button>
             ))}

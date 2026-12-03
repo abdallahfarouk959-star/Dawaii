@@ -60,9 +60,9 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-sage/50">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5 text-xs text-forest/80">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5 text-xs text-pine">
           <p>© {new Date().getFullYear()} دوائي · <bdi dir="ltr">Dawaii / AO Nexus</bdi></p>
-          <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })} className="min-h-11 rounded-lg border border-sage/50 px-3 py-2 hover:border-forest">العودة للأعلى ↑</button>
+          <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })} className="min-h-11 rounded-lg border border-sage/50 bg-base px-3 py-2 text-pine hover:border-forest hover:bg-card">العودة للأعلى ↑</button>
         </div>
       </div>
     </footer>

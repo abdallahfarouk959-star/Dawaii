@@ -12,7 +12,7 @@
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!llms\\.txt$|\\.well-known/ard\\.json$).*)",
       "destination": "/index.html"
     }
   ]

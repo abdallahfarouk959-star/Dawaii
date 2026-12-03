@@ -1,0 +1,21 @@
+# Dawaii — دوائي
+
+> مساعد لبيانات الأدوية والأسعار والمثائل المسجلة في مصر، مع أدوات للبحث عن الصيدليات ومراجعة الأسماء المستخرجة من الروشتات.
+
+Dawaii helps users explore Egyptian medicine catalog information, listed prices, matching alternatives, and nearby pharmacies. Information is educational and requires verification with a pharmacist or doctor; catalog matches are not treatment recommendations.
+
+## Pages
+
+- [Home](/): Overview and comparison workflow.
+- [Medicine search](/search): Search medicines, ingredients, and barcodes.
+- [Categories](/categories): Browse medicine categories.
+- [Nearby pharmacies](/pharmacies): Find nearby pharmacies.
+- [Prescription scan](/scan-rx): Review medicine names extracted from a prescription image.
+- [About](/about): Product information, limitations, and privacy information.
+
+## Discovery
+
+- [Agent resource manifest](/.well-known/ard.json)
+- [Crawler policy](/robots.txt)
+
+Account features require the user's authentication. Respect the crawler policy and request explicit user confirmation before uploading prescription images or changing account data.
