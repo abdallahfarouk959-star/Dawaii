@@ -12,10 +12,12 @@ import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import {
   CalendarCheck,
+  ChevronLeft,
   LogOut,
   Moon,
   Plus,
   ShieldAlert,
+  ShieldCheck,
   User,
   X,
 } from "lucide-react-native";
@@ -162,6 +164,36 @@ export default function ProfileScreen() {
           </View>
         </View>
 
+        {/* Privacy & Security */}
+        <Pressable
+          onPress={() => router.push("/privacy-security")}
+          style={({ pressed }) => [
+            styles.card,
+            {
+              backgroundColor: colors.card,
+              borderColor: colors.outline,
+              opacity: pressed ? 0.9 : 1,
+            },
+          ]}
+        >
+          <View style={styles.rowBetween}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 10, flex: 1 }}>
+              <View style={[styles.privacyIconBox, { backgroundColor: colors.emeraldTint }]}>
+                <ShieldCheck size={20} color={colors.emerald} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={[styles.cardTitle, { color: colors.onSurface }]}>
+                  الخصوصية والأمان
+                </Text>
+                <Text style={[styles.cardSub, { color: colors.onSurfaceVariant }]}>
+                  حماية بياناتك، صفر تخزين لصور الروشتات، وصلاحيات الجهاز
+                </Text>
+              </View>
+            </View>
+            <ChevronLeft size={20} color={colors.onSurfaceVariant} />
+          </View>
+        </Pressable>
+
         <DisclaimerBanner />
 
         <Pressable
@@ -259,6 +291,13 @@ const styles = StyleSheet.create({
     borderRadius: RADII.full,
   },
   allergyChipText: { fontFamily: FONTS.arBold, fontSize: 12 },
+  privacyIconBox: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   logoutBtn: {
     flexDirection: "row",
     alignItems: "center",

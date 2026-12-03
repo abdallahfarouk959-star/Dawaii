@@ -56,29 +56,43 @@ export default function ScanRxScreen() {
   const pickImage = async (fromCamera: boolean) => {
     setError(null);
     setResult(null);
-    const fn = fromCamera
-      ? ImagePicker.launchCameraAsync
-      : ImagePicker.launchImageLibraryAsync;
-    const permFn = fromCamera
-      ? ImagePicker.requestCameraPermissionsAsync
-      : ImagePicker.requestMediaLibraryPermissionsAsync;
+    try {
+      const perm = fromCamera
+        ? await ImagePicker.requestCameraPermissionsAsync()
+        : await ImagePicker.requestMediaLibraryPermissionsAsync();
 
-    const perm = await permFn();
-    if (!perm.granted) {
-      setError("يرجى السماح بصلاحية الوصول للكاميرا أو الصور أولاً.");
-      return;
+      if (!perm.granted) {
+        setError(
+          fromCamera
+            ? "يرجى السماح بصلاحية الكاميرا من إعدادات الهاتف لتصوير الروشتة."
+            : "يرجى السماح بصلاحية الوصول للصور لاختيار الروشتة من المعرض."
+        );
+        return;
+      }
+
+      const options: ImagePicker.ImagePickerOptions = {
+        mediaTypes: ["images"],
+        quality: 0.72,
+        exif: false,
+      };
+
+      const picked = fromCamera
+        ? await ImagePicker.launchCameraAsync(options)
+        : await ImagePicker.launchImageLibraryAsync(options);
+
+      if (picked.canceled || !picked.assets[0]) return;
+      const asset = picked.assets[0];
+      const mime = asset.mimeType ?? "image/jpeg";
+      setImageUri(asset.uri);
+      setLastMime(mime);
+      await analyzeUri(asset.uri, mime);
+    } catch (err) {
+      setError(
+        err instanceof Error && err.message
+          ? `تعذر فتح ${fromCamera ? "الكاميرا" : "المعرض"}: ${err.message}`
+          : `تعذر فتح ${fromCamera ? "الكاميرا" : "المعرض"}. يرجى المحاولة مرة أخرى.`
+      );
     }
-
-    const picked = await fn({
-      mediaTypes: ["images"],
-      quality: 0.85,
-    });
-    if (picked.canceled || !picked.assets[0]) return;
-    const asset = picked.assets[0];
-    const mime = asset.mimeType ?? "image/jpeg";
-    setImageUri(asset.uri);
-    setLastMime(mime);
-    await analyzeUri(asset.uri, mime);
   };
 
   return (
