@@ -17,7 +17,6 @@ import {
   Clock,
   LayoutGrid,
   MapPin,
-  MessageCircleHeart,
   Moon,
   Plus,
   ScanBarcode,
@@ -248,32 +247,6 @@ export default function HomeScreen() {
           </Pressable>
         )}
 
-        {/* Ask Dawai AI Chatbot Banner */}
-        <Pressable
-          onPress={() => router.push("/chat")}
-          style={({ pressed }) => [
-            styles.chatBanner,
-            {
-              backgroundColor: colors.card,
-              borderColor: colors.outline,
-              opacity: pressed ? 0.92 : 1,
-            },
-          ]}
-        >
-          <View style={[styles.chatIconCircle, { backgroundColor: colors.primary }]}>
-            <MessageCircleHeart size={22} color={colors.onPrimary} />
-          </View>
-          <View style={{ flex: 1 }}>
-            <Text style={[styles.actionTitle, { color: colors.onSurface }]}>
-              اسأل دوائي (المساعد الذكي)
-            </Text>
-            <Text style={[styles.actionSub, { color: colors.onSurfaceVariant }]}>
-              استفسر عن الأدوية والبدائل والأعراض فوراً
-            </Text>
-          </View>
-          <ChevronLeft size={20} color={colors.primary} />
-        </Pressable>
-
         {/* Quick Actions 2x2 Grid */}
         <Text style={[styles.sectionTitle, { color: colors.onSurface }]}>
           خدمات دوائي السريعة
@@ -427,7 +400,7 @@ const styles = StyleSheet.create({
   scroll: {
     paddingHorizontal: SPACING.xxl,
     paddingTop: SPACING.lg,
-    paddingBottom: 32,
+    paddingBottom: 96,
     gap: SPACING.lg,
   },
   header: {

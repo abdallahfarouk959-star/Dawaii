@@ -437,7 +437,7 @@ const styles = StyleSheet.create({
   scroll: {
     paddingHorizontal: SPACING.xxl,
     paddingTop: SPACING.md,
-    paddingBottom: 36,
+    paddingBottom: 96,
     gap: SPACING.md,
   },
   title: { fontFamily: FONTS.arExtraBold, fontSize: 22, textAlign: "left" },

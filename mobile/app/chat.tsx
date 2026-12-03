@@ -28,6 +28,7 @@ import type {
   HealthProfile,
   NextQuestion,
 } from "../src/api/types";
+import { DawaiMascotAvatar } from "../src/components/AskDawaiFloatingMascot";
 import { DisclaimerBanner } from "../src/components/DisclaimerBanner";
 import { useMedications } from "../src/context/MedicationsContext";
 import { useTheme } from "../src/theme/ThemeContext";
@@ -292,10 +293,11 @@ export default function ChatScreen() {
         >
           <ArrowRight size={20} color={colors.primary} />
         </Pressable>
+        <DawaiMascotAvatar size={40} />
         <View style={{ flex: 1 }}>
           <Text style={[styles.title, { color: colors.onSurface }]}>اسأل دوائي</Text>
           <Text style={[styles.subtitle, { color: colors.onSurfaceVariant }]}>
-            المساعد الصيدلي الذكي · متصل بالسيرفر
+            المساعد الصيدلي الذكي · جاهز للإجابة
           </Text>
         </View>
         <Pressable
