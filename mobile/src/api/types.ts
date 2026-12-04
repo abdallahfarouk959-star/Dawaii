@@ -254,11 +254,51 @@ export interface HealthProfile {
   regular_medicines: "yes" | "no" | "unknown";
 }
 
+export interface AccountMedicationContext {
+  drug_name: string;
+  active_ingredient: string | null;
+  product_id: number | null;
+  is_active: boolean;
+  schedule_times: string[];
+}
+
+export interface AccountReminderContext {
+  drug_name: string;
+  schedule_times: string[];
+  start_date: string | null;
+  end_date: string | null;
+}
+
+export interface AccountContext {
+  authenticated: boolean;
+  user_name: string | null;
+  age: number | null;
+  chronic_conditions: string[];
+  allergies: string[];
+  medications: AccountMedicationContext[];
+  reminders: AccountReminderContext[];
+}
+
+export interface ChatHistoryTurn {
+  role: "user" | "assistant";
+  text: string;
+}
+
+export interface SuggestedAction {
+  type: "add_medication" | "create_reminder";
+  drug_id: number;
+  drug_name: string;
+  active_ingredients: string[];
+}
+
 export interface ChatRequest {
   message: string;
   state: ChatState | null;
   recommended_drug_ids?: number[];
+  last_mentioned_drug_ids?: number[];
+  history?: ChatHistoryTurn[];
   health_profile?: HealthProfile | null;
+  account_context?: AccountContext | null;
 }
 
 export interface QuestionOption {
@@ -288,6 +328,7 @@ export interface ChatResponse {
   question_group?: NextQuestion[];
   state: ChatState | null;
   sources: SourceRef[];
+  suggested_actions?: SuggestedAction[];
   disclaimer: Disclaimer;
 }
 
