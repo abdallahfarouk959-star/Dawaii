@@ -816,13 +816,25 @@ def _multi_product_ingredient_info(products: list[Drug], req: ChatRequest, secti
     return ChatResponse(intent=Intent.DRUG_INFO.value, answer=grounded_answer(facts, settings), sources=rag.sources)
 
 
+def _has_direct_catalog_hit(result) -> bool:
+    """Return True when catalog search resolved confidently or via strong prefix matches."""
+    if not result.items:
+        return False
+    if result.confident:
+        return True
+    return any(m.name_prefix and m.score >= 89.0 for m in result.items)
+
+
 def _drug(db: Session, matcher: Matcher, req: ChatRequest, intent: Intent,
           retriever: HybridRetriever | None, settings: Settings,
           prior_products: list[Drug] | None = None,
           last_mentioned_products: list[Drug] | None = None,
           query_override: str | None = None,
           section_override: str | None = None) -> ChatResponse:
-    raw_query = query_override if query_override is not None else colloquial_drug_query(req.message)
+    if query_override is not None:
+        raw_query = (colloquial_drug_query(query_override) or query_override) if query_override.strip() else ""
+    else:
+        raw_query = colloquial_drug_query(req.message)
     query = canonical_catalog_query(raw_query)
     section = section_override if section_override is not None else detect_section(req.message)
     english = is_english_query(req.message)
@@ -862,6 +874,13 @@ def _drug(db: Session, matcher: Matcher, req: ChatRequest, intent: Intent,
         if len(scopes) == 1 and next(iter(scopes)):
             return _ingredient_info(list(next(iter(scopes))), req, section, retriever, settings)
     result = _search_catalog(matcher, query)
+    if query_override and not _has_direct_catalog_hit(result):
+        fallback_query = canonical_catalog_query(colloquial_drug_query(req.message))
+        if fallback_query and fallback_query != query:
+            fallback_result = _search_catalog(matcher, fallback_query)
+            if _has_direct_catalog_hit(fallback_result) or (fallback_result.items and not result.items):
+                query = fallback_query
+                result = fallback_result
     english = is_english_query(req.message)
     if not result.items:
         not_found = (

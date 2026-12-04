@@ -270,3 +270,28 @@ def test_live_penicillin_and_g6pd_allergy_cross_reactivity_in_chat(upgraded_live
         r_concept = _ask(upgraded_live_client, q)
         assert r_concept["intent"] == "CONVERSATION"
         assert "المثيل" in r_concept["answer"] and "المادة الفعالة" in r_concept["answer"]
+
+
+def test_noisy_llm_drug_hint_falls_back_to_original_query(upgraded_live_client, monkeypatch):
+    from app.chat import service as chat_service
+
+    monkeypatch.setattr(
+        upgraded_live_client.app.state,
+        "settings",
+        upgraded_live_client.app.state.settings.model_copy(update={"env": "production", "llm_enabled": True}),
+    )
+    for noisy_hint in ("Augmentin 1g tabs", "أوجمنتين ١ جم أقراص", "nonexistent_noise"):
+        monkeypatch.setattr(
+            chat_service,
+            "understand_message",
+            lambda *_a, _h=noisy_hint, **_kw: {"action": "drug_info", "drug": _h, "section": None},
+        )
+        monkeypatch.setattr(chat_service, "grounded_answer", lambda facts, *_a, **_kw: "\n".join(f.text for f in facts))
+        data = _ask(
+            upgraded_live_client,
+            "سعر اوجمنتين 1 جم كام؟",
+            account_context={"authenticated": True, "allergies": ["البنسلين"]},
+        )
+        assert data["intent"] == "DRUG_INFO"
+        assert "augmentin 1 gm" in data["answer"].lower()
+        assert "توقف" in data["answer"] and "البنسلين" in data["answer"]
