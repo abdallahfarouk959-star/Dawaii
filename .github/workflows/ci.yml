@@ -28,7 +28,17 @@ jobs:
           python -m scripts.activate_reviewed_otc --apply --report "$RUNNER_TEMP/otc-activation.json"
           python -m scripts.build_index --cards ../data/knowledge_cards --out rag.db --embedder hash
       - run: ruff check .
-      - run: pytest
+      - name: Run pytest (failures surfaced as annotations)
+        shell: bash
+        run: |
+          set +e
+          pytest -q -rfE --tb=short 2>&1 | tee "$RUNNER_TEMP/pytest.log"
+          rc=${PIPESTATUS[0]}
+          if [ "$rc" -ne 0 ]; then
+            grep -E '^(FAILED|ERROR) ' "$RUNNER_TEMP/pytest.log" | head -20 | cut -c1-400 | while IFS= read -r line; do echo "::error::$line"; done
+            grep -E '^E  ' "$RUNNER_TEMP/pytest.log" | head -12 | cut -c1-300 | while IFS= read -r line; do echo "::error::$line"; done
+          fi
+          exit $rc
       - run: python -m scripts.check_types_sync
   frontend:
     runs-on: ubuntu-latest
