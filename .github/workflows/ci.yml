@@ -29,16 +29,27 @@ jobs:
           python -m scripts.build_index --cards ../data/knowledge_cards --out rag.db --embedder hash
       - run: ruff check .
       - name: Run pytest (failures surfaced as annotations)
-        shell: bash
+        shell: python
         run: |
-          set +e
-          pytest -q -rfE --tb=short 2>&1 | tee "$RUNNER_TEMP/pytest.log"
-          rc=${PIPESTATUS[0]}
-          if [ "$rc" -ne 0 ]; then
-            grep -E '^(FAILED|ERROR) ' "$RUNNER_TEMP/pytest.log" | head -20 | cut -c1-400 | while IFS= read -r line; do echo "::error::$line"; done
-            grep -E '^E  ' "$RUNNER_TEMP/pytest.log" | head -12 | cut -c1-300 | while IFS= read -r line; do echo "::error::$line"; done
-          fi
-          exit $rc
+          import subprocess, sys
+          proc = subprocess.run(
+              ["pytest", "-q", "-rfE", "--tb=short"],
+              capture_output=True, text=True, encoding="utf-8", errors="replace",
+          )
+          out = (proc.stdout or "") + "\n" + (proc.stderr or "")
+          sys.stdout.write(out)
+          if proc.returncode != 0:
+              idx = out.find("=================================== FAILURES ===================================")
+              if idx == -1:
+                  idx = out.find("==================================== ERRORS ====================================")
+              snippet = out[idx:idx + 3500] if idx != -1 else out[-3500:]
+              escaped = snippet.replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+              print(f"::error::{escaped}")
+              s_idx = out.find("=========================== short test summary info ===========================")
+              if s_idx != -1:
+                  summary = out[s_idx:s_idx + 3500].replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+                  print(f"::error::{summary}")
+          sys.exit(proc.returncode)
       - run: python -m scripts.check_types_sync
   frontend:
     runs-on: ubuntu-latest

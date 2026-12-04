@@ -24,7 +24,7 @@ def upgraded_live_client():
         pytest.skip("Offline catalog data/dawai.db is not available.")
     settings = Settings(
         _env_file=None,
-        db_url=f"sqlite:///{LIVE_DB}",
+        database_url=f"sqlite:///{LIVE_DB.as_posix()}",
         rag_db_path=str(LIVE_RAG_DB),
         llm_enabled=False,
         rate_limit_per_minute=100,
