@@ -190,7 +190,11 @@ class OpenAICompatibleClient:
         attempts = candidates[:3] if self._is_google else [self._model]
         last_exc: Exception | None = None
         for idx, model_name in enumerate(attempts):
-            remaining = max(1.0, deadline - time.monotonic())
+            remaining = (
+                self._timeout
+                if idx == 0
+                else max(min(self._timeout, 1.0), deadline - time.monotonic())
+            )
             try:
                 return self._request_once(
                     model_name, system, user,
