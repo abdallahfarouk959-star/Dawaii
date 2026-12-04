@@ -168,6 +168,12 @@ def test_live_real_egyptian_drug_queries_answer_directly_without_did_you_mean_lo
     assert "brufen" in r6["answer"].lower()
     assert "جنيه" in r6["answer"]
 
+    # Colloquial query with leading "انا عايز معلومات عن ..." resolves Brufen 600 directly
+    r_brufen = _ask(upgraded_live_client, "انا عايز معلومات عن بروفين 600")
+    assert r_brufen["intent"] == "DRUG_INFO"
+    assert "brufen" in r_brufen["answer"].lower()
+    assert "99" in r_brufen["answer"]
+
     # 7. English query returns natural English
     r7 = _ask(upgraded_live_client, "Panadol Extra price and cheaper alternative")
     assert r7["intent"] == "ALTERNATIVES"

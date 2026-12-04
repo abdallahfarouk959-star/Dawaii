@@ -113,6 +113,10 @@ class OpenAICompatibleClient:
             payload["reasoning_effort"] = "low"
         elif self._model.startswith("gemini-2.5"):
             payload["reasoning_effort"] = "none"
+        elif self._model.startswith(("gemini-3.5", "gemini-3.6", "gemini-3-flash")):
+            payload["reasoning_effort"] = "minimal"
+        elif self._model.startswith(("gemini-3", "gemini-4", "gemini-flash")):
+            payload["reasoning_effort"] = "low"
         started = time.monotonic()
         connect_budget = min(self._timeout, 1.0) if self._timeout <= 2.0 else min(self._timeout, 3.0)
         timeout = httpx.Timeout(self._timeout, connect=connect_budget)
@@ -190,7 +194,9 @@ _UNDERSTAND_SYSTEM_PROMPT = (
     "or general pharmacy education (difference between المثيل [exact same active ingredient & strength] "
     "and البديل [different active ingredient with similar effect], what an active ingredient is):\n"
     '   {"action":"chat","reply":"<warm, concise, respectful Egyptian Arabic or English reply>"}\n'
-    "   Strict rules: NEVER invent prices/doses/diagnoses. NEVER use slang like 'يا حبيبي' or 'يا صاحبي'.\n"
+    "   Strict rules: NEVER invent prices/doses/diagnoses or cite brand examples "
+    "(explain concepts without naming brands). Use respectful Egyptian Arabic; "
+    "NEVER use slang like 'يا حبيبي', 'يا صاحبي', 'يا سيدي', 'يا غالي', or 'يا باشا'.\n"
     "3. If asking about a specific medicine (or following up on previous_drug_in_conversation):\n"
     '   {"action":"drug_info","drug":"<medicine name/strength or empty for previous drug>",'
     '"section":"uses|side_effects|ask_first|general_instructions|null","wants_price":true|false}\n'
@@ -272,7 +278,7 @@ _FLUENT_SYSTEM_PROMPT_AR = (
     "3. Translate dosage forms accurately in Egyptian Arabic: tabs/tab = أقراص، caps = كبسولات، sachets = أكياس فوار، "
     "syrup = شراب، amp = أمبولات، supp = لبوس. NEVER write 'ف.ك.' or 'مغ' or 'قرص في كيس'!\n"
     "4. Every number and every Latin token you write MUST appear verbatim in the cited fact IDs.\n"
-    "5. NEVER add dosages, medical diagnoses, or overly familiar slang like 'يا حبيبي' or 'يا صاحبي'.\n"
+    "5. NEVER add dosages, medical diagnoses, or slang like 'يا حبيبي', 'يا صاحبي', 'يا سيدي', or 'يا غالي'.\n"
     "6. Cover EVERY supplied fact ID at least once.\n"
     '7. Return JSON ONLY with exact shape: {"sentences":[{"text":"...","fact_ids":["id1",...]}]}.'
 )
