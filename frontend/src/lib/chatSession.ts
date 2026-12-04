@@ -1,4 +1,11 @@
-import type { AccountContext, ChatRequest, ChatResponse, ChatState, HealthProfile } from "../types/api.ts";
+import type {
+  AccountContext,
+  ChatHistoryTurn,
+  ChatRequest,
+  ChatResponse,
+  ChatState,
+  HealthProfile,
+} from "../types/api.ts";
 
 export interface ChatSession {
   activeQuestionId: string | null;
@@ -16,6 +23,7 @@ export function chatRequest(
   session: ChatSession,
   healthProfile: HealthProfile | null,
   accountContext: AccountContext | null = null,
+  history: ChatHistoryTurn[] = [],
 ): ChatRequest {
   return {
     message,
@@ -27,6 +35,7 @@ export function chatRequest(
     ...(session.lastMentionedDrugIds.length > 0
       ? { last_mentioned_drug_ids: [...session.lastMentionedDrugIds] }
       : {}),
+    ...(history.length > 0 ? { history: history.slice(-6) } : {}),
     ...(healthProfile ? { health_profile: { ...healthProfile } } : {}),
     ...(accountContext ? { account_context: { ...accountContext } } : {}),
   };
@@ -42,7 +51,7 @@ export function chatSessionAfterResponse(
     ? (activeQuestionId === null ? [...response.drug_ids] : [])
     : [...previous.recommendedDrugIds];
   const lastMentionedDrugIds =
-    !response.refused && ["DRUG_INFO", "ALTERNATIVES", "SEARCH"].includes(response.intent) && response.drug_ids.length > 0
+    !response.refused && ["DRUG_INFO", "ALTERNATIVES"].includes(response.intent) && response.drug_ids.length > 0
       ? [...response.drug_ids]
       : [...previous.lastMentionedDrugIds];
   return {

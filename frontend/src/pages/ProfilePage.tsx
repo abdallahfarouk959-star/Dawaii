@@ -1,8 +1,9 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { HeartPulse, Plus, UserRound, X } from "lucide-react";
+import { HeartPulse, Plus, ShieldAlert, UserRound, X } from "lucide-react";
 import { Navbar } from "../components/Navbar.tsx";
 import { usePatient } from "../context/PatientContext.tsx";
+import { COMMON_ALLERGY_PRESETS } from "../utils/patientSafety.ts";
 
 const QUICK_CONDITIONS = ["الضغط المرتفع", "السكري", "حساسية الصدر", "قصور الكلى", "أمراض القلب", "قرحة المعدة"];
 const fieldWrapperClass = "mt-1.5 rounded-2xl border border-sage/40 bg-base/60 transition-colors focus-within:border-pine focus-within:ring-2 focus-within:ring-pine/25";
@@ -17,7 +18,8 @@ export default function ProfilePage() {
   const [pregnant, setPregnant] = useState(false);
   const [conditions, setConditions] = useState<string[]>([]);
   const [customCondition, setCustomCondition] = useState("");
-  const [allergies, setAllergies] = useState("");
+  const [allergiesList, setAllergiesList] = useState<string[]>([]);
+  const [customAllergy, setCustomAllergy] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -32,8 +34,22 @@ export default function ProfilePage() {
     setGender(profile.gender ?? "");
     setPregnant(profile.is_pregnant_or_lactating);
     setConditions(profile.chronic_conditions ?? []);
-    setAllergies((profile.allergies ?? []).join(", "));
+    setAllergiesList(profile.allergies ?? []);
   }, [profile]);
+
+  const toggleAllergy = (label: string) => {
+    setAllergiesList((current) =>
+      current.includes(label) ? current.filter((item) => item !== label) : [...current, label],
+    );
+  };
+
+  const addCustomAllergy = () => {
+    const value = customAllergy.trim();
+    if (value && !allergiesList.includes(value)) {
+      setAllergiesList((current) => [...current, value]);
+    }
+    setCustomAllergy("");
+  };
 
   const toggleCondition = (condition: string) => {
     setConditions((current) => current.includes(condition) ? current.filter((item) => item !== condition) : [...current, condition]);
@@ -57,7 +73,7 @@ export default function ProfilePage() {
         gender: gender || null,
         is_pregnant_or_lactating: pregnant,
         chronic_conditions: conditions,
-        allergies: allergies.split(/[،,]/).map((item) => item.trim()).filter(Boolean),
+        allergies: allergiesList,
       });
       setMessage("تم حفظ بيانات الملف الصحي.");
     } catch {
@@ -134,10 +150,78 @@ export default function ProfilePage() {
           </section>
 
           <section aria-labelledby="allergies-heading" className="border-t border-sage/40 pt-6">
-            <h2 id="allergies-heading" className="text-lg font-bold text-pine">الحساسية</h2>
-            <label className="mt-3 block text-sm text-forest/85">اكتب المواد أو الأدوية التي لديك حساسية منها، وافصل بينها بفاصلة.
-              <span className={`block ${fieldWrapperClass}`}><textarea value={allergies} onChange={(event) => setAllergies(event.target.value)} rows={3} className={`${fieldClass} min-h-24`} placeholder="مثال: البنسلين، الفول السوداني" /></span>
-            </label>
+            <h2 id="allergies-heading" className="flex items-center gap-2 text-lg font-bold text-pine">
+              <ShieldAlert className="h-5 w-5 text-red-600" aria-hidden="true" />
+              الحساسية الدوائية
+            </h2>
+            <p className="mt-1 text-sm text-forest/80">
+              اختر العائلات الدوائية التي تسبب لك حساسية؛ سيُنبّهك «اسأل دوائي» والبحث والروشتة تلقائياً عند أي تعارض.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {COMMON_ALLERGY_PRESETS.map((preset) => {
+                const active = allergiesList.includes(preset.labelAr);
+                return (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => toggleAllergy(preset.labelAr)}
+                    className={`min-h-11 rounded-full border px-3.5 py-2 text-right text-sm transition-colors ${
+                      active
+                        ? "border-red-600 bg-red-600 text-white"
+                        : "border-sage/50 bg-base text-forest hover:border-red-500"
+                    }`}
+                  >
+                    <span className="font-semibold">{preset.labelAr}</span>
+                    <span className={`mr-1.5 text-xs ${active ? "text-white/85" : "text-forest/70"}`}>
+                      ({preset.examplesAr})
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            {allergiesList.filter((item) => !COMMON_ALLERGY_PRESETS.some((p) => p.labelAr === item)).length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {allergiesList
+                  .filter((item) => !COMMON_ALLERGY_PRESETS.some((p) => p.labelAr === item))
+                  .map((item) => (
+                    <button
+                      type="button"
+                      key={item}
+                      onClick={() => toggleAllergy(item)}
+                      className="inline-flex min-h-11 items-center gap-1 rounded-full border border-red-600 bg-red-600 px-3 py-1.5 text-sm text-white"
+                      aria-label={`إزالة ${item}`}
+                    >
+                      {item}
+                      <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  ))}
+              </div>
+            )}
+            <div className="mt-4 flex flex-wrap gap-2">
+              <span className={`min-w-0 flex-1 ${fieldWrapperClass}`}>
+                <input
+                  value={customAllergy}
+                  onChange={(event) => setCustomAllergy(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") {
+                      event.preventDefault();
+                      addCustomAllergy();
+                    }
+                  }}
+                  className={fieldClass}
+                  placeholder="إضافة دواء أو مادة أخرى (مثال: أوجمنتين، فولتارين)"
+                />
+              </span>
+              <button
+                type="button"
+                onClick={addCustomAllergy}
+                className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl border border-sage/50 px-3 text-sm text-forest hover:bg-base"
+              >
+                <Plus className="h-4 w-4" aria-hidden="true" />
+                إضافة
+              </button>
+            </div>
           </section>
 
           {message && <p className="rounded-xl border border-sage/50 bg-base px-4 py-3 text-sm text-forest" role="status">{message}</p>}

@@ -16,8 +16,44 @@ import yaml
 from ...engines.text_norm import normalize
 from .products import ReviewedProductContext
 
-_COLLOQUIAL_HEADACHE = re.compile(
-    r"(?<!\w)(?:مصدع(?:ه)?|(?:دماغي|راسي)\s+(?:بتوجعني|وجعاني))(?!\w)"
+_COLLOQUIAL_SYMPTOMS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("headache", re.compile(
+        r"(?<!\w)(?:مصدع(?:ه)?|(?:دماغي|راسي)\s+(?:بتوجعني|وجعاني)|headache|migraine)(?!\w)"
+    )),
+    ("reflux", re.compile(
+        r"(?<!\w)(?:معدتي\s+(?:بتحرقني|بتوجعني)|حرقان\s+(?:معده|صدر)|حموضه|ارتجاع|heartburn|acid\s+reflux)(?!\w)"
+    )),
+    ("fever", re.compile(
+        r"(?<!\w)(?:سخونه|سخن(?:ه)?|حرارتي\s+(?:عاليه|مرتفعه)|عندي\s+حراره|fever|high\s+temperature)(?!\w)"
+    )),
+    ("productive_cough", re.compile(
+        r"(?<!\w)(?:كحه\s+(?:ببلغم|بلغم)|بلغم|wet\s+cough|chesty\s+cough)(?!\w)"
+    )),
+    ("dry_cough", re.compile(
+        r"(?<!\w)(?:كحه\s+(?:ناشفه|جافه)|بكح|عندي\s+كحه|dry\s+cough)(?!\w)"
+    )),
+    ("nasal_congestion", re.compile(
+        r"(?<!\w)(?:عندي\s+برد|دور\s+برد|برد\s+ورشح|زكام|رشح|مناخيري\s+(?:مقفوله|مسدوده)|"
+        r"احتقان\s+انف|stuffy\s+nose|nasal\s+congestion|common\s+cold)(?!\w)"
+    )),
+    ("allergic_rhinitis", re.compile(
+        r"(?<!\w)(?:بعطس|عطس\s+كتير|حساسيه\s+انف|حساسيه\s+جيوب|hay\s+fever|allergic\s+rhinitis)(?!\w)"
+    )),
+    ("abdominal_pain", re.compile(
+        r"(?<!\w)(?:بطني\s+(?:بتوجعني|وجعاني)|تقلصات\s+بطن|الم\s+بطن|stomach\s+ache|abdominal\s+pain)(?!\w)"
+    )),
+    ("diarrhoea", re.compile(
+        r"(?<!\w)(?:اسهال|بطني\s+(?:سايبه|ماشيه)|diarrh(?:oe|e)a)(?!\w)"
+    )),
+    ("constipation", re.compile(
+        r"(?<!\w)(?:امساك|بطني\s+ممسكه|constipation)(?!\w)"
+    )),
+    ("muscle_pain", re.compile(
+        r"(?<!\w)(?:عضلاتي\s+(?:بتوجعني|وجعاني)|ضهري\s+(?:بيوجعني|واجعني)|شد\s+عضلي|muscle\s+pain)(?!\w)"
+    )),
+    ("joint_pain", re.compile(
+        r"(?<!\w)(?:مفاصلي\s+(?:بتوجعني|وجعاني)|ركبتي\s+(?:بتوجعني|وجعاني)|joint\s+pain)(?!\w)"
+    )),
 )
 
 
@@ -105,8 +141,9 @@ class TriageKB:
                 folded = _symptom_match_text(syn)
                 if folded and f" {folded} " in linked:
                     return sym
-        if _COLLOQUIAL_HEADACHE.search(linked):
-            return self.symptoms.get("headache")
+        for sym_id, pattern in _COLLOQUIAL_SYMPTOMS:
+            if pattern.search(linked) and sym_id in self.symptoms:
+                return self.symptoms[sym_id]
         return None
 
 

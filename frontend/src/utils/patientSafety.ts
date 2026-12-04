@@ -35,12 +35,99 @@ const CONDITION_TERMS: Record<string, string[]> = {
   ulcer: ["ulcer", "peptic", "gastric", "stomach", "قرحة المعدة", "قرحة", "المعدة"],
 };
 
-const ALLERGY_ALIASES: Record<string, string[]> = {
-  penicillin: ["penicillin", "amoxicillin", "ampicillin", "البنسلين", "أموكسيسيلين"],
-  sulfa: ["sulfa", "sulfonamide", "sulfamethoxazole", "السلفا"],
-  aspirin: ["aspirin", "acetylsalicylic", "أسبرين", "حمض أسيتيل الساليسيليك"],
-  nsaid: ["ibuprofen", "diclofenac", "naproxen", "ketoprofen", "nsaid", "مضادات الالتهاب"],
-};
+export interface AllergyPreset {
+  id: string;
+  labelAr: string;
+  examplesAr: string;
+  triggers: string[];
+}
+
+export const COMMON_ALLERGY_PRESETS: AllergyPreset[] = [
+  {
+    id: "penicillin",
+    labelAr: "البنسلين",
+    examplesAr: "أوجمنتين، هايبيوتك، أموكسيل",
+    triggers: [
+      "penicillin", "amoxicillin", "ampicillin", "flucloxacillin", "piperacillin",
+      "sultamicillin", "clavulanic", "clavulanate", "augmentin", "hibiotic",
+      "amoxil", "flumox", "megamox", "curam", "البنسلين", "بنسلين", "أموكسيسيلين", "اوجمنتين",
+    ],
+  },
+  {
+    id: "nsaids",
+    labelAr: "الأسبرين والمسكنات",
+    examplesAr: "كتافلام، بروفين، فولتارين",
+    triggers: [
+      "nsaid", "nsaids", "aspirin", "acetylsalicylic", "diclofenac", "ibuprofen",
+      "ketoprofen", "naproxen", "meloxicam", "piroxicam", "ketorolac", "indomethacin",
+      "mefenamic", "dexketoprofen", "lornoxicam", "celecoxib", "etoricoxib",
+      "cataflam", "voltaren", "brufen", "ketolac", "profenid",
+      "أسبرين", "اسبرين", "بروفين", "كتافلام", "فولتارين", "مسكنات", "مضادات الالتهاب",
+    ],
+  },
+  {
+    id: "sulfa",
+    labelAr: "السلفا",
+    examplesAr: "سبتازول، سلفاسالازين",
+    triggers: [
+      "sulfa", "sulfonamide", "sulfamethoxazole", "sulfasalazine", "sulfadiazine",
+      "sulfacetamide", "trimethoprim", "cotrimoxazole", "septazole", "sutrim",
+      "السلفا", "سلفا", "سبتازول",
+    ],
+  },
+  {
+    id: "cephalosporin",
+    labelAr: "السيفالوسبورين",
+    examplesAr: "سيفوتاكس، زينات، سوبراكس",
+    triggers: [
+      "cephalosporin", "ceftriaxone", "cefadroxil", "cefixime", "cefdinir",
+      "cefuroxime", "cephalexin", "cefotaxime", "cefpodoxime", "cefradine",
+      "cefepime", "cefotax", "zinnat", "suprax", "curisafe", "السيفالوسبورين", "سيفالوسبورين",
+    ],
+  },
+  {
+    id: "g6pd",
+    labelAr: "حساسية الفول (G6PD)",
+    examplesAr: "أسبرين، سلفا، سيبروفار، نوفالجين",
+    triggers: [
+      "g6pd", "favism", "aspirin", "acetylsalicylic", "sulfamethoxazole",
+      "sulfadiazine", "sulfasalazine", "ciprofloxacin", "norfloxacin", "ofloxacin",
+      "nitrofurantoin", "chloramphenicol", "metamizole", "dipyrone", "novalgin",
+      "primaquine", "dapsone", "methylene", "حساسية الفول", "انيميا الفول",
+    ],
+  },
+  {
+    id: "paracetamol",
+    labelAr: "الباراسيتامول",
+    examplesAr: "بنادول، أبيمول، سيتال",
+    triggers: [
+      "paracetamol", "acetaminophen", "panadol", "abimol", "cetal", "paramol",
+      "الباراسيتامول", "باراسيتامول", "بنادول", "بانادول",
+    ],
+  },
+  {
+    id: "quinolones",
+    labelAr: "الكينولون",
+    examplesAr: "سيبروفار، تافانيك",
+    triggers: [
+      "quinolone", "fluoroquinolone", "ciprofloxacin", "levofloxacin", "moxifloxacin",
+      "ofloxacin", "norfloxacin", "gemifloxacin", "ciprofar", "tavanic", "الكينولون", "كينولون",
+    ],
+  },
+  {
+    id: "macrolides",
+    labelAr: "الماكروليد",
+    examplesAr: "زيثروماكس، زيثرون، كلاسيد",
+    triggers: [
+      "macrolide", "azithromycin", "clarithromycin", "erythromycin", "roxithromycin",
+      "spiramycin", "zithromax", "xithrone", "klacid", "الماكروليد", "ماكروليد",
+    ],
+  },
+];
+
+const ALLERGY_ALIASES: Record<string, string[]> = Object.fromEntries(
+  COMMON_ALLERGY_PRESETS.map((preset) => [preset.id, [preset.labelAr, preset.id, ...preset.triggers]]),
+);
 
 function normalize(value: string): string {
   return value

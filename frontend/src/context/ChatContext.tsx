@@ -17,6 +17,7 @@ import {
 } from "../services/dawaiApi.ts";
 import type {
   AccountContext,
+  ChatHistoryTurn,
   ChatResponse,
   ChatState,
   DrugDetail,
@@ -34,7 +35,6 @@ import {
 import { groupedRedFlagAnswers, type ScreeningGroupMode } from "../lib/triageGroup.ts";
 import { chatRequest, chatSessionAfterResponse, emptyChatSession } from "../lib/chatSession.ts";
 import { sanitizeAccountContext } from "../lib/chatPayload.ts";
-import { getOutOfScopeReply } from "../lib/outOfScope.ts";
 import { usePatient } from "./PatientContext.tsx";
 
 type ChatDrug = DrugSummary & { barcode?: string | null };
@@ -70,6 +70,7 @@ interface ChatContextValue {
   confirmHealthProfile: (saveForLater: boolean) => void;
   clearHealthProfile: () => void;
   activeQuestionMessageId: string | null;
+  accountContext: AccountContext | null;
   submitMessage: (rawMessage: string, nextState: ChatState | null) => Promise<boolean>;
   handleOptionSelect: (
     msgId: string,
@@ -129,6 +130,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const busyRef = useRef(false);
   const confirmedProfileRef = useRef<HealthProfile | null>(null);
   const sessionRef = useRef(emptyChatSession());
+  const historyRef = useRef<ChatHistoryTurn[]>([]);
 
   const latestAssistant = [...messages].reverse().find((message) =>
     message.role === "assistant" && message.response?.intent !== "OUT_OF_SCOPE",
@@ -217,19 +219,6 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       setLoading(true);
 
       try {
-        const outOfScopeReply = getOutOfScopeReply(trimmed);
-        if (outOfScopeReply) {
-          setMessages((previous) => [...previous, {
-            id: `a-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-            role: "assistant",
-            response: {
-              intent: "OUT_OF_SCOPE", answer: outOfScopeReply, drug_ids: [],
-              refused: false, refusal_reason: null, next_question: null,
-              state: null, sources: [], disclaimer: { message_ar: "", message_en: "" },
-            },
-          }]);
-          return true;
-        }
         const requestProfile = confirmedProfileRef.current;
         const databaseSearch = nextState === null
           ? searchDrugs(trimmed, 3, controller.signal)
@@ -238,7 +227,14 @@ export function ChatProvider({ children }: { children: ReactNode }) {
           : Promise.resolve([]);
         const [res, searchResult] = await Promise.all([
           sendChatMessage(
-            chatRequest(trimmed, nextState, sessionRef.current, requestProfile, accountContext),
+            chatRequest(
+              trimmed,
+              nextState,
+              sessionRef.current,
+              requestProfile,
+              accountContext,
+              historyRef.current,
+            ),
             controller.signal,
           ),
           databaseSearch,
@@ -273,6 +269,13 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         const nextSession = chatSessionAfterResponse(res, sessionRef.current);
         sessionRef.current = nextSession.session;
         setChatState(nextSession.state);
+        if (res.intent !== "ACCOUNT_INFO" && res.answer) {
+          historyRef.current = [
+            ...historyRef.current,
+            { role: "user", text: trimmed.slice(0, 500) },
+            { role: "assistant", text: res.answer.slice(0, 550) },
+          ].slice(-10);
+        }
         const assistantMsg: ChatMessage = {
           id: `a-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
           role: "assistant",
@@ -379,6 +382,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     setMessages([]);
     setChatState(null);
     sessionRef.current = emptyChatSession();
+    historyRef.current = [];
     setError(null);
     setInput("");
     setDemoMode(false);
@@ -412,6 +416,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         confirmHealthProfile,
         clearHealthProfile,
         activeQuestionMessageId,
+        accountContext,
         submitMessage,
         handleOptionSelect,
         handleScreeningGroup,

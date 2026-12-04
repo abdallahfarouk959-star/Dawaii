@@ -21,9 +21,10 @@ import { DawaiiLogo } from "./DawaiiLogo.tsx";
 import { TranslatedMedicalText } from "./TranslatedMedicalText.tsx";
 
 const EXAMPLE_PROMPTS = [
-  "سعر كونكور 5",
-  "بديل باراسيتامول 500",
-  "عندي صداع",
+  "سعر اوجمنتين 1 جم كام؟",
+  "عايز بديل ارخص لبنادول اكسترا",
+  "هل في تداخل بين ماريفان وبروفين؟",
+  "عندي برد ورشح",
 ];
 
 const PROFILE_QUESTIONS: { field: keyof HealthProfile; label: string }[] = [
@@ -61,6 +62,7 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
     confirmHealthProfile,
     clearHealthProfile,
     activeQuestionMessageId,
+    accountContext,
   } = useChat();
 
   const bottomRef = useRef<HTMLDivElement | null>(null);
@@ -109,7 +111,29 @@ export function ChatPanel({ compact = false, onNavigate }: ChatPanelProps) {
           compact ? "px-1 py-2" : "py-2"
         }`}
       >
-        {(messages.length === 0 || hasSavedHealthProfile || confirmedHealthProfile || healthProfileNotice) && (
+        {accountContext?.authenticated && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-forest/30 bg-card px-4 py-2.5 text-xs text-pine">
+            <span className="font-semibold">
+              حماية الحساب مفعّلة
+              {accountContext.user_name ? ` (${accountContext.user_name})` : ""}
+              {accountContext.allergies?.length ? ` • ${accountContext.allergies.length} حساسية` : ""}
+              {accountContext.medications?.filter((m) => m.is_active !== false).length
+                ? ` • ${accountContext.medications.filter((m) => m.is_active !== false).length} دواء نشط`
+                : ""}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                onNavigate?.();
+                navigate("/profile");
+              }}
+              className="font-bold text-forest underline underline-offset-2"
+            >
+              تعديل الملف
+            </button>
+          </div>
+        )}
+        {(!accountContext?.authenticated && (messages.length === 0 || hasSavedHealthProfile || confirmedHealthProfile || healthProfileNotice)) && (
           <section aria-label="الملف الصحي الاختياري" className="rounded-2xl border border-sage bg-card p-4 text-pine">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-bold">ملف صحي اختياري</h3>

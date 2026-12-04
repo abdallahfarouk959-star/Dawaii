@@ -285,11 +285,17 @@ export interface AccountContext {
   reminders: AccountReminderContext[];
 }
 
+export interface ChatHistoryTurn {
+  role: "user" | "assistant";
+  text: string;
+}
+
 export interface ChatRequest {
   message: string;
   state: ChatState | null;
   recommended_drug_ids?: number[];
   last_mentioned_drug_ids?: number[];
+  history?: ChatHistoryTurn[];
   health_profile?: HealthProfile | null;
   account_context?: AccountContext | null;
 }

@@ -525,6 +525,13 @@ class SuggestedAction(BaseModel):
     active_ingredients: list[str] = Field(default_factory=list)
 
 
+class ChatHistoryTurn(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    role: Literal["user", "assistant"]
+    text: str = Field(min_length=1, max_length=600)
+
+
 class ChatRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
@@ -540,6 +547,7 @@ class ChatRequest(BaseModel):
     last_mentioned_drug_ids: list[Annotated[int, Field(strict=True, ge=MIN_DRUG_ID, le=MAX_DRUG_ID)]] = Field(
         default_factory=list, max_length=20,
     )
+    history: list[ChatHistoryTurn] = Field(default_factory=list, max_length=12)
     health_profile: HealthProfile | None = None
     account_context: AccountContext | None = None
 
