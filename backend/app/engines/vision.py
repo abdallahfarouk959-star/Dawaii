@@ -649,7 +649,13 @@ async def extract_from_image(raw_bytes: bytes, settings: Settings) -> VisionExtr
                 continue
 
             if not parsed.ok:
-                if (parsed.error_code or "").strip().upper() == CODE_LOW_IMAGE_QUALITY:
+                err_code = (parsed.error_code or "").strip().upper()
+                if err_code in {
+                    CODE_LOW_IMAGE_QUALITY,
+                    "NO_MEDICATIONS_DETECTED",
+                    "NO_DRUGS_FOUND",
+                    "UNREADABLE_IMAGE",
+                }:
                     quality_msg = (
                         _sanitize_text(parsed.message_ar or parsed.message, max_len=300)
                         or DEFAULT_LOW_QUALITY_AR

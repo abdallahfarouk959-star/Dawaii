@@ -679,3 +679,27 @@ def test_analyze_rx_worker_accepts_fast_medications_string_list(db, monkeypatch)
     assert item["extracted"]["name"] == "BrandA"
     assert item["extracted"]["strength"] == "500 mg"
     assert [candidate["id"] for candidate in item["candidates"]] == [1]
+
+
+def test_analyze_rx_worker_no_medications_detected_returns_422_without_retry(db, monkeypatch):
+    payload = {
+        "success": False,
+        "error_code": "NO_MEDICATIONS_DETECTED",
+        "message": "لم يتم التعرف على أسماء أدوية واضحة — برجاء إعادة التصوير بإضاءة ووضوح أعلى.",
+        "medications": [],
+        "raw_lines": [],
+        "count": 0,
+    }
+    captured = _patch_httpx(monkeypatch, lambda _attempt: _json_response(200, payload))
+    client = _make_client(db, vision_api_url="https://rx-tunnel.example.test/analyze-rx")
+
+    resp = client.post(
+        "/api/v1/rx/extract",
+        files={"image": ("rx.jpg", _make_image_bytes("JPEG"), "image/jpeg")},
+    )
+
+    assert resp.status_code == 422
+    assert len(captured) == 1
+    body = resp.json()
+    assert body["error"]["code"] == "LOW_IMAGE_QUALITY"
+    assert "برجاء إعادة التصوير" in body["error"]["message"]
