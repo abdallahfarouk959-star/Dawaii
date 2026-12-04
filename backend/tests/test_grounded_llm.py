@@ -300,3 +300,28 @@ def test_http_failure_keeps_chat_drug_ids_sources_and_fixed_decision(client, mon
     assert data["drug_ids"] == [12]
     assert "تخفيف صداع تجريبي" in data["answer"]
     assert data["sources"] and data["sources"][0]["reviewed_by"] == "test"
+
+
+def test_google_429_falls_back_to_next_gemini_model():
+    llm._MODEL_COOLDOWN_UNTIL.clear()
+    seen_models: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        seen_models.append(body["model"])
+        if body["model"] == "gemini-3.5-flash":
+            return httpx.Response(429, json={"error": {"code": 429}})
+        return httpx.Response(200, json=completion("تم التبديل بنجاح"))
+
+    settings = configured(
+        llm_base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+        llm_model="gemini-3.5-flash",
+    )
+    client = OpenAICompatibleClient(settings, transport=httpx.MockTransport(handler))
+    try:
+        assert client.complete("sys", "usr") == "تم التبديل بنجاح"
+        assert seen_models == ["gemini-3.5-flash", "gemini-3.5-flash-lite"]
+        assert client.complete("sys", "usr") == "تم التبديل بنجاح"
+        assert seen_models == ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.5-flash-lite"]
+    finally:
+        llm._MODEL_COOLDOWN_UNTIL.clear()

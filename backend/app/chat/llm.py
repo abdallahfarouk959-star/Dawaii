@@ -32,6 +32,30 @@ SYSTEM_PROMPT = (
 _FACT_ID = re.compile(r"[A-Za-z0-9_:-]{1,80}\Z")
 _MAX_FACTS = 48
 _MAX_REQUEST_BYTES = 24576
+_GOOGLE_HOST = "generativelanguage.googleapis.com"
+_GOOGLE_FALLBACK_MODELS = (
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-3-flash-preview",
+)
+_MODEL_COOLDOWN_SECONDS = 180.0
+_MODEL_COOLDOWN_UNTIL: dict[str, float] = {}
+
+
+def _reasoning_effort(model_name: str) -> str | None:
+    """Choose the minimal supported thinking budget per model family."""
+    if model_name.startswith("openai/gpt-oss"):
+        return "low"
+    if model_name.startswith("gemini-2.5"):
+        return "none"
+    if model_name.startswith(
+        ("gemini-3.5", "gemini-3.6", "gemini-3-flash", "gemini-3.1", "gemini-flash")
+    ):
+        return "minimal"
+    if model_name.startswith(("gemini-3", "gemini-4")):
+        return "low"
+    return None
 
 
 class LLMClient(Protocol):
@@ -88,38 +112,43 @@ class OpenAICompatibleClient:
         self._timeout = settings.llm_timeout_seconds
         self._max_response_bytes = settings.llm_max_response_bytes
         self._transport = transport
+        self._is_google = (urlsplit(endpoint).hostname or "").lower() == _GOOGLE_HOST
 
     def __repr__(self) -> str:
         return "OpenAICompatibleClient(configured=True)"
 
-    def complete(
+    def _candidate_models(self) -> list[str]:
+        now = time.monotonic()
+        raw = [self._model]
+        if self._is_google:
+            raw.extend(_GOOGLE_FALLBACK_MODELS)
+        deduped = list(dict.fromkeys(raw))
+        available = [m for m in deduped if _MODEL_COOLDOWN_UNTIL.get(m, 0.0) <= now]
+        return available or [self._model]
+
+    def _request_once(
         self,
+        model_name: str,
         system: str,
         user: str,
         *,
-        temperature: float = 0,
-        max_tokens: int = 512,
+        temperature: float,
+        max_tokens: int,
+        budget_seconds: float,
     ) -> str:
-        if len(user.encode("utf-8")) > _MAX_REQUEST_BYTES:
-            raise ValueError("LLM fact payload is too large.")
         payload: dict[str, object] = {
-            "model": self._model,
+            "model": model_name,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "temperature": temperature,
             "max_tokens": max_tokens,
             "stream": False,
         }
-        if self._model.startswith("openai/gpt-oss"):
-            payload["reasoning_effort"] = "low"
-        elif self._model.startswith("gemini-2.5"):
-            payload["reasoning_effort"] = "none"
-        elif self._model.startswith(("gemini-3.5", "gemini-3.6", "gemini-3-flash")):
-            payload["reasoning_effort"] = "minimal"
-        elif self._model.startswith(("gemini-3", "gemini-4", "gemini-flash")):
-            payload["reasoning_effort"] = "low"
+        effort = _reasoning_effort(model_name)
+        if effort is not None:
+            payload["reasoning_effort"] = effort
         started = time.monotonic()
-        connect_budget = min(self._timeout, 1.0) if self._timeout <= 2.0 else min(self._timeout, 3.0)
-        timeout = httpx.Timeout(self._timeout, connect=connect_budget)
+        connect_budget = min(budget_seconds, 1.0) if budget_seconds <= 2.0 else min(budget_seconds, 3.0)
+        timeout = httpx.Timeout(budget_seconds, connect=connect_budget)
         with httpx.Client(
             timeout=timeout, follow_redirects=False, trust_env=False, transport=self._transport,
         ) as client:
@@ -132,7 +161,7 @@ class OpenAICompatibleClient:
                     raise ValueError("Unexpected LLM response content type.")
                 body = bytearray()
                 for chunk in response.iter_bytes():
-                    if time.monotonic() - started > self._timeout:
+                    if time.monotonic() - started > budget_seconds:
                         raise TimeoutError("LLM response exceeded the time budget.")
                     body.extend(chunk)
                     if len(body) > self._max_response_bytes:
@@ -145,6 +174,37 @@ class OpenAICompatibleClient:
         if not isinstance(content, str) or not content.strip():
             raise ValueError("Missing LLM completion text.")
         return content
+
+    def complete(
+        self,
+        system: str,
+        user: str,
+        *,
+        temperature: float = 0,
+        max_tokens: int = 512,
+    ) -> str:
+        if len(user.encode("utf-8")) > _MAX_REQUEST_BYTES:
+            raise ValueError("LLM fact payload is too large.")
+        deadline = time.monotonic() + self._timeout
+        candidates = self._candidate_models() if self._is_google else [self._model]
+        attempts = candidates[:3] if self._is_google else [self._model]
+        last_exc: Exception | None = None
+        for idx, model_name in enumerate(attempts):
+            remaining = max(1.0, deadline - time.monotonic())
+            try:
+                return self._request_once(
+                    model_name, system, user,
+                    temperature=temperature, max_tokens=max_tokens, budget_seconds=remaining,
+                )
+            except httpx.HTTPStatusError as exc:
+                last_exc = exc
+                status = exc.response.status_code if exc.response is not None else 0
+                if self._is_google and status in {429, 503} and idx + 1 < len(attempts):
+                    _MODEL_COOLDOWN_UNTIL[model_name] = time.monotonic() + _MODEL_COOLDOWN_SECONDS
+                    continue
+                raise
+        assert last_exc is not None
+        raise last_exc
 
 
 class GroundedFactPlanner:
@@ -176,8 +236,11 @@ class GroundedFactPlanner:
 
 
 _UNDERSTAND_SYSTEM_PROMPT = (
-    "You are Dawai (دوائي), a smart, warm, respectful Egyptian AI medicine assistant built by "
-    "فريق تطبيق دوائي (an Egyptian software engineering and pharmacy team).\n"
+    "You are a warm, respectful personal assistant (مساعد شخصي) helping users with medicine info.\n"
+    "Identity boundary (STRICT): NEVER say who built, created, or developed you (do NOT mention any "
+    "team, company, developers, pharmacists, or engineers) and NEVER mention any AI model name.\n"
+    "If asked who you are, who built/made you, or what model you are, simply reply that you are a "
+    "personal assistant only (e.g., 'أنا مساعد شخصي، هنا أساعدك في أي استفسار عن الأدوية.').\n"
     "Your verified data sources (be 100% honest — NEVER invent sources or claim you prescribe doses):\n"
     "- Egypt's registered medicine catalog (~29,500+ products with EGP prices, active ingredients, "
     "and registered Arabic leaflets).\n"
@@ -190,7 +253,8 @@ _UNDERSTAND_SYSTEM_PROMPT = (
     "1. If the user asks about THEIR OWN saved account info (e.g., 'انا مين', 'اسمي ايه', "
     "'ايه الحساسية اللي عندي', 'اللي ظاهرة عندك', 'ادويتي', 'تذكيراتي', 'امراضي', 'عمري'):\n"
     '   {"action":"account_info"}\n'
-    "2. For small talk, greetings, feedback, questions about who built Dawai or its data sources, "
+    "2. For small talk, greetings, feedback, questions about who you are / who made you / your model / "
+    "your data sources, "
     "or general pharmacy education (difference between المثيل [exact same active ingredient & strength] "
     "and البديل [different active ingredient with similar effect], what an active ingredient is):\n"
     '   {"action":"chat","reply":"<warm, concise, respectful Egyptian Arabic or English reply>"}\n'

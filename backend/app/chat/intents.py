@@ -34,9 +34,10 @@ _GREETING = re.compile(
     r"(?:\s+(?:يا|دوايي|دوائي|دكتور|باشا|فندم|عم|صاحبي|dawai|doc|there|bro|mate|friend|everyone))*$"
 )
 _CONVERSATION_META = re.compile(
-    r"(?:انت\s+(?:مين|ايه|اي|نموذج|موديل|بوت|ذكاء)|مين\s+انت|نموذج\s+(?:ايه|اي)|موديل\s+(?:ايه|اي)|"
+    r"(?:انت\s+(?:مين|ايه|اي|نموذج|موديل|بوت|ذكاء|شات)|مين\s+انت|(?:^|\s)(?:ال)?(?:نموذج|موديل)(?:\s|$)|"
     r"متبقاش\s+حافظ|انت\s+حافظ|حافظ\s+مش\s+فاهم|بتفهم|بتشتغل\s+ازاي|تقدر\s+تعمل\s+(?:ايه|اي)|"
-    r"مين\s+عملك|who are you|what model are you|what can you do)"
+    r"(?:عملك|عاملك|برمجك|صممك|صنعك|مطورك)|who (?:are you|made you|built you|created you)|"
+    r"what model(?: are you)?|what can you do)"
 )
 _GREETING_BLOCKERS = re.compile(
     r"(?<!\w)(?:سعر|بكام|بديل|بدايل|اعراض|عندي|صداع|برد|رشح|كحه|سخونه|مغص|حموضه|دوا|دواء|علاج|تداخل|"
@@ -62,6 +63,10 @@ _ALTERNATIVES = re.compile(
     r"بديل|بدايل|ارخص|مثيل|يشبه|generic|alternativ|cheaper|substitute|equivalent"
 )
 _ALTERNATIVE_QUERY_TOKEN = re.compile(r"و?(?:بدايل|بديل|مثيل)(?:ه|ها|هم)?")
+_PHARMACY_CONCEPT = re.compile(
+    r"(?:الفرق\s+بين.*(?:بديل|مثيل)|(?:^|\s)(?:ال)?(?:مثيل|بديل)\s+و(?:ال)?(?:بديل|مثيل)"
+    r"|يعني\s+(?:ايه|اي)\s+(?:بديل|مثيل|ماده\s+فعاله))"
+)
 _PRICE_QUERY_TOKEN = re.compile(r"و?(?:ال)?سعر(?:ه|ها)?|بكام|بكم|price|cost")
 _SYMPTOM = re.compile(
     r"(عايز|عاوز|محتاج|ادور علي|ايه) (دوا|علاج|حاجه) (ل|عشان|علشان|ضد)|دوا (ل|عشان|علشان)"
@@ -143,7 +148,7 @@ def classify(text: str, symptom_hit: bool = False) -> Intent:
         return Intent.INTERACTION_CHECK
     if is_greeting(text):
         return Intent.GREETING
-    if is_conversation_meta(text):
+    if is_conversation_meta(text) or _PHARMACY_CONCEPT.search(t):
         return Intent.CONVERSATION
     if _ALTERNATIVES.search(t):
         return Intent.ALTERNATIVES

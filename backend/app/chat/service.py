@@ -385,26 +385,53 @@ def _resolve_pair_drug(db: Session, matcher: Matcher, raw_side: str) -> Drug | N
     return _pick_canonical_product(drugs)
 
 
+_IDENTITY_META_KEYS = (
+    "نموذج", "موديل", "model", "who are you", "who made you",
+    "who built you", "who created you", "انت مين", "مين انت",
+    "عملك", "عاملك", "برمجك", "صممك", "صنعك", "مطورك",
+)
+
+
+def _is_identity_meta(text: str) -> bool:
+    """Return True when the user asks about the assistant's identity, creator, or model."""
+    t = normalize(text, strip_definite_article=False)
+    return any(k in t for k in _IDENTITY_META_KEYS)
+
+
 def _conversation_response(req: ChatRequest, settings: Settings) -> ChatResponse:
+    del settings
     english = is_english_query(req.message)
     t = normalize(req.message, strip_definite_article=False)
-    model_name = settings.llm_model or "محرك دوائي المحلي"
-    if any(k in t for k in ("نموذج", "موديل", "model", "who are you", "انت مين", "مين عملك")):
+    if _is_identity_meta(req.message):
         if english:
             return ChatResponse(
                 intent=Intent.CONVERSATION.value,
                 answer=(
-                    f"I'm Dawai, your Egyptian pharmacy AI assistant (model: {model_name}), "
-                    "connected directly to Egypt's 29,500+ medicine catalog, reviewed clinical cards, "
-                    "drug interaction tables, and your saved allergy/medication safety checks."
+                    "I'm a personal assistant here to help you with medicine information, "
+                    "alternatives, drug interactions, and allergy safety checks. "
+                    "How can I help you today?"
                 ),
             )
         return ChatResponse(
             intent=Intent.CONVERSATION.value,
             answer=(
-                f"أنا مساعد «دوائي» الذكي (النموذج: {model_name})، ومربوط مباشرة بقاعدة بيانات الأدوية "
-                "المصرية (أكتر من 29 ألف دواء)، والنشرات المراجَعة، وجدول التداخلات الدوائية، وتنبيهات الحساسية.\n"
-                "اسألني عن أي دواء، سعره، بديله الأرخص، تداخل دوائي، أو عرض بسيط وهجاوبك فوراً!"
+                "أنا مساعد شخصي موجود هنا علشان أساعدك في أي استفسار عن الأدوية، "
+                "البدائل الأرخص، التداخلات الدوائية، وتنبيهات الحساسية. "
+                "تحب تسأل عن إيه النهارده؟"
+            ),
+        )
+    if ("مثيل" in t and "بديل" in t) or (
+        "الفرق بين" in t and ("بديل" in t or "مثيل" in t or "ماده" in t)
+    ):
+        return ChatResponse(
+            intent=Intent.CONVERSATION.value,
+            answer=(
+                "الفرق باختصار:\n"
+                "• المثيل (البديل المباشر): نفس المادة الفعالة ونفس التركيز والشكل الدوائي "
+                "من شركة تانية وبسعر مختلف — مفعوله مطابق للدواء الأصلي.\n"
+                "• البديل (العلاجي): دواء بمادة فعالة مختلفة من نفس العائلة العلاجية أو "
+                "يؤدي نفس الغرض، وده لازم تسأل فيه الطبيب أو الصيدلي قبل التبديل.\n"
+                "لو كتبتلي اسم الدواء أقدر أطلعلك مثائله الأرخص من قاعدة بيانات دوائي فوراً!"
             ),
         )
     if "حافظ" in t:
@@ -412,7 +439,7 @@ def _conversation_response(req: ChatRequest, settings: Settings) -> ChatResponse
             intent=Intent.CONVERSATION.value,
             answer=(
                 "عندك حق تزعل لو حسيتني حافظ! 😅\n"
-                "أنا بس بتأكد دايماً أجيب الأسعار والبدائل والتداخلات من قاعدة بيانات دوائي الحقيقية عشان مألفش "
+                "أنا بس بتأكد دايماً أجيب الأسعار والبدائل والتداخلات من قاعدة البيانات الحقيقية عشان مألفش "
                 "أرقام غلط — جرّب تسألني عن أي دواء، أو قولي «مين بديله» بعده، أو اسألني عن تداخل بين دوائين وشوف!"
             ),
         )
@@ -420,14 +447,14 @@ def _conversation_response(req: ChatRequest, settings: Settings) -> ChatResponse
         return ChatResponse(
             intent=Intent.CONVERSATION.value,
             answer=(
-                "I'm Dawai — here to help with Egyptian medicine prices, identical alternatives, "
+                "I'm a personal assistant — here to help with Egyptian medicine prices, identical alternatives, "
                 "active ingredients, drug interactions, and safe OTC guidance. What would you like to check?"
             ),
         )
     return ChatResponse(
         intent=Intent.CONVERSATION.value,
         answer=(
-            "أنا «دوائي» — أقدر أساعدك في أسعار الأدوية المصرية، البدائل الأرخص بنفس المادة الفعالة، "
+            "أنا مساعد شخصي — أقدر أساعدك في أسعار الأدوية المصرية، البدائل الأرخص بنفس المادة الفعالة، "
             "فحص التداخلات الدوائية، وتنبيهات الحساسية. تحب تسأل عن إيه؟"
         ),
     )
@@ -565,6 +592,9 @@ def handle_chat(
                 db, matcher, req, classify(req.message), retriever, settings,
                 products, last_mentioned_products,
             )
+
+    if not in_flow and base_intent == Intent.CONVERSATION and _is_identity_meta(req.message):
+        return _conversation_response(req, settings)
 
     if not in_flow and settings.llm_enabled and settings.env != "test":
         last_name = (

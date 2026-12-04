@@ -103,11 +103,15 @@ def test_live_greeting_never_fuzzy_matches_random_drug(upgraded_live_client):
         assert data["intent"] == "GREETING"
         assert data["drug_ids"] == []
 
-    for meta in ("متبقاش حافظ", "طيب انت نموذج اي"):
+    for meta in ("متبقاش حافظ", "طيب انت نموذج اي", "انت مين ومين عاملك", "مين اللي عملك", "انت شغال باي نموذج"):
         data = _ask(upgraded_live_client, meta)
         assert data["intent"] == "CONVERSATION"
         assert data["drug_ids"] == []
         assert "تقصد" not in data["answer"]
+        assert "gemini" not in data["answer"].lower()
+        assert "فريق" not in data["answer"]
+    id_reply = _ask(upgraded_live_client, "انت مين ومين عاملك")["answer"]
+    assert "مساعد شخصي" in id_reply
 
 
 def test_live_multiturn_brufen_then_min_badilo_followup(upgraded_live_client):
@@ -260,3 +264,9 @@ def test_live_penicillin_and_g6pd_allergy_cross_reactivity_in_chat(upgraded_live
         assert "Augmentin" in r_pen_list["answer"]
         assert "Amoxicillin" in r_pen_list["answer"]
         assert "aqua-pen" not in r_pen_list["answer"].lower()
+
+    # Conceptual difference between البديل and المثيل works even without an LLM call
+    for q in ("الفرق بين البديل والمثيل ايه؟", "متبقاش حافظ، الفرق بين البديل والمثيل ايه؟"):
+        r_concept = _ask(upgraded_live_client, q)
+        assert r_concept["intent"] == "CONVERSATION"
+        assert "المثيل" in r_concept["answer"] and "المادة الفعالة" in r_concept["answer"]
