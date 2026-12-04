@@ -270,11 +270,12 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         sessionRef.current = nextSession.session;
         setChatState(nextSession.state);
         if (res.intent !== "ACCOUNT_INFO" && res.answer) {
-          historyRef.current = [
+          const nextHistory: ChatHistoryTurn[] = [
             ...historyRef.current,
-            { role: "user", text: trimmed.slice(0, 500) },
-            { role: "assistant", text: res.answer.slice(0, 550) },
-          ].slice(-10);
+            { role: "user" as const, text: trimmed.slice(0, 500) },
+            { role: "assistant" as const, text: res.answer.slice(0, 550) },
+          ];
+          historyRef.current = nextHistory.slice(-10);
         }
         const assistantMsg: ChatMessage = {
           id: `a-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
