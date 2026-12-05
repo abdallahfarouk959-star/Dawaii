@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { ChevronLeft, FlaskConical, Search, ShieldAlert } from "lucide-react";
+import { ChevronLeft, FlaskConical, MessageCircle, ScanLine, Search, ShieldAlert } from "lucide-react";
 import { Navbar } from "../components/Navbar.tsx";
 import { RxUploader } from "../components/RxUploader.tsx";
 import { DrugCard } from "../components/DrugCard.tsx";
@@ -10,6 +10,7 @@ import { usePatient } from "../context/PatientContext.tsx";
 import { getPatientSafetyWarnings, type SafetyDrug } from "../utils/patientSafety.ts";
 import { TranslatedMedicalText } from "../components/TranslatedMedicalText.tsx";
 import type { RxExtractItem, RxExtractResponse, RxMatchStatus } from "../types/api.ts";
+import { isRxScannerEnabled } from "../utils/rxScanner.ts";
 
 const RX_ERROR_MESSAGES: Record<string, string> = {
   FILE_TOO_LARGE: "حجم الصورة أو دقتها يتجاوز الحد المسموح. اختر صورة أصغر من ٨ ميجابايت وبدقة أقل من ٢٠ مليون بكسل.",
@@ -189,6 +190,45 @@ function RxItemCard({ item }: { item: RxExtractItem }) {
 }
 
 export default function ScanRxPage() {
+  if (isRxScannerEnabled) return <EnabledScanRxPage />;
+
+  return (
+    <div className="min-h-screen overflow-x-hidden bg-base text-pine" dir="rtl" lang="ar">
+      <Navbar />
+      <main className="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-4xl items-center justify-center px-4 py-10 sm:px-6 sm:py-16">
+        <section aria-labelledby="rx-coming-soon-heading" className="w-full rounded-3xl border border-sage/60 bg-card p-6 text-center shadow-sm sm:p-12">
+          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-sage/50 bg-base text-forest" aria-hidden="true">
+            <ScanLine className="h-8 w-8" />
+          </div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-sage/60 bg-base px-4 py-1.5 text-xs font-semibold text-forest">
+            <span>قريباً</span><span aria-hidden="true">•</span><bdi dir="ltr" lang="en">Coming Soon</bdi>
+          </span>
+          <h1 id="rx-coming-soon-heading" className="mt-6 text-2xl font-bold leading-relaxed text-pine sm:text-3xl">
+            قارئ الروشتات الذكي قادم قريباً
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-8 text-forest/90 sm:text-[1rem] sm:leading-8">
+            نضع اللمسات الأخيرة على خدمة قراءة الروشتات بالذكاء الاصطناعي، مع تحسين دقة القراءة واستقرار الخدمة السحابية قبل إتاحتها للجميع.
+          </p>
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-forest/90">
+            جميع خدمات دوائي الأخرى متاحة الآن. ابحث عن دوائك وقارن الأسعار، أو اسأل مساعد دوائي الذكي.
+          </p>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
+            <Link to="/search" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-pine px-5 py-3 text-sm font-bold text-base transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest">
+              <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+              البحث عن دواء ومقارنة الأسعار
+            </Link>
+            <Link to="/chat" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-sage/60 bg-base px-5 py-3 text-sm font-bold text-forest transition-colors hover:border-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest">
+              <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              اسأل دوائي (المساعد الذكي)
+            </Link>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
+
+function EnabledScanRxPage() {
   const reducedMotion = useReducedMotion();
   const [result, setResult] = useState<RxExtractResponse | null>(null);
   const [loading, setLoading] = useState(false);

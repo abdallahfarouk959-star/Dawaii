@@ -1,6 +1,8 @@
 import { Link, useNavigate } from "react-router-dom";
 import { Camera, Grid2X2, MapPin, Search } from "lucide-react";
 import { Navbar } from "../components/Navbar";
+import { RxComingSoonBadge } from "../components/RxComingSoonBadge.tsx";
+import { isRxScannerEnabled } from "../utils/rxScanner.ts";
 import { ArabicWordReveal } from "../components/reactbits/ArabicWordReveal";
 import { HeroAmbientField } from "../components/reactbits/HeroAmbientField";
 import { MagneticPill } from "../components/reactbits/MagneticPill";
@@ -48,11 +50,12 @@ export function LandingPage() {
               </Link>
               <MagneticPill
                 onClick={() => navigate("/scan-rx")}
-                ariaLabel="امسح الروشتة"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-sage/60 bg-card/80 px-6 py-3 text-sm font-bold text-pine transition-colors hover:border-forest"
+                ariaLabel={isRxScannerEnabled ? "قراءة الروشتة" : "قراءة الروشتة — قريباً"}
+                className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-sage/60 bg-card/80 px-6 py-3 text-sm font-bold text-pine transition-colors hover:border-forest"
               >
                 <Camera className="h-4 w-4" aria-hidden="true" />
-                امسح الروشتة
+                قراءة الروشتة
+                <RxComingSoonBadge />
               </MagneticPill>
             </div>
           </div>

@@ -1,13 +1,14 @@
 import { Link } from "react-router-dom";
 import { ShieldAlert } from "lucide-react";
 import { DawaiiLogo } from "./DawaiiLogo.tsx";
+import { RxComingSoonBadge } from "./RxComingSoonBadge.tsx";
 
 const links = [
   { to: "/", label: "الرئيسية" },
   { to: "/search", label: "بحث الأدوية والباركود" },
   { to: "/categories", label: "تصنيفات الأدوية" },
   { to: "/pharmacies", label: "أقرب صيدلية" },
-  { to: "/scan-rx", label: "مسح الروشتة" },
+  { to: "/scan-rx", label: "قراءة الروشتة" },
   { to: "/chat", label: "اسأل دوائي" },
   { to: "/about", label: "عن دوائي" },
 ];
@@ -34,7 +35,10 @@ export function Footer() {
           <h2 className="text-sm font-bold">روابط سريعة</h2>
           <nav aria-label="روابط التذييل" className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-1 md:flex md:flex-col md:items-start">
             {links.map(({ to, label }) => (
-              <Link key={to} to={to} className="flex min-h-10 min-w-0 items-center text-sm text-forest/85 hover:text-pine">{label}</Link>
+              <Link key={to} to={to} className="flex min-h-10 min-w-0 flex-wrap items-center text-sm text-forest/85 hover:text-pine">
+                {label}
+                {to === "/scan-rx" && <RxComingSoonBadge />}
+              </Link>
             ))}
           </nav>
         </div>

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { RxComingSoonBadge } from "../components/RxComingSoonBadge.tsx";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { ArrowRight, ShieldAlert, RefreshCw, Search, Camera, MapPin } from "lucide-react";
 import { Navbar } from "../components/Navbar.tsx";
@@ -153,7 +154,8 @@ export default function DrugDetailsPage() {
               <Search className="h-3.5 w-3.5" aria-hidden="true" /> بحث الأدوية
             </Link>
             <Link to="/scan-rx" className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-sage/50 px-3 py-2 text-xs text-forest/90">
-              <Camera className="h-3.5 w-3.5" aria-hidden="true" /> مسح الروشتة
+              <Camera className="h-3.5 w-3.5" aria-hidden="true" /> قراءة الروشتة
+              <RxComingSoonBadge />
             </Link>
           </div>
         </div>
