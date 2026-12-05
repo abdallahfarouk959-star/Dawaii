@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Upload, X } from "lucide-react";
+import { isRxScannerEnabled } from "../utils/rxScanner.ts";
 
 const MAX_SIZE = 8 * 1024 * 1024;
 const ACCEPTED = ["image/jpeg", "image/png", "image/webp"];
@@ -48,7 +49,7 @@ export function RxUploader({
   };
 
   const handleFile = (f: File) => {
-    if (disabled || uploading) return;
+    if (!isRxScannerEnabled || disabled || uploading) return;
     const err = validate(f);
     if (err) {
       setValidationError(err);
@@ -77,6 +78,8 @@ export function RxUploader({
     setValidationError(null);
     onReset();
   };
+
+  if (!isRxScannerEnabled) return null;
 
   return (
     <div className="min-w-0 rounded-2xl border border-sage/50 bg-card p-4 sm:p-6" dir="rtl">

@@ -6,13 +6,14 @@ import { DawaiiLogo } from "./DawaiiLogo.tsx";
 import { useTheme } from "../context/ThemeContext.tsx";
 import { usePatient } from "../context/PatientContext.tsx";
 import { useLockBodyScroll } from "../hooks/useLockBodyScroll.ts";
+import { RxComingSoonBadge } from "./RxComingSoonBadge.tsx";
 
 const links = [
   { to: "/", label: "الرئيسية" },
   { to: "/search", label: "بحث الأدوية" },
   { to: "/categories", label: "تصنيفات الأدوية" },
   { to: "/pharmacies", label: "أقرب صيدلية" },
-  { to: "/scan-rx", label: "مسح الروشتة" },
+  { to: "/scan-rx", label: "قراءة الروشتة" },
   { to: "/medications", label: "أدويتي" },
   { to: "/about", label: "عن دوائي" },
 ];
@@ -75,9 +76,10 @@ export function Navbar() {
               key={to}
               to={to}
               aria-current={pathname === to ? "page" : undefined}
-              className={`inline-flex min-h-11 items-center whitespace-nowrap text-[15px] font-medium transition-colors hover:text-forest ${pathname === to ? "font-bold text-forest" : "text-pine/80"}`}
+              className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-[13px] font-medium transition-colors hover:text-forest xl:text-[15px] ${pathname === to ? "font-bold text-forest" : "text-pine/80"}`}
             >
               {label}
+              {to === "/scan-rx" && <RxComingSoonBadge />}
             </Link>
           ))}
         </nav>
@@ -150,9 +152,10 @@ export function Navbar() {
                 to={to}
                 aria-current={pathname === to ? "page" : undefined}
                 onClick={() => setMenuOpen(false)}
-                className={`flex min-h-11 w-full items-center border-b border-sage/50 py-3 text-base font-medium transition-colors hover:bg-card hover:text-pine ${pathname === to ? "font-bold text-forest" : "text-pine/80"}`}
+                className={`flex min-h-11 w-full items-center gap-1.5 border-b border-sage/50 py-3 text-base font-medium transition-colors hover:bg-card hover:text-pine ${pathname === to ? "font-bold text-forest" : "text-pine/80"}`}
               >
                 {label}
+                {to === "/scan-rx" && <RxComingSoonBadge />}
               </Link>
             ))}
             <div className="mt-3 flex items-center justify-between gap-3 border-t border-sage/50 pt-3">

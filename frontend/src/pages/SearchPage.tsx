@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { RxComingSoonBadge } from "../components/RxComingSoonBadge.tsx";
 import { Link, useSearchParams, useNavigate } from "react-router-dom";
 import { Camera, ChevronDown } from "lucide-react";
 import { Navbar } from "../components/Navbar.tsx";
@@ -166,7 +167,8 @@ export default function SearchPage() {
           <p className="text-sm leading-7 text-forest/85">{SEARCH_SUBTITLE}</p>
           <Link to="/scan-rx" className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-sage/50 px-3 py-1.5 text-xs text-forest/90">
             <Camera className="h-3.5 w-3.5" aria-hidden="true" />
-            أو امسح الروشتة
+            قراءة الروشتة
+            <RxComingSoonBadge />
           </Link>
         </div>
 
